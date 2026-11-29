@@ -2,7 +2,7 @@
 title: 全家人都能用的控制方式：面板、墙面按键和开关
 description: 一套系统好不好，要看人怎么去用它，包括从没装过 App 的客人和帮佣。我们怎么设计手机、平板和墙面上的控制。
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-11-29
 path: solutions/home-control/
 related: home-assistant-touch-panel-buy-or-build, home-assistant-controller-backups-updates, smart-home-without-internet
 ---
@@ -40,6 +40,8 @@ related: home-assistant-touch-panel-buy-or-build, home-assistant-controller-back
 
 ## 下一步
 
-告诉我们家里住了谁，以及现在谁用 App 比较吃力。墙面和桌面屏幕怎么选，可以看 [Home Assistant 触控面板怎么选](/zh/guides/home-assistant-touch-panel-buy-or-build/)。
+告诉我们家里住了谁，以及现在谁用 App 比较吃力。墙面和桌面屏幕怎么选，可以看 [Home Assistant 触控面板怎么选](/zh/guides/home-assistant-touch-panel-buy-or-build/)。主机安装本身包含什么、哪些东西留在你家网络里，写在[新加坡 Home Assistant 智能家居安装](/zh/guides/home-assistant-installation-singapore/)。
+
+家里的墙面板，和酒店宴会厅不是同一件事。宴会厅里一个按钮要同时叫醒显示、声音和灯光。那是[会议室和酒店的音视频集中控制](/zh/guides/av-control-meeting-rooms-hotels-singapore/)。
 
 想要全家人都能用的控制方式？[告诉我们家里住了哪些人](/zh/#contact)，我们帮你搭配面板、按键和开关。

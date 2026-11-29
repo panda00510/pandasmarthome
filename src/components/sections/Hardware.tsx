@@ -21,6 +21,7 @@ import { ProductArt } from '../graphics/ProductFigures'
 import { FeatureCard } from '../FeatureCard'
 import { ProjectBrief } from '../ProjectBrief'
 import { Button, PhotoTag, SectionHeading } from '../ui'
+import { findGuide } from '../../content/guides'
 import { enquiryHref } from '../../lib/whatsapp'
 import { pageHref, useI18n } from '../../i18n/context'
 
@@ -48,6 +49,12 @@ const ICONS: Record<string, LucideIcon> = {
 const FEATURED: Record<string, string> = { voice: 'voice', screen: 'panel', local: 'weather' }
 
 const numeral = (i: number) => String(i + 1).padStart(2, '0')
+
+const HARDWARE_GUIDES = [
+  'home-assistant-mcp-ai-assistant',
+  'esp32-ai-voice-assistant-what-it-can-do',
+  'custom-esp32-device-or-off-the-shelf',
+] as const
 
 /** Three device drawings from the products page, layered on light tiles. */
 function HeroDevices({ tag }: { tag: string }) {
@@ -79,6 +86,9 @@ export function HardwarePage() {
   const { t, lang } = useI18n()
   const h = t.hardware
   const enquireHref = enquiryHref(h.enquireAll)
+  const guides = HARDWARE_GUIDES.map((slug) => findGuide(lang, `guides/${slug}/`)).filter(
+    (guide): guide is NonNullable<typeof guide> => Boolean(guide),
+  )
 
   return (
     <>
@@ -262,6 +272,29 @@ export function HardwarePage() {
           </a>
         </div>
       </section>
+
+      {guides.length ? (
+        <section className="border-t border-ink-200/70">
+          <div className="shell py-12 lg:py-16">
+            <nav aria-label={t.guides.related}>
+              <h2 className="title-group text-ink-950">{t.guides.related}</h2>
+              <ul className="mt-4 max-w-3xl divide-y divide-ink-200 border-y border-ink-200">
+                {guides.map((guide) => (
+                  <li key={guide.slug}>
+                    <a
+                      href={pageHref(lang, guide.path)}
+                      className="group flex min-h-14 items-center justify-between gap-4 py-3 text-[1.02rem] font-medium text-ink-900 hover:text-bamboo-700"
+                    >
+                      {guide.heading}
+                      <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-bamboo-700" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </section>
+      ) : null}
 
       <section className="border-t border-ink-200/70">
         <div className="shell py-8 lg:py-10">

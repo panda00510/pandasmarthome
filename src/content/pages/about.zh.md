@@ -2,7 +2,7 @@
 title: 关于我们
 description: 我们是谁、怎么做事：新加坡住宅智能家居设计与安装，以及 Panda Signage 信息屏、ESP32 AI 硬件定制和小生意软件定制。
 published: 2026-11-13
-updated: 2026-11-13
+updated: 2026-11-29
 path: about/
 ---
 Panda智能家居（Panda Smart Home）为全新加坡的住宅设计和安装智能家居系统，组屋（BTO 与转售）、公寓、有地住宅都做。沟通可以用中文或英文，本站每一页也都有中英两个版本。
@@ -10,7 +10,7 @@ Panda智能家居（Panda Smart Home）为全新加坡的住宅设计和安装�
 ## 我们做什么
 
 - **智能家居。** 不同品牌的灯光、空调、窗帘、门锁和摄像头，接到同一套本地系统里协同工作。可以先看[我们安装什么](/zh/solutions/)和[项目怎么推进](/zh/how-it-works/)。
-- **Panda Signage 信息屏。** 自托管的数字信息屏和会议室预约门牌，适合办公室、学校、诊所和店铺。[了解 Panda Signage](/zh/signage/)。
+- **Panda Signage 信息屏。** 自托管的数字信息屏和会议室预约门牌，适合办公室、学校、诊所和店铺。[了解 Panda Signage](/zh/signage/)。播放器应用怎样装在 RK3568 开发板或平板上、为什么通常不用刷机，写在 [Android 信息屏：RK3568 开发板和平板](/zh/guides/android-signage-rk3568-boards-tablets/)。
 - **ESP32 AI 硬件定制。** 做原型和单件定制：可以是给你手上现有设备写新固件，也可以是从零做一台原型机。[硬件定制](/zh/custom-hardware/)。
 - **小生意软件定制。** 给店铺和一个人的小生意做预约、库存、WhatsApp 机器人和简单的内部工具。[软件定制](/zh/software/)。
 

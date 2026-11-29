@@ -38,6 +38,7 @@ const FEATURED_CAPABILITIES = ['voice', 'agent', 'offline', 'vision', 'companion
 
 const HARDWARE_GUIDE_SLUGS = [
   'esp32-ai-voice-assistant-what-it-can-do',
+  'home-assistant-mcp-ai-assistant',
   'esp32-camera-vision-what-it-can-do',
   'home-assistant-touch-panel-buy-or-build',
   'custom-esp32-device-or-off-the-shelf',
