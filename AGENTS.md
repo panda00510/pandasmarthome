@@ -95,7 +95,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 - 每个户型一份 `showroom/src/plans/*.json`，是该户型的唯一数据源，在 `plans/index.js` 登记。
 - 材质只在 `showroom/src/three/materials.js` 定义，组件用 `getMat()` 取共享材质。
 - 只有 `light` 域设备才表现为发光 / 照亮环境；其他指示灯、屏幕都压在 Bloom 阈值以下。
-- 中文地址是 `/showroom/zh/`，由样板间构建生成（`showroom/tools/zhPage.js`）；站内链接统一用 `src/lib/showroom.ts` 的 `showroomHref()`；样板间里切语言只改 `?lang=`。
+- 中文地址是 `/showroom/zh/`，由样板间构建生成（`showroom/tools/zhPage.js`）；站内链接统一用 `src/lib/showroom.ts` 的 `showroomHref()`，英文是规范地址 `/showroom/`（不带 `?lang=en`），中文是 `/showroom/zh/`。样板间里切语言仍只改 `?lang=`。
 
 ## 验证习惯
 

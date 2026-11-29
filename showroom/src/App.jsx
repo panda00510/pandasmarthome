@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useHA, usePlan, CLEAN } from './ha/store'
 import { loadScene } from './sceneChunk'
+import hdriUrl from './assets/hdri/studio_small_09_256.hdr?url'
 import Brand from './ui/Brand'
 import ViewRail from './ui/ViewRail'
 import Console from './ui/Console'
@@ -15,6 +16,35 @@ import Icon from './ui/icons'
 import { useT } from './i18n'
 
 const Scene = lazy(loadScene)
+
+// 海报先占满视口。空闲后再拉 three / HDRI，避免和 poster.webp 抢带宽，也避免主线程在首屏编译 shader。
+function DeferredScene() {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const start = () => {
+      const pre = document.createElement('link')
+      pre.rel = 'preload'
+      pre.as = 'fetch'
+      pre.crossOrigin = 'anonymous'
+      pre.href = hdriUrl
+      document.head.appendChild(pre)
+      loadScene()
+      setOn(true)
+    }
+    if (typeof requestIdleCallback === 'function') {
+      const id = requestIdleCallback(start, { timeout: 1200 })
+      return () => cancelIdleCallback(id)
+    }
+    const timer = setTimeout(start, 300)
+    return () => clearTimeout(timer)
+  }, [])
+  if (!on) return null
+  return (
+    <Suspense fallback={null}>
+      <Scene />
+    </Suspense>
+  )
+}
 
 // 退出专注模式后把焦点还给工具栏里的"专注模式"按钮（它刚从 visibility:hidden 回来）
 function exitFocus() {
@@ -58,9 +88,7 @@ export default function App() {
   return (
     <div className={`app${focusMode ? ' is-focus' : ''}${collapsed ? ' is-narrow' : ''}`}>
       <div className="canvas-layer" role="img" aria-label={t('canvas_alt', t.pick(plan.layout))}>
-        <Suspense fallback={null}>
-          <Scene />
-        </Suspense>
+        <DeferredScene />
       </div>
 
       <PlanSwitch />

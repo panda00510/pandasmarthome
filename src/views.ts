@@ -5,8 +5,8 @@ import type { Lang } from './i18n/context'
 /**
  * Each kind of page is its own chunk. The site has no client-side routing
  * (every link is a page load), so main.tsx loads the one chunk a page needs
- * and only then renders: the prerendered HTML stays on screen until React
- * replaces it in one go, with no Suspense fallback in between. The prerender
+ * and only then hydrates: the prerendered HTML stays on screen until React
+ * attaches to it, with no Suspense fallback in between. The prerender
  * (entry-server.tsx) fills all of them statically.
  */
 const loaders = {

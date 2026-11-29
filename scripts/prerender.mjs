@@ -58,13 +58,20 @@ for (const { lang, path } of [...routes, ...notFoundRoutes]) {
     console.warn(`prerender: ${src} missing, using the section card — run \`npm run og\` on macOS`)
     return false
   })
+  // React 19 prepends hoisted <link rel="preload"> tags to the render string.
+  // They belong in <head>. Left inside #root they are not part of the client
+  // tree and hydrateRoot would discard the prerender.
+  let hoisted = ''
+  const body = html.replace(/^(?:<link\b[^>]*>)+/, (match) => {
+    hoisted = match
+    return ''
+  })
   let page = template
     .replace('<html lang="en">', `<html lang="${meta.htmlLang}">`)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${attr(meta.title)}</title>`)
-    .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
   for (const [key, value] of [
     ['description', meta.description],
-    ['keywords', meta.keywords],
     ['og:type', meta.type],
     ['og:title', meta.title],
     ['og:description', meta.description],
@@ -77,6 +84,7 @@ for (const { lang, path } of [...routes, ...notFoundRoutes]) {
     page = setMeta(page, key, value)
   }
   if (lang === 'zh') page = page.replace('href="/feed.xml"', 'href="/zh/feed.xml"')
+  if (hoisted) page = page.replace('</head>', () => `    ${hoisted}\n  </head>`)
   if (head) page = page.replace('</head>', () => `    ${head}\n  </head>`)
   page = page.replace('</head>', () => `    ${preloads(lang, path)}\n  </head>`)
   if (lang === 'en') page = page.replace('</head>', () => `    ${fontPreload}\n  </head>`)

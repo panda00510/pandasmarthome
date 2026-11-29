@@ -195,7 +195,7 @@ export function Footer() {
           {site.registrationNumber ? <span className="font-mono text-xs">{site.registrationNumber}</span> : null}
         </div>
 
-        <p className="mt-3 font-mono text-xs tracking-[0.04em] text-ink-400">
+        <p className="mt-3 font-mono text-xs tracking-[0.04em] text-ink-400" suppressHydrationWarning>
           © {year} {companyName}. {t.footer.rights}
         </p>
       </div>

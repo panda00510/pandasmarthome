@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { brand, brandAssets } from '../config/brand'
+import { businessProfile } from '../config/business'
 import { ogImageFor } from '../config/ogImages'
-import { hasAddress, site, socialLinks } from '../config/site'
+import { site, socialLinks } from '../config/site'
 import { faqGroups } from '../content/faqGroups'
 import { guidePath, guidesIn, hubOf, pageMeta, pagesIn } from '../content/guides'
 import { langPath, useI18n } from '../i18n/context'
@@ -55,7 +56,7 @@ export function Seo() {
     document.title = title
 
     setMeta('name', 'description', description)
-    setMeta('name', 'keywords', t.meta.keywords)
+    document.head.querySelector('meta[name="keywords"]')?.remove()
     setMeta('property', 'og:type', guide ? 'article' : 'website')
     setMeta('property', 'og:title', title)
     setMeta('property', 'og:description', description)
@@ -89,36 +90,51 @@ export function Seo() {
     })),
   ]
 
+  const authorId = site.url ? `${site.url}#author` : undefined
+  const authorBio = lang === 'zh' ? businessProfile.author.bioZh : businessProfile.author.bioEn
+  const authorNode: Record<string, unknown> = {
+    '@type': 'Person',
+    '@id': authorId,
+    name: businessProfile.author.name,
+    url: site.url ? site.url + langPath(lang, 'about/') : undefined,
+    image:
+      businessProfile.author.photo && site.url
+        ? `${site.url}${businessProfile.author.photo}`
+        : undefined,
+    description: authorBio ?? undefined,
+    sameAs: businessProfile.author.sameAs.length ? [...businessProfile.author.sameAs] : undefined,
+  }
+
   const business: Record<string, unknown> = {
-    '@type': ['Organization', 'LocalBusiness', 'HomeAndConstructionBusiness'],
+    // HomeAndConstructionBusiness is the specific type for installation.
+    // ProfessionalService covers signage, software and custom hardware work.
+    '@type': ['HomeAndConstructionBusiness', 'ProfessionalService'],
     '@id': site.url ? `${site.url}#business` : undefined,
     name: lang === 'zh' ? site.companyNameZh : site.companyName,
-    alternateName: lang === 'zh' ? brand.name : brand.nameZh,
+    alternateName: lang === 'zh' ? [brand.name, businessProfile.serviceName] : [brand.nameZh, businessProfile.serviceName],
     description: t.meta.description,
     url: site.url ?? undefined,
     logo: site.url ? { '@type': 'ImageObject', url: `${site.url}/icon-512.png`, width: 512, height: 512 } : undefined,
     image: site.url ? site.url + brandAssets.ogImage : undefined,
     areaServed,
     knowsLanguage: ['en', 'zh-Hans'],
-    knowsAbout: ['Smart AI hardware', 'ESP32', 'ESP32-S3', 'Edge AI', 'Home Assistant', 'ESPHome', 'MQTT', 'Matter', 'Zigbee', 'Thread', 'Smart home', 'Digital signage'],
+    knowsAbout: ['Smart home installation', 'Home Assistant', 'Digital signage', 'Panda Signage', 'ESP32', 'ESPHome', 'MQTT', 'Matter', 'Zigbee', 'Thread'],
     // Registered entity number (UEN), only when configured.
     identifier: site.registrationNumber
       ? { '@type': 'PropertyValue', propertyID: 'UEN', value: site.registrationNumber }
       : undefined,
-    keywords: t.meta.keywords,
+    founder: businessProfile.founderName ? { '@type': 'Person', name: businessProfile.founderName } : undefined,
     slogan: lang === 'zh' ? brand.taglineZh : brand.taglineEn,
     // Contact channels appear only when a real value is configured.
     email: site.email ?? undefined,
     telephone: site.telephone ?? undefined,
-    address: hasAddress
-      ? {
-          '@type': 'PostalAddress',
-          streetAddress: site.address.street ?? undefined,
-          addressLocality: site.address.locality ?? undefined,
-          postalCode: site.address.postalCode ?? undefined,
-          addressCountry: site.address.country,
-        }
-      : undefined,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.address.street ?? undefined,
+      addressLocality: site.address.locality ?? undefined,
+      postalCode: site.address.postalCode ?? undefined,
+      addressCountry: site.address.country,
+    },
     sameAs: socialLinks.length ? socialLinks.map(([, url]) => url) : undefined,
     makesOffer: t.solutions.items.map((item) => ({
       '@type': 'Offer',
@@ -174,7 +190,7 @@ export function Seo() {
   const article = guide
     ? [
         {
-          '@type': guide.kind === 'guide' ? 'Article' : guide.path === 'about/' ? 'AboutPage' : 'WebPage',
+          '@type': guide.kind === 'guide' ? 'BlogPosting' : guide.path === 'about/' ? 'AboutPage' : 'WebPage',
           '@id': id(guide.kind === 'page' ? 'webpage' : 'article'),
           isPartOf: site.url ? { '@id': `${site.url}#website` } : undefined,
           breadcrumb: ref('breadcrumb'),
@@ -187,7 +203,7 @@ export function Seo() {
           mainEntityOfPage: url,
           url,
           image: site.url ? site.url + brandAssets.ogImage : undefined,
-          author: site.url ? { '@id': `${site.url}#business` } : undefined,
+          author: authorId ? { '@id': authorId } : { '@type': 'Person', name: businessProfile.author.name },
           publisher: site.url ? { '@id': `${site.url}#business` } : undefined,
         },
         guide.kind === 'page' && guide.path.startsWith('solutions/')
@@ -233,12 +249,11 @@ export function Seo() {
       ].filter(Boolean)
     : []
 
-  // Pre-order devices, listed by name only. They are deliberately NOT marked
-  // up as Product + Offer: nothing can be bought on this site, there are no
-  // product photos, and no shipping or returns policy yet, so Google's
-  // merchant-listing checks (image, shippingDetails, hasMerchantReturnPolicy,
-  // review, aggregateRating) can only fail. Restore Product markup when real
-  // photos and those policies exist.
+  // The four desk devices state an indicative SGD price and pre-order status
+  // on this page. Product + Offer repeats those facts. No review, no rating,
+  // no shipping or returns policy — none of those are published. Installed
+  // smart-home gear further down the page has no list price, so it is not a
+  // Product. These stay anchors on /products/ rather than thin extra URLs.
   const productList =
     path === 'products/'
       ? {
@@ -247,9 +262,21 @@ export function Seo() {
           itemListElement: t.products.items.map((item, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            name: item.title,
-            description: `${item.body} ${t.products.status}. ${t.products.priceLabel}.`,
-            url: url ? `${url}#${item.id}` : undefined,
+            item: {
+              '@type': 'Product',
+              name: item.title,
+              description: `${item.body} ${t.products.status}. ${t.products.finePrint[0]} ${t.products.finePrint[1]}`,
+              brand: { '@type': 'Brand', name: brand.name },
+              url: url ? `${url}#${item.id}` : undefined,
+              offers: {
+                '@type': 'Offer',
+                url: url ? `${url}#${item.id}` : undefined,
+                priceCurrency: 'SGD',
+                price: item.priceSgd,
+                availability: 'https://schema.org/PreOrder',
+                description: `${t.products.priceLabel}. ${t.products.finePrint[1]}`,
+              },
+            },
           })),
         }
       : null
@@ -391,7 +418,7 @@ export function Seo() {
       : null
 
   // /solutions/ and /homes/ list their topic pages; /guides/ lists every guide; /compare/ lists the services it
-  // compares (devices are left out: no Product markup for pre-order items, see above).
+  // compares. The four desk devices are Product nodes on /products/, not repeated here.
   const hubName = hubOf(path)
   const listed = hubName
     ? pagesIn(lang)
@@ -449,6 +476,7 @@ export function Seo() {
     '@context': 'https://schema.org',
     '@graph': [
       business,
+      authorNode,
       ...(path === ''
         ? [homeFaq]
         : path === 'smart-home/'

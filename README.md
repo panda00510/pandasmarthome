@@ -457,8 +457,9 @@ The showroom's card is referenced directly in `showroom/index.html`;
 `showroom-zh.png` is used by `/showroom/zh/`, a second HTML page the showroom
 build writes (`showroom/tools/zhPage.js`): the same app with Chinese meta
 tags and `<base href="../">`. Both pages carry reciprocal hreflang and are in
-the sitemap. Chinese pages link to it through `showroomHref()` in
-`src/lib/showroom.ts`; old `/showroom/?lang=zh` links still work.
+the sitemap. Pages on this site link to the canonical URLs through
+`showroomHref()` in `src/lib/showroom.ts`: `/showroom/` and `/showroom/zh/`,
+with no `?lang=`. Old `/showroom/?lang=zh` links still open in Chinese.
 
 Every guide has its own card, `public/og/guides/<slug>-<lang>.jpg`.
 `npm run og` draws it from the guide's `heading` (or `title`) front matter,
@@ -542,13 +543,22 @@ fails the type check until the other is updated too.
 
 ## SEO & accessibility
 
-* Per-language `<title>`, description, keywords, Open Graph and Twitter tags.
+* Per-language `<title>`, description, Open Graph and Twitter tags. No
+  `meta name="keywords"`.
 * `canonical`, `hreflang` (`en`, `zh-Hans`, `x-default`) and `og:url` — emitted
   only once `VITE_SITE_URL` is set, so no domain is ever guessed.
-* JSON-LD `@graph` with `LocalBusiness` / `HomeAndConstructionBusiness`
-  (services included as `makesOffer`, `areaServed` = Singapore + its five
-  regions), a `FAQPage` built from the FAQ copy, and a `WebSite` node.
-* JSON-LD `Article` + `BreadcrumbList` on every guide page.
+* JSON-LD `@graph` with `HomeAndConstructionBusiness` and `ProfessionalService`
+  (name from the brand or `VITE_COMPANY_NAME`, logo, `areaServed` = Singapore
+  plus its five regions, and a `PostalAddress` of Singapore `330066` with no
+  street). Services are included as `makesOffer`. A `Person` author node
+  (`name`: Panda) is in the same graph; photo, bio, `sameAs` and founder stay
+  empty until filled in `src/config/business.ts`. UEN and telephone still come
+  only from env vars. A `WebSite` node is on every page.
+* JSON-LD `BlogPosting` (with `datePublished` / `dateModified`) + `BreadcrumbList`
+  on every guide. Other inner pages get a `BreadcrumbList` too. `/products/`
+  marks the four desk devices as `Product` + `Offer` with the indicative SGD
+  price and `https://schema.org/PreOrder`. No review, rating, shipping or
+  returns markup.
 * `/faq/`: one `FAQPage` with every question from the home, products,
   software, custom hardware and signage FAQs (`src/content/faqGroups.ts`).
   It writes no questions of its own — edit them on the page that owns them.
@@ -563,7 +573,8 @@ fails the type check until the other is updated too.
   the server (`src/entry-server.tsx` → `scripts/prerender.mjs`) and writes
   `dist/[zh/]<path>/index.html`, so crawlers that skip JavaScript (most AI bots, Bing's
   first pass) still see the full copy, JSON-LD and canonical links. The browser
-  re-renders on load; there is no hydration to keep in sync.
+  hydrates that markup (`hydrateRoot` in `src/main.tsx`) once the page's chunks
+  have loaded, so the first client render has to match the prerender.
 * **Split per page.** The browser bundle carries only React, the header,
   footer and head sync; the page's language (`content/en.ts` *or* `zh.ts`),
   its view (`src/views.ts`) and, on an article, its Markdown body are separate
@@ -571,6 +582,8 @@ fails the type check until the other is updated too.
   prerendered HTML stays on screen until then, so nothing flashes. The
   prerender adds a `<link rel="modulepreload">` for each (from the Vite
   manifest, deleted afterwards), and fills every chunk statically itself.
+  The guides index always prerenders the full list; a `#topic` hash is applied
+  after hydration.
   Guide lists use front matter only (`?front`, a small plugin in
   `vite.config.ts` that also counts reading time).
 * **404.** Unknown addresses render the 404 view; the prerender writes it to
@@ -815,7 +828,7 @@ npm run preview
 它的资源用**相对路径**引用，所以 Pages（`/pandasmarthome/`）和 Cloudflare（`/`）
 两个 base 共用同一份产物，不像本站那样需要构建两遍。
 
-语言跟随本站的 `?lang=` 参数：`/showroom/?lang=zh` 直接以中文打开。
+本站链到规范地址 `/showroom/` 和 `/showroom/zh/`，不带 `?lang=`。样板间内部仍认 `?lang=`：`/showroom/?lang=zh` 直接以中文打开。首屏有一张客厅渲染海报（`poster.webp`），3D 场景在浏览器空闲后再加载。
 
 `showroom/tools/` 是 Blender 烘焙管线（把全局光照烘成贴图），
 用法见 [showroom/tools/README.md](showroom/tools/README.md)。

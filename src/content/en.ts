@@ -4,12 +4,10 @@ export const en: Content = {
   htmlLang: 'en',
 
   meta: {
-    title: 'Panda Smart | Smart AI Hardware & Local Systems in Singapore',
+    title: 'Smart Home Installation Singapore | Digital Signage',
     description:
-      'Smart AI hardware and open local systems in Singapore: ESP32-S3 desk AI devices, custom AI hardware prototypes with source handover, Panda Smart Home, and Panda Signage.',
-    keywords:
-      'smart AI hardware Singapore, ESP32 AI hardware, ESP32-S3 voice assistant, Home Assistant touch panel, smart pixel clock, custom IoT hardware Singapore, Edge AI device, local smart home Singapore, Panda Smart Home, Panda Signage, Matter, Zigbee, Thread, ESPHome, Home Assistant',
-    ogImageAlt: 'Panda Smart — smart AI hardware and local systems in Singapore',
+      'Smart home installation for HDB, BTO, condo and landed homes in Singapore, plus Panda Signage for offices and shops. Desk AI devices are pre-order, not in stock.',
+    ogImageAlt: 'Panda Smart — smart home installation and digital signage in Singapore',
   },
 
   a11y: {
@@ -43,22 +41,22 @@ export const en: Content = {
   },
 
   aiHome: {
-    eyebrow: 'Smart AI hardware · Singapore',
-    specBar: 'ESP32-S3 · LOCAL-FIRST · SOURCE HANDOVER',
-    titleLead: 'Smart AI hardware you own,',
-    titleAccent: 'built for real rooms and desks.',
-    lead: 'Explore four desk devices available for pre-order, or tell us about an ESP32 prototype you want to build. Custom hardware comes with its firmware and source code.',
-    primaryCta: 'Start a hardware project',
-    secondaryCta: 'Explore desk devices',
-    ctaNote: 'In English or Chinese · Built and supported in Singapore · Written quote before work starts',
+    eyebrow: 'Smart home · Singapore',
+    specBar: 'HDB · CONDO · LANDED · SIGNAGE',
+    titleLead: 'Smart home installation and',
+    titleAccent: 'digital signage in Singapore.',
+    lead: 'We design and install local smart homes for HDB, BTO, condo and landed homes — lighting, aircon, curtains, locks and sensors on one controller — and Panda Signage for offices, schools, clinics and shops. Desk screen devices are open for pre-order and not in stock yet.',
+    primaryCta: 'Book a consultation',
+    secondaryCta: 'Explore Panda Signage',
+    ctaNote: 'In English or Chinese · HDB, condo and landed homes across Singapore',
     showcaseEyebrow: 'Desk AI hardware line-up',
     showcaseCaption: 'Pre-order / built to order · Illustrative drawings, not finished unit photos',
     viewDeviceCta: 'View specs & pre-order',
     trust: [
-      'ESP32-S3 & open local protocols',
-      'Firmware and source handed to you',
-      'Local control for compatible smart home devices',
-      'Indicative SGD prices, quoted in writing',
+      'HDB, BTO, condo and landed homes',
+      'Local controller, works offline',
+      'Panda Signage on your own server',
+      'Desk devices: pre-order, not in stock',
     ],
     devices: {
       eyebrow: 'Ready-to-customize devices',
@@ -75,10 +73,10 @@ export const en: Content = {
       tiersLabel: 'Three transparent custom levels',
     },
     systems: {
-      eyebrow: 'Systems built on open hardware',
-      title: 'Complete local systems for homes and businesses',
-      lead: 'Beyond standalone desk devices and prototypes, we deploy three complete productised systems built on the same local-first hardware principles.',
-      smartHomeBadge: '01 · Flagship System Product',
+      eyebrow: 'Installation and signage',
+      title: 'What we install for homes and businesses',
+      lead: 'Panda Smart Home for HDB, BTO, condo and landed homes, Panda Signage for offices and shops, and custom software for small businesses.',
+      smartHomeBadge: '01 · Smart home installation',
       smartHomeTitle: 'Panda Smart Home',
       smartHomeLead:
         'Whole-home local automation for Singapore HDB, BTO, condo and landed homes — lighting, aircon, curtains, locks and sensors on one local controller, with no monthly fee and an interactive 3D showroom to try before you renovate.',
@@ -90,7 +88,7 @@ export const en: Content = {
       ],
       smartHomeCta: 'Explore Panda Smart Home',
       showroomCta: 'Try the 3D showroom',
-      signageBadge: '02 · Commercial Displays',
+      signageBadge: '02 · Digital signage',
       softwareBadge: '03 · Companion Software',
     },
     process: {
@@ -132,14 +130,14 @@ export const en: Content = {
       ],
     },
     contact: {
-      title: 'Tell us what you want to build or deploy',
-      lead: 'Whether you are pre-ordering a desk AI device, scoping a custom ESP32 prototype, or planning Panda Smart Home or Panda Signage, send a short note and we reply in English or Chinese.',
+      title: 'Tell us about the installation or the screens',
+      lead: 'Smart home installation, Panda Signage, or a pre-order desk device. Send a short note and we reply in English or Chinese.',
       projectTypeLabel: 'What are you interested in?',
       projectTypes: {
-        preorder: 'Desk AI devices (pre-order)',
-        hardware: 'Custom ESP32 AI hardware',
         home: 'Panda Smart Home installation',
         signage: 'Panda Signage displays',
+        preorder: 'Desk AI devices (pre-order)',
+        hardware: 'Custom ESP32 AI hardware',
         software: 'Custom business software',
         other: 'Not sure yet, advise me',
       },
@@ -153,16 +151,16 @@ export const en: Content = {
   smartHomePage: {
     navLabel: 'Panda Smart Home',
     overviewLabel: 'Smart home overview',
-    metaTitle: 'Panda Smart Home | Open Smart Home Installation in Singapore',
+    metaTitle: 'Smart Home Installation Singapore | Panda Smart Home',
     metaDescription:
       'Local-first smart home design and installation for HDB, BTO, condo and landed homes across Singapore. Lighting, aircon, curtains, locks and cameras on one open system.',
   },
 
   hero: {
     showroomCta: 'Try the 3D showroom',
-    eyebrow: 'Open smart home · Singapore',
-    titleLead: 'A home that answers to you,',
-    titleAccent: 'not to the cloud.',
+    eyebrow: 'Smart home installation · Singapore',
+    titleLead: 'Smart home installation',
+    titleAccent: 'for Singapore homes.',
     lead: 'One app for the lights, aircon, curtains, locks and cameras, whatever the brand. It runs on a box in your home, keeps working when the internet drops, and the system itself has no monthly fee.',
     primaryCta: 'Book a consultation',
     secondaryCta: 'See what we install',
@@ -298,7 +296,7 @@ export const en: Content = {
   hubs: {
     solutions: {
       eyebrow: 'Solutions',
-      title: 'What we design and install',
+      title: 'Smart home solutions in Singapore',
       lead: 'Each area of the home on its own page: what we set up, what to decide first, and the questions people ask.',
       all: 'All solutions',
       situations: 'By situation: time away, nights, a family home, heat and damp',
@@ -1483,10 +1481,10 @@ export const en: Content = {
     ],
     all: 'All questions',
     page: {
-      metaTitle: 'FAQ: smart homes, devices, signage, custom builds | Panda',
+      metaTitle: 'Smart Home FAQ Singapore | Installation & Signage',
       metaDescription:
         'Answers in one place: smart home installation in Singapore, pre-order desk devices, custom software and AI hardware, and Panda Signage screens.',
-      title: 'Frequently asked questions',
+      title: 'Questions on smart home installation and signage',
       lead: 'Every question answered on our pages, collected in one place and grouped by what we do. Each group links to the page with the full details.',
       homeGroup: 'Smart home installation',
       jumpTo: 'Jump to',
@@ -1580,14 +1578,14 @@ export const en: Content = {
 
   guides: {
     eyebrow: 'Guides',
-    title: 'Straight answers before you buy',
+    title: 'Smart home guides for Singapore homes',
     lead: 'Plain-language notes on the questions Singapore homeowners ask us most.',
-    metaTitle: 'Smart Home Guides for Singapore Homes | Panda Smart Home',
+    metaTitle: 'Smart Home Guides Singapore | Panda Smart Home',
     metaDescription:
       'Practical smart home guides for HDB, condo and landed homes in Singapore — wiring, local control, devices and planning.',
     all: 'All guides',
+    published: 'Published',
     updated: 'Updated',
-    byline: 'By the Panda Smart Home team',
     more: 'More guides',
     backHome: 'Back to home',
     related: 'Related guides',
@@ -1890,11 +1888,11 @@ export const en: Content = {
 
   compare: {
     navLabel: 'Compare',
-    metaTitle: 'Compare our devices and services | Panda Smart Home',
+    metaTitle: 'Compare Smart Home Installation & Signage | Panda',
     metaDescription:
       'Four desk screen devices side by side, and which service fits: smart home installation, ready-made devices, custom hardware, software or Panda Signage.',
     eyebrow: 'Compare',
-    title: 'Which one fits what you need',
+    title: 'Compare smart home installation, signage and devices',
     lead: 'Our four desk devices side by side, then the five things we do and when each one fits. Prices are on each product and service page.',
     devicesTitle: 'The four desk screen devices',
     scrollHint: 'Scroll sideways to compare all four devices.',
@@ -1996,11 +1994,11 @@ export const en: Content = {
 
   contactPage: {
     navLabel: 'Contact & quotes',
-    metaTitle: 'Contact us or ask for a quote | Panda Smart Home',
+    metaTitle: 'Contact Smart Home Installation Singapore | Panda',
     metaDescription:
-      'Ask about a desk device, a hardware prototype, smart home installation, signage or custom software.',
+      'Ask about smart home installation, Panda Signage, a pre-order desk device, or custom hardware and software.',
     eyebrow: 'Contact',
-    title: 'Ask for advice or a quote',
+    title: 'Contact us about smart home installation',
     lead: 'Choose a project or tell us what you have in mind. We can reply in English or Chinese.',
     nextTitle: 'What happens after you send it',
     next: [
