@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ChevronDown, Clock, MessageCircle } from 'lucide-react'
 import { formattedAddress, site } from '../../config/site'
 import {
@@ -16,6 +16,7 @@ import { pageHref, useI18n, type Lang } from '../../i18n/context'
 import { GuideFigure } from '../graphics/GuideFigures'
 import { pageWhatsappMessage, whatsappHref } from '../../lib/whatsapp'
 import { PageCta } from '../PageCta'
+import { AuthorByline } from '../AuthorByline'
 import { Button } from '../ui'
 
 function formatDate(date: string, lang: Lang) {
@@ -81,12 +82,21 @@ export function GuidesIndex() {
   const { t, lang } = useI18n()
   const all = guidesIn(lang)
   const featured = FEATURED.flatMap((slug) => all.filter((guide) => guide.slug === slug))
-  // The prerender has no window, so its HTML lists every guide; a #topic in the
-  // address narrows the list once the browser renders (createRoot, no hydration).
-  const [topic, setTopic] = useState<string>(() => {
-    const id = typeof window === 'undefined' ? '' : window.location.hash.slice(1)
-    return (TOPIC_IDS as readonly string[]).includes(id) ? id : 'all'
-  })
+  // Start on "all" so the first client render matches the prerender. A #topic
+  // hash narrows the list on the next frame, after hydration.
+  const [topic, setTopic] = useState('all')
+  useEffect(() => {
+    const apply = () => {
+      const id = window.location.hash.slice(1)
+      setTopic((TOPIC_IDS as readonly string[]).includes(id) ? id : 'all')
+    }
+    const frame = requestAnimationFrame(apply)
+    window.addEventListener('hashchange', apply)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('hashchange', apply)
+    }
+  }, [])
   const [expanded, setExpanded] = useState(false)
 
   const shown = all.filter((guide) => topic === 'all' || guide.topic === topic)
@@ -224,13 +234,11 @@ export function GuidePage({ guide }: { guide: Guide }) {
               {guide.heading}
             </h1>
             <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-600">
-              {guide.path === 'about/' ? (
-                <span className="font-medium text-ink-800">{t.guides.byline}</span>
-              ) : (
-                <a href={pageHref(lang, 'about/')} className="font-medium text-ink-800 underline decoration-ink-300 underline-offset-2 hover:decoration-bamboo-600">
-                  {t.guides.byline}
-                </a>
-              )}
+              <AuthorByline linked={guide.path !== 'about/'} />
+              <span>
+                {t.guides.published}{' '}
+                <time dateTime={guide.published}>{formatDate(guide.published, lang)}</time>
+              </span>
               <span>
                 {t.guides.updated}{' '}
                 <time dateTime={guide.updated}>{formatDate(guide.updated, lang)}</time>

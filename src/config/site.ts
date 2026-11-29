@@ -1,4 +1,5 @@
 import { brand } from './brand'
+import { businessProfile } from './business'
 
 /**
  * Company, contact, SEO and integration configuration.
@@ -43,11 +44,15 @@ export const site = {
   whatsappNumber,
   whatsappLink: whatsappNumber ? `https://wa.me/${whatsappNumber}` : null,
 
+  /**
+   * Published location. Defaults to the owner-confirmed postal address in
+   * `businessProfile` (Singapore 330066, no street). Env values override it.
+   */
   address: {
-    street: env('VITE_OFFICE_ADDRESS_STREET'),
-    locality: env('VITE_OFFICE_ADDRESS_LOCALITY'),
-    postalCode: env('VITE_OFFICE_ADDRESS_POSTAL_CODE'),
-    country: env('VITE_OFFICE_ADDRESS_COUNTRY') ?? 'SG',
+    street: env('VITE_OFFICE_ADDRESS_STREET') ?? businessProfile.address.streetAddress,
+    locality: env('VITE_OFFICE_ADDRESS_LOCALITY') ?? businessProfile.address.addressLocality,
+    postalCode: env('VITE_OFFICE_ADDRESS_POSTAL_CODE') ?? businessProfile.address.postalCode,
+    country: env('VITE_OFFICE_ADDRESS_COUNTRY') ?? businessProfile.address.addressCountry,
   },
 
   /**
@@ -109,8 +114,9 @@ export const hasAnyContactDetail = Boolean(
   site.email ?? site.telephone ?? site.whatsappLink ?? hasAddress,
 )
 
+/** "Singapore 330066" when no street is published; street addresses keep the comma form. */
 export const formattedAddress = hasAddress
-  ? [site.address.street, site.address.locality, site.address.postalCode]
-      .filter(Boolean)
-      .join(', ')
+  ? site.address.street
+    ? [site.address.street, site.address.locality, site.address.postalCode].filter(Boolean).join(', ')
+    : `${site.address.locality} ${site.address.postalCode}`
   : null

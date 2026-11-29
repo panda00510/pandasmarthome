@@ -27,6 +27,8 @@
     <meta name="twitter:title" content="3D Smart Home Showroom — HDB Flat Demo | Panda Smart Home" />
     <meta name="twitter:description" content="Interactive 3D HDB flat showroom: switch between 3-, 4- and 5-room layouts and control lights, curtains, aircon and locks in real time." />
     <meta name="twitter:image" content="https://smartpanda.sg/og/showroom-en.png" />
+    <link rel="preload" as="image" href="./poster.webp" fetchpriority="high" />
+    <script type="application/ld+json" id="showroom-ld">{"@context":"https://schema.org","@graph":[{"@type":["HomeAndConstructionBusiness","ProfessionalService"],"@id":"https://smartpanda.sg/#business","name":"Panda Smart","alternateName":"Panda Smart Home","url":"https://smartpanda.sg/","logo":{"@type":"ImageObject","url":"https://smartpanda.sg/icon-512.png"},"image":"https://smartpanda.sg/og/showroom-en.png","areaServed":{"@type":"Country","name":"Singapore"},"address":{"@type":"PostalAddress","addressLocality":"Singapore","postalCode":"330066","addressCountry":"SG"}},{"@type":"WebPage","@id":"https://smartpanda.sg/showroom/#webpage","url":"https://smartpanda.sg/showroom/","name":"3D Smart Home Showroom — HDB Flat Demo","isPartOf":{"@id":"https://smartpanda.sg/#website"},"about":{"@id":"https://smartpanda.sg/#business"},"breadcrumb":{"@id":"https://smartpanda.sg/showroom/#breadcrumb"},"inLanguage":"en-SG","primaryImageOfPage":"https://smartpanda.sg/showroom/poster.webp"},{"@type":"BreadcrumbList","@id":"https://smartpanda.sg/showroom/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Panda Smart","item":"https://smartpanda.sg/"},{"@type":"ListItem","position":2,"name":"3D showroom","item":"https://smartpanda.sg/showroom/"}]},{"@type":"WebSite","@id":"https://smartpanda.sg/#website","url":"https://smartpanda.sg/","name":"Panda Smart","publisher":{"@id":"https://smartpanda.sg/#business"}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- 字体样式表不阻塞首屏：先 preload，加载完再切成 stylesheet（display=swap，断网时退回系统字体） -->
@@ -40,7 +42,11 @@
     <style>
       /* 品牌加载屏：JS 执行前就可见；React 挂载后 src/ui/Loader.jsx 用同一套类名继续盖在 canvas 上，直到首帧。
          进度条只用 transform 动画，跑在合成线程上，主线程忙着编译 shader 时也不会卡住。 */
-      .boot { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #100d0a; color: #f2ebe1; transition: opacity .4s ease; }
+      /* Poster is the first large paint. It stays in the document (under the canvas) so it can be LCP; the boot scrim is translucent so the image is actually visible. */
+      .sr-poster { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; background: #100d0a; }
+      #root { position: relative; z-index: 1; min-height: 100%; }
+      .boot { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(16, 13, 10, .28); color: #f2ebe1; transition: opacity .4s ease; }
+      .boot-inner { padding: 18px 22px; border-radius: 4px; background: rgba(16, 13, 10, .72); }
       .boot.is-done { opacity: 0; pointer-events: none; }
       .boot-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; }
       .boot-logo { width: 64px; height: 54px; color: #58c191; animation: boot-breathe 2.4s ease-in-out infinite; }
@@ -60,6 +66,16 @@
     </style>
   </head>
   <body>
+    <img
+      id="sr-poster"
+      class="sr-poster"
+      src="./poster.webp"
+      alt="3D render of a smart HDB living room with the lights on"
+      width="1200"
+      height="675"
+      fetchpriority="high"
+      decoding="async"
+    />
     <!-- 静态首屏：视觉上是品牌加载屏；<main> 里的文字视觉隐藏但保留给不执行 JS 的爬虫 / AI bot。React 挂载后整块被替换 -->
     <div id="root">
       <div class="boot" role="status" aria-live="polite">

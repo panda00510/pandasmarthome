@@ -7,7 +7,6 @@ export type Content = {
   meta: {
     title: string
     description: string
-    keywords: string
     ogImageAlt: string
   }
   a11y: {
@@ -559,9 +558,9 @@ export type Content = {
     metaTitle: string
     metaDescription: string
     all: string
+    /** Visible "Published" label. The date is the guide's front matter. */
+    published: string
     updated: string
-    /** Visible author line on guides and topic pages: the team, never a person. */
-    byline: string
     more: string
     backHome: string
     related: string

@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { findGuide, loadGuideBody } from './content/guides'
@@ -18,10 +18,12 @@ if (lang === 'en' && new URLSearchParams(window.location.search).get('lang') ===
   if (import.meta.env.VITE_PLAUSIBLE_DOMAIN || import.meta.env.VITE_GA_MEASUREMENT_ID) startTracking()
   // This page's copy, page chunk and article body first (the prerender adds
   // <link rel="modulepreload"> for them). Until they arrive the prerendered
-  // HTML stays as it is, so nothing blanks or flashes; then React replaces it.
+  // HTML stays as it is. Then hydrateRoot reuses that DOM instead of building
+  // a second tree over it. The first client render must match the prerender.
   const guide = findGuide(lang, path)
   await Promise.all([loadDictionary(lang), loadView(viewOf(lang, path), lang), guide && loadGuideBody(guide)])
-  createRoot(document.getElementById('root')!).render(
+  hydrateRoot(
+    document.getElementById('root')!,
     <StrictMode>
       <LanguageProvider lang={lang} path={path}>
         <App />

@@ -70,12 +70,13 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 ## 红线
 
 - **不编造**价格、库存、客户、评价、案例、认证、奖项、合作关系、成立时间、联系方式。要加就带证据、有意识地加。
-- 联系方式只来自 `VITE_*` 环境变量；没配就不显示，绝不放占位值。
+- 电话、邮箱、WhatsApp、UEN 只来自 `VITE_*` 环境变量；没配就不显示，绝不放占位值。
+  公开地点是站长 2026-11-29 确认的新加坡邮编 330066（`addressLocality` Singapore、`addressCountry` SG，没有街道），写在 `src/config/business.ts`，联系页和页脚显示 “Singapore 330066”。`VITE_OFFICE_ADDRESS_*` 可以覆盖它。不要编造街道。
 - Worker 发 CSP（`worker/index.js`）。换表单端点（如 Telegram 中转）或统计脚本域名前，**先在 CSP 里放行**，否则表单会静默失败，每周自检也发现不了。
 - `VITE_*` 会被内联进前端包，**绝不放密钥**。`VITE_FORM_ACCESS_KEY` 是公开提交 key，例外。
 - Telegram bot token 只在 Worker 里，前端永远不直接调 Telegram API。
 - 结构化数据不写虚假 `review` / `aggregateRating`。
-- 预购设备**暂不使用 Product / Offer 标记**（无可购买、无照片、无配送退货政策，Google 商家检查只会报错）——原因见 `src/components/Seo.tsx` 中 productList 的注释。
+- 预购的四款桌面设备可以写 `Product` + `Offer`，但只能重复页面上已经写明的参考价，`availability` 用 `https://schema.org/PreOrder`。不写 `review`、`aggregateRating`、照片、运费或退货政策（这些都还没有）。没有标价的安装设备不要写成 Product。Google 商家列表检查仍可能因为缺照片和配送政策报错；这是 2026-11-29 SEO 审计里站长明确要求保留的标记。见 `src/components/Seo.tsx` 的 productList。
 - 不把管理后台、数据库控制台之类暴露给普通用户。
 
 ## 设计约定
@@ -95,7 +96,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 - 每个户型一份 `showroom/src/plans/*.json`，是该户型的唯一数据源，在 `plans/index.js` 登记。
 - 材质只在 `showroom/src/three/materials.js` 定义，组件用 `getMat()` 取共享材质。
 - 只有 `light` 域设备才表现为发光 / 照亮环境；其他指示灯、屏幕都压在 Bloom 阈值以下。
-- 中文地址是 `/showroom/zh/`，由样板间构建生成（`showroom/tools/zhPage.js`）；站内链接统一用 `src/lib/showroom.ts` 的 `showroomHref()`；样板间里切语言只改 `?lang=`。
+- 中文地址是 `/showroom/zh/`，由样板间构建生成（`showroom/tools/zhPage.js`）；站内链接统一用 `src/lib/showroom.ts` 的 `showroomHref()`，英文是规范地址 `/showroom/`（不带 `?lang=en`），中文是 `/showroom/zh/`。样板间里切语言仍只改 `?lang=`。
 
 ## 验证习惯
 

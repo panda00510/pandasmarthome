@@ -71,8 +71,8 @@ export const notFoundRoutes = LANGS.map((lang) => ({ lang, path: '404/' }))
 /**
  * Build-time render of one page (see scripts/prerender.mjs). Search and AI
  * crawlers that skip JavaScript then still get the full copy, the JSON-LD and
- * the canonical links, in the right language. The browser re-renders on load,
- * so nothing here needs to hydrate.
+ * the canonical links, in the right language. The browser hydrates this
+ * markup, so the first client render has to match it.
  */
 export function render(lang: Lang, path: string, hasOgImage: (src: string) => boolean = () => true) {
   const html = renderToString(
@@ -115,7 +115,6 @@ export function render(lang: Lang, path: string, hasOgImage: (src: string) => bo
       htmlLang: t.htmlLang,
       title,
       description,
-      keywords: t.meta.keywords,
       type: guide ? 'article' : 'website',
       locale: lang === 'zh' ? 'zh_SG' : 'en_SG',
       localeAlt: lang === 'zh' ? 'en_SG' : 'zh_SG',
@@ -187,8 +186,8 @@ ${['/showroom/', '/showroom/zh/']
     site.url ? `Website: ${page('en')} (中文: ${page('zh')})` : '',
     '',
     '## About',
-    `- Who: ${brand.name} (${brand.nameZh}), a smart AI hardware and open local systems studio in Singapore.`,
-    '- Core focus: ESP32-S3 desk AI screen devices (pre-order), custom AI and IoT hardware prototypes with full firmware and source handover, plus local systems built on open protocols.',
+    `- Who: ${brand.name} (${brand.nameZh}) designs and installs smart homes in Singapore, and deploys Panda Signage.`,
+    '- Core focus: smart home installation for HDB, BTO, condo and landed homes (local control, open protocols), and self-hosted digital signage and meeting room panels. Desk AI screen devices are pre-order and not in stock. Custom ESP32 hardware includes firmware and source handover.',
     '- Systems & products: Panda Smart Home (whole-home local automation for HDB, BTO, condo and landed homes across Singapore, with an interactive 3D showroom), Panda Signage (self-hosted digital signage and meeting room displays), and custom companion software.',
     '- Languages: English and Simplified Chinese; every page exists in both.',
     '- Approach: local-first hardware and open platforms (ESPHome, Home Assistant, MQTT, Matter, Zigbee, Thread) with no vendor lock-in.',
