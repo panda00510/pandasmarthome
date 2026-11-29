@@ -2,7 +2,7 @@
 title: How we work — from the first conversation to handover
 description: Five steps from first chat to handover: a survey, a written device list and network plan before anything is bought, installation, and the admin login for you.
 published: 2026-11-06
-updated: 2026-11-08
+updated: 2026-11-29
 path: how-it-works/
 related: renovation-smart-home-prep, upgrade-existing-home-smart, check-older-home-before-smart
 ---
@@ -31,6 +31,8 @@ You should know what happens after you get in touch. This is how we work, whethe
 - **You bring:** access to the home at the agreed times.
 - **We deliver:** devices installed, the controller commissioned, dashboards built and automations tuned. Electrical work is carried out by appropriately licensed personnel in accordance with Singapore requirements.
 - **You can check:** each part against the written scope.
+
+The controller we commission is usually Home Assistant. What that installation includes, and which controls stay on your network, is in [Home Assistant installation in Singapore](/guides/home-assistant-installation-singapore/).
 
 ## 5. Handover and support
 

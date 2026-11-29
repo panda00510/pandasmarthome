@@ -118,7 +118,7 @@ export function Seo() {
     image: site.url ? site.url + brandAssets.ogImage : undefined,
     areaServed,
     knowsLanguage: ['en', 'zh-Hans'],
-    knowsAbout: ['Smart home installation', 'Home Assistant', 'Digital signage', 'Panda Signage', 'ESP32', 'ESPHome', 'MQTT', 'Matter', 'Zigbee', 'Thread'],
+    knowsAbout: ['Smart home installation', 'Home Assistant', 'Digital signage', 'Panda Signage', 'AV control', 'Model Context Protocol', 'ESP32', 'ESPHome', 'MQTT', 'Matter', 'Zigbee', 'Thread'],
     // Registered entity number (UEN), only when configured.
     identifier: site.registrationNumber
       ? { '@type': 'PropertyValue', propertyID: 'UEN', value: site.registrationNumber }

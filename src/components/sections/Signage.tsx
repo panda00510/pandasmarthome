@@ -19,6 +19,7 @@ import { CardArt } from '../graphics/CardArt'
 import { SignageArt } from '../graphics/SignageFigures'
 import { FeatureCard } from '../FeatureCard'
 import { Button, PhotoTag, SectionHeading } from '../ui'
+import { findGuide } from '../../content/guides'
 import { enquiryHref } from '../../lib/whatsapp'
 import { pageHref, useI18n } from '../../i18n/context'
 
@@ -49,6 +50,13 @@ const RELATED: Record<string, string> = {
 /** The two capabilities shown as large picture cards (drawings in CardArt). */
 const FEATURED = ['sites', 'rooms']
 
+/** Player hardware and room control, plus the existing small-site signage guide. */
+const SIGNAGE_GUIDES = [
+  'android-signage-rk3568-boards-tablets',
+  'av-control-meeting-rooms-hotels-singapore',
+  'digital-signage-small-office-shop-singapore',
+] as const
+
 const numeral = (i: number) => String(i + 1).padStart(2, '0')
 
 function Chips({ items }: { items: string[] }) {
@@ -67,6 +75,9 @@ export function SignagePage() {
   const { t, lang } = useI18n()
   const s = t.signage
   const enquireHref = enquiryHref(s.enquireAll)
+  const guides = SIGNAGE_GUIDES.map((slug) => findGuide(lang, `guides/${slug}/`)).filter(
+    (guide): guide is NonNullable<typeof guide> => Boolean(guide),
+  )
 
   return (
     <>
@@ -252,6 +263,25 @@ export function SignagePage() {
               </li>
             ))}
           </ul>
+
+          {guides.length ? (
+            <nav aria-label={t.guides.related} className="mt-14 lg:mt-16">
+              <h2 className="title-group text-ink-950">{t.guides.related}</h2>
+              <ul className="mt-4 divide-y divide-ink-200 border-y border-ink-200">
+                {guides.map((guide) => (
+                  <li key={guide.slug}>
+                    <a
+                      href={pageHref(lang, guide.path)}
+                      className="group flex min-h-14 items-center justify-between gap-4 py-3 text-[1.02rem] font-medium text-ink-900 hover:text-bamboo-700"
+                    >
+                      {guide.heading}
+                      <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-bamboo-700" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
         </div>
       </section>
 

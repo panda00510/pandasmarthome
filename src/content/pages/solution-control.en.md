@@ -3,7 +3,7 @@ title: Smart home controls: dashboards, keypads and switches
 heading: Control surfaces for the whole household — dashboards, keypads and switches
 description: A system is only as good as the way people reach it, including guests and helpers who never installed an app. How we design phone, tablet and wall controls.
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-11-29
 path: solutions/home-control/
 related: home-assistant-touch-panel-buy-or-build, home-assistant-controller-backups-updates, smart-home-without-internet
 ---
@@ -41,6 +41,8 @@ Where the devices and platform support it, they can sit alongside your own dashb
 
 ## Next step
 
-Tell us who lives in the home and who struggles with apps today. For wall and desk screens, see [choosing a Home Assistant touch panel](/guides/home-assistant-touch-panel-buy-or-build/).
+Tell us who lives in the home and who struggles with apps today. For wall and desk screens, see [choosing a Home Assistant touch panel](/guides/home-assistant-touch-panel-buy-or-build/). What the controller install itself includes, and what stays on your home network, is in [Home Assistant installation in Singapore](/guides/home-assistant-installation-singapore/).
+
+A wall panel at home is a different job from a hotel function room, where one button has to wake the display, the sound and the lights. That is [AV control for meeting rooms and hotels](/guides/av-control-meeting-rooms-hotels-singapore/).
 
 Want controls the whole household can use? [Tell us who lives in your home](/#contact) and we will suggest a mix of dashboards, keypads and switches.

@@ -3,14 +3,14 @@ title: Home Assistant touch panels: buy one or build an ESP32 panel?
 heading: Home Assistant touch panels: a tablet, a ready-made panel or an ESP32 panel
 description: Three ways to put Home Assistant on the wall or the desk: an old tablet, a ready-made panel or a 4–7 inch ESP32-S3 panel. What each does well and what to check.
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 points: A tablet shows the full dashboard and cameras, but needs care with power, screen burn-in and its battery | A ready-made panel is quick, but check that it works with Home Assistant locally, not only through its own app | An ESP32-S3 panel with ESPHome and LVGL starts instantly and does a few jobs well; it is not a web browser
 ---
 A touch panel is the part of a smart home that guests and family actually touch. For Home Assistant there are three common choices: an old or cheap tablet running the dashboard, a ready-made panel from a smart home brand, or a small ESP32-S3 panel built for a few jobs. The right one depends on what the panel should show, where it goes and how it gets power.
 
 ## Option 1: a tablet running the dashboard
 
-An Android tablet or an old iPad can open the Home Assistant app or a browser in full-screen mode, so it shows the same dashboard as your phone.
+An Android tablet or an old iPad can open the Home Assistant app or a browser in full-screen mode, so it shows the same dashboard as your phone. A tablet or an RK3568 board used as a signage player is a different job: [Android signage on an RK3568 board or a tablet](/guides/android-signage-rk3568-boards-tablets/).
 
 - **Good at:** the full dashboard, camera views, maps, media controls, anything a web page can show.
 - **Watch for:** a tablet that stays plugged in day and night wears its battery, and some batteries swell. Check the tablet's charging options, or use a smart plug to charge it in cycles.

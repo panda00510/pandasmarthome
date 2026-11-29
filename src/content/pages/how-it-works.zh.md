@@ -2,7 +2,7 @@
 title: 我们怎么合作：从第一次沟通到正式交付
 description: 从第一次沟通到交付的五个步骤：先勘查或看平面图，买任何设备之前给你书面的设备清单和网络规划，然后安装调试，交付时把管理员账号交给你。
 published: 2026-11-06
-updated: 2026-11-08
+updated: 2026-11-29
 path: how-it-works/
 related: renovation-smart-home-prep, upgrade-existing-home-smart, check-older-home-before-smart
 ---
@@ -31,6 +31,8 @@ related: renovation-smart-home-prep, upgrade-existing-home-smart, check-older-ho
 - **你提供：** 在约定的时间让我们进入你家。
 - **我们交付：** 完成设备安装、主机部署、面板搭建，并调校自动化。所有电气作业均由符合新加坡相关规定的持证人员执行。
 - **你可以核对：** 每一项都对照书面范围。
+
+我们交付的主机通常是 Home Assistant。这次安装包含什么、哪些控制留在你家网络里，写在[新加坡 Home Assistant 智能家居安装](/zh/guides/home-assistant-installation-singapore/)。
 
 ## 5. 交付与支持
 

@@ -2,7 +2,7 @@
 title: 断网之后，智能家居还有哪些功能能用？
 description: 用新加坡家庭的场景讲清本地控制和云端控制的区别：断网时哪些照常运行、哪些会暂停，以及买设备前怎么检查。
 published: 2026-09-23
-updated: 2026-11-13
+updated: 2026-11-29
 points: 本地系统断网时，开关、场景按键、自动化和传感器照常工作 | 远程访问、大多数语音助手和只靠云端的设备通常会暂停 | 买之前看是否支持 Zigbee、Thread、Matter 或有文档的本地 API
 ---
 光纤一断，有的智能家居照常运行；有的却变成开灯只能靠一个连不上服务器的 App。差别只取决于一个设计选择：决策在哪里做。
@@ -51,7 +51,7 @@ points: 本地系统断网时，开关、场景按键、自动化和传感器照
 
 断网和停电不一样。遇到短时停电，给控制器和网络设备配一台小型 UPS，系统就能继续运行，也避免断电重启。
 
-哪些平台在本地运行，哪些依赖云端？可以看[智能家居平台怎么选](/zh/guides/local-smart-home-vs-google-apple-smartthings/)。
+哪些平台在本地运行，哪些依赖云端？可以看[智能家居平台怎么选](/zh/guides/local-smart-home-vs-google-apple-smartthings/)。在新加坡的家里把这台主机装上是什么样子，写在[Home Assistant 安装：哪些留在你家网络里](/zh/guides/home-assistant-installation-singapore/)。
 
 本地系统也需要维护：可以看 [主机的备份、更新与故障恢复](/zh/guides/home-assistant-controller-backups-updates/)。
 

@@ -137,6 +137,17 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2027-01-22 | WhatsApp replies and bookings for a small shop: when custom is worth it | WhatsApp booking bot Singapore、SME booking system、小店 预约系统 定制 | 软件定制 | 是否使用 WhatsApp Business API 及其费用由谁承担；有无可演示的样例 | 计划 |
 | 2027-02-05 | How much does a smart home cost in Singapore? | smart home cost Singapore、新加坡智能家居 多少钱 | 智能家居安装 | **真实价格区间**（按户型或房间） | 待素材。备选题"太阳能 / EV 充电桩家庭的能耗监测"已于 2026-11-22 先行发布（`solar-ev-charger-energy-monitoring`），本题仍等真实价格区间 |
 
+另：2026-11-29 上线四篇指南（中英各一篇，`published` / `updated` 均为 2026-11-29）。选题避开已有指南的同一意图：小店信息屏那篇仍讲“屏、播放器、内容和谁来更新”；平台对比、隐私、备份、触控面板都不重复写成第二篇。
+
+| 路径 | 目标查询 | 已有页面没写的角度 |
+| --- | --- | --- |
+| `/guides/av-control-meeting-rooms-hotels-singapore/` | AV central control meeting room / hotel Singapore；会议室 酒店 音视频集中控制 | 门牌只回答房间空不空；控制系统才开关显示、声音和灯光。编程前把房间、信号源和模式写进范围。逻辑不要只放在一台平板上。现场经验：新加坡酒店的集中控制、LED 视频墙安装。不点名场馆。 |
+| `/guides/android-signage-rk3568-boards-tablets/` | Android digital signage RK3568；RK3568 信息屏 APK | Panda Signage 以 APK 装在 Android 11+ 上，通常不刷机。RK3568 开发板、平板、商用屏比的是供电和能不能装应用，不是芯片名字。定制系统镜像单独写进范围。 |
+| `/guides/home-assistant-installation-singapore/` | Home Assistant installation Singapore；新加坡 Home Assistant 安装 | 安装交付什么、拔掉外网能检验什么、远程访问是另一项决定。新加坡差异只链到已有的零线、空调、Wi-Fi、装修指南，不重写。不报套餐价。 |
+| `/guides/home-assistant-mcp-ai-assistant/` | Home Assistant MCP AI assistant；MCP 控制 Home Assistant | MCP 是助手调用工具的协议。Home Assistant 自带 MCP 服务器；我们也做过调用其 API 的集成，范围里写明用哪一种。云端模型能看见你开放的设备。不写令牌和端口步骤。 |
+
+外部事实各有出处（Crestron 给 IT 的控制系统说明、瑞芯微 RK3568J 页面、Android 应用与系统镜像文档、Home Assistant 仓库与安装文档、MCP 规范、Home Assistant MCP 集成与 REST API）。价格、项目数量、年限、客户和认证都没有写。
+
 另：2026-11-22 上线了三个场景方案页（中英）：`/solutions/away-from-home/`（出门在外）、`/solutions/nights-and-sleep/`（睡前与夜间）、`/solutions/family-home/`（几代同住），内容全部来自已有方案页与指南，不写价格、案例；自带 WebPage + Service + FAQPage + 面包屑。同时 /solutions/、/homes/ 加了子页 `ItemList`，/compare/ 加了服务 `ItemList`。报告见 `docs/reports/2026-11-22-scenario-pages-seo.md`。
 
 另：2026-11-22 上线了询价页 `/contact/`（中英，`ContactPage` 结构化数据）：复用首页表单，加“发送之后会怎样”三步（均来自已有流程说明）和“不预约日期、不构成承诺”的说明；页眉按钮在非首页改为打开它。

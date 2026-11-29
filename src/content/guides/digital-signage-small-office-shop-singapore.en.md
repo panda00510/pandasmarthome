@@ -3,7 +3,7 @@ title: Digital signage for a small office or shop in Singapore
 heading: Digital signage for a small office or shop: what you need
 description: A screen, a player, content and someone to update it. How to choose each, what happens when the network drops, and self-hosted versus subscription.
 published: 2026-11-13
-updated: 2026-11-13
+updated: 2026-11-29
 points: A signage setup is a screen, a player, a way to manage content and a person who keeps it current | Ask what the screen shows when the network drops; cached content keeps playing, streamed content does not | Self-hosted keeps your content on your own server; a subscription moves the server and its upkeep to the vendor
 ---
 Digital signage sounds bigger than it is. For a small office, clinic or shop it usually means one to a handful of screens showing a menu, notices, a welcome message or the day's meetings. What you need is a screen, something to play the content, a way to change that content, and a person who will actually change it. The last part decides whether the screens stay useful.
@@ -21,7 +21,7 @@ Start with where the screen will sit and who will look at it. A screen behind a 
 
 Before mounting, plan a power point behind the screen and, if possible, a network cable to it.
 
-For the player, check which systems the signage software supports before you buy anything. Panda Signage, our own system, runs on Android 11 or later: an Android media player behind any TV or monitor, or a commercial display with Android built in. We assess other platforms on request rather than promise them.
+For the player, check which systems the signage software supports before you buy anything. Panda Signage, our own system, runs on Android 11 or later: an Android media player behind any TV or monitor, or a commercial display with Android built in. We assess other platforms on request rather than promise them. What to check on an RK3568 board or a tablet, and when installing the app is enough, is in [Android signage on RK3568 boards and tablets](/guides/android-signage-rk3568-boards-tablets/).
 
 ## Who updates the content
 
@@ -57,7 +57,7 @@ Our indicative starting prices are S$800 for setup at one site (installed on you
 
 A door panel shows whether a room is free and what is booked next. It earns its place when several rooms are shared, when people often walk to a room to find it taken, or when visitors need to find their way. For one meeting room that everyone can see into, a shared calendar is usually enough.
 
-In Panda Signage, bookings are entered in the console and appear on the door panel and on room list screens. Bookings can span several days or rooms, private meetings are supported, a meeting can be shown up to four hours before it starts, and room lists can carry arrows that point people the right way. Connecting an existing booking system is assessed per project.
+In Panda Signage, bookings are entered in the console and appear on the door panel and on room list screens. Bookings can span several days or rooms, private meetings are supported, a meeting can be shown up to four hours before it starts, and room lists can carry arrows that point people the right way. Connecting an existing booking system is assessed per project. A door panel does not switch the projector or the lights. That layer is [AV control for meeting rooms and hotels in Singapore](/guides/av-control-meeting-rooms-hotels-singapore/).
 
 ## Common questions
 

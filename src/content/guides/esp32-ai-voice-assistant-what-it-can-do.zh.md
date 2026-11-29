@@ -2,7 +2,7 @@
 title: ESP32-S3 AI 语音助手能做什么，不能做什么
 description: ESP32-S3 语音助手在本机负责唤醒词、收音、播放和屏幕，AI 回答通常来自服务器。讲清它擅长什么、有哪些局限，以及隐私上要注意什么。
 published: 2026-11-13
-updated: 2026-11-13
+updated: 2026-11-29
 points: 设备负责听、说和显示，语音识别和 AI 回答通常在服务器上完成 | 好不好用、快不快、隐私如何，取决于你选的服务器，要选好并告知身边的人 | 它能控制 Home Assistant，但不是手机，不是高端音箱，也不是紧急求助设备
 ---
 ESP32-S3 AI 语音助手是一种小巧、低成本的设备：它等待唤醒词，录下你的问题，再把回答播放出来。真正"思考"的部分，也就是把语音转成文字、生成回答，通常在服务器上完成，可能是云服务，也可能是你自己网络里的一台电脑。这让它灵活又实惠，但也意味着它离不开网络，好不好用取决于背后的服务。
@@ -36,7 +36,7 @@ ESP32-S3 是一种低成本的微控制器，也就是一颗只跑一个程序�
 
 ## 控制智能家居
 
-接上合适的集成后，语音助手可以把指令交给 Home Assistant 这样的智能家居系统：开灯、关窗帘、问门锁好了没有。设备本身不直接控制电器，它是去问负责控制的那套系统。还在选平台的话，可以看[本地控制和 Google、Apple、SmartThings 怎么选](/zh/guides/local-smart-home-vs-google-apple-smartthings/)。
+接上合适的集成后，语音助手可以把指令交给 Home Assistant 这样的智能家居系统：开灯、关窗帘、问门锁好了没有。设备本身不直接控制电器，它是去问负责控制的那套系统。这次调用怎么做、该开放哪些设备、云端模型能看见什么，写在[用 MCP 让 AI 助手控制 Home Assistant](/zh/guides/home-assistant-mcp-ai-assistant/)。还在选平台的话，可以看[本地控制和 Google、Apple、SmartThings 怎么选](/zh/guides/local-smart-home-vs-google-apple-smartthings/)。
 
 ## 开源固件
 

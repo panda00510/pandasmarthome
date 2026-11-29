@@ -3,10 +3,10 @@ title: Looking after a home controller: backups, updates and failures
 heading: Looking after your smart home controller — backups, updates and what if it fails
 description: A local smart home runs on one controller in your home. How to back it up, when to update it, and how to recover if the hardware fails.
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 points: Back up the controller automatically, and keep a copy somewhere other than the controller itself | Update on purpose: take a backup, read the release notes, then update, rather than on the day a release comes out | If the hardware fails, a recent backup restores the setup onto new hardware; Zigbee and Thread radios need extra care
 ---
-A local smart home keeps working when the internet is down because the automations run on a controller in your home, often running Home Assistant. That also means the controller is yours to look after. It needs little attention, but three habits matter: backups, careful updates, and a plan for when the hardware fails.
+A local smart home keeps working when the internet is down because the automations run on a controller in your home, often running Home Assistant. If you are still deciding whether to have one installed, start with [what a Home Assistant installation in Singapore includes](/guides/home-assistant-installation-singapore/). Once it is in, the controller is yours to look after. It needs little attention, but three habits matter: backups, careful updates, and a plan for when the hardware fails.
 
 ## Backups: automatic, and kept somewhere else
 

@@ -2,7 +2,7 @@
 title: What an ESP32-S3 AI voice assistant can and cannot do
 description: An ESP32-S3 voice assistant handles the wake word, audio and screen; the AI answer usually comes from a server. What it does well and its limits.
 published: 2026-11-13
-updated: 2026-11-13
+updated: 2026-11-29
 points: The device listens, plays and displays; speech recognition and the AI answer usually run on a server | Quality, speed and privacy depend on which server you choose, so pick it and tell people | It can control Home Assistant, but it is not a phone, a speaker upgrade or an emergency device
 ---
 An ESP32-S3 AI voice assistant is a small, low-cost device that listens for a wake word, records your question and plays back the answer. The "thinking" part, turning speech into text and producing a reply, usually happens on a server, either a cloud service or a computer on your own network. So it needs a network, and it is only as good as the service behind it.
@@ -36,7 +36,7 @@ Privacy follows the same path. **Your voice goes to whichever server is configur
 
 ## Controlling your smart home
 
-With the right integration, the assistant can pass commands to a smart home system such as Home Assistant: turn on the lights, close the curtains, ask whether the door is locked. If you are still choosing a platform, read [local control versus Google, Apple and SmartThings](/guides/local-smart-home-vs-google-apple-smartthings/).
+With the right integration, the assistant can pass commands to a smart home system such as Home Assistant: turn on the lights, close the curtains, ask whether the door is locked. How that call is made, which devices to expose, and what a cloud model can see, is in [controlling Home Assistant with an AI assistant via MCP](/guides/home-assistant-mcp-ai-assistant/). If you are still choosing a platform, read [local control versus Google, Apple and SmartThings](/guides/local-smart-home-vs-google-apple-smartthings/).
 
 ## Open-source firmware
 

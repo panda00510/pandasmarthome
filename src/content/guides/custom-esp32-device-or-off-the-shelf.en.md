@@ -3,7 +3,7 @@ title: Custom ESP32 device or off-the-shelf gadget: how to decide
 heading: Custom ESP32 device or off-the-shelf: how to decide
 description: When a gadget you can buy already does the job, when a custom ESP32 build is worth it, the three levels of custom, and what a prototype is and is not.
 published: 2026-11-13
-updated: 2026-11-13
+updated: 2026-11-29
 points: If a product you can buy does the job and works with your system, buy it | Custom earns its place for a single-purpose screen, your own data, or a device that must join your system without a vendor cloud | A custom build is a prototype or one-off, not a certified product; selling radio devices commercially brings IMDA requirements
 ---
 Most of the time, the right answer is a device you can simply buy. A custom ESP32 device makes sense when nothing on the shelf does the job, when it has to fit into a system you already run without a vendor's cloud in the middle, or when it has to show information no product shows. This guide is a way to tell which situation you are in before you spend money on either.
@@ -25,10 +25,10 @@ A custom build earns its place when the device has one specific job that product
 
 - **Touch panels and desk information screens** with an interface designed for one purpose, built with LVGL.
 - **Screens that show Singapore data,** such as NEA weather and LTA bus arrivals.
-- **Queue number displays and menu screens** for a shop counter.
+- **Queue number displays and menu screens** for a shop counter. A full-screen Android player, including an RK3568 board behind a TV, is a different device: [Android signage players, boards and tablets](/guides/android-signage-rk3568-boards-tablets/).
 - **Sensor and automation nodes** that measure or switch: temperature and humidity, presence radar, power metering and relays.
 - **Devices that join the system you already run,** through Home Assistant, ESPHome, MQTT or Matter, without a vendor cloud in the middle.
-- **AI voice assistant devices** with a persona and knowledge you define. What these can and cannot do is a topic of its own: see [what an ESP32-S3 AI voice assistant can and cannot do](/guides/esp32-ai-voice-assistant-what-it-can-do/).
+- **AI voice assistant devices** with a persona and knowledge you define. What these can and cannot do is a topic of its own: see [what an ESP32-S3 AI voice assistant can and cannot do](/guides/esp32-ai-voice-assistant-what-it-can-do/). When that assistant should call your lights through Home Assistant, see [what an AI assistant can control through MCP](/guides/home-assistant-mcp-ai-assistant/).
 
 ## Three levels of custom
 

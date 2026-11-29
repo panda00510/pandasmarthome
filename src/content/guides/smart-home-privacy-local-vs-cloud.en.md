@@ -3,7 +3,7 @@ title: Smart home privacy: local control vs the cloud
 heading: Smart home privacy: local control or cloud
 description: What data a smart home can collect, the difference between local and cloud control, and practical steps to keep your routines private in a Singapore home.
 published: 2026-11-08
-updated: 2026-11-08
+updated: 2026-11-29
 points: Local control usually keeps more data at home, but check what each device actually does | For every device, ask about the account, where data is stored and whether it records | Cameras need extra thought; the legal section is general information, not legal advice
 ---
 A smart home learns when you wake up, when you leave, which rooms you use and who is at the door. That information is useful to you. Whether it also ends up on someone else's servers depends on how the system is built.
@@ -22,7 +22,7 @@ None of this is a problem if it stays under your control. The question is where 
 - **Cloud control** sends your commands and often your sensor data to the company's servers. It is easy to set up, and it depends on the internet and on the company's service and policies.
 - **Local control** processes things on a controller in your home. Automations and dashboards run on your own network, and less data needs to leave the house.
 
-Most real systems mix the two. The practical question is which data leaves your home, and whether you can choose. See [what still works without internet](/guides/smart-home-without-internet/) and [how to choose a platform](/guides/local-smart-home-vs-google-apple-smartthings/).
+Most real systems mix the two. The practical question is which data leaves your home, and whether you can choose. See [what still works without internet](/guides/smart-home-without-internet/) and [how to choose a platform](/guides/local-smart-home-vs-google-apple-smartthings/). What an installer actually sets up, and how to test it by unplugging the internet, is in [Home Assistant installation in Singapore](/guides/home-assistant-installation-singapore/).
 
 ## Questions to ask about any device
 
@@ -59,7 +59,7 @@ It usually keeps more data at home, but it depends on the devices and settings. 
 
 ### Do smart speakers listen all the time?
 
-They listen for a wake word, and what happens next depends on the product and its settings. Read the maker's privacy information and review the options in the app.
+They listen for a wake word, and what happens next depends on the product and its settings. Read the maker's privacy information and review the options in the app. If the assistant then calls your Home Assistant devices, the exposed list is what a cloud model can see: [Home Assistant MCP, and what the assistant can control](/guides/home-assistant-mcp-ai-assistant/).
 
 ### Can someone hack my smart home?
 
