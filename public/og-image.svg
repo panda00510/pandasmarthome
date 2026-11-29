@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <title>Panda Smart — Smart AI Hardware &amp; Local Systems Singapore</title>
+  <title>Panda Smart — Smart home installation and digital signage in Singapore</title>
   <!--
     Source for the social share card. Rasterised to og-image.png by `npm run og`.
     Uses a system font stack so it renders identically without webfont loading.
@@ -33,25 +33,23 @@
 
   <!-- Headline -->
   <text x="88" y="286" fill="#fbfbf9" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif"
-        font-size="70" font-weight="700" letter-spacing="-2.2">Smart AI hardware you own,</text>
+        font-size="64" font-weight="700" letter-spacing="-1.8">Smart home installation</text>
   <text x="88" y="368" fill="#6fc79f" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif"
-        font-size="70" font-weight="700" letter-spacing="-2.2">built for real rooms and desks.</text>
+        font-size="64" font-weight="700" letter-spacing="-1.8">and digital signage.</text>
 
   <text x="88" y="428" fill="#b2b9c3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif"
-        font-size="26" font-weight="400">ESP32-S3 desk devices, custom AI hardware &amp; local systems in Singapore.</text>
+        font-size="26" font-weight="400">HDB, BTO, condo and landed homes in Singapore, plus Panda Signage.</text>
 
   <!-- Accent rule -->
   <rect x="88" y="482" width="132" height="4" rx="2" fill="#1f8a5f" />
 
   <!-- Chips -->
   <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="500" fill="#d6dae0">
-    <text x="88" y="546">ESP32-S3</text>
-    <text x="210" y="546" fill="#667080">·</text>
-    <text x="238" y="546">Home Assistant</text>
-    <text x="418" y="546" fill="#667080">·</text>
-    <text x="446" y="546">Matter</text>
-    <text x="536" y="546" fill="#667080">·</text>
-    <text x="564" y="546">Zigbee</text>
+    <text x="88" y="546">Installation</text>
+    <text x="230" y="546" fill="#667080">·</text>
+    <text x="258" y="546">Signage</text>
+    <text x="370" y="546" fill="#667080">·</text>
+    <text x="398" y="546">Local control</text>
   </g>
 
   <text x="1112" y="546" text-anchor="end" fill="#87909e"

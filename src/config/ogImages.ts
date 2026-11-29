@@ -47,9 +47,10 @@ export const OG_CARDS: Record<Key, { en?: OgCard; zh?: OgCard }> = {
   // English home keeps the hand-authored public/og-image.svg.
   home: {
     zh: {
-      eyebrow: '智能 AI 硬件 · 新加坡',
-      lines: ['真正归你所有的', 'Smart AI 硬件。'],
-      sub: ['ESP32-S3 桌面 AI 设备、按需硬件定制与开放式本地系统，', '固件与源码交付，无厂商绑定。'],
+      eyebrow: '智能家居安装 · 新加坡',
+      lines: ['新加坡智能家居安装', '与数字信息屏。'],
+      sub: ['组屋、BTO、公寓与有地住宅的本地安装，', '以及办公室和店铺的信息屏。'],
+      alt: 'Panda 智能 — 新加坡智能家居安装与数字信息屏',
     },
   },
   'smart-home': {
