@@ -13,7 +13,7 @@ Digital signage sounds bigger than it is. For a small office, clinic or shop it 
 - **The screen.** A TV, a monitor, or a commercial display.
 - **The player.** A small device that plays the content on the screen. It can be a separate media player box plugged into the screen, or built into a commercial display.
 - **The management side.** Where you upload images and videos, arrange them, and decide which screen shows what and when.
-- **The content.** Menus, promotions, notices, schedules. Something has to be made, and someone has to make it.
+- **The content.** Menus, promotions, notices, schedules. Something has to be made, and someone has to make it. How a menu or price list is updated on Panda Signage is under [digital menu screens](/signage/#menus).
 
 ## Choosing the screen and the player
 

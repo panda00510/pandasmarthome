@@ -3,7 +3,7 @@ title: Android signage on RK3568 boards and tablets
 heading: Android signage on RK3568 boards and tablets
 description: Panda Signage installs as an Android app on RK3568 boards and tablets. When you do not reflash, and when a custom system image is a separate job.
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 points: Panda Signage is an APK on Android 11 or later, so a normal install does not replace the board's system image | An RK3568 board, a tablet and a commercial Android display can run the same app; check the Android version before you buy the box | Reflashing is its own scope, for boards that cannot install an app or return to a vendor launcher after reboot
 ---
 An RK3568 board, an Android tablet and a commercial display with Android built in can all run Panda Signage, because the player is an app installed on Android 11 or later. Installing that app does not mean reflashing the board. Reflashing replaces the Android system image, and that is a different job, done only when the image that shipped will not run the app.
@@ -36,7 +36,7 @@ A small counter screen, such as a queue number or a menu with a few lines, is of
 
 Yes. Panda Signage is built for many screens and more than one site, from one browser: screens grouped by site, and each person limited to what their role allows. Content is cached on the player, so a dropped connection does not blank the screen, and a player can also be updated from a USB pack. The management console is in English and Simplified Chinese.
 
-What each screen should show, who updates it, and what happens when the network drops are covered in [digital signage for a small office or shop](/guides/digital-signage-small-office-shop-singapore/). Indicative setup prices, and what is not included, are on the [Panda Signage](/signage/) page. This guide does not repeat them.
+What each screen should show, who updates it, and what happens when the network drops are covered in [digital signage for a small office or shop](/guides/digital-signage-small-office-shop-singapore/). Indicative setup prices, and what is not included, are on the [Panda Signage](/signage/) page. A menu or price list for a shop is under [digital menu screens](/signage/#menus) on that page. This guide does not repeat the prices.
 
 ## When is a custom Android image the right job?
 

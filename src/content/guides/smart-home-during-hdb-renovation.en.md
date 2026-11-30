@@ -3,7 +3,7 @@ title: Smart home during an HDB renovation: who does what
 heading: Smart home work during an HDB renovation
 description: In an HDB renovation, your contractor and a licensed electrical worker do the wiring; you decide what each room needs, stage by stage.
 published: 2026-11-13
-updated: 2026-11-13
+updated: 2026-11-30
 points: Fixed wiring is for a licensed electrical worker; a smart home designer gives them a clear list, not a second crew | Check HDB's current renovation guidelines and ask your contractor which works need a permit | Give your ID one written list per room before the wiring quote, then check it again before walls and ceilings close
 ---
 A smart home fits into an HDB renovation as a set of decisions, not a separate project. Your contractor and a licensed electrical worker handle the fixed wiring, your ID coordinates the trades, and your job is to say clearly what each room needs before the walls and ceilings are closed. This applies to BTO and resale flats alike.
@@ -78,5 +78,7 @@ Choose the approach, not every product. Knowing whether you want motorised curta
 ## A simple way to start
 
 Write one page per room with three lines: control, power, network. Give it to your ID before the wiring quote and check it again before the ceilings close. You can [print our one-page checklist](/renovation-checklist/) and fill it in.
+
+Locks, doorbells, cameras and the wiring questions that come with them are in [smart home security and renovation questions](/guides/smart-home-security-renovation-faq-singapore/).
 
 Renovating an HDB flat? [Tell us your flat type and renovation stage](/#contact) and we will help you prepare a list your contractor can work from.

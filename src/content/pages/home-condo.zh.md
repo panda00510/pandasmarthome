@@ -2,7 +2,7 @@
 title: 新加坡公寓的智能家居方案
 description: 公寓装修有管理处（MCST）规定、外立面限制，还要和大楼自带的系统共处。我们怎么规划一套在这些限制内能用的智能家居。
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-11-30
 path: homes/condo-smart-home/
 related: condo-smart-home-upgrade-cost-factors, smart-door-lock-guide, wifi-for-smart-home, smart-home-for-renters
 ---
@@ -38,5 +38,7 @@ related: condo-smart-home-upgrade-cost-factors, smart-door-lock-guide, wifi-for-
 ## 下一步
 
 告诉我们你的项目、户型，以及你被告知的任何装修条件。
+
+门铃、摄像头，以及装修时一起出现的布线问题，写在[新加坡智能家居、安防与装修常见问题](/zh/guides/smart-home-security-renovation-faq-singapore/)。
 
 在规划公寓的智能家居？[告诉我们你的单位和想要什么](/zh/#contact)，我们先对照你们 MCST 的规定来核对。

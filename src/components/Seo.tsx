@@ -324,7 +324,7 @@ export function Seo() {
     path === 'software/'
       ? {
           '@type': 'FAQPage',
-          mainEntity: t.software.faq.map((item) => ({
+          mainEntity: [...t.software.faq, ...t.software.requests.items].map((item) => ({
             '@type': 'Question',
             name: item.q,
             acceptedAnswer: { '@type': 'Answer', text: item.a },
@@ -409,7 +409,7 @@ export function Seo() {
     path === 'signage/'
       ? {
           '@type': 'FAQPage',
-          mainEntity: t.signage.faq.map((item) => ({
+          mainEntity: [...t.signage.faq, ...t.signage.menus.items].map((item) => ({
             '@type': 'Question',
             name: item.q,
             acceptedAnswer: { '@type': 'Answer', text: item.a },

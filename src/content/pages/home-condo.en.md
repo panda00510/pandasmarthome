@@ -2,7 +2,7 @@
 title: Smart home for condominiums in Singapore
 description: Condo renovation comes with MCST rules, facade restrictions and building systems that must coexist with yours. How we plan a smart home that works within them.
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-11-30
 path: homes/condo-smart-home/
 related: condo-smart-home-upgrade-cost-factors, smart-door-lock-guide, wifi-for-smart-home, smart-home-for-renters
 ---
@@ -38,5 +38,7 @@ Much of a wireless system can move with you. Fixed wiring stays with the home. S
 ## Next step
 
 Tell us your development, unit type and any renovation conditions you have been given.
+
+Doorbells, cameras and the wiring questions that come with a renovation are in [smart home security and renovation questions](/guides/smart-home-security-renovation-faq-singapore/).
 
 Planning a condo smart home? [Tell us your unit and what you want](/#contact) and we will check it against your MCST's rules first.

@@ -193,6 +193,42 @@ export function SignagePage() {
         </div>
       </section>
 
+      <section id="menus" className="band scroll-mt-20 border-t border-ink-200/70">
+        <div className="shell grid gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+          <div>
+            <h2 className="title-section text-ink-950">{s.menus.title}</h2>
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-600">{s.menus.lead}</p>
+            <ul className="mt-5 space-y-2">
+              {s.menus.guides.map((guide) => (
+                <li key={guide.path}>
+                  <a href={pageHref(lang, guide.path)} className="link-more">
+                    {guide.label}
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="divide-y divide-ink-200 border-y border-ink-200">
+            {s.menus.items.map((item) => (
+              <details key={item.q} className="group">
+                <summary className="flex min-h-14 cursor-pointer list-none items-start justify-between gap-6 py-4 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 className="text-[1.0625rem] leading-snug font-medium text-ink-900 transition-colors group-hover:text-bamboo-700">
+                    {item.q}
+                  </h3>
+                  <ChevronDown
+                    size={19}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-ink-400 transition-transform duration-300 group-open:rotate-180"
+                  />
+                </summary>
+                <p className="pr-10 pb-5 text-[0.9375rem] leading-relaxed text-ink-600">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="band border-t border-ink-200/70">
         <div className="shell">
           <SectionHeading eyebrow={s.sectionEyebrows.process} title={s.processTitle} />

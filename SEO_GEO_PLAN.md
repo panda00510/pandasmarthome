@@ -156,6 +156,14 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 
 外部数字只来自 Barco、AVIXA（含 DISCAS 计算器）、Absen K V3 手册、Leyard TVF、Unilumin UpanelS 手册、NovaStar（NovaLCT、MSD300、A5s Plus）和 EMA（电气安全页、电气装置许可证手册）。
 
+另：2026-11-30 上线一篇安防与装修问答（中英，`published` / `updated` 均为 2026-11-30），并在 `/software/`、`/signage/` 各加一节。问题来自公开帖子里的需求趋势，不写成客户案例。
+
+| 路径 | 目标查询 | 写了什么、没写什么 |
+| --- | --- | --- |
+| `/guides/smart-home-security-renovation-faq-singapore/` | smart home security renovation Singapore；组屋 装修 智能开关 零线 门锁 门铃 监控 | 零线、门锁、可视门铃、摄像头、旧录像机、Home Assistant / Aqara、网线与 mesh。强电由 EMA 要求的持牌电工做，Panda 只规划和协调。本地录像只在型号支持时。Reolink、Tapo、Dahua、Aqara 只作为大家会问的品牌。不写安装价格、不写案例。 |
+| `/software/#shops` | 餐饮 美发 诊所 补习 预约 库存 WhatsApp | 只重复本页已有起步价：预约 S$1,200、库存 S$1,800、机器人 S$800、网站或内部工具 S$600、排班 S$1,000，均写“起”，并含 3 个月基础支持。 |
+| `/signage/#menus` | 餐饮 菜单屏 Android RK3568 | 只重复已有说法：APK 装在 Android 11+ 和 RK3568 上，正常安装不刷机。菜单在自建后台的浏览器里更新。不写“基础本地使用没有月费”，也不把后台写成页面上没有的云 CMS。 |
+
 另：2026-11-22 上线了三个场景方案页（中英）：`/solutions/away-from-home/`（出门在外）、`/solutions/nights-and-sleep/`（睡前与夜间）、`/solutions/family-home/`（几代同住），内容全部来自已有方案页与指南，不写价格、案例；自带 WebPage + Service + FAQPage + 面包屑。同时 /solutions/、/homes/ 加了子页 `ItemList`，/compare/ 加了服务 `ItemList`。报告见 `docs/reports/2026-11-22-scenario-pages-seo.md`。
 
 另：2026-11-22 上线了询价页 `/contact/`（中英，`ContactPage` 结构化数据）：复用首页表单，加“发送之后会怎样”三步（均来自已有流程说明）和“不预约日期、不构成承诺”的说明；页眉按钮在非首页改为打开它。

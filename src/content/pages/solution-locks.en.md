@@ -2,7 +2,7 @@
 title: Smart door locks and home security for Singapore homes
 description: Digital locks, door sensors and cameras on one dashboard, with local recording where supported. What we set up, and what to check before you buy a lock.
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-11-30
 path: solutions/smart-door-locks/
 related: smart-door-lock-guide, ai-upgrade-existing-cctv, smart-home-without-internet
 ---
@@ -38,5 +38,7 @@ Where the camera supports it, yes. Recording can stay on hardware in your home.
 ## Next step
 
 Tell us which doors matter most and what you already have installed.
+
+The questions that come up during a renovation — neutral wires, doorbells, local recording and an old recorder — are in [smart home security and renovation questions](/guides/smart-home-security-renovation-faq-singapore/).
 
 Planning your home security? [Tell us about your doors and cameras](/#contact) and we will suggest a setup.
