@@ -8,31 +8,13 @@ const HOME_VISUAL = responsive('hero-morning')
 
 /**
  * Homepage hero. The headline is smart home installation and digital signage.
- * Desk devices stay linked from here and have their own section further down.
+ * One picture with the four trust points beside it; the services themselves
+ * are the next band, so they are not repeated here.
  */
 export function AiHero() {
   const { t, lang } = useI18n()
   const h = t.aiHome
-  const s = h.systems
-  const sg = t.signage
   const p = t.products
-
-  const services = [
-    {
-      href: pageHref(lang, 'smart-home/'),
-      kicker: s.smartHomeBadge,
-      title: s.smartHomeTitle,
-      body: s.smartHomeLead,
-      cta: s.smartHomeCta,
-    },
-    {
-      href: pageHref(lang, 'signage/'),
-      kicker: s.signageBadge,
-      title: sg.homeTitle,
-      body: sg.homeLead,
-      cta: sg.homeCta,
-    },
-  ]
 
   return (
     <section id="top" className="relative bg-paper text-ink-950">
@@ -100,25 +82,23 @@ export function AiHero() {
             </div>
           </figure>
 
-          <div className="flex h-full flex-col gap-3">
-            {services.map((service) => (
-              <a
-                key={service.href}
-                href={service.href}
-                className="card group flex flex-1 flex-col p-4 transition-colors hover:border-bamboo-200 sm:p-5"
-              >
-                <p className="eyebrow">{service.kicker}</p>
-                <p className="mt-2 font-display text-lg leading-snug font-medium text-ink-950 group-hover:text-brand">
-                  {service.title}
-                </p>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-600">{service.body}</p>
-                <span className="link-more mt-auto min-h-0 pt-3 text-sm">
-                  {service.cta}
-                  <ArrowRight size={14} aria-hidden="true" />
-                </span>
-              </a>
-            ))}
-            <p className="flex flex-wrap items-center gap-x-5 gap-y-1 px-1 text-sm text-ink-600">
+          <div className="flex h-full flex-col">
+            <ul className="grid flex-1 grid-cols-2 border-y border-ink-950/14 lg:grid-cols-1 lg:grid-rows-4">
+              {h.trust.map((item, i) => (
+                <li
+                  key={item}
+                  className={`py-4 pr-4 lg:flex lg:items-center lg:gap-4 lg:py-0 lg:pr-0 ${
+                    i % 2 === 1 ? 'border-l border-ink-950/12 pl-4 lg:border-l-0 lg:pl-0' : ''
+                  } ${i >= 2 ? 'border-t border-ink-950/12' : ''} ${i > 0 ? 'lg:border-t lg:border-ink-950/12' : ''}`}
+                >
+                  <span className="numeral block text-[0.6875rem] font-semibold text-ember-500 lg:w-7">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="mt-1.5 block text-[0.9375rem] leading-snug font-medium text-ink-950 lg:mt-0">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="flex flex-wrap items-center gap-x-5 gap-y-1 px-1 pt-2 text-sm text-ink-600">
               <a href={showroomHref(lang)} className="inline-flex min-h-11 items-center gap-1.5 hover:text-ink-950">
                 <Box size={14} aria-hidden="true" className="text-ember-500" />
                 {t.hero.showroomCta}
@@ -130,22 +110,6 @@ export function AiHero() {
             </p>
           </div>
         </div>
-
-        <ul className="mt-9 grid grid-cols-2 border-y border-ink-950/14 sm:mt-11 lg:grid-cols-4">
-          {h.trust.map((item, i) => (
-            <li
-              key={item}
-              className={`py-4 pr-4 lg:py-5 lg:pr-7 ${i > 0 ? 'lg:border-l lg:border-ink-950/12 lg:pl-7' : ''} ${
-                i % 2 === 1 ? 'border-l border-ink-950/12 pl-4 lg:pl-7' : ''
-              } ${i >= 2 ? 'border-t border-ink-950/12 lg:border-t-0' : ''}`}
-            >
-              <span className="numeral block text-[0.6875rem] font-semibold text-ember-500">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span className="mt-1.5 block text-[0.9375rem] leading-snug font-medium text-ink-950">{item}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )

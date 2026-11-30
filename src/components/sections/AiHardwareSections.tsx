@@ -1,8 +1,6 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  AudioLines,
-  Bot,
   Box,
   Camera,
   Check,
@@ -10,12 +8,10 @@ import {
   CodeXml,
   Mic,
   Monitor,
-  MonitorSmartphone,
   Zap,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { ProductArt } from '../graphics/ProductFigures'
-import { responsive } from '../../content/photos'
 import { findGuide } from '../../content/guides'
 import { Button, PhotoTag, SectionHeading } from '../ui'
 import { pageHref, useI18n } from '../../i18n/context'
@@ -28,13 +24,11 @@ function formatPrice(template: string, amount: number) {
 const CAPABILITY_ICONS: Record<string, LucideIcon> = {
   voice: Mic,
   agent: Zap,
-  offline: AudioLines,
   vision: Camera,
-  companion: Bot,
-  screen: MonitorSmartphone,
 }
 
-const FEATURED_CAPABILITIES = ['voice', 'agent', 'offline', 'vision', 'companion', 'screen'] as const
+/** Three on the homepage; the full list of twelve is on /custom-hardware/. */
+const FEATURED_CAPABILITIES = ['voice', 'agent', 'vision'] as const
 
 const HARDWARE_GUIDE_SLUGS = [
   'esp32-ai-voice-assistant-what-it-can-do',
@@ -43,8 +37,6 @@ const HARDWARE_GUIDE_SLUGS = [
   'home-assistant-touch-panel-buy-or-build',
   'custom-esp32-device-or-off-the-shelf',
 ] as const
-
-const SMART_HOME_VISUAL = responsive('hero-morning')
 
 /**
  * Band 2: Ready-to-customize Desk AI & Screen Hardware (4 enclosed ESP32 devices).
@@ -59,7 +51,7 @@ export function DeskDevicesSection() {
       <div className="shell">
         <SectionHeading eyebrow={h.eyebrow} title={h.title} lead={h.lead} shortOnPhone split />
 
-        <ul className="reveal-group mt-9 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+        <ul className="reveal-group mt-9 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-12 lg:grid-cols-4">
           {p.items.map((item, i) => (
             <li key={item.id} data-reveal className="flex">
               <a
@@ -73,7 +65,7 @@ export function DeskDevicesSection() {
                   <PhotoTag>{p.illustration}</PhotoTag>
                 </span>
 
-                <span className="flex flex-1 flex-col p-5">
+                <span className="flex flex-1 flex-col p-3 sm:p-5">
                   <span className="flex items-center justify-between">
                     <span className="numeral text-[0.6875rem] font-semibold text-ember-500">
                       {String(i + 1).padStart(2, '0')}
@@ -85,18 +77,18 @@ export function DeskDevicesSection() {
                     />
                   </span>
 
-                  <span className="title-card mt-2.5 block text-ink-950 transition-colors group-hover:text-brand lg:min-h-[3rem]">
+                  <span className="title-card mt-2 block text-ink-950 transition-colors group-hover:text-brand sm:mt-2.5 lg:min-h-[3rem]">
                     {item.title}
                   </span>
-                  <span className="mt-2 block text-sm leading-relaxed text-ink-600 lg:min-h-[4.25rem]">
+                  <span className="mt-2 hidden text-sm leading-relaxed text-ink-600 sm:block lg:min-h-[4.25rem]">
                     {item.summary}
                   </span>
 
-                  <span className="mt-auto flex items-baseline justify-between border-t border-ink-950/10 pt-4">
+                  <span className="mt-auto flex items-baseline justify-between border-t border-ink-950/10 pt-3 sm:pt-4">
                     <span className="font-mono text-sm font-semibold text-brand tabular-nums">
                       {formatPrice(p.priceFrom, item.priceSgd)}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink-700 group-hover:text-brand">
+                    <span className="hidden items-center gap-1 text-xs font-semibold text-ink-700 group-hover:text-brand sm:inline-flex">
                       {t.guides.learnMore}
                       <ArrowRight size={13} aria-hidden="true" />
                     </span>
@@ -152,14 +144,14 @@ export function CustomHardwareSection() {
         <SectionHeading eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="dark" shortOnPhone split />
 
         {/* 6 flagship AI hardware capabilities */}
-        <ul className="reveal-group mt-10 grid overflow-hidden rounded-card border border-paper/14 bg-paper/[0.03] sm:grid-cols-2 sm:auto-rows-fr lg:mt-12 lg:grid-cols-3">
+        <ul className="reveal-group mt-10 grid overflow-hidden rounded-card border border-paper/14 bg-paper/[0.03] lg:mt-12 lg:grid-cols-3">
           {featured.map((group, i) => {
             const Icon = CAPABILITY_ICONS[group.id] ?? Mic
             return (
               <li
                 key={group.id}
                 data-reveal
-                className="flex flex-col border-b border-paper/12 p-5 last:border-b-0 sm:p-6 sm:odd:border-r sm:nth-last-2:border-b-0 lg:border-r lg:nth-[3n]:border-r-0 lg:nth-last-[-n+3]:border-b-0"
+                className="flex flex-col border-b border-paper/12 p-5 last:border-b-0 sm:p-6 lg:border-r lg:border-b-0 lg:last:border-r-0"
               >
                 <div className="flex items-center justify-between">
                   <span className="grid size-9 place-items-center rounded-[2px] border border-ember-300/35 bg-ember-300/12 text-ember-300">
@@ -234,37 +226,13 @@ export function SystemsSection() {
         {/* 01 · Featured Flagship System Product: Panda Smart Home */}
         <article
           data-reveal
-          className="card mt-10 grid overflow-hidden lg:mt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]"
+          className="card mt-10 grid overflow-hidden lg:mt-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
         >
-          <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-ink-950/12 bg-ink-950 lg:aspect-auto lg:min-h-[24rem] lg:border-r lg:border-b-0">
-            <img
-              src={SMART_HOME_VISUAL.src}
-              srcSet={SMART_HOME_VISUAL.srcSet}
-              sizes="(min-width: 1200px) 620px, (min-width: 1024px) 50vw, 100vw"
-              alt={t.hero.imageAlt}
-              width={1376}
-              height={768}
-              loading="lazy"
-              decoding="async"
-              className="block size-full object-cover"
-            />
-            <PhotoTag className="top-3! bottom-auto! left-3!">{t.footer.imageTag}</PhotoTag>
-          </div>
-
           <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-9">
             <div>
               <p className="eyebrow">{s.smartHomeBadge}</p>
               <h3 className="title-section mt-3 text-ink-950">{s.smartHomeTitle}</h3>
               <p className="mt-3 text-[0.96rem] leading-relaxed text-ink-700">{s.smartHomeLead}</p>
-
-              <ul className="mt-5 grid gap-2 border-t border-ink-950/10 pt-5 sm:grid-cols-2">
-                {s.smartHomeHighlights.map((point) => (
-                  <li key={point} className="flex items-start gap-2 text-sm leading-snug text-ink-800">
-                    <Check size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
             <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
@@ -278,6 +246,15 @@ export function SystemsSection() {
               </Button>
             </div>
           </div>
+
+          <ul className="grid content-center divide-y divide-ink-950/10 border-t border-ink-950/12 bg-paper px-6 sm:px-8 lg:border-t-0 lg:border-l lg:px-9">
+            {s.smartHomeHighlights.map((point) => (
+              <li key={point} className="flex items-start gap-3 py-3.5 text-[0.9375rem] leading-snug text-ink-800">
+                <Check size={15} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
         </article>
 
         {/* 02 · Panda Signage & 03 · Companion Software */}

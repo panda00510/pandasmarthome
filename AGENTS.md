@@ -88,7 +88,8 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 - 图库照片必须标明 illustrative（`PhotoTag` + alt 以 "Illustrative photo" 开头），不能冒充本公司案例。
 - 首页用的样板间截图（`showroom-*.webp`，`scripts/capture-showroom-stills.mjs` 生成）是渲染图，每处都要带 `footer.renderTag`（“3D 样板间渲染”）标签，alt 以 “3D render” / “3D … 渲染图”开头。没有渲染图可用的卡片用 `CardArt.tsx` 的线稿，线稿里不放读数和数字。
 - 产品、硬件定制、信息屏页与首页同风格：深色首屏（页眉在页顶随之变深，名单在 `Header.tsx` 的 `dark`）、大图卡（`FeatureCard.tsx` / `media-card`）。页眉当前页用绿字加浅绿底，不要只靠淡底色区分。
-- 首页以浅色纸面为主，深色植物绿只作对比色带：hero（纸面）→ 服务（浅）→ 样板间（深）→ 情境（浅灰）→ 产品 / 定制（浅）→ 住宅（浅灰）→ 流程（浅）→ 平台（深）→ 常见问题 / 问卷（浅）→ 联系（浅灰）→ 页脚（深）。加区块时保持浅色节奏，不要再把首屏做成通屏深色 3D 舞台。
+- 首页以浅色纸面为主，深色植物绿只作对比色带，顺序（`Home.tsx`）：hero（纸面：标题 + 一张图 + 四条要点）→ 系统（智能家居 / 信息屏 / 软件，浅灰）→ 桌面设备（浅）→ 定制硬件（深）→ 流程（浅）→ 常见问题（浅）→ 联系（浅灰）→ 页脚（深）。加区块时保持浅色节奏，不要再把首屏做成通屏深色 3D 舞台；首页要瘦：手机上设备卡两列，定制硬件只列三项，完整清单留给各自的页面。
+- 联系方式（邮箱 / 电话 / WhatsApp / 地址 / 服务范围）只在页脚完整列出；`Contact` 区块只在 `/contact/` 重复这份清单，别在首页再放一遍。
 - 分享卡（`public/og/*.png`）在 macOS 本机生成并**提交入库**，CI 不生成（Ubuntu 无苹方，中文会缺字）。改后逐张看图，每张 ≤ 60 KB。每篇指南另有一张 `public/og/guides/<slug>-<lang>.jpg`，由 `npm run og` 从 front matter 的标题生成；新增指南或改标题后要重跑并提交。
 
 ## 样板间约定（详见 showroom/README.md）

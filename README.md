@@ -135,7 +135,7 @@ and the weekly server-side form check will not notice.
 
 ### The enquiry form
 
-The home page and the standalone enquiry page share a project selector. The form opens at the top of `/contact/`, followed by the next steps and service links. Desk pre-orders offer the four current models. Only residential enquiries show home type and priorities. Switching projects keeps the message and drops fields from the previous project. The English and Chinese forms use the same fields.
+The home page and the standalone enquiry page share a project selector. The footer lists the contact details (email, phone, WhatsApp, address, service area) on every page, so the form section repeats that list only on `/contact/`; elsewhere it keeps just the WhatsApp and email buttons. The form opens at the top of `/contact/`, followed by the next steps and service links. Desk pre-orders offer the four current models. Only residential enquiries show home type and priorities. Switching projects keeps the message and drops fields from the previous project. The English and Chinese forms use the same fields.
 
 The plan starter on `/smart-home/` can pre-fill the residential form (home type, "start with"
 when there is a one-to-one match, and the message) through an in-memory
@@ -334,13 +334,15 @@ src/
       SignageFigures.tsx   signage hero drawing (screen + door panel + console)
       GuideFigures.tsx     article figures
     sections/        one file per page section, including:
-      Hero.tsx       first screen: headline, actions, showroom render + live panel, trust strip
+      AiHero.tsx     the homepage first screen: headline, two actions, one picture with the four trust points beside it
+      AiHardwareSections.tsx  the homepage bands after it: systems (smart home, signage, software), desk devices, custom hardware, process, FAQ
+      Hero.tsx       first screen of /smart-home/: headline, actions, showroom render + live panel, trust strip
       Situations.tsx homepage band: the three pages by situation as picture cards, then the main actions
       Showroom.tsx   homepage 3D showroom band: lazy looping clip + links to /showroom/, ?plan=
       Custom.tsx     homepage band: custom hardware + custom software + signage
       Hardware.tsx   the /custom-hardware/ page
       Signage.tsx    the /signage/ page (Panda Signage)
-      Home.tsx       the homepage, section by section
+      Home.tsx       the homepage: AiHero, then the AiHardwareSections bands, then Contact
       NotFound.tsx   the 404 page
       Glossary.tsx   the /glossary/ page (+ its DefinedTermSet JSON-LD)
       FaqPage.tsx    the /faq/ page (all FAQs, grouped; JSON-LD in Seo.tsx)
@@ -395,8 +397,9 @@ as Tailwind v4 `@theme` utilities (`bg-paper`, `text-ink-950`, `bg-brand`,
 * **Layout** — `.shell` caps content at 1200px with 20px/32px gutters;
   `.band` sets the vertical rhythm between sections. The homepage hero is a
   typographic editorial spread (metadata rail, monumental serif headline,
-  asymmetric action column, framed 3D showroom plate + Home panel), not a
-  full-bleed dark 3D stage. Existing showroom renders are labelled
+  asymmetric action column, one framed picture with the four trust points
+  beside it), not a full-bleed dark 3D stage; the services are the band
+  right after it, not repeated in the hero. Existing showroom renders are labelled
   “3D showroom render” plates. Radii are sharp and architectural:
   `rounded-card` 0.25rem, `rounded-panel` 0.375rem.
 * **Components** — `.btn`, `.field`, `.card`, `.eyebrow` are the shared

@@ -259,52 +259,57 @@ export function Contact({ mode = 'hardware' }: { mode?: 'hardware' | 'home' }) {
               </div>
             ) : null}
 
-            <dl className="mt-8 space-y-4 border-t border-ink-950/12 pt-7">
-              {site.email ? (
-                <DetailRow icon={<Mail size={15} />} label={c.labels.email}>
-                  <a href={`mailto:${site.email}`} className="transition-colors hover:text-brand">
-                    {site.email}
-                  </a>
+            {/* The footer lists the same details on every page, so only the contact page repeats them here. */}
+            {isContactPage ? (
+              <>
+              <dl className="mt-8 space-y-4 border-t border-ink-950/12 pt-7">
+                {site.email ? (
+                  <DetailRow icon={<Mail size={15} />} label={c.labels.email}>
+                    <a href={`mailto:${site.email}`} className="transition-colors hover:text-brand">
+                      {site.email}
+                    </a>
+                  </DetailRow>
+                ) : null}
+
+                {site.telephone ? (
+                  <DetailRow icon={<Phone size={15} />} label={c.labels.phone}>
+                    <a href={`tel:${site.telephone.replace(/\s+/g, '')}`} className="transition-colors hover:text-brand">
+                      {site.telephone}
+                    </a>
+                  </DetailRow>
+                ) : null}
+
+                {site.whatsappNumber ? (
+                  <DetailRow icon={<MessageCircle size={15} />} label={c.labels.whatsapp}>
+                    +{site.whatsappNumber}
+                  </DetailRow>
+                ) : null}
+
+                {formattedAddress ? (
+                  <DetailRow icon={<MapPin size={15} />} label={c.labels.address}>
+                    {formattedAddress}
+                  </DetailRow>
+                ) : null}
+
+                <DetailRow icon={<MapPin size={15} />} label={c.labels.serviceArea}>
+                  {lang === 'zh' ? site.serviceAreaZh : site.serviceArea}
                 </DetailRow>
-              ) : null}
+              </dl>
 
-              {site.telephone ? (
-                <DetailRow icon={<Phone size={15} />} label={c.labels.phone}>
-                  <a href={`tel:${site.telephone.replace(/\s+/g, '')}`} className="transition-colors hover:text-brand">
-                    {site.telephone}
-                  </a>
-                </DetailRow>
-              ) : null}
-
-              {site.whatsappNumber ? (
-                <DetailRow icon={<MessageCircle size={15} />} label={c.labels.whatsapp}>
-                  +{site.whatsappNumber}
-                </DetailRow>
-              ) : null}
-
-              {formattedAddress ? (
-                <DetailRow icon={<MapPin size={15} />} label={c.labels.address}>
-                  {formattedAddress}
-                </DetailRow>
-              ) : null}
-
-              <DetailRow icon={<MapPin size={15} />} label={c.labels.serviceArea}>
-                {lang === 'zh' ? site.serviceAreaZh : site.serviceArea}
-              </DetailRow>
-            </dl>
-
-            {/*
-              Nothing is invented: when no channel is configured the page says so
-              plainly instead of rendering a placeholder phone number.
-            */}
-            {!hasAnyContactDetail ? (
-              <div className="mt-6 flex items-start gap-3 rounded-card border border-dashed border-ink-950/24 bg-surface px-5 py-4">
-                <Info size={17} className="mt-0.5 shrink-0 text-ink-500" aria-hidden="true" />
-                <div>
-                  <p className="text-[0.9375rem] font-medium text-ink-950">{c.pendingDetails}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-600">{c.pendingDetailsNote}</p>
+              {/*
+                Nothing is invented: when no channel is configured the page says so
+                plainly instead of rendering a placeholder phone number.
+              */}
+              {!hasAnyContactDetail ? (
+                <div className="mt-6 flex items-start gap-3 rounded-card border border-dashed border-ink-950/24 bg-surface px-5 py-4">
+                  <Info size={17} className="mt-0.5 shrink-0 text-ink-500" aria-hidden="true" />
+                  <div>
+                    <p className="text-[0.9375rem] font-medium text-ink-950">{c.pendingDetails}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-600">{c.pendingDetailsNote}</p>
+                  </div>
                 </div>
-              </div>
+              ) : null}
+              </>
             ) : null}
 
             {!isHardware ? (
