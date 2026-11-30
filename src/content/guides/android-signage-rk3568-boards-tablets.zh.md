@@ -3,7 +3,7 @@ title: Android 信息屏：RK3568 开发板和平板
 heading: Android 信息屏：RK3568 开发板和平板
 description: Panda Signage 以 Android 应用装在 RK3568 开发板和平板上。什么时候不用刷机，什么时候定制系统镜像要单独写进范围。
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 points: Panda Signage 是装在 Android 11 及以上的 APK，正常安装不会替换开发板的系统镜像 | RK3568 开发板、平板和内置 Android 的商用屏可以跑同一个应用；买之前先看 Android 版本 | 刷机是另一项范围，只在装不上应用、或每次重启又回到厂商启动器时才做
 ---
 RK3568 开发板、Android 平板，以及内置 Android 的商用屏，都可以跑 Panda Signage，因为播放器是装在 Android 11 及以上系统里的一个应用。安装这个应用，不等于给开发板刷机。刷机是把整套 Android 系统镜像换掉，只有出厂镜像跑不了这个应用时，才单独做这件事。
@@ -36,7 +36,7 @@ Panda Signage 需要 Android 11 或更高。我们在 RK3568 开发板上做过�
 
 可以。Panda Signage 就是为多块屏、多个地点设计的，一个浏览器里管理：屏幕按地点分组，每个人只看到自己角色允许的范围。内容缓存在播放器上，网络断了屏幕也不会空，播放器也可以用 U 盘里的离线包更新。管理后台有英文和简体中文。
 
-每块屏显示什么、谁来更新、断网时会怎样，写在[小办公室和小店的信息屏](/zh/guides/digital-signage-small-office-shop-singapore/)。参考起步价，以及报价不含什么，在 [Panda Signage](/zh/signage/) 页面上。这篇不重复那些数字。
+每块屏显示什么、谁来更新、断网时会怎样，写在[小办公室和小店的信息屏](/zh/guides/digital-signage-small-office-shop-singapore/)。参考起步价，以及报价不含什么，在 [Panda Signage](/zh/signage/) 页面上。店铺的菜单或价目，在该页的[数字菜单屏](/zh/signage/#menus)。这篇不重复那些数字。
 
 ## 什么时候才该做定制 Android 镜像？
 

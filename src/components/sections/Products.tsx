@@ -348,6 +348,12 @@ export function ProductsPage() {
                           </li>
                         ))}
                       </ul>
+                      {group.also ? (
+                        <a href={pageHref(lang, group.also.path)} className="link-more mt-4 hover:text-ink-950">
+                          {group.also.label}
+                          <ArrowRight size={15} aria-hidden="true" />
+                        </a>
+                      ) : null}
                       <a href={pageHref(lang, group.path)} className="link-more mt-auto pt-5 hover:text-ink-950">
                         {p.install.learn}
                         <ArrowRight size={15} aria-hidden="true" />

@@ -3,7 +3,7 @@ title: Home Assistant installation in Singapore
 heading: Home Assistant installation in Singapore
 description: What a Home Assistant installation in a Singapore home includes, which controls stay on your network, and which devices still need the internet.
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 points: Home Assistant is open-source software on a computer in your home; the installation is that computer, the devices, the automations and a handover | Local control means those automations keep running on your network when the internet drops; remote access is a separate choice | The handover includes the administrator login, so the system is not locked to our account
 ---
 A Home Assistant installation in Singapore is a small computer in the home, running Home Assistant, with the lights, aircon, curtains and sensors you actually want joined to it, and a handover so the household holds the administrator login. Home Assistant describes itself as open-source home automation that puts local control and privacy first ([the project](https://github.com/home-assistant/core)). The software is the same in an HDB flat and a landed house. What changes is the wiring, the aircon and the network.
@@ -73,5 +73,7 @@ Not for Home Assistant itself, running in your home. A remote-access subscriptio
 No. Two homes with the same number of rooms can need different wiring, different aircon control and a different network. The price is in the written quote after a look at the home. [How a project runs](/how-it-works/) is the order of that conversation.
 
 ## A simple way to start
+
+Locks, doorbells, cameras and neutral wires during a renovation are collected in [smart home security and renovation questions](/guides/smart-home-security-renovation-faq-singapore/).
 
 Write down what must still work when the internet is down, which devices you already own, and who in the household will not use an app. Then [tell us about the home](/contact/). The service this sits under is [smart home installation](/smart-home/).

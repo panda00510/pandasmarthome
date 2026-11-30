@@ -2,7 +2,7 @@
 title: 新加坡家庭的智能门锁与家居安防
 description: 数字门锁、门窗传感器和摄像头放在同一个面板上，支持的话还可以本地录像。我们做哪些设置，以及买锁之前要先看什么。
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-11-30
 path: solutions/smart-door-locks/
 related: smart-door-lock-guide, ai-upgrade-existing-cctv, smart-home-without-internet
 ---
@@ -38,5 +38,7 @@ related: smart-door-lock-guide, ai-upgrade-existing-cctv, smart-home-without-int
 ## 下一步
 
 告诉我们哪几扇门最重要，以及你已经装了什么。
+
+装修时会一起出现的问题——零线、门铃、本地录像和一台旧录像机——写在[新加坡智能家居、安防与装修常见问题](/zh/guides/smart-home-security-renovation-faq-singapore/)。
 
 在规划家里的安防？[说说你家的门和摄像头](/zh/#contact)，我们给你一套建议。

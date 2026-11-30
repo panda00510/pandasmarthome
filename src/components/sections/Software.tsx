@@ -127,6 +127,36 @@ export function SoftwarePage() {
         </div>
       </section>
 
+      <section id="shops" className="band scroll-mt-20 border-t border-ink-200/70">
+        <div className="shell grid gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
+          <div>
+            <h2 className="title-section text-ink-950">{s.requests.title}</h2>
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-600">{s.requests.lead}</p>
+            <a href={pageHref(lang, 'contact/')} className="link-more mt-5">
+              {s.requests.contactCta}
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="divide-y divide-ink-200 border-y border-ink-200">
+            {s.requests.items.map((item) => (
+              <details key={item.q} className="group">
+                <summary className="flex min-h-14 cursor-pointer list-none items-start justify-between gap-6 py-4 text-left [&::-webkit-details-marker]:hidden">
+                  <h3 className="text-[1.0625rem] leading-snug font-medium text-ink-900 transition-colors group-hover:text-bamboo-700">
+                    {item.q}
+                  </h3>
+                  <ChevronDown
+                    size={19}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-ink-400 transition-transform duration-300 group-open:rotate-180"
+                  />
+                </summary>
+                <p className="pr-10 pb-5 text-[0.9375rem] leading-relaxed text-ink-600">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="border-t border-ink-200/70">
         <div className="shell py-8 lg:py-12">
           <div className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">

@@ -475,6 +475,10 @@ export const en: Content = {
             'Cameras with local recording',
           ],
           path: 'solutions/smart-door-locks/',
+          also: {
+            label: 'Security and renovation questions',
+            path: 'guides/smart-home-security-renovation-faq-singapore/',
+          },
         },
         {
           id: 'hubs-gateways',
@@ -702,6 +706,29 @@ export const en: Content = {
         a: 'Yes. A menu screen, a queue display or an information screen can be part of the job. Those devices are listed on the products page and are still on pre-order.',
       },
     ],
+    requests: {
+      title: 'Common requests from F&B, salons, clinics and tuition centres',
+      lead: 'Food shops, salons, clinics and tuition centres often ask for bookings, memberships, stock counts, simple ordering, or a bot that answers common questions. Each one is built around how that shop already works. The figures are the same starting prices as the packages above, not a fixed product you switch on. Each package includes 3 months of basic support, and the final quote depends on scope.',
+      contactCta: 'Or send a short description from the contact page',
+      items: [
+        {
+          q: 'Can you build booking, scheduling or membership?',
+          a: 'Yes. Booking, scheduling and membership starts from S$1,200. It is a calendar for appointments and memberships, with reminders on WhatsApp, and it can stay in sync with a calendar you already use where that calendar allows it. The final quote depends on scope. Each package includes 3 months of basic support.',
+        },
+        {
+          q: 'What about inventory and a simple POS or ordering?',
+          a: 'Inventory and simple ordering starts from S$1,800. It covers stock counts, a simple way to take orders, and reports you can read. It is a small system for one shop, not a full retail suite. The quote depends on scope, and includes 3 months of basic support.',
+        },
+        {
+          q: 'Can you build a WhatsApp or Telegram bot with AI replies?',
+          a: 'Yes. A WhatsApp or Telegram bot with AI replies starts from S$800. It answers common questions, takes bookings and sends notifications. What it is allowed to answer is written in the plan before it is built. A wider flow is still quoted from that starting price, and the final figure depends on scope. The package includes 3 months of basic support.',
+        },
+        {
+          q: 'How do enquiries and quotes work?',
+          a: 'Send a short description of what the shop still does by hand, on WhatsApp or from the contact page. A simple website, dashboard or internal tool starts from S$600. Staff rostering and attendance starts from S$1,000. After a short discussion the scope and the price are written down before work starts. Each package includes 3 months of basic support.',
+        },
+      ],
+    },
   },
 
   showroom: {
@@ -1138,6 +1165,34 @@ export const en: Content = {
         a: 'Yes. A rollout can start with one screen and grow later.',
       },
     ],
+    menus: {
+      title: 'Digital menu screens for F&B and retail',
+      lead: 'Food shops and retail counters ask for a screen that shows a menu, a price list or opening hours. Panda Signage is an Android app. It installs as an APK on Android 11 or later, including an RK3568 board, a tablet and a commercial display with Android built in. A normal install does not replace the system image. Reflashing is a separate job, and only when the image that shipped will not run the app.',
+      guides: [
+        {
+          label: 'Android signage on RK3568 boards and tablets',
+          path: 'guides/android-signage-rk3568-boards-tablets/',
+        },
+        {
+          label: 'Digital signage for a small office or shop',
+          path: 'guides/digital-signage-small-office-shop-singapore/',
+        },
+      ],
+      items: [
+        {
+          q: 'Can I use an Android all-in-one screen or tablet I already have?',
+          a: 'Yes, if it runs Android 11 or later and allows an APK to be installed. Panda Signage installs as an app, and a normal install does not reflash the device. An RK3568 board runs the same app when you want a dedicated player. We check the Android version on the unit before it is mounted. Other platforms are assessed on request.',
+        },
+        {
+          q: 'How do I update the menu or a schedule?',
+          a: 'From the browser console, on the server where Panda Signage is installed — normally your own server or office network. Your team uploads images, text or video, and a screen picks up the change when it can reach that server. A player can also be updated from a USB drive with an exported offline pack. If you would rather not run a server, hosting by us is assessed per project. A timetable that has to stay in sync with another system is something to discuss, and the written scope names who updates what.',
+        },
+        {
+          q: 'What can the screens show?',
+          a: 'The images, video and text you upload, so a menu, a price list or opening hours can be a page in the layout. PDF and PowerPoint files are turned into pages. A layout can also include a clock, weather and an RSS ticker. A counter screen with only a few lines is often an ESP32 device, which is custom hardware, not this app. Mounting is arranged after the location has been seen, and it is written into the quote.',
+        },
+      ],
+    },
   },
 
   upcoming: {

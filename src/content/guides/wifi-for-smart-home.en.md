@@ -3,7 +3,7 @@ title: Wi-Fi for a smart home: mesh and router placement
 heading: Wi-Fi for a smart home — do you need mesh, and where should the router go?
 description: Dozens of small devices ask more of Wi-Fi than phones do. What matters for coverage, where to place access points, and what to sort out before renovation.
 published: 2026-10-22
-updated: 2026-11-13
+updated: 2026-11-30
 points: Many smart devices are 2.4 GHz only and sit in spots where Wi-Fi reaches worst | Access points connected by network cable are usually more dependable than wireless mesh | Zigbee or Thread devices connect to a hub, which reduces the load on Wi-Fi
 ---
 Most smart home complaints that sound like "the device is bad" are really "the Wi-Fi does not reach there". A flat full of smart devices asks different things of a network than a few phones and laptops do, so it is worth planning rather than hoping the single router by the front door will cope.
@@ -55,7 +55,7 @@ Ask for network cable runs to where you may want an access point, the TV and the
 
 ## Plan it before the renovation
 
-If you are renovating, ask for network cable runs to the places where you may want an access point, the TV and the hub, even if you will not use them on day one. Cable inside a wall is cheap to add while the walls are open and awkward to add afterwards. Any fixed electrical work should be carried out by a licensed electrical worker.
+If you are renovating, ask for network cable runs to the places where you may want an access point, the TV and the hub, even if you will not use them on day one. Cable inside a wall is cheap to add while the walls are open and awkward to add afterwards. Any fixed electrical work should be carried out by a licensed electrical worker. Where those cables sit next to cameras and a doorbell is part of [smart home security and renovation questions](/guides/smart-home-security-renovation-faq-singapore/).
 
 To see what keeps working when the Wi-Fi or internet drops, read [what still works without internet](/guides/smart-home-without-internet/).
 

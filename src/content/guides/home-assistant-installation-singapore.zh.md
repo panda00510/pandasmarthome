@@ -3,7 +3,7 @@ title: 新加坡 Home Assistant 智能家居安装
 heading: 新加坡 Home Assistant 智能家居安装
 description: 新加坡住宅的 Home Assistant 安装包含什么、哪些控制留在你家网络里、哪些设备仍然要上网。
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 points: Home Assistant 是跑在你家一台电脑上的开源软件；安装指的是这台电脑、接入的设备、自动化，以及交付 | 本地控制是指断网时这些自动化仍在你家网络上运行；远程访问是另一项选择 | 交付时管理员账号交给你，系统不会锁在我们的账号里
 ---
 在新加坡做一次 Home Assistant 安装，是在家里放一台跑 Home Assistant 的小电脑，把你真正想接进来的灯、空调、窗帘和传感器接上，并把管理员账号交到住户手里。Home Assistant 把自己描述为把本地控制和隐私放在前面的开源家庭自动化（[项目仓库](https://github.com/home-assistant/core)）。组屋和有地住宅用的是同一套软件。变的是布线、空调和网络。
@@ -73,5 +73,7 @@ Home Assistant 本身在你家运行，没有月费。你选择的远程访问�
 没有。房间数量一样的两户家，布线、空调控制方式和网络都可以不同。价格在看过家之后写进报价。谈话的顺序见[项目怎么进行](/zh/how-it-works/)。
 
 ## 可以从这里开始
+
+装修期间的门锁、门铃、摄像头和零线，集中写在[新加坡智能家居、安防与装修常见问题](/zh/guides/smart-home-security-renovation-faq-singapore/)。
 
 写下断网时必须还能用的东西、你已经有的设备，以及家里谁不会用 App。然后[把家里的情况告诉我们](/zh/contact/)。对应的服务是[智能家居安装](/zh/smart-home/)。

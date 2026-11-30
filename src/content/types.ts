@@ -236,6 +236,8 @@ export type Content = {
         items: string[]
         /** Site path of the page that explains this area. */
         path: string
+        /** Optional second link, when a guide covers the same devices. */
+        also?: { label: string; path: string }
       }[]
     }
     finePrint: string[]
@@ -287,6 +289,16 @@ export type Content = {
     finePrint: string[]
     faqTitle: string
     faq: { q: string; a: string }[]
+    /**
+     * Requests from F&B, salons, clinics and tuition centres. Same starting
+     * prices as `packages`. Shown as its own section; folded into the page FAQ.
+     */
+    requests: {
+      title: string
+      lead: string
+      contactCta: string
+      items: { q: string; a: string }[]
+    }
   }
   /** Homepage band for the 3D showroom (separate build at /showroom/). */
   showroom: {
@@ -399,6 +411,16 @@ export type Content = {
     finePrint: string[]
     faqTitle: string
     faq: { q: string; a: string }[]
+    /**
+     * Digital menu screens for F&B and retail. No prices. Folded into the page FAQ.
+     * `guides` are descriptive links to existing signage articles.
+     */
+    menus: {
+      title: string
+      lead: string
+      guides: { label: string; path: string }[]
+      items: { q: string; a: string }[]
+    }
   }
   /** Products still in development — shown as "coming next", never as on sale. */
   upcoming: {

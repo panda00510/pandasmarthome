@@ -62,6 +62,7 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'renovation-smart-home-prep': 'renovation',
   'bto-key-collection-smart-home-timeline': 'renovation',
   'smart-home-during-hdb-renovation': 'renovation',
+  'smart-home-security-renovation-faq-singapore': 'renovation',
   'check-older-home-before-smart': 'renovation',
   'condo-smart-home-upgrade-cost-factors': 'renovation',
   'upgrade-existing-home-smart': 'renovation',
