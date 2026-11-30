@@ -3,7 +3,7 @@ title: Digital signage for a small office or shop in Singapore
 heading: Digital signage for a small office or shop: what you need
 description: A screen, a player, content and someone to update it. How to choose each, what happens when the network drops, and self-hosted versus subscription.
 published: 2026-11-13
-updated: 2026-11-29
+updated: 2026-11-30
 points: A signage setup is a screen, a player, a way to manage content and a person who keeps it current | Ask what the screen shows when the network drops; cached content keeps playing, streamed content does not | Self-hosted keeps your content on your own server; a subscription moves the server and its upkeep to the vendor
 ---
 Digital signage sounds bigger than it is. For a small office, clinic or shop it usually means one to a handful of screens showing a menu, notices, a welcome message or the day's meetings. What you need is a screen, something to play the content, a way to change that content, and a person who will actually change it. The last part decides whether the screens stay useful.
@@ -57,7 +57,7 @@ Our indicative starting prices are S$800 for setup at one site (installed on you
 
 A door panel shows whether a room is free and what is booked next. It earns its place when several rooms are shared, when people often walk to a room to find it taken, or when visitors need to find their way. For one meeting room that everyone can see into, a shared calendar is usually enough.
 
-In Panda Signage, bookings are entered in the console and appear on the door panel and on room list screens. Bookings can span several days or rooms, private meetings are supported, a meeting can be shown up to four hours before it starts, and room lists can carry arrows that point people the right way. Connecting an existing booking system is assessed per project. A door panel does not switch the projector or the lights. That layer is [AV control for meeting rooms and hotels in Singapore](/guides/av-control-meeting-rooms-hotels-singapore/).
+In Panda Signage, bookings are entered in the console and appear on the door panel and on room list screens. Bookings can span several days or rooms, private meetings are supported, a meeting can be shown up to four hours before it starts, and room lists can carry arrows that point people the right way. Connecting an existing booking system is assessed per project. A door panel does not switch the projector or the lights. That layer is [AV control for meeting rooms and hotels in Singapore](/guides/av-control-meeting-rooms-hotels-singapore/). A wall of LED cabinets is a different install again. Pixel pitch, mounting, power and the controller are in [LED video wall installation in Singapore](/guides/led-video-wall-installation-singapore/).
 
 ## Common questions
 

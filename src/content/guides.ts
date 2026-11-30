@@ -89,6 +89,7 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'digital-signage-small-office-shop-singapore': 'business',
   'android-signage-rk3568-boards-tablets': 'business',
   'av-control-meeting-rooms-hotels-singapore': 'business',
+  'led-video-wall-installation-singapore': 'business',
   'custom-esp32-device-or-off-the-shelf': 'business',
   'home-assistant-mcp-ai-assistant': 'business',
   'esp32-ai-voice-assistant-what-it-can-do': 'business',

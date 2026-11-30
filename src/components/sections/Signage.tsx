@@ -50,10 +50,11 @@ const RELATED: Record<string, string> = {
 /** The two capabilities shown as large picture cards (drawings in CardArt). */
 const FEATURED = ['sites', 'rooms']
 
-/** Player hardware and room control, plus the existing small-site signage guide. */
+/** Player hardware, room control, LED video walls, plus the small-site signage guide. */
 const SIGNAGE_GUIDES = [
   'android-signage-rk3568-boards-tablets',
   'av-control-meeting-rooms-hotels-singapore',
+  'led-video-wall-installation-singapore',
   'digital-signage-small-office-shop-singapore',
 ] as const
 

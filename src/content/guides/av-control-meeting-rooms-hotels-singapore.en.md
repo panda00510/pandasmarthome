@@ -3,7 +3,7 @@ title: AV control for meeting rooms and hotels, Singapore
 heading: AV control for meeting rooms and hotels, Singapore
 description: What AV central control does in a Singapore meeting room or hotel, how it differs from a door panel, and what to put in the scope first.
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 points: Control runs the display, sound and lights from a few labelled buttons; a door panel only shows whether the room is free | Keep the logic somewhere other than the one tablet in the room, so a missing tablet does not bring the remotes back | Write the rooms, the sources and the modes into the scope before anyone designs a panel
 ---
 AV central control lets a person run a meeting room or a hotel function room from a few labelled buttons: display on, the right source, a volume that will not howl, and lights that match. A door panel answers a different question, which is whether the room is free. Crestron, writing for IT teams, describes a control system as a network appliance that issues commands and reads status from other devices, so one press can turn a display on and set the lights. That description is the job. Which brand sits in the rack is a later line in the scope.
@@ -35,7 +35,7 @@ Agree the modes before anyone draws a touch-panel page. A page drawn first gets 
 
 A room that can be split needs one more line in the scope: who chooses the layout, and which audio and which displays follow the partition. That logic sits with the processor or the server. Staff should not have to remember which half of the room owns the microphones.
 
-On LED video walls we have installed on site, the button that matters is "recall this layout." The preset stays in the video processor. The panel only calls it.
+On LED video walls we have installed on site, the button that matters is "recall this layout." The preset stays in the video processor. The panel only calls it. What to check on the wall itself, before and on install day, is in [LED video wall installation in Singapore](/guides/led-video-wall-installation-singapore/).
 
 ## What belongs in the scope before programming?
 
