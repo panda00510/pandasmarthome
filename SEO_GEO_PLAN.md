@@ -148,6 +148,14 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 
 外部事实各有出处（Crestron 给 IT 的控制系统说明、瑞芯微 RK3568J 页面、Android 应用与系统镜像文档、Home Assistant 仓库与安装文档、MCP 规范、Home Assistant MCP 集成与 REST API）。价格、项目数量、年限、客户和认证都没有写。
 
+另：2026-11-30 上线一篇指南（中英，`published` / `updated` 均为 2026-11-30）。小店信息屏和会议室音视频控制里，LED 视频墙只是带过一句；这一篇专写安装前和安装当天要核对的事，不重复门牌或播放器选型。
+
+| 路径 | 目标查询 | 已有页面没写的角度 |
+| --- | --- | --- |
+| `/guides/led-video-wall-installation-singapore/` | LED video wall installation Singapore；LED video wall pixel pitch viewing distance；新加坡 LED 视频墙安装、像素间距 观看距离 | 最近观众决定像素间距（AVIXA 视觉敏锐距离、Barco 的经验算法，数字都链到原文）。前维护还是后维护、供电由持牌电工按最大功率来算、控制器和信号源、信息屏播放器只是一路源、房间控制只调布局、交付时要问的配置和备件。现场经验：新加坡 LED 视频墙安装，以及安装当天处理现场问题。不点名场馆，不写价格。 |
+
+外部数字只来自 Barco、AVIXA（含 DISCAS 计算器）、Absen K V3 手册、Leyard TVF、Unilumin UpanelS 手册、NovaStar（NovaLCT、MSD300、A5s Plus）和 EMA（电气安全页、电气装置许可证手册）。
+
 另：2026-11-22 上线了三个场景方案页（中英）：`/solutions/away-from-home/`（出门在外）、`/solutions/nights-and-sleep/`（睡前与夜间）、`/solutions/family-home/`（几代同住），内容全部来自已有方案页与指南，不写价格、案例；自带 WebPage + Service + FAQPage + 面包屑。同时 /solutions/、/homes/ 加了子页 `ItemList`，/compare/ 加了服务 `ItemList`。报告见 `docs/reports/2026-11-22-scenario-pages-seo.md`。
 
 另：2026-11-22 上线了询价页 `/contact/`（中英，`ContactPage` 结构化数据）：复用首页表单，加“发送之后会怎样”三步（均来自已有流程说明）和“不预约日期、不构成承诺”的说明；页眉按钮在非首页改为打开它。
