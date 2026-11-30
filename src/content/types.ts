@@ -15,6 +15,7 @@ export type Content = {
     quickActions: string
     openMenu: string
     closeMenu: string
+    closeDialog: string
     homeLink: string
     languageSwitcher: string
     navPrimary: string
@@ -70,12 +71,6 @@ export type Content = {
       showroomCta: string
       signageBadge: string
       softwareBadge: string
-    }
-    process: {
-      eyebrow: string
-      title: string
-      lead: string
-      cta: string
     }
     faq: {
       eyebrow: string

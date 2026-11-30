@@ -15,6 +15,7 @@ export const zh: Content = {
     quickActions: '快捷操作',
     openMenu: '打开导航菜单',
     closeMenu: '关闭导航菜单',
+    closeDialog: '关闭咨询窗口',
     homeLink: 'Panda 智能 — 返回顶部',
     languageSwitcher: '切换语言',
     navPrimary: '主导航',
@@ -90,12 +91,6 @@ export const zh: Content = {
       showroomCta: '体验 3D 样板间',
       signageBadge: '02 · 数字信息屏',
       softwareBadge: '03 · 配套业务软件',
-    },
-    process: {
-      eyebrow: '开发与交付流程',
-      title: '从沟通到交付，清晰五步',
-      lead: '无论是硬件定制还是系统落地，动工与采购前都先评估可行性并给出书面范围与报价。',
-      cta: '查看 AI 硬件定制详情',
     },
     faq: {
       eyebrow: '常见问题',

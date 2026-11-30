@@ -3,17 +3,14 @@ import { flushSync } from 'react-dom'
 import {
   ChevronDown,
   CircleCheck,
-  Info,
   Mail,
-  MapPin,
   MessageCircle,
-  Phone,
   Send,
   TriangleAlert,
 } from 'lucide-react'
 import lighting640 from '../../assets/photos/bedroom-lighting-640.webp'
 import lighting960 from '../../assets/photos/bedroom-lighting-960.webp'
-import { formattedAddress, hasAnyContactDetail, site } from '../../config/site'
+import { site } from '../../config/site'
 import { Button, PhotoTag, SectionHeading } from '../ui'
 import { pageHref, useI18n } from '../../i18n/context'
 import { track } from '../../lib/track'
@@ -52,8 +49,18 @@ function isUsableContact(value: string): boolean {
   return /^[+()\d][\s\-()\d]{6,}$/.test(trimmed) && trimmed.replace(/\D/g, '').length >= 8
 }
 
-export function Contact({ mode = 'hardware' }: { mode?: 'hardware' | 'home' }) {
+export function Contact({
+  mode = 'hardware',
+  variant = 'section',
+  titleId,
+}: {
+  mode?: 'hardware' | 'home'
+  /** 'dialog': the compact version inside ContactDialog (heading, buttons, form; no section frame). */
+  variant?: 'section' | 'dialog'
+  titleId?: string
+}) {
   const { t, lang, path } = useI18n()
+  const inDialog = variant === 'dialog'
   const ids = useId()
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<Errors>({})
@@ -202,6 +209,238 @@ export function Contact({ mode = 'hardware' }: { mode?: 'hardware' | 'home' }) {
     }
   }
 
+  const actions =
+    (site.whatsappLink ?? site.email) ? (
+      <div className={`flex flex-col gap-3 sm:flex-row ${inDialog ? 'mt-5' : 'mt-6 lg:mt-8'}`}>
+        {site.whatsappLink ? (
+          <Button
+            as="a"
+            href={whatsappHref(whatsappGreeting)!}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="accent"
+            size="lg"
+          >
+            <MessageCircle size={17} aria-hidden="true" />
+            {c.whatsappCta}
+          </Button>
+        ) : null}
+        {site.email ? (
+          <Button as="a" href={`mailto:${site.email}`} variant="secondary" size="lg">
+            <Mail size={17} aria-hidden="true" />
+            {c.emailCta}
+          </Button>
+        ) : null}
+      </div>
+    ) : null
+
+  const formCard = (
+    <div
+      className={
+        inDialog
+          ? 'relative mt-6 border-t border-ink-950/12 pt-6'
+          : `card relative overflow-hidden rounded-panel p-5 sm:p-8 lg:p-9 ${tab === 'form' || !site.whatsappLink ? '' : 'hidden'} lg:block`
+      }
+    >
+      {inDialog ? null : (
+        <>
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-ink-950" />
+          <h3 className="title-group text-ink-950">{c.form.title}</h3>
+        </>
+      )}
+
+      {MODE === 'none' ? (
+        <div
+          role="note"
+          className="mt-5 flex items-start gap-3 rounded-[3px] border border-ember-500/35 bg-paper px-5 py-4"
+        >
+          <TriangleAlert size={17} className="mt-0.5 shrink-0 text-ember-600" aria-hidden="true" />
+          <div>
+            <p className="text-[0.9375rem] font-medium text-ink-950">
+              {c.states.unconfiguredTitle}
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-ink-700">
+              {c.states.unconfiguredBody}
+            </p>
+          </div>
+        </div>
+      ) : null}
+
+      {MODE === 'mailto' ? (
+        <p className="mt-4 flex items-start gap-2.5 text-sm leading-relaxed text-ink-600">
+          <Mail size={15} className="mt-0.5 shrink-0 text-ink-500" aria-hidden="true" />
+          {c.form.viaEmailNote}
+        </p>
+      ) : null}
+
+      <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-6 space-y-5">
+        <fieldset disabled={!enabled || status === 'submitting'} className="space-y-5">
+          {/* Honeypot — visually and programmatically hidden from people. */}
+          <input
+            type="text"
+            name="company"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
+
+          <Field
+            id={`${ids}-name`}
+            name="name"
+            label={c.form.name}
+            placeholder={c.form.namePlaceholder}
+            autoComplete="name"
+            error={errors.name}
+            required
+          />
+
+          <Field
+            id={`${ids}-contact`}
+            name="contact"
+            label={c.form.contact}
+            placeholder={c.form.contactPlaceholder}
+            help={c.form.contactHelp}
+            autoComplete="email"
+            error={errors.contact}
+            required
+          />
+
+          {isHardware && (
+            <SelectField
+              id={`${ids}-project`}
+              name="projectType"
+              label={project.projectTypeLabel}
+              options={[c.form.homeTypeOptions[0], ...Object.values(project.projectTypes)]}
+              onChange={setProjectType}
+            />
+          )}
+          {residential && (
+            <SelectField id={`${ids}-home`} name="homeType" label={c.form.homeType} options={c.form.homeTypeOptions} />
+          )}
+          {projectType === project.projectTypes.preorder && (
+            <SelectField
+              id={`${ids}-device`}
+              name="device"
+              label={project.deviceLabel}
+              options={[c.form.homeTypeOptions[0], ...t.products.items.map((item) => item.title)]}
+            />
+          )}
+
+          <details
+            className="group rounded-[3px] border border-ink-950/15 bg-paper/75"
+          >
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-ink-900 [&::-webkit-details-marker]:hidden">
+              {c.form.message}
+              <ChevronDown
+                size={16}
+                aria-hidden="true"
+                className="shrink-0 text-ink-500 transition-transform duration-300 group-open:rotate-180"
+              />
+            </summary>
+            <div className="space-y-5 px-4 pb-4">
+              {residential && (
+                <SelectField
+                  id={`${ids}-start`}
+                  name="startWith"
+                  label={c.form.startWith}
+                  options={c.form.startWithOptions}
+                />
+              )}
+
+              <Field
+                id={`${ids}-message`}
+                name="message"
+                label={c.form.message}
+                placeholder={messagePlaceholder}
+                multiline
+              />
+            </div>
+          </details>
+
+          <Button type="submit" size="lg" className="w-full">
+            {status === 'submitting' ? (
+              c.form.submitting
+            ) : (
+              <>
+                {MODE === 'mailto' ? (
+                  <Mail size={16} aria-hidden="true" />
+                ) : (
+                  <Send size={16} aria-hidden="true" />
+                )}
+                {MODE === 'mailto' ? c.form.submitViaEmail : c.form.submit}
+              </>
+            )}
+          </Button>
+
+          <p className="text-xs leading-relaxed text-ink-500">
+            {c.form.consent.split('{privacy}')[0]}
+            <a
+              href={pageHref(lang, 'privacy/')}
+              className="underline decoration-ink-400 underline-offset-2 hover:text-brand"
+            >
+              {c.form.privacyLink}
+            </a>
+            {c.form.consent.split('{privacy}')[1]}
+          </p>
+        </fieldset>
+      </form>
+
+      {/* Submission result — announced to assistive tech. */}
+      <div aria-live="polite" className="empty:hidden">
+        {status === 'success' ? (
+          <Banner
+            tone="success"
+            icon={<CircleCheck size={17} aria-hidden="true" />}
+            title={c.states.successTitle}
+            body={c.states.successBody}
+          />
+        ) : null}
+        {status === 'mailto' ? (
+          <Banner
+            tone="success"
+            icon={<Mail size={17} aria-hidden="true" />}
+            title={c.states.mailtoTitle}
+            body={c.states.mailtoBody}
+          >
+            {site.email ? (
+              <p className="mt-2 text-sm text-ink-600">
+                {c.states.mailtoFallback}{' '}
+                <a
+                  href={`mailto:${site.email}`}
+                  className="font-medium text-bamboo-700 underline underline-offset-2"
+                >
+                  {site.email}
+                </a>
+              </p>
+            ) : null}
+          </Banner>
+        ) : null}
+        {status === 'error' ? (
+          <Banner
+            tone="error"
+            icon={<TriangleAlert size={17} aria-hidden="true" />}
+            title={c.states.errorTitle}
+            body={c.states.errorBody}
+          />
+        ) : null}
+      </div>
+    </div>
+  )
+
+  if (inDialog) {
+    return (
+      <div className="p-5 pt-6 sm:p-8 sm:pt-8">
+        <h2 id={titleId} className="title-group pr-10 text-ink-950">
+          {sectionTitle}
+        </h2>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">{sectionLead}</p>
+        {actions}
+        {formCard}
+      </div>
+    )
+  }
+
   return (
     <section id="contact" className={`band border-t border-ink-950/12 ${isHardware ? 'bg-paper-alt' : 'bg-paper'}`}>
       <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1fr)] lg:gap-16">
@@ -235,82 +474,7 @@ export function Contact({ mode = 'hardware' }: { mode?: 'hardware' | 'home' }) {
           ) : null}
 
           <div className={`${tab === 'chat' || !site.whatsappLink ? '' : 'hidden'} lg:block`}>
-            {(site.whatsappLink ?? site.email) ? (
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-8">
-                {site.whatsappLink ? (
-                  <Button
-                    as="a"
-                    href={whatsappHref(whatsappGreeting)!}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="accent"
-                    size="lg"
-                  >
-                    <MessageCircle size={17} aria-hidden="true" />
-                    {c.whatsappCta}
-                  </Button>
-                ) : null}
-                {site.email ? (
-                  <Button as="a" href={`mailto:${site.email}`} variant="secondary" size="lg">
-                    <Mail size={17} aria-hidden="true" />
-                    {c.emailCta}
-                  </Button>
-                ) : null}
-              </div>
-            ) : null}
-
-            {/* The footer lists the same details on every page, so only the contact page repeats them here. */}
-            {isContactPage ? (
-              <>
-              <dl className="mt-8 space-y-4 border-t border-ink-950/12 pt-7">
-                {site.email ? (
-                  <DetailRow icon={<Mail size={15} />} label={c.labels.email}>
-                    <a href={`mailto:${site.email}`} className="transition-colors hover:text-brand">
-                      {site.email}
-                    </a>
-                  </DetailRow>
-                ) : null}
-
-                {site.telephone ? (
-                  <DetailRow icon={<Phone size={15} />} label={c.labels.phone}>
-                    <a href={`tel:${site.telephone.replace(/\s+/g, '')}`} className="transition-colors hover:text-brand">
-                      {site.telephone}
-                    </a>
-                  </DetailRow>
-                ) : null}
-
-                {site.whatsappNumber ? (
-                  <DetailRow icon={<MessageCircle size={15} />} label={c.labels.whatsapp}>
-                    +{site.whatsappNumber}
-                  </DetailRow>
-                ) : null}
-
-                {formattedAddress ? (
-                  <DetailRow icon={<MapPin size={15} />} label={c.labels.address}>
-                    {formattedAddress}
-                  </DetailRow>
-                ) : null}
-
-                <DetailRow icon={<MapPin size={15} />} label={c.labels.serviceArea}>
-                  {lang === 'zh' ? site.serviceAreaZh : site.serviceArea}
-                </DetailRow>
-              </dl>
-
-              {/*
-                Nothing is invented: when no channel is configured the page says so
-                plainly instead of rendering a placeholder phone number.
-              */}
-              {!hasAnyContactDetail ? (
-                <div className="mt-6 flex items-start gap-3 rounded-card border border-dashed border-ink-950/24 bg-surface px-5 py-4">
-                  <Info size={17} className="mt-0.5 shrink-0 text-ink-500" aria-hidden="true" />
-                  <div>
-                    <p className="text-[0.9375rem] font-medium text-ink-950">{c.pendingDetails}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-600">{c.pendingDetailsNote}</p>
-                  </div>
-                </div>
-              ) : null}
-              </>
-            ) : null}
+            {actions}
 
             {!isHardware ? (
               <figure className="plate-frame mt-8 hidden lg:block">
@@ -334,218 +498,13 @@ export function Contact({ mode = 'hardware' }: { mode?: 'hardware' | 'home' }) {
         </div>
 
         {/* ---- Form ------------------------------------------------------- */}
-        <div className={`card relative overflow-hidden rounded-panel p-5 sm:p-8 lg:p-9 ${tab === 'form' || !site.whatsappLink ? '' : 'hidden'} lg:block`}>
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-ink-950" />
-          <h3 className="title-group text-ink-950">{c.form.title}</h3>
-
-          {MODE === 'none' ? (
-            <div
-              role="note"
-              className="mt-5 flex items-start gap-3 rounded-[3px] border border-ember-500/35 bg-paper px-5 py-4"
-            >
-              <TriangleAlert size={17} className="mt-0.5 shrink-0 text-ember-600" aria-hidden="true" />
-              <div>
-                <p className="text-[0.9375rem] font-medium text-ink-950">
-                  {c.states.unconfiguredTitle}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-ink-700">
-                  {c.states.unconfiguredBody}
-                </p>
-              </div>
-            </div>
-          ) : null}
-
-          {MODE === 'mailto' ? (
-            <p className="mt-4 flex items-start gap-2.5 text-sm leading-relaxed text-ink-600">
-              <Mail size={15} className="mt-0.5 shrink-0 text-ink-500" aria-hidden="true" />
-              {c.form.viaEmailNote}
-            </p>
-          ) : null}
-
-          <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-6 space-y-5">
-            <fieldset disabled={!enabled || status === 'submitting'} className="space-y-5">
-              {/* Honeypot — visually and programmatically hidden from people. */}
-              <input
-                type="text"
-                name="company"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                className="hidden"
-              />
-
-              <Field
-                id={`${ids}-name`}
-                name="name"
-                label={c.form.name}
-                placeholder={c.form.namePlaceholder}
-                autoComplete="name"
-                error={errors.name}
-                required
-              />
-
-              <Field
-                id={`${ids}-contact`}
-                name="contact"
-                label={c.form.contact}
-                placeholder={c.form.contactPlaceholder}
-                help={c.form.contactHelp}
-                autoComplete="email"
-                error={errors.contact}
-                required
-              />
-
-              {isHardware && (
-                <SelectField
-                  id={`${ids}-project`}
-                  name="projectType"
-                  label={project.projectTypeLabel}
-                  options={[c.form.homeTypeOptions[0], ...Object.values(project.projectTypes)]}
-                  onChange={setProjectType}
-                />
-              )}
-              {residential && (
-                <SelectField id={`${ids}-home`} name="homeType" label={c.form.homeType} options={c.form.homeTypeOptions} />
-              )}
-              {projectType === project.projectTypes.preorder && (
-                <SelectField
-                  id={`${ids}-device`}
-                  name="device"
-                  label={project.deviceLabel}
-                  options={[c.form.homeTypeOptions[0], ...t.products.items.map((item) => item.title)]}
-                />
-              )}
-
-              <details
-                className="group rounded-[3px] border border-ink-950/15 bg-paper/75"
-              >
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-ink-900 [&::-webkit-details-marker]:hidden">
-                  {c.form.message}
-                  <ChevronDown
-                    size={16}
-                    aria-hidden="true"
-                    className="shrink-0 text-ink-500 transition-transform duration-300 group-open:rotate-180"
-                  />
-                </summary>
-                <div className="space-y-5 px-4 pb-4">
-                  {residential && (
-                    <SelectField
-                      id={`${ids}-start`}
-                      name="startWith"
-                      label={c.form.startWith}
-                      options={c.form.startWithOptions}
-                    />
-                  )}
-
-                  <Field
-                    id={`${ids}-message`}
-                    name="message"
-                    label={c.form.message}
-                    placeholder={messagePlaceholder}
-                    multiline
-                  />
-                </div>
-              </details>
-
-              <Button type="submit" size="lg" className="w-full">
-                {status === 'submitting' ? (
-                  c.form.submitting
-                ) : (
-                  <>
-                    {MODE === 'mailto' ? (
-                      <Mail size={16} aria-hidden="true" />
-                    ) : (
-                      <Send size={16} aria-hidden="true" />
-                    )}
-                    {MODE === 'mailto' ? c.form.submitViaEmail : c.form.submit}
-                  </>
-                )}
-              </Button>
-
-              <p className="text-xs leading-relaxed text-ink-500">
-                {c.form.consent.split('{privacy}')[0]}
-                <a
-                  href={pageHref(lang, 'privacy/')}
-                  className="underline decoration-ink-400 underline-offset-2 hover:text-brand"
-                >
-                  {c.form.privacyLink}
-                </a>
-                {c.form.consent.split('{privacy}')[1]}
-              </p>
-            </fieldset>
-          </form>
-
-          {/* Submission result — announced to assistive tech. */}
-          <div aria-live="polite" className="empty:hidden">
-            {status === 'success' ? (
-              <Banner
-                tone="success"
-                icon={<CircleCheck size={17} aria-hidden="true" />}
-                title={c.states.successTitle}
-                body={c.states.successBody}
-              />
-            ) : null}
-            {status === 'mailto' ? (
-              <Banner
-                tone="success"
-                icon={<Mail size={17} aria-hidden="true" />}
-                title={c.states.mailtoTitle}
-                body={c.states.mailtoBody}
-              >
-                {site.email ? (
-                  <p className="mt-2 text-sm text-ink-600">
-                    {c.states.mailtoFallback}{' '}
-                    <a
-                      href={`mailto:${site.email}`}
-                      className="font-medium text-bamboo-700 underline underline-offset-2"
-                    >
-                      {site.email}
-                    </a>
-                  </p>
-                ) : null}
-              </Banner>
-            ) : null}
-            {status === 'error' ? (
-              <Banner
-                tone="error"
-                icon={<TriangleAlert size={17} aria-hidden="true" />}
-                title={c.states.errorTitle}
-                body={c.states.errorBody}
-              />
-            ) : null}
-          </div>
-        </div>
+        {formCard}
       </div>
     </section>
   )
 }
 
 /* -------------------------------------------------------------------------- */
-
-function DetailRow({
-  icon,
-  label,
-  children,
-}: {
-  icon: ReactNode
-  label: string
-  children: ReactNode
-}) {
-  return (
-    <div className="flex items-start gap-3.5">
-      <span
-        className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-[2px] border border-ink-950/14 bg-surface text-brand"
-        aria-hidden="true"
-      >
-        {icon}
-      </span>
-      <div>
-        <dt className="font-mono text-[0.65rem] font-semibold tracking-[0.14em] text-ink-500 uppercase">{label}</dt>
-        <dd className="mt-0.5 text-[0.9375rem] font-medium text-ink-900">{children}</dd>
-      </div>
-    </div>
-  )
-}
 
 /** A labelled drop-down whose first option is the empty placeholder. */
 function SelectField({

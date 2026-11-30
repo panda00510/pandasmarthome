@@ -3,16 +3,16 @@ import {
   AiFaqSection,
   CustomHardwareSection,
   DeskDevicesSection,
-  HardwareProcessSection,
   SystemsSection,
 } from './AiHardwareSections'
-import { Contact } from './Contact'
 
 /**
  * Homepage: installation and signage first, then the pre-order desk devices
  * and custom hardware.
  * AiHero -> Systems (smart home, signage, software) -> Desk devices ->
- * Custom hardware -> Process -> FAQ -> Contact.
+ * Custom hardware -> FAQ. The enquiry form is not a band: every "enquire"
+ * button opens it as a dialog (ContactDialog), and the footer lists the
+ * contact details.
  */
 export function HomePage() {
   return (
@@ -21,9 +21,7 @@ export function HomePage() {
       <SystemsSection />
       <DeskDevicesSection />
       <CustomHardwareSection />
-      <HardwareProcessSection />
       <AiFaqSection />
-      <Contact mode="hardware" />
     </>
   )
 }

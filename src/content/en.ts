@@ -15,6 +15,7 @@ export const en: Content = {
     quickActions: 'Quick actions',
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
+    closeDialog: 'Close the enquiry form',
     homeLink: 'Panda Smart — back to top',
     languageSwitcher: 'Switch language',
     navPrimary: 'Primary',
@@ -90,12 +91,6 @@ export const en: Content = {
       showroomCta: 'Try the 3D showroom',
       signageBadge: '02 · Digital signage',
       softwareBadge: '03 · Companion Software',
-    },
-    process: {
-      eyebrow: 'How a build runs',
-      title: 'Five steps from brief to handover',
-      lead: 'Every custom hardware or system job starts with feasibility and a written scope before parts are ordered.',
-      cta: 'See custom hardware details',
     },
     faq: {
       eyebrow: 'FAQ',

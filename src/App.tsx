@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Box, Cpu, MessageCircle } from 'lucide-react'
+import { ContactDialog } from './components/ContactDialog'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { Seo } from './components/Seo'
@@ -60,6 +61,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <ContactDialog />
 
       {/* Floating WhatsApp shortcut, only when a number is configured. */}
       {whatsapp && !atContact && path !== 'products/' && path !== 'software/' && path !== 'custom-hardware/' && path !== 'signage/' ? (

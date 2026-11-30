@@ -766,6 +766,54 @@
     box-shadow: var(--shadow-lift);
   }
 }
+/* ---- Enquiry dialog (ContactDialog) --------------------------------------
+   A native <dialog>. Centred card on wide screens, a near full-width sheet on
+   a phone; the page behind does not scroll while it is open.                 */
+.contact-dialog {
+  margin: auto;
+  width: min(42rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 1px solid rgb(20 34 28 / 0.18);
+  border-radius: var(--radius-panel);
+  background: var(--color-paper);
+  color: var(--color-ink-950);
+  box-shadow: var(--shadow-lift);
+}
+.contact-dialog::backdrop {
+  background: rgb(10 13 17 / 0.62);
+  backdrop-filter: blur(2px);
+}
+html.has-dialog {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-dialog[open] {
+    animation: dialog-in 0.22s var(--ease-out-soft);
+  }
+  .contact-dialog[open]::backdrop {
+    animation: dialog-fade 0.22s ease-out;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+@keyframes dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media print {
+  .contact-dialog {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   a.card:hover,
   a.media-card:hover,

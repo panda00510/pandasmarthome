@@ -1,3 +1,4 @@
+import { hasInlineContact } from '../../lib/contact'
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X, Box, ChevronDown } from 'lucide-react'
 import { Wordmark } from '../brand/Wordmark'
@@ -24,7 +25,9 @@ type NavLink = { key: string; label: string; href: string; current: boolean; ico
 export function Header() {
   const { t, lang, path } = useI18n()
   const home = path ? pageHref(lang) : ''
-  const contactHref = path === '' || path === 'smart-home/' || path === 'contact/' ? '#contact' : pageHref(lang, 'contact/')
+  // Pages with the form on the page scroll to it; everywhere else the button opens it as a dialog (a real /contact/ link underneath).
+  const contactHref = hasInlineContact(path) ? '#contact' : pageHref(lang, 'contact/')
+  const dialogAttr = hasInlineContact(path) ? {} : { 'data-contact-dialog': '' }
   const [open, setOpen] = useState(false)
   const showroom = showroomHref(lang)
   const [scrolled, setScrolled] = useState(false)
@@ -188,6 +191,7 @@ export function Header() {
           <Button
             as="a"
             href={contactHref}
+            {...dialogAttr}
             data-track="nav_cta_click"
             size="sm"
             variant={dark ? 'glow' : 'primary'}
@@ -248,6 +252,7 @@ export function Header() {
           <Button
             as="a"
             href={contactHref}
+            {...dialogAttr}
             data-track="nav_cta_click"
             size="lg"
             className="mt-5 w-full"

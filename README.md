@@ -135,7 +135,7 @@ and the weekly server-side form check will not notice.
 
 ### The enquiry form
 
-The home page and the standalone enquiry page share a project selector. The footer lists the contact details (email, phone, WhatsApp, address, service area) on every page, so the form section repeats that list only on `/contact/`; elsewhere it keeps just the WhatsApp and email buttons. The form opens at the top of `/contact/`, followed by the next steps and service links. Desk pre-orders offer the four current models. Only residential enquiries show home type and priorities. Switching projects keeps the message and drops fields from the previous project. The English and Chinese forms use the same fields.
+The home page and the standalone enquiry page share a project selector. The footer is the one place that lists the contact details (email, phone, WhatsApp, address, service area); the form itself only has the WhatsApp and email buttons above it. The homepage has no contact band: every enquiry button is a real link to `/contact/` marked `data-contact-dialog`, and `ContactDialog` (a native `<dialog>`, mounted once in `App.tsx`) intercepts the click and shows the same form (`Contact variant="dialog"`, lazy-loaded, rendered only while open). Without JavaScript the link just opens `/contact/`. A link to `#contact` of the current page, or arriving with `/#contact` from another page (older guide links), opens it too. `/contact/` and `/smart-home/` carry the form on the page (`hasInlineContact` in `src/lib/contact.ts`), so their buttons scroll to it. The form opens at the top of `/contact/`, followed by the next steps and service links. Desk pre-orders offer the four current models. Only residential enquiries show home type and priorities. Switching projects keeps the message and drops fields from the previous project. The English and Chinese forms use the same fields.
 
 The plan starter on `/smart-home/` can pre-fill the residential form (home type, "start with"
 when there is a one-to-one match, and the message) through an in-memory
@@ -335,14 +335,15 @@ src/
       GuideFigures.tsx     article figures
     sections/        one file per page section, including:
       AiHero.tsx     the homepage first screen: headline, two actions, one picture with the four trust points beside it
-      AiHardwareSections.tsx  the homepage bands after it: systems (smart home, signage, software), desk devices, custom hardware, process, FAQ
+      AiHardwareSections.tsx  the homepage bands after it: systems (smart home, signage, software), desk devices, custom hardware, FAQ
       Hero.tsx       first screen of /smart-home/: headline, actions, showroom render + live panel, trust strip
       Situations.tsx homepage band: the three pages by situation as picture cards, then the main actions
       Showroom.tsx   homepage 3D showroom band: lazy looping clip + links to /showroom/, ?plan=
       Custom.tsx     homepage band: custom hardware + custom software + signage
       Hardware.tsx   the /custom-hardware/ page
       Signage.tsx    the /signage/ page (Panda Signage)
-      Home.tsx       the homepage: AiHero, then the AiHardwareSections bands, then Contact
+      Home.tsx       the homepage: AiHero, then the AiHardwareSections bands (systems, desk devices, custom hardware, FAQ); the enquiry form is the dialog, not a band
+    ContactDialog.tsx  the enquiry form as a modal, opened by any link marked data-contact-dialog
       NotFound.tsx   the 404 page
       Glossary.tsx   the /glossary/ page (+ its DefinedTermSet JSON-LD)
       FaqPage.tsx    the /faq/ page (all FAQs, grouped; JSON-LD in Seo.tsx)

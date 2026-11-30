@@ -56,7 +56,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 - 用户可见文案只在 `src/content/en.ts` 与 `zh.ts`，类型在 `types.ts`；**两种语言同一批改**（类型检查会拦住只改一边）。
 - 指南 / 专题页是 `src/content/guides/`、`src/content/pages/` 下的 `<slug>.en.md` + `.zh.md`，两种语言都必须有。
 - 常见问题页 `/faq/` 自动汇总首页、产品、软件、硬件定制、信息屏各页的 FAQ（`src/content/faqGroups.ts`），不单独写问题；改问题去各页的 content 块。
-- 询价页 `/contact/` 复用首页的 `Contact` 表单（同一端点、同一 CSP），文案在 content 的 `contactPage` 块；不承诺档期、不写回复时限。独立询价页先放表单，再放后续流程。预购选型号，住宅选户型和需求；切换项目时只提交当前类型的字段。页眉“咨询项目”在首页、住宅总览和询价页跳 `#contact`，其他页打开 `/contact/`。
+- 询价页 `/contact/` 复用首页的 `Contact` 表单（同一端点、同一 CSP），文案在 content 的 `contactPage` 块；不承诺档期、不写回复时限。独立询价页先放表单，再放后续流程。预购选型号，住宅选户型和需求；切换项目时只提交当前类型的字段。**首页没有联系区块**：咨询按钮（页眉“咨询项目”、首屏、问题区、各页收尾块）都是指向 `/contact/` 的真链接，带 `data-contact-dialog`，点击时由 `ContactDialog`（`src/components/ContactDialog.tsx`，原生 `<dialog>`，表单只在打开时才渲染）拦截并弹出；无 JS 时直接打开 `/contact/`。`/smart-home/` 和 `/contact/` 自带表单，按钮滚到 `#contact`（名单在 `src/lib/contact.ts` 的 `hasInlineContact`）。旧的 `/#contact` 链接（指南正文里还有）到首页后自动弹出。新加咨询按钮时记得加 `data-contact-dialog`。
 - 场景方案页（`src/content/pages/scenario-*.md`，路径 `/solutions/away-from-home/`、`nights-and-sleep/`、`family-home/`、`heat-and-humidity/`）按使用情境把已有方案页和指南串起来：只复述那些页面已写明的能力。新增时在 `src/content/guides.ts` 的 `SITUATION_PATHS` 登记（决定顺序，也让各方案页底部的“按情境看”列出它），并在 `Hub.tsx` 的 `SITUATIONS` 配图标。住宅类型（有地 / 公寓等）归 `/homes/`，不在这里重复。
 - 对比页 `/compare/` 的文案在 content 的 `compare` 块：设备列与 `products.items` 同 id、同顺序；只写各页已写明的能力，不写价格、不比竞品。产品说明改了要同步这里。型号表头直达产品规格，窄屏横滑时固定行名；语音助手要区分本地服务器与云服务的联网条件。
 - 术语表词条在 `src/content/glossary.en.ts` / `glossary.zh.ts`（只在 /glossary/ 加载；两边 id 必须一致、链接必须是站内真实页面，构建会检查）。每条只复述指南里已有的说法。
@@ -88,8 +88,8 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 - 图库照片必须标明 illustrative（`PhotoTag` + alt 以 "Illustrative photo" 开头），不能冒充本公司案例。
 - 首页用的样板间截图（`showroom-*.webp`，`scripts/capture-showroom-stills.mjs` 生成）是渲染图，每处都要带 `footer.renderTag`（“3D 样板间渲染”）标签，alt 以 “3D render” / “3D … 渲染图”开头。没有渲染图可用的卡片用 `CardArt.tsx` 的线稿，线稿里不放读数和数字。
 - 产品、硬件定制、信息屏页与首页同风格：深色首屏（页眉在页顶随之变深，名单在 `Header.tsx` 的 `dark`）、大图卡（`FeatureCard.tsx` / `media-card`）。页眉当前页用绿字加浅绿底，不要只靠淡底色区分。
-- 首页以浅色纸面为主，深色植物绿只作对比色带，顺序（`Home.tsx`）：hero（纸面：标题 + 一张图 + 四条要点）→ 系统（智能家居 / 信息屏 / 软件，浅灰）→ 桌面设备（浅）→ 定制硬件（深）→ 流程（浅）→ 常见问题（浅）→ 联系（浅灰）→ 页脚（深）。加区块时保持浅色节奏，不要再把首屏做成通屏深色 3D 舞台；首页要瘦：手机上设备卡两列，定制硬件只列三项，完整清单留给各自的页面。
-- 联系方式（邮箱 / 电话 / WhatsApp / 地址 / 服务范围）只在页脚完整列出；`Contact` 区块只在 `/contact/` 重复这份清单，别在首页再放一遍。
+- 首页以浅色纸面为主，深色植物绿只作对比色带，顺序（`Home.tsx`）：hero（纸面：标题 + 一张图 + 四条要点）→ 系统（智能家居 / 信息屏 / 软件，浅灰）→ 桌面设备（浅）→ 定制硬件（深）→ 常见问题（浅）→ 页脚（深）；咨询表单是弹窗，不占首页版面。加区块时保持浅色节奏，不要再把首屏做成通屏深色 3D 舞台；首页要瘦：手机上设备卡两列，定制硬件只列三项，完整清单留给各自的页面。
+- 联系方式（邮箱 / 电话 / WhatsApp / 地址 / 服务范围）只在页脚完整列出，`Contact` 表单和弹窗里都不再重复这份清单。
 - 分享卡（`public/og/*.png`）在 macOS 本机生成并**提交入库**，CI 不生成（Ubuntu 无苹方，中文会缺字）。改后逐张看图，每张 ≤ 60 KB。每篇指南另有一张 `public/og/guides/<slug>-<lang>.jpg`，由 `npm run og` 从 front matter 的标题生成；新增指南或改标题后要重跑并提交。
 
 ## 样板间约定（详见 showroom/README.md）

@@ -47,7 +47,7 @@ export function AiHero() {
             <p className="text-[0.98rem] leading-[1.68] text-ink-700 sm:text-[1.03125rem]">{h.lead}</p>
 
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button as="a" href="#contact" variant="primary" size="md" className="w-full sm:w-auto">
+              <Button as="a" href={pageHref(lang, 'contact/')} data-contact-dialog variant="primary" size="md" className="w-full sm:w-auto">
                 {h.primaryCta}
                 <ArrowRight size={16} aria-hidden="true" />
               </Button>

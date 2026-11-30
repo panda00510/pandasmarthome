@@ -34,8 +34,6 @@ const HARDWARE_GUIDE_SLUGS = [
   'esp32-ai-voice-assistant-what-it-can-do',
   'home-assistant-mcp-ai-assistant',
   'esp32-camera-vision-what-it-can-do',
-  'home-assistant-touch-panel-buy-or-build',
-  'custom-esp32-device-or-off-the-shelf',
 ] as const
 
 /**
@@ -335,48 +333,7 @@ export function SystemsSection() {
 }
 
 /**
- * Band 5: Five-step hardware build & handover progression ledger.
- */
-export function HardwareProcessSection() {
-  const { t, lang } = useI18n()
-  const p = t.aiHome.process
-  const steps = t.hardware.steps
-
-  return (
-    <section id="process" className="band border-t border-ink-950/12 bg-surface">
-      <div className="shell">
-        <SectionHeading eyebrow={p.eyebrow} title={p.title} lead={p.lead} shortOnPhone split />
-
-        <ol className="reveal-group mt-9 grid overflow-hidden rounded-card border border-ink-950/15 bg-paper divide-y divide-ink-950/12 lg:mt-12 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
-          {steps.map((step, i) => (
-            <li key={step.title} data-reveal className="flex gap-4 p-5 lg:flex-col lg:gap-0 lg:p-6">
-              <div className="flex shrink-0 items-center lg:justify-between lg:border-b lg:border-ink-950/10 lg:pb-3.5">
-                <span className="font-display text-2xl leading-none font-normal text-ember-500 tabular-nums lg:text-[1.875rem]">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-              </div>
-              <div className="min-w-0 lg:mt-4">
-                <h3 className="title-card text-ink-950 lg:min-h-[3rem]">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-600">{step.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-          <p className="max-w-3xl text-sm leading-relaxed text-ink-600">{t.hardware.tiersNote}</p>
-          <a href={pageHref(lang, 'custom-hardware/')} className="link-more shrink-0 hover:text-ink-950">
-            {p.cta}
-            <ArrowRight size={15} aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/**
- * Band 6: Hardware-first FAQ accordion (matched to homepage FAQPage JSON-LD)
+ * Hardware-first FAQ accordion (matched to homepage FAQPage JSON-LD)
  * + curated hardware & local-AI guides reading list.
  */
 export function AiFaqSection() {
@@ -391,6 +348,10 @@ export function AiFaqSection() {
       <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading eyebrow={f.eyebrow} title={f.title} lead={f.lead} shortOnPhone />
+          <Button as="a" href={pageHref(lang, 'contact/')} data-contact-dialog variant="primary" size="md" className="mt-6 w-full sm:w-auto">
+            {t.nav.cta}
+            <ArrowRight size={16} aria-hidden="true" />
+          </Button>
           <a href={pageHref(lang, 'faq/')} className="link-more mt-4 hidden hover:text-ink-950 lg:inline-flex">
             {t.faq.all}
             <ArrowRight size={15} aria-hidden="true" />
@@ -429,7 +390,7 @@ export function AiFaqSection() {
                 <h3 className="font-mono text-[0.71875rem] font-semibold tracking-[0.16em] text-ember-500 uppercase">
                   {f.guidesTitle}
                 </h3>
-                <a href={pageHref(lang, 'guides/')} className="link-more min-h-0 text-xs hover:text-ink-950">
+                <a href={pageHref(lang, 'guides/')} className="link-more min-h-0 py-2 text-xs hover:text-ink-950">
                   {t.guides.all}
                   <ArrowRight size={14} aria-hidden="true" />
                 </a>
