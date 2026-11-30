@@ -211,7 +211,7 @@ export function Contact({
 
   const actions =
     (site.whatsappLink ?? site.email) ? (
-      <div className={`flex flex-col gap-3 sm:flex-row ${inDialog ? 'mt-5' : 'mt-6 lg:mt-8'}`}>
+      <div className={`flex gap-2 sm:gap-3 ${inDialog ? 'mt-3' : 'mt-6 flex-col sm:flex-row lg:mt-8'}`}>
         {site.whatsappLink ? (
           <Button
             as="a"
@@ -219,14 +219,15 @@ export function Contact({
             target="_blank"
             rel="noopener noreferrer"
             variant="accent"
-            size="lg"
+            size={inDialog ? 'sm' : 'lg'}
+            className={inDialog ? 'flex-1' : ''}
           >
             <MessageCircle size={17} aria-hidden="true" />
-            {c.whatsappCta}
+            {inDialog ? 'WhatsApp' : c.whatsappCta}
           </Button>
         ) : null}
         {site.email ? (
-          <Button as="a" href={`mailto:${site.email}`} variant="secondary" size="lg">
+          <Button as="a" href={`mailto:${site.email}`} variant="secondary" size={inDialog ? 'sm' : 'lg'} className={inDialog ? 'flex-1' : ''}>
             <Mail size={17} aria-hidden="true" />
             {c.emailCta}
           </Button>
@@ -238,7 +239,7 @@ export function Contact({
     <div
       className={
         inDialog
-          ? 'relative mt-6 border-t border-ink-950/12 pt-6'
+          ? 'relative mt-4'
           : `card relative overflow-hidden rounded-panel p-5 sm:p-8 lg:p-9 ${tab === 'form' || !site.whatsappLink ? '' : 'hidden'} lg:block`
       }
     >
@@ -273,8 +274,8 @@ export function Contact({
         </p>
       ) : null}
 
-      <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-6 space-y-5">
-        <fieldset disabled={!enabled || status === 'submitting'} className="space-y-5">
+      <form ref={formRef} onSubmit={onSubmit} noValidate className={inDialog ? 'space-y-3' : 'mt-6 space-y-5'}>
+        <fieldset disabled={!enabled || status === 'submitting'} className={inDialog ? 'space-y-3' : 'space-y-5'}>
           {/* Honeypot — visually and programmatically hidden from people. */}
           <input
             type="text"
@@ -285,26 +286,53 @@ export function Contact({
             className="hidden"
           />
 
-          <Field
-            id={`${ids}-name`}
-            name="name"
-            label={c.form.name}
-            placeholder={c.form.namePlaceholder}
-            autoComplete="name"
-            error={errors.name}
-            required
-          />
+          {inDialog ? (
+            <div className="grid gap-3 sm:grid-cols-2">
+            <Field
+              id={`${ids}-name`}
+              name="name"
+              label={c.form.name}
+              placeholder={c.form.namePlaceholder}
+              autoComplete="name"
+              error={errors.name}
+              required
+            />
 
-          <Field
-            id={`${ids}-contact`}
-            name="contact"
-            label={c.form.contact}
-            placeholder={c.form.contactPlaceholder}
-            help={c.form.contactHelp}
-            autoComplete="email"
-            error={errors.contact}
-            required
-          />
+            <Field
+              id={`${ids}-contact`}
+              name="contact"
+              label={c.form.contact}
+              placeholder={c.form.contactPlaceholder}
+              help={inDialog ? undefined : c.form.contactHelp}
+              autoComplete="email"
+              error={errors.contact}
+              required
+            />
+            </div>
+          ) : (
+            <>
+            <Field
+              id={`${ids}-name`}
+              name="name"
+              label={c.form.name}
+              placeholder={c.form.namePlaceholder}
+              autoComplete="name"
+              error={errors.name}
+              required
+            />
+
+            <Field
+              id={`${ids}-contact`}
+              name="contact"
+              label={c.form.contact}
+              placeholder={c.form.contactPlaceholder}
+              help={inDialog ? undefined : c.form.contactHelp}
+              autoComplete="email"
+              error={errors.contact}
+              required
+            />
+            </>
+          )}
 
           {isHardware && (
             <SelectField
@@ -330,7 +358,7 @@ export function Contact({
           <details
             className="group rounded-[3px] border border-ink-950/15 bg-paper/75"
           >
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-ink-900 [&::-webkit-details-marker]:hidden">
+            <summary className={`flex cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-ink-900 [&::-webkit-details-marker]:hidden ${inDialog ? 'min-h-11' : 'min-h-12'}`}>
               {c.form.message}
               <ChevronDown
                 size={16}
@@ -358,7 +386,7 @@ export function Contact({
             </div>
           </details>
 
-          <Button type="submit" size="lg" className="w-full">
+          <Button type="submit" size={inDialog ? 'md' : 'lg'} className="w-full">
             {status === 'submitting' ? (
               c.form.submitting
             ) : (
@@ -430,11 +458,10 @@ export function Contact({
 
   if (inDialog) {
     return (
-      <div className="p-5 pt-6 sm:p-8 sm:pt-8">
-        <h2 id={titleId} className="title-group pr-10 text-ink-950">
-          {sectionTitle}
+      <div className="p-5 sm:p-6">
+        <h2 id={titleId} className="title-card pr-10 text-[1.25rem]! text-ink-950">
+          {t.nav.cta}
         </h2>
-        <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">{sectionLead}</p>
         {actions}
         {formCard}
       </div>

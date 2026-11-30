@@ -75,7 +75,7 @@ export function ContactDialog() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label={t.a11y.closeDialog}
-            className="absolute top-3 right-3 z-10 grid size-11 cursor-pointer place-items-center rounded-full text-ink-700 transition-colors hover:bg-ink-950/8 hover:text-ink-950"
+            className="absolute top-2 right-2 z-10 grid size-11 cursor-pointer place-items-center rounded-full text-ink-700 transition-colors hover:bg-ink-950/8 hover:text-ink-950"
           >
             <X size={20} aria-hidden="true" />
           </button>

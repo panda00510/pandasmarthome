@@ -771,7 +771,7 @@
    a phone; the page behind does not scroll while it is open.                 */
 .contact-dialog {
   margin: auto;
-  width: min(42rem, calc(100vw - 1.5rem));
+  width: min(30rem, calc(100vw - 1.5rem));
   max-height: calc(100dvh - 1.5rem);
   overflow-y: auto;
   overscroll-behavior: contain;
