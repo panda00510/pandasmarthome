@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   Box,
   Camera,
-  Check,
   ChevronDown,
   CodeXml,
   Mic,
@@ -57,10 +56,10 @@ export function DeskDevicesSection() {
                 className="card group flex w-full flex-col overflow-hidden bg-paper!"
               >
                 <span className="art-stage relative block aspect-[4/3] w-full overflow-hidden border-b border-ink-950/12">
-                  <span className="absolute inset-0 p-3 sm:p-4">
+                  <span className="absolute inset-0 p-3 max-sm:pt-6 sm:p-4">
                     <ProductArt id={item.id} lang={lang} />
                   </span>
-                  <PhotoTag>{p.illustration}</PhotoTag>
+                  <PhotoTag className="max-sm:top-1! max-sm:bottom-auto! max-sm:left-1! max-sm:px-1.5! max-sm:text-[0.5625rem]! max-sm:tracking-normal!">{p.illustration}</PhotoTag>
                 </span>
 
                 <span className="flex flex-1 flex-col p-3 sm:p-5">
@@ -196,7 +195,7 @@ export function CustomHardwareSection() {
                 <h3 className="mt-1.5 font-display text-[1.0625rem] font-medium text-paper">
                   {tier.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-300">{tier.body}</p>
+                <p className="mt-1.5 hidden text-sm leading-relaxed text-ink-300 sm:block">{tier.body}</p>
               </li>
             ))}
           </ol>
@@ -224,35 +223,24 @@ export function SystemsSection() {
         {/* 01 · Featured Flagship System Product: Panda Smart Home */}
         <article
           data-reveal
-          className="card mt-10 grid overflow-hidden lg:mt-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+          className="card mt-10 grid overflow-hidden lg:mt-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
         >
-          <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-9">
-            <div>
-              <p className="eyebrow">{s.smartHomeBadge}</p>
-              <h3 className="title-section mt-3 text-ink-950">{s.smartHomeTitle}</h3>
-              <p className="mt-3 text-[0.96rem] leading-relaxed text-ink-700">{s.smartHomeLead}</p>
-            </div>
-
-            <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button as="a" href={pageHref(lang, 'smart-home/')} variant="primary" size="md" className="w-full sm:w-auto">
-                {s.smartHomeCta}
-                <ArrowRight size={16} aria-hidden="true" />
-              </Button>
-              <Button as="a" href={showroomHref(lang)} variant="secondary" size="md" className="w-full sm:w-auto">
-                <Box size={15} aria-hidden="true" className="text-ember-500" />
-                {s.showroomCta}
-              </Button>
-            </div>
+          <div className="p-6 sm:p-8 lg:p-9">
+            <p className="eyebrow">{s.smartHomeBadge}</p>
+            <h3 className="title-section mt-3 text-ink-950">{s.smartHomeTitle}</h3>
+            <p className="mt-3 text-[0.96rem] leading-relaxed text-ink-700">{s.smartHomeLead}</p>
           </div>
 
-          <ul className="grid content-center divide-y divide-ink-950/10 border-t border-ink-950/12 bg-paper px-6 sm:px-8 lg:border-t-0 lg:border-l lg:px-9">
-            {s.smartHomeHighlights.map((point) => (
-              <li key={point} className="flex items-start gap-3 py-3.5 text-[0.9375rem] leading-snug text-ink-800">
-                <Check size={15} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col justify-center gap-2.5 border-t border-ink-950/12 bg-paper p-6 sm:p-8 lg:border-t-0 lg:border-l lg:p-9">
+            <Button as="a" href={pageHref(lang, 'smart-home/')} variant="primary" size="md" className="w-full">
+              {s.smartHomeCta}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Button>
+            <Button as="a" href={showroomHref(lang)} variant="secondary" size="md" className="w-full">
+              <Box size={15} aria-hidden="true" className="text-ember-500" />
+              {s.showroomCta}
+            </Button>
+          </div>
         </article>
 
         {/* 02 · Panda Signage & 03 · Companion Software */}
@@ -278,7 +266,7 @@ export function SystemsSection() {
               <span className="mt-2.5 block text-sm leading-relaxed text-ink-600">
                 {sg.homeLead}
               </span>
-              <ul className="mt-4 flex flex-wrap gap-1.5">
+              <ul className="mt-4 hidden flex-wrap gap-1.5 sm:flex">
                 {sg.groups.slice(0, 4).map((g) => (
                   <li key={g.id} className="rounded-[2px] border border-ink-950/12 bg-paper px-2.5 py-1 text-xs font-medium text-ink-700">
                     {g.title}
@@ -313,7 +301,7 @@ export function SystemsSection() {
               <span className="mt-2.5 block text-sm leading-relaxed text-ink-600">
                 {sw.homeLead}
               </span>
-              <ul className="mt-4 flex flex-wrap gap-1.5">
+              <ul className="mt-4 hidden flex-wrap gap-1.5 sm:flex">
                 {sw.packages.slice(0, 4).map((pkg) => (
                   <li key={pkg.id} className="rounded-[2px] border border-ink-950/12 bg-paper px-2.5 py-1 text-xs font-medium text-ink-700">
                     {pkg.title}

@@ -34,7 +34,6 @@ export type Content = {
   /** Smart AI Hardware homepage copy (replaces Smart Home as the root page focus). */
   aiHome: {
     eyebrow: string
-    specBar: string
     titleLead: string
     titleAccent: string
     lead: string
@@ -66,7 +65,6 @@ export type Content = {
       smartHomeBadge: string
       smartHomeTitle: string
       smartHomeLead: string
-      smartHomeHighlights: string[]
       smartHomeCta: string
       showroomCta: string
       signageBadge: string

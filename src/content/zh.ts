@@ -43,21 +43,20 @@ export const zh: Content = {
 
   aiHome: {
     eyebrow: '智能家居安装 · 新加坡',
-    specBar: '组屋 · 公寓 · 有地 · 信息屏',
     titleLead: '新加坡智能家居安装',
     titleAccent: '与数字信息屏。',
-    lead: '我们为组屋、BTO、公寓和有地住宅设计安装本地智能家居：灯光、空调、窗帘、门锁和传感器接在同一台主机上；也为办公室、学校、诊所和店铺部署 Panda Signage 信息屏。桌面屏幕设备开放预购，目前没有现货。',
+    lead: '我们为组屋、BTO、公寓和有地住宅设计安装本地智能家居，也为办公室、学校、诊所和店铺部署 Panda Signage 信息屏。桌面屏幕设备开放预购，目前没有现货。',
     primaryCta: '预约咨询',
     secondaryCta: '了解信息屏',
-    ctaNote: '中英文沟通 · 全岛组屋、公寓与有地住宅',
+    ctaNote: '中英文沟通 · 动工前书面报价',
     showcaseEyebrow: '桌面 AI 硬件系列',
     showcaseCaption: '预购 / 按需定制 · 概念示意图，非量产实拍照片',
     viewDeviceCta: '查看规格与预购',
     trust: [
-      '组屋、BTO、公寓与有地住宅',
       '本地主机运行，断网照常使用',
+      '自由混搭品牌，不被绑定',
+      '管理员账号和设备清单交到你手上',
       '信息屏部署在你自己的服务器上',
-      '桌面设备预购中，目前没有现货',
     ],
     devices: {
       eyebrow: '桌面 AI 屏幕设备',
@@ -81,12 +80,6 @@ export const zh: Content = {
       smartHomeTitle: 'Panda 智能家居',
       smartHomeLead:
         '面向新加坡 HDB、BTO、公寓与有地住宅的本地化全屋智能系统——灯光、空调、窗帘、门锁与传感器统一跑在本地主机上，无月费，还可先在 3D 样板间里亲手试效果。',
-      smartHomeHighlights: [
-        '灯光、空调、窗帘、门锁与传感器',
-        '本地主机运行，断网照常使用',
-        '覆盖组屋、BTO、公寓与有地住宅',
-        '管理员账号与设备清单完整交付',
-      ],
       smartHomeCta: '了解 Panda 智能家居',
       showroomCta: '体验 3D 样板间',
       signageBadge: '02 · 数字信息屏',

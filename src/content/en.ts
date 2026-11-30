@@ -43,21 +43,20 @@ export const en: Content = {
 
   aiHome: {
     eyebrow: 'Smart home · Singapore',
-    specBar: 'HDB · CONDO · LANDED · SIGNAGE',
     titleLead: 'Smart home installation and',
     titleAccent: 'digital signage in Singapore.',
-    lead: 'We design and install local smart homes for HDB, BTO, condo and landed homes — lighting, aircon, curtains, locks and sensors on one controller — and Panda Signage for offices, schools, clinics and shops. Desk screen devices are open for pre-order and not in stock yet.',
+    lead: 'We design and install local smart homes for HDB, BTO, condo and landed homes, and set up Panda Signage for offices, schools, clinics and shops. Desk screen devices are open for pre-order, not in stock yet.',
     primaryCta: 'Book a consultation',
     secondaryCta: 'Explore Panda Signage',
-    ctaNote: 'In English or Chinese · HDB, condo and landed homes across Singapore',
+    ctaNote: 'In English or Chinese · Written quote before work starts',
     showcaseEyebrow: 'Desk AI hardware line-up',
     showcaseCaption: 'Pre-order / built to order · Illustrative drawings, not finished unit photos',
     viewDeviceCta: 'View specs & pre-order',
     trust: [
-      'HDB, BTO, condo and landed homes',
       'Local controller, works offline',
+      'Mix brands without lock-in',
+      'Admin login and device list handed to you',
       'Panda Signage on your own server',
-      'Desk devices: pre-order, not in stock',
     ],
     devices: {
       eyebrow: 'Ready-to-customize devices',
@@ -81,12 +80,6 @@ export const en: Content = {
       smartHomeTitle: 'Panda Smart Home',
       smartHomeLead:
         'Whole-home local automation for Singapore HDB, BTO, condo and landed homes — lighting, aircon, curtains, locks and sensors on one local controller, with no monthly fee and an interactive 3D showroom to try before you renovate.',
-      smartHomeHighlights: [
-        'Lighting, aircon, curtains, locks & sensors',
-        'Local controller · works offline',
-        'HDB, BTO, condo & landed homes',
-        'Admin login & device list handed over',
-      ],
       smartHomeCta: 'Explore Panda Smart Home',
       showroomCta: 'Try the 3D showroom',
       signageBadge: '02 · Digital signage',

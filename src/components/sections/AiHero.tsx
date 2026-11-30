@@ -19,11 +19,8 @@ export function AiHero() {
   return (
     <section id="top" className="relative bg-paper text-ink-950">
       <div className="border-b border-ink-950/12">
-        <div className="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
+        <div className="shell py-3">
           <p className="eyebrow">{h.eyebrow}</p>
-          <p className="inline-flex items-center gap-2 font-mono text-[0.71875rem] font-medium tracking-[0.08em] text-ink-600 uppercase">
-            <span>{h.specBar}</span>
-          </p>
         </div>
       </div>
 
