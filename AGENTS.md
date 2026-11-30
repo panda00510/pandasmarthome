@@ -81,7 +81,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 
 ## 设计约定
 
-- 当前视觉方向是 **Tropical Monograph**（暖色石灰石纸面 `#f4efe6`、植物绿墨 `#14221c` / 品牌绿 `#18523c`、黄铜 `ember`）。衬线标题（`--font-display` / `--font-display-zh`）配 Inter 正文与等宽规格标注。`ember` 用于眉标、编号和结构强调，不只用于灯光场景。设计令牌全在 `src/index.css`。详见 `docs/reports/2026-11-22-gemini-tropical-monograph.md`。
+- 当前视觉方向是 **Tropical Monograph**（暖色石灰石纸面 `#f4efe6`、植物绿墨 `#14221c` / 品牌绿 `#18523c`、黄铜 `ember`）。衬线标题（`--font-display` / `--font-display-zh`）配 Inter 正文与等宽规格标注。`ember` 用于眉标、编号和结构强调，不只用于灯光场景；`ember-500` 是文字色，已调到 `#855720`，在 `paper` / `paper-alt` / `surface` 上都 ≥ 4.5:1，别再调浅。设计令牌全在 `src/index.css`。详见 `docs/reports/2026-11-22-gemini-tropical-monograph.md`。
 - 标题用这几档类：`.title-display`（页 / 区块标题）、`.title-article`（指南和主题页的 h1）、`.title-section`（页内小节）、`.title-group`（FAQ / 术语表等长列表的分组标题）、`.title-card`（卡片标题），标题下的导语用 `.text-lead`，内页顶部留白用 `.page-head`，别再写一次性的字号。卡片图标用 `.icon-tile`，“了解更多 →”用 `.link-more`。区块眉标写成 `<p className="eyebrow">`（自带短横线），卡片里的眉标用 `<span>`。
 - 桌面页眉直达桌面 AI 设备、AI 硬件定制及指南；智能家居下分总览、功能与场景、3D 样板间；商业方案下分信息屏与会议室门牌、软件定制。手机菜单保留八个页面入口和咨询按钮。页脚按 AI 硬件、智能家居、商业方案、资料分组，配置在 `Footer.tsx` 的 `columns`。
 - 熊猫标识几何**只在** `src/components/brand/pandaPath.ts`；favicon、og-image.svg、分享卡都由 `npm run og` 从它生成，别手抄 path、别手改 `public/favicon.svg`。熊猫只用于 logo / favicon / 分享卡。

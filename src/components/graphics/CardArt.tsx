@@ -27,7 +27,7 @@ function ClimateArt({ light }: { light: boolean }) {
       <svg viewBox="0 0 120 120" className="absolute inset-0 size-full -rotate-90">
         <defs>
           <linearGradient id={light ? 'card-art-dial-light' : 'card-art-dial-dark'} x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stopColor={light ? '#9a6728' : '#e5c48c'} />
+            <stop offset="0" stopColor={light ? '#855720' : '#e5c48c'} />
             <stop offset="1" stopColor={light ? '#18523c' : '#87be9f'} />
           </linearGradient>
         </defs>

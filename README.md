@@ -381,7 +381,7 @@ as Tailwind v4 `@theme` utilities (`bg-paper`, `text-ink-950`, `bg-brand`,
   `--color-ink-50` `#f7f3ec`). Brand green is `--color-brand` `#18523c`
   (the `bamboo` ramp sits beside it). Burnished brass (`ember-300` `#e5c48c`
   through `ember-600` `#784d1a`) is a structural accent — eyebrows, numerals,
-  hardware highlights — not only lighting scenes. `theme-color` is `#f4efe6`
+  hardware highlights — not only lighting scenes. `ember-500` is `#855720`: text in it must stay at 4.5:1 or better on `paper`, `paper-alt` and `surface` (4.8:1 on the darkest, `paper-alt`), so do not lighten it. `theme-color` is `#f4efe6`
   in light, `#14221c` in dark; `color-scheme` is `light`.
 * **Type** — Display headings use a system editorial serif (`--font-display`:
   Iowan Old Style, Palatino Linotype, Book Antiqua, Georgia, then Songti SC /
