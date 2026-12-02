@@ -3,8 +3,10 @@ import { CardArt } from '../graphics/CardArt'
 import { ProductArt } from '../graphics/ProductFigures'
 import { responsive } from '../../content/photos'
 import { Button, PhotoTag } from '../ui'
+import { HardwareCaseGroups } from '../HardwareCases'
+import type { HardwareCasesCopy } from '../../content/hardwareCases'
 import { enquiryHref } from '../../lib/whatsapp'
-import { pageHref, useI18n } from '../../i18n/context'
+import { pageHref, useI18n, type Lang } from '../../i18n/context'
 
 /**
  * Products Page — "Tropical Monograph" Industrial-Design Catalogue.
@@ -42,9 +44,10 @@ function CustomTag({ children }: { children: string }) {
   )
 }
 
-export function ProductsPage() {
+export function ProductsPage({ hardwareCases }: { hardwareCases: Partial<Record<Lang, HardwareCasesCopy>> }) {
   const { t, lang } = useI18n()
   const p = t.products
+  const cases = hardwareCases[lang]
 
   return (
     <>
@@ -240,6 +243,11 @@ export function ProductsPage() {
                           <span className="font-semibold text-ink-900">{p.noteLabel} </span>
                           {item.note}
                         </p>
+                        {cases && (item.id === 'voice' || item.id === 'panel') ? (
+                          <a href="#examples-voice" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand underline decoration-brand/30 underline-offset-2 hover:text-ink-950">
+                            {cases.examplesLink}
+                          </a>
+                        ) : null}
 
                         <div className="mt-auto pt-6">
                           <div className="flex flex-col gap-4 border-t border-ink-950/12 pt-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
@@ -286,6 +294,7 @@ export function ProductsPage() {
               )
             })}
           </ul>
+          {cases ? <HardwareCaseGroups copy={cases} places={['desk']} showLead /> : null}
         </div>
       </section>
 
@@ -354,6 +363,12 @@ export function ProductsPage() {
                           <ArrowRight size={15} aria-hidden="true" />
                         </a>
                       ) : null}
+                      {cases?.groups.some((entry) => entry.place === group.id) ? (
+                        <a href={`#examples-${cases.groups.find((entry) => entry.place === group.id)!.id}`} className="link-more mt-1 hover:text-ink-950">
+                          {cases.examplesLink}
+                          <ArrowRight size={15} aria-hidden="true" />
+                        </a>
+                      ) : null}
                       <a href={pageHref(lang, group.path)} className="link-more mt-auto pt-5 hover:text-ink-950">
                         {p.install.learn}
                         <ArrowRight size={15} aria-hidden="true" />
@@ -364,6 +379,15 @@ export function ProductsPage() {
               )
             })}
           </ul>
+
+          {cases ? (
+            <HardwareCaseGroups
+              copy={cases}
+              places={['switches-lighting', 'sensors', 'curtains-locks-security', 'hubs-gateways']}
+              showLead
+              showOurs
+            />
+          ) : null}
 
           <div className="mt-8 flex flex-col gap-4 border-t border-ink-950/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl text-sm leading-relaxed text-ink-600">{p.install.note}</p>

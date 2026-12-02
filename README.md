@@ -364,6 +364,8 @@ by situation: `away-from-home/`, `nights-and-sleep/`, `family-home/`, from
 `/how-it-works/`, `/guides/…`, `/products/`, `/software/`,
 `/custom-hardware/`, `/signage/`, `/renovation-checklist/`, `/glossary/`, `/faq/`, `/compare/`, `/contact/`, `/about/`, `/privacy/`. The residential overview is at `/smart-home/`. The 3D showroom is a separate build at `/showroom/`.
 
+`/products/` lists public third-party hardware under each installed-device group (locks, curtains, sensors, lighting, air-con, voice), and `/signage/` lists public commercial display examples. Copy is in `src/content/hardwareCases.en.ts` and `hardwareCases.zh.ts`, loaded only on those two pages. Each example links to the manufacturer, press release or government page it quotes, and is labelled as another brand’s product. “Our projects” on `/products/` stays empty until real photographs are supplied.
+
 ---
 
 ## Design system

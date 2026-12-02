@@ -14,10 +14,22 @@ const loaders = {
   smartHome: () => import('./components/sections/SmartHomePage'),
   guides: () => import('./components/sections/Guides'),
   hub: () => import('./components/sections/Hub'),
-  products: () => import('./components/sections/Products'),
+  products: async (lang: Lang) => {
+    const [view, data] = await Promise.all([
+      import('./components/sections/Products'),
+      lang === 'zh' ? import('./content/hardwareCases.zh') : import('./content/hardwareCases.en'),
+    ])
+    return { ...view, hardwareCases: { [lang]: data.hardwareCases } }
+  },
   software: () => import('./components/sections/Software'),
   hardware: () => import('./components/sections/Hardware'),
-  signage: () => import('./components/sections/Signage'),
+  signage: async (lang: Lang) => {
+    const [view, data] = await Promise.all([
+      import('./components/sections/Signage'),
+      lang === 'zh' ? import('./content/hardwareCases.zh') : import('./content/hardwareCases.en'),
+    ])
+    return { ...view, hardwareCases: { [lang]: data.hardwareCases } }
+  },
   checklist: () => import('./components/sections/Checklist'),
   faq: () => import('./components/sections/FaqPage'),
   compare: () => import('./components/sections/ComparePage'),
