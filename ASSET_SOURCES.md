@@ -48,7 +48,7 @@ in [`src/assets/photos/_credits.json`](src/assets/photos/_credits.json).
 
 ## 2. Third-party brand assets
 
-**None.** No third-party logos are used anywhere on the site.
+No third-party logos are used anywhere on the site. One product photograph is used as a labelled third-party example; see below.
 
 ### Why brand logos are not used
 
@@ -61,6 +61,21 @@ statement in both languages, in the compatibility section and the footer:
 > connection methods. Product names and trademarks
 > belong to their respective owners. Compatibility does not imply official
 > partnership or endorsement.
+
+### Product photographs used as third-party examples
+
+These are photographs of other brands’ products, shown only inside the
+third-party examples on `/products/`. Each use has an on-page caption with
+the author, licence and source. They are not SmartPanda installations.
+No manufacturer logo is used.
+
+| File | Case | Author | Licence | Source page |
+| --- | --- | --- | --- | --- |
+| `src/assets/cases/philips-hue-bridge-bulbs.webp` | Philips Hue White and color ambiance starter kit (the photo is a first-generation Bridge and two colour bulbs, 2014, not that kit) | Sho Hashimoto | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Philips_Hue_hub_and_2_bulbs.jpg) |
+
+Other examples on `/products/` and `/signage/` have no photograph. A press
+image existed for several of them, but the reuse terms were not a licence
+this site can rely on.
 
 ---
 

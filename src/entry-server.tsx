@@ -15,6 +15,8 @@ import * as FaqPage from './components/sections/FaqPage'
 import * as Glossary from './components/sections/Glossary'
 import { glossary as glossaryEn } from './content/glossary.en'
 import { glossary as glossaryZh } from './content/glossary.zh'
+import { hardwareCases as hardwareCasesEn } from './content/hardwareCases.en'
+import { hardwareCases as hardwareCasesZh } from './content/hardwareCases.zh'
 import * as Guides from './components/sections/Guides'
 import * as Hardware from './components/sections/Hardware'
 import * as Home from './components/sections/Home'
@@ -28,7 +30,8 @@ import { viewFiles, viewOf, views } from './views'
 // The browser loads copy, page chunks and article bodies on demand (main.tsx);
 // the prerender has everything up front, so render() stays synchronous.
 Object.assign(dictionaries, { en, zh })
-Object.assign(views, { checklist: Checklist, compare: ComparePage, contact: ContactPage, faq: FaqPage, glossary: { ...Glossary, glossaries: { en: glossaryEn, zh: glossaryZh } }, guides: Guides, hardware: Hardware, home: Home, hub: Hub, products: Products, signage: Signage, smartHome: SmartHomePage, software: Software })
+const hardwareCases = { en: hardwareCasesEn, zh: hardwareCasesZh }
+Object.assign(views, { checklist: Checklist, compare: ComparePage, contact: ContactPage, faq: FaqPage, glossary: { ...Glossary, glossaries: { en: glossaryEn, zh: glossaryZh } }, guides: Guides, hardware: Hardware, home: Home, hub: Hub, products: { ...Products, hardwareCases }, signage: { ...Signage, hardwareCases }, smartHome: SmartHomePage, software: Software })
 fillGuideBodies(
   Object.fromEntries(
     Object.entries(
@@ -46,6 +49,24 @@ for (const term of [glossaryEn, glossaryZh].flatMap((glossary) => glossary.group
   for (const path of term.links) if (!pagePaths.includes(path)) throw new Error(`glossary #${term.id}: no page at ${path}`)
 }
 
+// Third-party examples: both languages list the same cases, and every guide link is a real page.
+const caseKey = (copy: typeof hardwareCasesEn) =>
+  copy.groups.map((group) => `${group.id}:${group.place}:${group.cases.map((item) => item.id).join(',')}`).join('|')
+const imageKey = (copy: typeof hardwareCasesEn) =>
+  copy.groups.flatMap((group) => group.cases.filter((item) => item.image).map((item) => item.id)).join()
+if (caseKey(hardwareCasesEn) !== caseKey(hardwareCasesZh)) {
+  throw new Error('hardwareCases.en.ts and hardwareCases.zh.ts list different cases')
+}
+if (imageKey(hardwareCasesEn) !== imageKey(hardwareCasesZh) || imageKey(hardwareCasesEn) !== 'hue-white-color-e27') {
+  throw new Error('hardware case photographs are out of sync with the copy')
+}
+for (const item of [hardwareCasesEn, hardwareCasesZh].flatMap((copy) => copy.groups.flatMap((group) => group.cases))) {
+  for (const path of item.guides) if (!pagePaths.includes(path)) throw new Error(`hardware case ${item.id}: no page at ${path}`)
+  for (const source of item.sources) {
+    if (!source.href.startsWith('https://')) throw new Error(`hardware case ${item.id}: source is not https`)
+  }
+}
+
 /** Every page to prerender: each path in each language. */
 export const routes = LANGS.flatMap((lang) => pagePaths.map((path) => ({ lang, path })))
 
@@ -61,6 +82,7 @@ export function pageModules(lang: Lang, path: string) {
     `src/content/${lang}.ts`,
     ...(view ? [viewFiles[view]] : []),
     ...(view === 'glossary' ? [`src/content/glossary.${lang}.ts`] : []),
+    ...(view === 'products' || view === 'signage' ? [`src/content/hardwareCases.${lang}.ts`] : []),
     ...(guide ? [`src/content/${guide.file.slice(2)}?raw`] : []),
   ]
 }

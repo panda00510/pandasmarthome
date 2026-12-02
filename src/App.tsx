@@ -132,8 +132,8 @@ function Page({ path, guide }: { path: string; guide: Guide | undefined }) {
     return <HubPage hub={hubOf(path)!} />
   }
   if (view === 'products') {
-    const { ProductsPage } = v.products!
-    return <ProductsPage />
+    const { ProductsPage, hardwareCases } = v.products!
+    return <ProductsPage hardwareCases={hardwareCases} />
   }
   if (view === 'software') {
     const { SoftwarePage } = v.software!
@@ -144,8 +144,8 @@ function Page({ path, guide }: { path: string; guide: Guide | undefined }) {
     return <HardwarePage />
   }
   if (view === 'signage') {
-    const { SignagePage } = v.signage!
-    return <SignagePage />
+    const { SignagePage, hardwareCases } = v.signage!
+    return <SignagePage hardwareCases={hardwareCases} />
   }
   if (view === 'checklist') {
     const { ChecklistPage } = v.checklist!
