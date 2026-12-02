@@ -23,13 +23,7 @@ const loaders = {
   },
   software: () => import('./components/sections/Software'),
   hardware: () => import('./components/sections/Hardware'),
-  signage: async (lang: Lang) => {
-    const [view, data] = await Promise.all([
-      import('./components/sections/Signage'),
-      lang === 'zh' ? import('./content/hardwareCases.zh') : import('./content/hardwareCases.en'),
-    ])
-    return { ...view, hardwareCases: { [lang]: data.hardwareCases } }
-  },
+  signage: () => import('./components/sections/Signage'),
   checklist: () => import('./components/sections/Checklist'),
   faq: () => import('./components/sections/FaqPage'),
   compare: () => import('./components/sections/ComparePage'),

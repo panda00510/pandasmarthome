@@ -20,10 +20,8 @@ import { SignageArt } from '../graphics/SignageFigures'
 import { FeatureCard } from '../FeatureCard'
 import { Button, PhotoTag, SectionHeading } from '../ui'
 import { findGuide } from '../../content/guides'
-import { HardwareCaseGroups } from '../HardwareCases'
-import type { HardwareCasesCopy } from '../../content/hardwareCases'
 import { enquiryHref } from '../../lib/whatsapp'
-import { pageHref, useI18n, type Lang } from '../../i18n/context'
+import { pageHref, useI18n } from '../../i18n/context'
 
 /**
  * Panda Signage: information screens and meeting room door panels. Same
@@ -74,10 +72,9 @@ function Chips({ items }: { items: string[] }) {
   )
 }
 
-export function SignagePage({ hardwareCases }: { hardwareCases: Partial<Record<Lang, HardwareCasesCopy>> }) {
+export function SignagePage() {
   const { t, lang } = useI18n()
   const s = t.signage
-  const cases = hardwareCases[lang]
   const enquireHref = enquiryHref(s.enquireAll)
   const guides = SIGNAGE_GUIDES.map((slug) => findGuide(lang, `guides/${slug}/`)).filter(
     (guide): guide is NonNullable<typeof guide> => Boolean(guide),
@@ -303,8 +300,6 @@ export function SignagePage({ hardwareCases }: { hardwareCases: Partial<Record<L
               </li>
             ))}
           </ul>
-
-          {cases ? <HardwareCaseGroups copy={cases} places={['signage']} showLead /> : null}
 
           {guides.length ? (
             <nav aria-label={t.guides.related} className="mt-14 lg:mt-16">

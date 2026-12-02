@@ -144,8 +144,8 @@ function Page({ path, guide }: { path: string; guide: Guide | undefined }) {
     return <HardwarePage />
   }
   if (view === 'signage') {
-    const { SignagePage, hardwareCases } = v.signage!
-    return <SignagePage hardwareCases={hardwareCases} />
+    const { SignagePage } = v.signage!
+    return <SignagePage />
   }
   if (view === 'checklist') {
     const { ChecklistPage } = v.checklist!

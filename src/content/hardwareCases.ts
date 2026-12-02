@@ -1,5 +1,5 @@
 /**
- * Public third-party hardware examples shown on /products/ and /signage/.
+ * Public third-party hardware examples shown on /products/.
  * The words live in hardwareCases.en.ts and hardwareCases.zh.ts and load
  * only with those pages. Every figure is copied from the linked official
  * page. These are not SmartPanda projects.
@@ -11,19 +11,12 @@ export const CASE_PLACES = [
   'curtains-locks-security',
   'hubs-gateways',
   'desk',
-  'signage',
 ] as const
 
 export type CasePlace = (typeof CASE_PLACES)[number]
 
 export type CaseImage = {
   alt: string
-  /** What the file actually shows, when it is not the current model. */
-  note: string
-  credit: string
-  creditHref: string
-  license: string
-  licenseHref: string
 }
 
 export type HardwareCase = {

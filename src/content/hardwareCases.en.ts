@@ -2,7 +2,7 @@ import type { HardwareCasesCopy } from './hardwareCases'
 
 /**
  * Public products and installations by other brands. Loaded only on
- * /products/ and /signage/. Every number is on the linked official page.
+ * /products/. Every number is on the linked official page.
  * Keep ids identical in hardwareCases.zh.ts.
  */
 export const hardwareCases: HardwareCasesCopy = {
@@ -23,6 +23,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'hue-white-color-e27',
+          image: { alt: 'Philips Hue White and color ambiance starter kit: three E27 bulbs and a Hue Bridge' },
           name: 'Hue White and color ambiance starter kit, 3× E27',
           brand: 'Philips Hue (Signify)',
           problem:
@@ -40,17 +41,10 @@ export const hardwareCases: HardwareCasesCopy = {
             },
           ],
           guides: ['guides/smart-switch-or-smart-bulb/', 'solutions/smart-lighting/'],
-          image: {
-            alt: 'Photograph of a first-generation Philips Hue Bridge and two colour-changing bulbs',
-            note: 'Photograph of a first-generation Philips Hue Bridge and two colour-changing bulbs, taken in 2014. It is not a photograph of the starter kit quoted above.',
-            credit: 'Sho Hashimoto, via Wikimedia Commons',
-            creditHref: 'https://commons.wikimedia.org/wiki/File:Philips_Hue_hub_and_2_bulbs.jpg',
-            license: 'CC BY 2.0',
-            licenseHref: 'https://creativecommons.org/licenses/by/2.0',
-          },
         },
         {
           id: 'aqara-switch-h1-eu',
+          image: { alt: 'Aqara Smart Wall Switch H1 EU, single rocker and double rocker' },
           name: 'Smart Wall Switch H1 EU (no neutral)',
           brand: 'Aqara (Lumi United Technology)',
           problem:
@@ -81,6 +75,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'aqara-motion-p1',
+          image: { alt: 'Aqara Motion Sensor P1 on its stand' },
           name: 'Motion Sensor P1',
           brand: 'Aqara',
           problem: 'A small battery sensor that reports motion and can be tied to other devices through an Aqara Zigbee hub.',
@@ -99,6 +94,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'aqara-door-window-t1',
+          image: { alt: 'Aqara Door and Window Sensor T1, the sensor and its magnet' },
           name: 'Door and Window Sensor T1',
           brand: 'Aqara',
           problem: 'A contact sensor that reports whether a door or window has moved away from its magnet.',
@@ -117,6 +113,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'aqara-water-leak-t1',
+          image: { alt: 'Aqara Water Leak Sensor T1' },
           name: 'Water Leak Sensor T1',
           brand: 'Aqara',
           problem:
@@ -143,6 +140,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'igloohome-deadbolt-2s',
+          image: { alt: 'igloohome Deadbolt 2S Metal Grey fitted on a wooden door' },
           name: 'Deadbolt 2S Metal Grey',
           brand: 'igloohome',
           problem:
@@ -167,6 +165,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'yale-ydm7116a',
+          image: { alt: 'Yale YDM7116A smart lock, front view' },
           name: 'YDM7116A',
           brand: 'Yale (ASSA ABLOY), Singapore catalogue',
           problem:
@@ -193,6 +192,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'aqara-doorbell-g4',
+          image: { alt: 'Aqara Smart Video Doorbell G4 and its indoor chime repeater' },
           name: 'Smart Video Doorbell G4',
           brand: 'Aqara',
           problem:
@@ -212,6 +212,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'nest-doorbell-battery',
+          image: { alt: 'Google Nest Doorbell (battery)' },
           name: 'Nest Doorbell (battery)',
           brand: 'Google Nest',
           problem:
@@ -240,6 +241,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'aqara-curtain-e1-track',
+          image: { alt: 'Aqara Curtain Driver E1, track version' },
           name: 'Curtain Driver E1 (track version)',
           brand: 'Aqara',
           problem:
@@ -262,6 +264,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'switchbot-curtain-3',
+          image: { alt: 'SwitchBot Curtain 3 curtain motor' },
           name: 'Curtain 3',
           brand: 'SwitchBot',
           problem: 'A clip-on motor for an existing curtain rod or U-rail, powered by a built-in battery or a separate solar panel.',
@@ -287,6 +290,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'sensibo-air',
+          image: { alt: 'Sensibo Air smart air-conditioner controller' },
           name: 'Sensibo Air',
           brand: 'Sensibo',
           problem:
@@ -306,6 +310,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'daikin-mobile-controller',
+          image: { alt: 'Daikin Mobile Controller on a phone, next to a Daikin indoor unit' },
           name: 'Daikin Mobile Controller',
           brand: 'Daikin, Singapore consumer site',
           problem:
@@ -325,6 +330,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'ariston-velis-tech-wifi',
+          image: { alt: 'Ariston Velis Tech Wi-Fi electric storage water heater' },
           name: 'Velis Tech Wi-Fi',
           brand: 'Ariston',
           problem:
@@ -352,6 +358,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'homepod-mini-2',
+          image: { alt: 'Apple HomePod mini 2 in white, blue, green, pink and midnight' },
           name: 'HomePod mini 2',
           brand: 'Apple',
           problem:
@@ -371,6 +378,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'nest-hub-2nd-gen',
+          image: { alt: 'Google Nest Hub, second generation' },
           name: 'Nest Hub (2nd gen)',
           brand: 'Google',
           problem: 'A desk or counter display with a touchscreen and microphones, for voice requests and smart-home controls.',
@@ -389,6 +397,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'echo-4th-gen',
+          image: { alt: 'Amazon Echo, fourth generation' },
           name: 'Echo (4th generation)',
           brand: 'Amazon',
           problem:
@@ -405,67 +414,6 @@ export const hardwareCases: HardwareCasesCopy = {
             },
           ],
           guides: ['guides/local-smart-home-vs-google-apple-smartthings/'],
-        },
-      ],
-    },
-    {
-      id: 'commercial',
-      place: 'signage',
-      title: 'Commercial displays',
-      cases: [
-        {
-          id: 'changi-wonderfall',
-          name: 'The Wonderfall, Terminal 2',
-          brand: 'Changi Airport Group',
-          problem:
-            'A large digital display in a public departure hall. This is Changi Airport’s own installation, described in the airport’s press release of 1 November 2023, not a SmartPanda project.',
-          specs: [
-            'Changi Airport Group’s release says Terminal 2 fully reopened on 1 November 2023.',
-            'It describes The Wonderfall as a 14-metre-tall digital display in the departure hall, set in a vertical garden.',
-          ],
-          sources: [
-            {
-              label: 'Changi Airport Group press release, 1 November 2023',
-              href: 'https://www.mynewsdesk.com/sg/changiairport/pressreleases/refreshed-changi-airport-terminal-2-fully-reopens-3283210',
-            },
-          ],
-          guides: ['guides/led-video-wall-installation-singapore/', 'guides/digital-signage-small-office-shop-singapore/'],
-        },
-        {
-          id: 'jcdecaux-digital-mural',
-          name: 'Digital Mural, Terminal 2 arrival immigration',
-          brand: 'JCDecaux, with Changi Airport Group',
-          problem:
-            'A large LED screen combined with static lightboxes in an airport immigration hall. JCDecaux’s release is dated 16 December 2016. It describes the launch, not a current inventory.',
-          specs: [
-            'The release describes a pair of displays at Terminal 2 Arrival Immigration Halls.',
-            'Each combines two 33 m² backlit panels with a 40 m² high-definition LED screen at 4.8 mm pitch.',
-          ],
-          sources: [
-            {
-              label: 'JCDecaux Singapore press release, 16 December 2016',
-              href: 'https://www.jcdecaux.com.sg/news-and-press-releases/jcdecaux-unveils-digital-mural-new-spectacular-media-landmark-singapore',
-            },
-          ],
-          guides: ['guides/led-video-wall-installation-singapore/'],
-        },
-        {
-          id: 'changi-digital-network',
-          name: 'Digital Network',
-          brand: 'Changi Airport Group',
-          problem:
-            'A network of digital advertising screens beside shops and lounges. The description is from Changi Airport Group’s current advertising page.',
-          specs: [
-            'The page says the network is 130 screens across the airport.',
-            'It describes them as 86-inch screens with dynamic content, near points of sale and airline VIP lounges.',
-          ],
-          sources: [
-            {
-              label: 'Changi Airport Group — advertising',
-              href: 'https://www.changiairport.com/en/corporate/partnering-us/advertising-and-sponsorship.html',
-            },
-          ],
-          guides: ['guides/digital-signage-small-office-shop-singapore/'],
         },
       ],
     },
