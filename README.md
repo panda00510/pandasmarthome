@@ -320,6 +320,7 @@ src/
     pages/           topic pages (solutions, home types, how-it-works, about, privacy), same format
     guides.ts        loads the articles; page list and per-page title/description
     glossary.en.ts  glossary.zh.ts   /glossary/ terms, one file per language (loaded only on that page)
+    hardwareCases.ts  hardwareCases.en.ts  hardwareCases.zh.ts   example cards on /products/ only
   i18n/              language context and path helpers (/ vs /zh/)
   lib/track.ts       optional conversion events (see "Conversion events")
   lib/whatsapp.ts    every wa.me link, and each page's pre-filled opening line (copy in content `whatsapp`)
@@ -355,7 +356,7 @@ src/
     ui.tsx           Button, SectionHeading, Chip, PhotoTag
     Seo.tsx          head sync + JSON-LD structured data
   entry-server.tsx   prerender entry: routes, sitemap, robots, llms.txt
-  assets/            photos, fonts (all local)
+  assets/            photos, fonts, cases (all local)
 ```
 
 Pages (each also under `/zh/`): `/`, `/solutions/…` (by device, plus three
@@ -363,6 +364,8 @@ by situation: `away-from-home/`, `nights-and-sleep/`, `family-home/`, from
 `src/content/pages/scenario-*.md`), `/homes/…`,
 `/how-it-works/`, `/guides/…`, `/products/`, `/software/`,
 `/custom-hardware/`, `/signage/`, `/renovation-checklist/`, `/glossary/`, `/faq/`, `/compare/`, `/contact/`, `/about/`, `/privacy/`. The residential overview is at `/smart-home/`. The 3D showroom is a separate build at `/showroom/`.
+
+`/products/` shows twelve ESP32 hardware examples inside the matching device groups (switches and lighting, sensors, curtains / locks / security, hubs and gateways, and the desk screen devices). Names and summaries are in `src/content/hardwareCases.en.ts` and `hardwareCases.zh.ts`, loaded only with that page. Each card shows a photo, the name, the maker, the chip and a short summary. Source pages are not linked on the site; the URLs are in [`ASSET_SOURCES.md`](ASSET_SOURCES.md).
 
 ---
 

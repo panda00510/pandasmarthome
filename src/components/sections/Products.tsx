@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, ChevronDown, MessageCircle, SlidersHorizontal } from 'lucide-react'
 import { CardArt } from '../graphics/CardArt'
 import { ProductArt } from '../graphics/ProductFigures'
+import { HardwareCaseList } from '../HardwareCases'
 import { responsive } from '../../content/photos'
 import { Button, PhotoTag } from '../ui'
 import { enquiryHref } from '../../lib/whatsapp'
@@ -286,6 +287,7 @@ export function ProductsPage() {
               )
             })}
           </ul>
+          <HardwareCaseList lang={lang} group="desk" titleAs="h3" className="mt-8 grid gap-5 sm:grid-cols-2" />
         </div>
       </section>
 
@@ -302,37 +304,40 @@ export function ProductsPage() {
             <p className="text-lead text-ink-600 lg:border-l lg:border-ink-950/12 lg:pl-6">{p.install.lead}</p>
           </div>
 
-          <ul className="reveal-group mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14">
+          <ul className="reveal-group mt-10 grid gap-10 lg:mt-14">
             {p.install.groups.map((group, i) => {
               const visual = INSTALL_VISUALS[group.id]
               return (
-                <li key={group.id} data-reveal className="flex">
-                  <article id={group.id} className="card flex w-full scroll-mt-28 flex-col overflow-hidden bg-paper!">
-                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-ink-950/12 bg-ink-950">
+                <li key={group.id} data-reveal>
+                  <article
+                    id={group.id}
+                    className="card scroll-mt-28 overflow-hidden bg-paper! lg:grid lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]"
+                  >
+                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-ink-950/12 bg-ink-950 lg:aspect-auto lg:border-r lg:border-b-0">
                       {visual ? (
                         <>
                           <img
                             src={visual.src}
                             srcSet={visual.srcSet}
-                            sizes="(min-width: 1200px) 580px, (min-width: 640px) 50vw, 100vw"
+                            sizes="(min-width: 1024px) 352px, 100vw"
                             alt=""
                             width={1376}
                             height={768}
                             loading="lazy"
                             decoding="async"
-                            className="block size-full object-cover"
+                            className="block size-full object-cover lg:absolute lg:inset-0 lg:h-full"
                           />
                           <PhotoTag className="top-3! bottom-auto! left-3!">{t.footer.imageTag}</PhotoTag>
                         </>
                       ) : (
-                        <div className="art-stage relative grid size-full place-items-center p-6">
+                        <div className="art-stage relative grid size-full place-items-center p-6 lg:absolute lg:inset-0">
                           <CardArt id="control" tone="light" />
                           <PhotoTag className="top-3! bottom-auto! left-3!">{p.illustration}</PhotoTag>
                         </div>
                       )}
                     </div>
 
-                    <div className="flex flex-1 flex-col p-5 sm:p-7">
+                    <div className="flex flex-col p-5 sm:p-7">
                       <span className="numeral text-xs font-semibold text-ember-500">
                         {String(i + 1).padStart(2, '0')}
                       </span>
@@ -360,6 +365,12 @@ export function ProductsPage() {
                       </a>
                     </div>
                   </article>
+                  <HardwareCaseList
+                    lang={lang}
+                    group={group.id}
+                    titleAs="h4"
+                    className="mt-4 grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))]"
+                  />
                 </li>
               )
             })}
