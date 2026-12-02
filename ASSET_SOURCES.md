@@ -48,7 +48,7 @@ in [`src/assets/photos/_credits.json`](src/assets/photos/_credits.json).
 
 ## 2. Third-party brand assets
 
-No third-party logos are used anywhere on the site. Product photographs in the third-party examples on `/products/` are stored in the repository; see below.
+**None.** No third-party logos are used anywhere on the site.
 
 ### Why brand logos are not used
 
@@ -61,33 +61,6 @@ statement in both languages, in the compatibility section and the footer:
 > connection methods. Product names and trademarks
 > belong to their respective owners. Compatibility does not imply official
 > partnership or endorsement.
-
-### Product photographs used as third-party examples
-
-Photographs of other brands’ products, shown on `/products/` with no on-page
-source caption. They are not SmartPanda installations. The site owner
-approved reproducing them; reuse permission was not verified. Source URLs
-are recorded in the pull request that added each file.
-
-| File | What it shows | Taken from |
-| --- | --- | --- |
-| `src/assets/cases/hue-white-color-e27.webp` | Hue White and color ambiance starter kit | Philips Hue product page |
-| `src/assets/cases/aqara-switch-h1-eu.webp` | Smart Wall Switch H1 EU | Aqara product page |
-| `src/assets/cases/aqara-motion-p1.webp` | Motion Sensor P1 | Aqara product page |
-| `src/assets/cases/aqara-door-window-t1.webp` | Door and Window Sensor T1 | Aqara product page |
-| `src/assets/cases/aqara-water-leak-t1.webp` | Water Leak Sensor T1 | Aqara product page |
-| `src/assets/cases/igloohome-deadbolt-2s.webp` | Deadbolt 2S Metal Grey | igloohome product page |
-| `src/assets/cases/yale-ydm7116a.webp` | YDM7116A | Yale Singapore product page |
-| `src/assets/cases/aqara-doorbell-g4.webp` | Smart Video Doorbell G4 | Aqara product page |
-| `src/assets/cases/nest-doorbell-battery.webp` | Nest Doorbell (battery) | Google Store product page |
-| `src/assets/cases/aqara-curtain-e1-track.webp` | Curtain Driver E1, track version | Aqara product page |
-| `src/assets/cases/switchbot-curtain-3.webp` | Curtain 3 | SwitchBot product page |
-| `src/assets/cases/sensibo-air.webp` | Sensibo Air | Sensibo shop |
-| `src/assets/cases/daikin-mobile-controller.webp` | Daikin Mobile Controller | Daikin Singapore Wi-Fi page |
-| `src/assets/cases/ariston-velis-tech-wifi.webp` | Velis Tech Wi-Fi | Ariston UK datasheet |
-| `src/assets/cases/homepod-mini-2.webp` | HomePod mini 2 | Apple specifications page |
-| `src/assets/cases/nest-hub-2nd-gen.webp` | Nest Hub (2nd gen) | Google Store specifications page |
-| `src/assets/cases/echo-4th-gen.webp` | Echo (4th generation) | Amazon product listing |
 
 ---
 
