@@ -1797,7 +1797,7 @@ export const en: Content = {
     imageTag: 'Illustrative',
     renderTag: '3D showroom render',
     imageNote:
-      'Interior images are illustrative architectural visualizations and device drawings are illustrations — none is a photograph of a client installation or mass-produced unit. Photographs in the third-party examples are other brands’ products, and each caption states the source and the licence.',
+      'Interior images are illustrative architectural visualizations and device drawings are illustrations — none is a photograph of a client installation or mass-produced unit. Photographs in the third-party examples are other brands’ products.',
   },
 
   planner: {

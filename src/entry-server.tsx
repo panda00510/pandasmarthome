@@ -31,7 +31,7 @@ import { viewFiles, viewOf, views } from './views'
 // the prerender has everything up front, so render() stays synchronous.
 Object.assign(dictionaries, { en, zh })
 const hardwareCases = { en: hardwareCasesEn, zh: hardwareCasesZh }
-Object.assign(views, { checklist: Checklist, compare: ComparePage, contact: ContactPage, faq: FaqPage, glossary: { ...Glossary, glossaries: { en: glossaryEn, zh: glossaryZh } }, guides: Guides, hardware: Hardware, home: Home, hub: Hub, products: { ...Products, hardwareCases }, signage: { ...Signage, hardwareCases }, smartHome: SmartHomePage, software: Software })
+Object.assign(views, { checklist: Checklist, compare: ComparePage, contact: ContactPage, faq: FaqPage, glossary: { ...Glossary, glossaries: { en: glossaryEn, zh: glossaryZh } }, guides: Guides, hardware: Hardware, home: Home, hub: Hub, products: { ...Products, hardwareCases }, signage: Signage, smartHome: SmartHomePage, software: Software })
 fillGuideBodies(
   Object.fromEntries(
     Object.entries(
@@ -52,13 +52,13 @@ for (const term of [glossaryEn, glossaryZh].flatMap((glossary) => glossary.group
 // Third-party examples: both languages list the same cases, and every guide link is a real page.
 const caseKey = (copy: typeof hardwareCasesEn) =>
   copy.groups.map((group) => `${group.id}:${group.place}:${group.cases.map((item) => item.id).join(',')}`).join('|')
-const imageKey = (copy: typeof hardwareCasesEn) =>
-  copy.groups.flatMap((group) => group.cases.filter((item) => item.image).map((item) => item.id)).join()
 if (caseKey(hardwareCasesEn) !== caseKey(hardwareCasesZh)) {
   throw new Error('hardwareCases.en.ts and hardwareCases.zh.ts list different cases')
 }
-if (imageKey(hardwareCasesEn) !== imageKey(hardwareCasesZh) || imageKey(hardwareCasesEn) !== 'hue-white-color-e27') {
-  throw new Error('hardware case photographs are out of sync with the copy')
+for (const copy of [hardwareCasesEn, hardwareCasesZh]) {
+  for (const item of copy.groups.flatMap((group) => group.cases)) {
+    if (!item.image?.alt) throw new Error(`hardware case ${item.id}: missing image alt`)
+  }
 }
 for (const item of [hardwareCasesEn, hardwareCasesZh].flatMap((copy) => copy.groups.flatMap((group) => group.cases))) {
   for (const path of item.guides) if (!pagePaths.includes(path)) throw new Error(`hardware case ${item.id}: no page at ${path}`)
@@ -82,7 +82,7 @@ export function pageModules(lang: Lang, path: string) {
     `src/content/${lang}.ts`,
     ...(view ? [viewFiles[view]] : []),
     ...(view === 'glossary' ? [`src/content/glossary.${lang}.ts`] : []),
-    ...(view === 'products' || view === 'signage' ? [`src/content/hardwareCases.${lang}.ts`] : []),
+    ...(view === 'products' ? [`src/content/hardwareCases.${lang}.ts`] : []),
     ...(guide ? [`src/content/${guide.file.slice(2)}?raw`] : []),
   ]
 }

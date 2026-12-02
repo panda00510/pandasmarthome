@@ -1,7 +1,7 @@
 import type { HardwareCasesCopy } from './hardwareCases'
 
 /**
- * 其他品牌的公开产品与安装。只在 /products/ 与 /signage/ 加载。
+ * 其他品牌的公开产品与安装。只在 /products/ 加载。
  * 每个数字都来自所链的官方页面。id 与 hardwareCases.en.ts 一致。
  * 这些不是 SmartPanda 的项目。
  */
@@ -22,6 +22,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'hue-white-color-e27',
+          image: { alt: 'Philips Hue 彩光入门套装：三只 E27 灯泡和一台 Hue Bridge' },
           name: 'Hue 彩光入门套装，3 只 E27',
           brand: 'Philips Hue（Signify）',
           problem:
@@ -39,17 +40,10 @@ export const hardwareCases: HardwareCasesCopy = {
             },
           ],
           guides: ['guides/smart-switch-or-smart-bulb/', 'solutions/smart-lighting/'],
-          image: {
-            alt: '第一代 Philips Hue Bridge 与两只变色灯泡的照片',
-            note: '照片拍的是第一代 Philips Hue Bridge 和两只变色灯泡，拍摄于 2014 年。它不是上面这套入门套装的照片。',
-            credit: 'Sho Hashimoto，经由 Wikimedia Commons',
-            creditHref: 'https://commons.wikimedia.org/wiki/File:Philips_Hue_hub_and_2_bulbs.jpg',
-            license: 'CC BY 2.0',
-            licenseHref: 'https://creativecommons.org/licenses/by/2.0',
-          },
         },
         {
           id: 'aqara-switch-h1-eu',
+          image: { alt: 'Aqara 智能墙壁开关 H1 EU，单键与双键' },
           name: '智能墙壁开关 H1 EU（无零线）',
           brand: 'Aqara（绿米联创）',
           problem:
@@ -80,6 +74,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'aqara-motion-p1',
+          image: { alt: '装在支架上的 Aqara 人体传感器 P1' },
           name: '人体传感器 P1',
           brand: 'Aqara',
           problem: '一枚电池供电的小传感器，用来上报有人移动，并通过 Aqara 的 Zigbee 网关与其他设备联动。',
@@ -98,6 +93,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'aqara-door-window-t1',
+          image: { alt: 'Aqara 门窗传感器 T1，传感器本体和磁铁' },
           name: '门窗传感器 T1',
           brand: 'Aqara',
           problem: '一枚门磁，用来上报门或窗是否离开了磁铁。',
@@ -116,6 +112,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'aqara-water-leak-t1',
+          image: { alt: 'Aqara 水浸传感器 T1' },
           name: '水浸传感器 T1',
           brand: 'Aqara',
           problem: '用来上报从干到湿、或从湿到干的变化，以便漏水时推送通知。手册写明它只适合便利和提醒，不应作为安防设备使用。',
@@ -141,6 +138,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'igloohome-deadbolt-2s',
+          image: { alt: '装在木门上的 igloohome Deadbolt 2S Metal Grey' },
           name: 'Deadbolt 2S Metal Grey',
           brand: 'igloohome',
           problem: '给木制平开门用的锁舌。可以用密码或蓝牙钥匙打开，包装里仍有机械钥匙。产品页写明，锁具接受密码时不需要连上互联网。',
@@ -164,6 +162,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'yale-ydm7116a',
+          image: { alt: 'Yale YDM7116A 智能锁正面' },
           name: 'YDM7116A',
           brand: 'Yale（亚萨合莱），新加坡产品页',
           problem: '给木门用的插芯锁，支持指纹、密码和卡片，并附机械钥匙。Yale 新加坡页面写明，Yale Home 应用和远程开锁需要另购模块与网关。',
@@ -189,6 +188,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'aqara-doorbell-g4',
+          image: { alt: 'Aqara 智能可视门铃 G4 和室内叮咚中继' },
           name: '智能可视门铃 G4',
           brand: 'Aqara',
           problem: '带室内叮咚中继的门铃摄像头。录像可以存在中继器的 microSD 卡上，容量上限以规格页所写为准。',
@@ -207,6 +207,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'nest-doorbell-battery',
+          image: { alt: 'Google Nest Doorbell 电池款' },
           name: 'Nest Doorbell（电池款）',
           brand: 'Google Nest',
           problem: '电池供电的可视门铃，画面是竖向的，能看到门口的人。Google 规格页写明它不能连续录制 24 小时录像。',
@@ -234,6 +235,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'aqara-curtain-e1-track',
+          image: { alt: 'Aqara 窗帘电机 E1 轨道版' },
           name: '智能窗帘电机 E1（轨道版）',
           brand: 'Aqara',
           problem: '装在已有 U 型轨或 I 型轨上的电池电机。产品页写明轨道版不适用于窗帘杆。',
@@ -255,6 +257,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'switchbot-curtain-3',
+          image: { alt: 'SwitchBot Curtain 3 窗帘电机' },
           name: 'Curtain 3',
           brand: 'SwitchBot',
           problem: '夹在已有窗帘杆或 U 型轨上的电机，用内置电池或另购的太阳能板供电。',
@@ -280,6 +283,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'sensibo-air',
+          image: { alt: 'Sensibo Air 智能空调控制器' },
           name: 'Sensibo Air',
           brand: 'Sensibo',
           problem: '给已经有红外遥控器的空调用的控制器，以便用应用程序定时。支持页写明它需要对着室内机。',
@@ -298,6 +302,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'daikin-mobile-controller',
+          image: { alt: '手机上的大金 Mobile Controller，旁边是大金室内机' },
           name: 'Daikin Mobile Controller',
           brand: '大金，新加坡消费者网站',
           problem: '用手机控制兼容的大金分体空调，在家用家里的 Wi-Fi，出门用移动网络。大金新加坡页面写明，选定型号需要无线网卡，功能因型号而异。',
@@ -316,6 +321,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'ariston-velis-tech-wifi',
+          image: { alt: 'Ariston Velis Tech Wi-Fi 电储水热水器' },
           name: 'Velis Tech Wi-Fi',
           brand: 'Ariston',
           problem: '一台可以用 Ariston NET 应用做定时的电储水热水器。数字来自 Ariston 英国产品页。本站不声称该型号在新加坡有现货。',
@@ -342,6 +348,7 @@ export const hardwareCases: HardwareCasesCopy = {
       cases: [
         {
           id: 'homepod-mini-2',
+          image: { alt: 'Apple HomePod mini 2，白色、蓝色、绿色、粉色和午夜色' },
           name: 'HomePod mini 2',
           brand: 'Apple',
           problem: '一台可以用语音应答、并在 Apple 的平台上控制家庭设备的小音箱。下面的数字来自 Apple 的规格页。',
@@ -360,6 +367,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'nest-hub-2nd-gen',
+          image: { alt: 'Google Nest Hub 第二代' },
           name: 'Nest Hub（第二代）',
           brand: 'Google',
           problem: '放在桌面或台面上的触控屏，带麦克风，用来语音询问和控制智能家居。',
@@ -378,6 +386,7 @@ export const hardwareCases: HardwareCasesCopy = {
         },
         {
           id: 'echo-4th-gen',
+          image: { alt: 'Amazon Echo 第四代' },
           name: 'Echo（第四代）',
           brand: 'Amazon',
           problem: '一台带 Zigbee 与 Matter 设备网关的语音音箱。数字来自 Amazon 自己的这一代产品页面。',
@@ -393,64 +402,6 @@ export const hardwareCases: HardwareCasesCopy = {
             },
           ],
           guides: ['guides/local-smart-home-vs-google-apple-smartthings/'],
-        },
-      ],
-    },
-    {
-      id: 'commercial',
-      place: 'signage',
-      title: '商用显示',
-      cases: [
-        {
-          id: 'changi-wonderfall',
-          name: 'The Wonderfall，第二航站楼',
-          brand: '樟宜机场集团',
-          problem: '出发大厅里的一块大型数字屏幕。这是樟宜机场自己的装置，写在机场 2023 年 11 月 1 日的新闻稿里，不是 SmartPanda 的项目。',
-          specs: [
-            '樟宜机场集团的新闻稿写明，第二航站楼于 2023 年 11 月 1 日全面重新开放。',
-            '稿中把 The Wonderfall 写成出发大厅里一座 14 米高的数字屏幕，设在垂直花园之中。',
-          ],
-          sources: [
-            {
-              label: '樟宜机场集团新闻稿，2023 年 11 月 1 日',
-              href: 'https://www.mynewsdesk.com/sg/changiairport/pressreleases/refreshed-changi-airport-terminal-2-fully-reopens-3283210',
-            },
-          ],
-          guides: ['guides/led-video-wall-installation-singapore/', 'guides/digital-signage-small-office-shop-singapore/'],
-        },
-        {
-          id: 'jcdecaux-digital-mural',
-          name: 'Digital Mural，第二航站楼入境检查大厅',
-          brand: '德高（JCDecaux）与樟宜机场集团',
-          problem: '入境检查大厅里的大块 LED 屏，和静态灯箱组合在一起。德高新加披的稿件日期是 2016 年 12 月 16 日。它写的是当时的启用，不是一份现行清单。',
-          specs: [
-            '稿件描述的是第二航站楼入境检查大厅的一对屏幕。',
-            '每一组把两块 33 平方米的背光灯箱，和一块 40 平方米、点间距 4.8 mm 的高清 LED 屏组合在一起。',
-          ],
-          sources: [
-            {
-              label: '德高新加披新闻稿，2016 年 12 月 16 日',
-              href: 'https://www.jcdecaux.com.sg/news-and-press-releases/jcdecaux-unveils-digital-mural-new-spectacular-media-landmark-singapore',
-            },
-          ],
-          guides: ['guides/led-video-wall-installation-singapore/'],
-        },
-        {
-          id: 'changi-digital-network',
-          name: 'Digital Network',
-          brand: '樟宜机场集团',
-          problem: '设在商店和贵宾室附近的一组数字广告屏。描述来自樟宜机场集团现行的广告页面。',
-          specs: [
-            '该页写明全机场共 130 块屏幕。',
-            '页面把它们写成 86 英寸、可播动态内容的屏幕，位于销售点和航空公司贵宾室附近。',
-          ],
-          sources: [
-            {
-              label: '樟宜机场集团 — 广告',
-              href: 'https://www.changiairport.com/en/corporate/partnering-us/advertising-and-sponsorship.html',
-            },
-          ],
-          guides: ['guides/digital-signage-small-office-shop-singapore/'],
         },
       ],
     },
