@@ -132,8 +132,8 @@ function Page({ path, guide }: { path: string; guide: Guide | undefined }) {
     return <HubPage hub={hubOf(path)!} />
   }
   if (view === 'products') {
-    const { ProductsPage, hardwareCases } = v.products!
-    return <ProductsPage hardwareCases={hardwareCases} />
+    const { ProductsPage } = v.products!
+    return <ProductsPage />
   }
   if (view === 'software') {
     const { SoftwarePage } = v.software!

@@ -58,7 +58,6 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 - 常见问题页 `/faq/` 自动汇总首页、产品、软件、硬件定制、信息屏各页的 FAQ（`src/content/faqGroups.ts`），不单独写问题；改问题去各页的 content 块。
 - 询价页 `/contact/` 复用首页的 `Contact` 表单（同一端点、同一 CSP），文案在 content 的 `contactPage` 块；不承诺档期、不写回复时限。独立询价页先放表单，再放后续流程。预购选型号，住宅选户型和需求；切换项目时只提交当前类型的字段。**首页没有联系区块**：咨询按钮（页眉“咨询项目”、首屏、问题区、各页收尾块）都是指向 `/contact/` 的真链接，带 `data-contact-dialog`，点击时由 `ContactDialog`（`src/components/ContactDialog.tsx`，原生 `<dialog>`，表单只在打开时才渲染）拦截并弹出；无 JS 时直接打开 `/contact/`。`/smart-home/` 和 `/contact/` 自带表单，按钮滚到 `#contact`（名单在 `src/lib/contact.ts` 的 `hasInlineContact`）。旧的 `/#contact` 链接（指南正文里还有）到首页后自动弹出。新加咨询按钮时记得加 `data-contact-dialog`。
 - 场景方案页（`src/content/pages/scenario-*.md`，路径 `/solutions/away-from-home/`、`nights-and-sleep/`、`family-home/`、`heat-and-humidity/`）按使用情境把已有方案页和指南串起来：只复述那些页面已写明的能力。新增时在 `src/content/guides.ts` 的 `SITUATION_PATHS` 登记（决定顺序，也让各方案页底部的“按情境看”列出它），并在 `Hub.tsx` 的 `SITUATIONS` 配图标。住宅类型（有地 / 公寓等）归 `/homes/`，不在这里重复。
-- `/products/` 各安装设备分类下有其他品牌的公开硬件示例（`src/content/hardwareCases.en.ts` 与 `hardwareCases.zh.ts`，只在产品页加载）。每条链到官方页面，并写明不是 SmartPanda 的项目或安装。「我们的项目」留空，等站长照片。
 - 对比页 `/compare/` 的文案在 content 的 `compare` 块：设备列与 `products.items` 同 id、同顺序；只写各页已写明的能力，不写价格、不比竞品。产品说明改了要同步这里。型号表头直达产品规格，窄屏横滑时固定行名；语音助手要区分本地服务器与云服务的联网条件。
 - 术语表词条在 `src/content/glossary.en.ts` / `glossary.zh.ts`（只在 /glossary/ 加载；两边 id 必须一致、链接必须是站内真实页面，构建会检查）。每条只复述指南里已有的说法。
 - 每页末尾要有下一步：没有自己询价按钮的页面放 `src/components/PageCta.tsx`（文案在 content 的 `cta` 块，主按钮开 `/contact/`）。新增页面时一并检查。
