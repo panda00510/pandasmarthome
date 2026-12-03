@@ -125,3 +125,16 @@ export const HARDWARE_CASES = [
 export type HardwareCaseId = (typeof HARDWARE_CASES)[number]['id']
 
 export type HardwareCaseCopy = Record<HardwareCaseId, { name: string; summary: string }>
+
+const ZH_MAKERS: Record<string, string> = {
+  'Waveshare (微雪电子), Shenzhen': '微雪电子 Waveshare，深圳',
+  'Seeed Technology (Seeed Studio), Shenzhen': 'Seeed Studio，深圳',
+  'M5Stack Technology Co., Ltd, Shenzhen': 'M5Stack，深圳',
+  'HANGZHOU KinCony Electronics Co., Ltd, Hangzhou': 'KinCony，杭州',
+  'Shenzhen Corunsmart Co., Ltd, Shenzhen': 'Corunsmart，深圳',
+  'Espressif Systems (Shanghai) Co., Ltd': '乐鑫 Espressif，上海',
+}
+
+export function formatCaseMaker(maker: string, lang: 'en' | 'zh'): string {
+  return lang === 'zh' ? (ZH_MAKERS[maker] ?? maker) : maker
+}

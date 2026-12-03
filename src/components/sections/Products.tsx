@@ -287,7 +287,14 @@ export function ProductsPage() {
               )
             })}
           </ul>
-          <HardwareCaseList lang={lang} group="desk" titleAs="h3" className="mt-8 grid gap-5 sm:grid-cols-2" />
+          <HardwareCaseList
+            lang={lang}
+            group="desk"
+            titleAs="h3"
+            tone="surface"
+            showHeading
+            className="mt-10 border-t border-ink-950/12 pt-8"
+          />
         </div>
       </section>
 
@@ -369,7 +376,9 @@ export function ProductsPage() {
                     lang={lang}
                     group={group.id}
                     titleAs="h4"
-                    className="mt-4 grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))]"
+                    tone="paper"
+                    showHeading
+                    className="mt-6"
                   />
                 </li>
               )
