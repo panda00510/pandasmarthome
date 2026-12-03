@@ -126,14 +126,26 @@ export function render(lang: Lang, path: string, hasOgImage: (src: string) => bo
 /**
  * Crawler files. Generated here so they always match the copy and the
  * configured origin. `dates` are git commit dates (see prerender.mjs), so a
- * page's lastmod only moves when that page actually changed.
+ * page's lastmod only moves when the copy it shows changed.
  */
-export function crawlerFiles(dates: { site: string; showroom: string }) {
+export function crawlerFiles(dates: { pages: Record<string, string>; showroom: string }) {
   const page = (lang: Lang, path = '') => `${site.url}${langPath(lang, path)}`
-  // Home and the guides index list the newest guides, so a new guide updates them too.
-  const listDate = latestGuideUpdate && latestGuideUpdate > dates.site ? latestGuideUpdate : dates.site
-  const lastmod = (path: string) =>
-    [...guidesIn('en'), ...pagesIn('en')].find((item) => item.path === path)?.updated ?? listDate
+  // Guides and topic pages carry their own `updated`; every other page takes the
+  // date of the copy it shows (PAGE_SOURCES in prerender.mjs). The guides index
+  // and the two hubs also move when something they list is updated.
+  const lastmod = (path: string) => {
+    const own = [...guidesIn('en'), ...pagesIn('en')].find((item) => item.path === path)?.updated
+    if (own) return own
+    const base = dates.pages[path]
+    if (!base) throw new Error(`sitemap: no lastmod source for "${path}" (add it to PAGE_SOURCES in scripts/prerender.mjs)`)
+    const listed =
+      path === 'guides/'
+        ? [latestGuideUpdate ?? '']
+        : path === 'solutions/' || path === 'homes/'
+          ? pagesIn('en').filter((item) => item.path.startsWith(path)).map((item) => item.updated)
+          : []
+    return [base, ...listed].sort().at(-1)!
+  }
 
   // Named AI crawlers are allowed explicitly — `*` already covers them, but some
   // hosting defaults block them unless a site says otherwise.

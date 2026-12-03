@@ -108,8 +108,53 @@ const gitDate = (...paths) => {
     return today
   }
 }
+// sitemap lastmod for the pages without their own front-matter date: the last
+// change to the copy that page shows (the named blocks of content/en.ts and
+// zh.ts, plus any data files). Styling and other pages' edits do not move it.
+const PAGE_SOURCES = {
+  '': { blocks: ['aiHome', 'products', 'hardware'] },
+  'smart-home/': {
+    blocks: ['smartHomePage', 'hero', 'solutions', 'situations', 'showroom', 'homes', 'process', 'deliver', 'planner', 'faq', 'compatibility', 'platform'],
+  },
+  'solutions/': { blocks: ['hubs'] },
+  'homes/': { blocks: ['hubs'] },
+  'guides/': { blocks: ['guides'] },
+  'products/': { blocks: ['products'], files: ['src/content/hardwareCases.en.ts', 'src/content/hardwareCases.zh.ts'] },
+  'software/': { blocks: ['software'] },
+  'signage/': { blocks: ['signage'] },
+  'custom-hardware/': { blocks: ['hardware'] },
+  'compare/': { blocks: ['compare'] },
+  'contact/': { blocks: ['contactPage'] },
+  'faq/': { blocks: ['faq', 'products', 'software', 'hardware', 'signage'] },
+  'glossary/': { blocks: ['glossary'], files: ['src/content/glossary.en.ts', 'src/content/glossary.zh.ts'] },
+  'renovation-checklist/': { blocks: ['checklist'] },
+}
+
+/** Last commit that touched one top-level block (`  key: {` … `  },`) of a content file. */
+const blockDate = (file, key) => {
+  let lines
+  try {
+    lines = execFileSync('git', ['show', `HEAD:${file}`], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).split('\n')
+  } catch {
+    return today
+  }
+  const start = lines.indexOf(`  ${key}: {`)
+  const end = lines.indexOf('  },', start)
+  if (start < 0 || end < 0) throw new Error(`sitemap: no block "${key}" in ${file} (see PAGE_SOURCES)`)
+  const range = `-L${start + 1},${end + 1}:${file}`
+  return execFileSync('git', ['log', '-n1', '--format=%cs', '--no-patch', range], { encoding: 'utf8' }).split('\n')[0] || today
+}
+
+const pageDates = Object.fromEntries(
+  Object.entries(PAGE_SOURCES).map(([path, { blocks, files = [] }]) => {
+    const dates = ['src/content/en.ts', 'src/content/zh.ts'].flatMap((file) => blocks.map((key) => blockDate(file, key)))
+    if (files.length) dates.push(gitDate(...files))
+    return [path, dates.sort().at(-1)]
+  }),
+)
+
 const { robots, sitemap, llms, llmsFull, feeds } = crawlerFiles({
-  site: gitDate('src', 'index.html', ':(exclude)src/content/guides'),
+  pages: pageDates,
   showroom: gitDate('showroom'),
 })
 await writeFile(at('dist/robots.txt'), robots)

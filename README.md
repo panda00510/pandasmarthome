@@ -613,10 +613,14 @@ fails the type check until the other is updated too.
   `/solutions/` gets `WebPage` + `Service` + `FAQPage` + `BreadcrumbList`
   from its front matter, with no extra code. SEO/GEO plan and the
   owner's to-do list: [SEO_GEO_PLAN.md](SEO_GEO_PLAN.md).
-* Sitemap `lastmod` is real: guide pages use their `updated` date; other pages
-  use the last git commit touching `src/` or `index.html` (the showroom uses
-  `showroom/`). CI checks out full history (`fetch-depth: 0`) for this — a
-  shallow clone would stamp every page with today.
+* Sitemap `lastmod` is real: guides and topic pages use their `updated` date;
+  every other page uses the last git commit that touched the copy it shows —
+  the named blocks of `content/en.ts` / `zh.ts` plus data files, listed in
+  `PAGE_SOURCES` in `scripts/prerender.mjs`. Styling and edits to other pages do
+  not move it. A new page without front matter must be added there (the build
+  fails otherwise). The showroom uses the last commit in `showroom/`. CI checks
+  out full history (`fetch-depth: 0`) for this — a shallow clone would stamp
+  every page with today.
 * **IndexNow.** After the Cloudflare deploy, `scripts/indexnow.mjs` sends the
   URLs whose `lastmod` changed since the previous deploy to Bing and the other
   IndexNow engines. The key file `public/3bda083900f886a126076308efacb0f3.txt`
