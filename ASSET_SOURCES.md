@@ -48,8 +48,10 @@ in [`src/assets/photos/_credits.json`](src/assets/photos/_credits.json).
 
 ## 2. Third-party brand assets
 
-No third-party logos are used anywhere on the site. Product photographs in the
-example cards on `/products/` are stored in the repository; see below.
+No standalone third-party brand logos are used anywhere on the site (compatibility
+lists remain plain text only). Twelve maker product photographs in the example
+cards on `/products/` are stored in the repository and naturally include the
+manufacturer markings printed on the physical hardware itself; see below.
 
 ### Why brand logos are not used
 
@@ -72,17 +74,17 @@ Reuse permission was not separately verified.
 
 | File | What it shows | Image | Page |
 | --- | --- | --- | --- |
-| `src/assets/cases/01-waveshare-esp32-p4-86-panel.webp` | Waveshare ESP32-P4 Smart 86 Panel | [JPEG](https://www.waveshare.net/photo/development-board/ESP32-P4-86-Panel-ETH-2RO/ESP32-P4-86-Panel-ETH-2RO-1.jpg) | [Waveshare](https://www.waveshare.net/shop/ESP32-P4-86-Panel-ETH-2RO.htm) |
+| `src/assets/cases/01-waveshare-esp32-p4-86-panel.webp` | Waveshare ESP32-P4 Smart 86 Panel | [JPEG](https://www.waveshare.net/photo/development-board/ESP32-P4-86-Panel-ETH-2RO/ESP32-P4-86-Panel-ETH-2RO-6.jpg) | [Waveshare](https://www.waveshare.net/shop/ESP32-P4-86-Panel-ETH-2RO.htm) |
 | `src/assets/cases/02-waveshare-esp32-s3-relay-6ch.webp` | Waveshare ESP32-S3-Relay-6CH | [JPEG](https://www.waveshare.net/photo/accBoard/ESP32-S3-Relay-6CH/ESP32-S3-Relay-6CH-1.jpg) | [Waveshare](https://www.waveshare.net/shop/ESP32-S3-Relay-6CH.htm) |
 | `src/assets/cases/03-seeed-mr60bha2-mmwave.webp` | Seeed XIAO MR60BHA2 | [JPEG](https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/mr60bha2.jpg) | [Seeed Studio](https://www.seeedstudio.com/MR60BHA2-60GHz-mmWave-Sensor-Breathing-and-Heartbeat-Module-p-5945.html) |
-| `src/assets/cases/04-m5stack-air-quality.webp` | M5Stack Air Quality (K131) | [WebP](https://static-cdn.m5stack.com/resource/docs/products/core/AirQ/2.webp) | [M5Stack](https://docs.m5stack.com/en/core/Air_Quality) |
+| `src/assets/cases/04-m5stack-air-quality.webp` | M5Stack Air Quality (K131) | [WebP](https://static-cdn.m5stack.com/resource/docs/products/core/AirQ/img-7286a3f4-b08e-4410-85e5-119b69532629.webp) | [M5Stack](https://docs.m5stack.com/en/core/Air_Quality) |
 | `src/assets/cases/05-kincony-mt4-motor-controller.webp` | KinCony MT4 | [JPEG](https://www.kincony.com/images/MT4/MT4-1.jpg) | [KinCony](https://www.kincony.com/mt4-esp32-s3-4-channel-dc-motor-controller.html) |
 | `src/assets/cases/06-m5stack-poe-cam-w.webp` | M5Stack Unit PoE CAM-W v1.1 | [WebP](https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/M5PoECAM-W%20V1.1/7.webp) | [M5Stack](https://docs.m5stack.com/en/unit/Unit_PoE_CAM-W_v1.1) |
 | `src/assets/cases/07-corunsmart-smart-door-lock.webp` | Corunsmart smart door lock | [PNG](https://ecdn6-nc.globalso.com/upload/p/4954/image_other/2026-03/smart-door-lock-esp32.png) | [Corunsmart](https://www.corunsmart.com/smart-door-lock/) |
 | `src/assets/cases/08-espressif-thread-zigbee-gateway.webp` | Espressif Thread / Zigbee gateway board | [PNG](https://www.espressif.com/sites/default/files/dev-board/ESP%20Thread%20Border%20Router%20%3A%20%20Zigbee%20Gateway-MB_L_0.png) | [Espressif](https://www.espressif.com/en/dev-board/esp-thread-border-routerzigbee-gateway-en) |
 | `src/assets/cases/09-kincony-kc868-agv3-ir-rf.webp` | KinCony KC868-AGv3 | [JPEG](https://www.kincony.com/images/KC868-AGv3/KC868-AGv3-1.jpg) | [KinCony](https://www.kincony.com/esp32s3-smart-ir-rf-controller.html) |
 | `src/assets/cases/10-seeed-xiao-ir-mate.webp` | Seeed XIAO Smart IR Mate | [JPEG](https://files.seeedstudio.com/wiki/XIAO_IR_MATE/1-109990586-XIAO-Smart-IR-Mate.jpg) | [Seeed Studio](https://www.seeedstudio.com/XIAO-Smart-IR-Mate-p-6492.html) |
-| `src/assets/cases/11-espressif-esp32-s3-box-3.webp` | Espressif ESP32-S3-BOX-3 | [PNG](https://docs.espressif.com/projects/esp-board-manager/en/latest/_images/esp32_s3_box_3.png) | [Espressif docs](https://docs.espressif.com/projects/esp-board-manager/en/latest/references/boards/esp32_s3_box_3.html) |
+| `src/assets/cases/11-espressif-esp32-s3-box-3.webp` | Espressif ESP32-S3-BOX-3 | [PNG](https://raw.githubusercontent.com/espressif/esp-box/master/docs/_static/hardware_home.png) | [Espressif docs](https://docs.espressif.com/projects/esp-board-manager/en/latest/references/boards/esp32_s3_box_3.html) |
 | `src/assets/cases/12-m5stack-dial.webp` | M5Stack Dial (K130) | [WebP](https://static-cdn.m5stack.com/resource/docs/products/core/M5Dial/img-25a09e85-7d7b-4f34-abab-c8fa97f55b8f.webp) | [M5Stack](https://docs.m5stack.com/en/core/Dial) |
 
 ---

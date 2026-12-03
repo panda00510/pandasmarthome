@@ -28,7 +28,7 @@ export const hardwareCaseCopy = {
   'kincony-mt4-motor-controller': {
     name: 'KinCony MT4 ESP32-S3 四路直流电机控制器',
     summary:
-      '导轨安装四路直流电机控制器，内置 4 路 L298N 驱动（正转、反转、停止，每路最高 2A），适用于电动窗帘、电动阀门与直线推杆。另配备 RS485、433MHz 射频与红外接收、1-Wire、I²C、Wi-Fi、蓝牙及涂鸦 Wi-Fi 模块。',
+      '导轨安装四路直流电机控制器，内置 4 路 L298N 驱动（正转、反转、停止，每路最高 2A），适用于电动窗帘、电动阀门与直线推杆。另配备 RS485、433MHz 射频与红外接收、1-Wire、I²C、Wi-Fi 与蓝牙。',
   },
   'm5stack-poe-cam-w': {
     name: 'M5Stack Unit PoE CAM-W v1.1 PoE 网络摄像头单元',

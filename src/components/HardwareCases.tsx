@@ -21,18 +21,18 @@ import type { Lang } from '../i18n/context'
  * Nothing on the card links out or names a source.
  */
 const PHOTOS: Record<HardwareCaseId, { src: string; width: number; height: number; scale?: number }> = {
-  'waveshare-esp32-p4-86-panel': { src: panel, width: 1200, height: 900, scale: 1.38 },
-  'waveshare-esp32-s3-relay-6ch': { src: relay, width: 1200, height: 900, scale: 1.25 },
+  'waveshare-esp32-p4-86-panel': { src: panel, width: 1200, height: 900, scale: 1.18 },
+  'waveshare-esp32-s3-relay-6ch': { src: relay, width: 1200, height: 900, scale: 1.14 },
   'seeed-mr60bha2-mmwave': { src: mmwave, width: 1200, height: 900, scale: 1.22 },
-  'm5stack-air-quality': { src: air, width: 800, height: 800, scale: 1.38 },
+  'm5stack-air-quality': { src: air, width: 800, height: 800, scale: 1.1 },
   'kincony-mt4-motor-controller': { src: motor, width: 920, height: 960 },
-  'm5stack-poe-cam-w': { src: camera, width: 800, height: 800, scale: 1.28 },
-  'corunsmart-smart-door-lock': { src: lock, width: 1000, height: 1000, scale: 1.24 },
-  'espressif-thread-zigbee-gateway': { src: gateway, width: 800, height: 1200, scale: 1.24 },
+  'm5stack-poe-cam-w': { src: camera, width: 800, height: 800, scale: 1.12 },
+  'corunsmart-smart-door-lock': { src: lock, width: 1000, height: 1000, scale: 1.22 },
+  'espressif-thread-zigbee-gateway': { src: gateway, width: 800, height: 1200, scale: 1.18 },
   'kincony-kc868-agv3-ir-rf': { src: irRf, width: 790, height: 712 },
-  'seeed-xiao-ir-mate': { src: irMate, width: 1200, height: 900, scale: 1.3 },
-  'espressif-esp32-s3-box-3': { src: box, width: 1104, height: 1200, scale: 1.15 },
-  'm5stack-dial': { src: dial, width: 800, height: 800, scale: 1.38 },
+  'seeed-xiao-ir-mate': { src: irMate, width: 1200, height: 900, scale: 1.28 },
+  'espressif-esp32-s3-box-3': { src: box, width: 400, height: 353 },
+  'm5stack-dial': { src: dial, width: 800, height: 800, scale: 1.32 },
 }
 
 const COPY = { en: copyEn, zh: copyZh }
@@ -84,7 +84,7 @@ export function HardwareCaseList({
                   loading="lazy"
                   decoding="async"
                   style={photo.scale ? { transform: `scale(${photo.scale})` } : undefined}
-                  className="h-full w-full object-contain mix-blend-multiply brightness-[1.03]"
+                  className="h-full w-full object-contain mix-blend-multiply brightness-[1.03] saturate-[0.8]"
                 />
               </div>
               <div className="flex min-w-0 flex-1 flex-col px-4 py-4 sm:px-5 sm:py-5">

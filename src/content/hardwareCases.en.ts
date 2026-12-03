@@ -28,7 +28,7 @@ export const hardwareCaseCopy = {
   'kincony-mt4-motor-controller': {
     name: 'KinCony MT4 ESP32-S3 4-channel DC motor controller',
     summary:
-      'DIN-rail 4-channel DC motor controller with L298N drivers (forward, reverse and stop, up to 2A per channel) for motorised curtains, electric valves and linear actuators. Includes RS485, 433MHz RF and IR receivers, 1-Wire, I²C, Wi-Fi, Bluetooth and a Tuya Wi-Fi module.',
+      'DIN-rail 4-channel DC motor controller with L298N drivers (forward, reverse and stop, up to 2A per channel) for motorised curtains, electric valves and linear actuators. Includes RS485, 433MHz RF and IR receivers, 1-Wire, I²C, Wi-Fi and Bluetooth.',
   },
   'm5stack-poe-cam-w': {
     name: 'M5Stack Unit PoE CAM-W v1.1 (U121-B-V11)',

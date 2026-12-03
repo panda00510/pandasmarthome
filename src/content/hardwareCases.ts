@@ -8,7 +8,7 @@
  * Official pages and image files (not shown on the site):
  * - waveshare-esp32-p4-86-panel
  *   https://www.waveshare.net/shop/ESP32-P4-86-Panel-ETH-2RO.htm
- *   https://www.waveshare.net/photo/development-board/ESP32-P4-86-Panel-ETH-2RO/ESP32-P4-86-Panel-ETH-2RO-1.jpg
+ *   https://www.waveshare.net/photo/development-board/ESP32-P4-86-Panel-ETH-2RO/ESP32-P4-86-Panel-ETH-2RO-6.jpg
  * - waveshare-esp32-s3-relay-6ch
  *   https://www.waveshare.net/shop/ESP32-S3-Relay-6CH.htm
  *   https://www.waveshare.net/photo/accBoard/ESP32-S3-Relay-6CH/ESP32-S3-Relay-6CH-1.jpg
@@ -17,7 +17,7 @@
  *   https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/mr60bha2.jpg
  * - m5stack-air-quality
  *   https://docs.m5stack.com/en/core/Air_Quality
- *   https://static-cdn.m5stack.com/resource/docs/products/core/AirQ/2.webp
+ *   https://static-cdn.m5stack.com/resource/docs/products/core/AirQ/img-7286a3f4-b08e-4410-85e5-119b69532629.webp
  * - kincony-mt4-motor-controller
  *   https://www.kincony.com/mt4-esp32-s3-4-channel-dc-motor-controller.html
  *   https://www.kincony.com/images/MT4/MT4-1.jpg
@@ -38,7 +38,7 @@
  *   https://files.seeedstudio.com/wiki/XIAO_IR_MATE/1-109990586-XIAO-Smart-IR-Mate.jpg
  * - espressif-esp32-s3-box-3
  *   https://docs.espressif.com/projects/esp-board-manager/en/latest/references/boards/esp32_s3_box_3.html
- *   https://docs.espressif.com/projects/esp-board-manager/en/latest/_images/esp32_s3_box_3.png
+ *   https://raw.githubusercontent.com/espressif/esp-box/master/docs/_static/hardware_home.png
  * - m5stack-dial
  *   https://docs.m5stack.com/en/core/Dial
  *   https://static-cdn.m5stack.com/resource/docs/products/core/M5Dial/img-25a09e85-7d7b-4f34-abab-c8fa97f55b8f.webp
