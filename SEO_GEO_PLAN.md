@@ -139,7 +139,7 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2027-02-05 | How much does a smart home cost in Singapore? | smart home cost Singapore、新加坡智能家居 多少钱 | 智能家居安装 | **真实价格区间**（按户型或房间） | 待素材。备选题"太阳能 / EV 充电桩家庭的能耗监测"已于 2026-11-22 先行发布（`solar-ev-charger-energy-monitoring`），本题仍等真实价格区间 |
 | 2026-12-07（AI 硬件主线新增） | ESP32-S3 vs ESP32-P4 for custom AI hardware（`esp32-s3-vs-esp32-p4-custom-hardware`） | ESP32-S3 vs ESP32-P4、ESP32-P4 touch panel Singapore、ESP32-S3 和 ESP32-P4 区别 | 硬件定制 | 无（芯片规格来自乐鑫官方数据手册，联动 `/products/` 86 盒与桌面设备） | **已发布** |
 | 2026-12-07（AI 硬件主线新增） | Custom ESP32 hardware: prototype to small batch（`esp32-prototype-to-small-batch-hardware-handover`） | custom ESP32 hardware Singapore、ESP32 prototype small batch、ESP32 样机 小批量 交付 | 硬件定制 | 无（复述 `/custom-hardware/` 既有 1 台 / 2–10 台交付范围与源码归属，不写未确认交期或报价） | **已发布** |
-| 2026-12-18（AI 硬件主线新增） | Local wake word vs cloud LLM on an ESP32 voice device | offline wake word ESP32-S3、local voice assistant latency Singapore、ESP32 离线唤醒 延迟 | 硬件定制 | 无（补充语音助手指南的架构分工、延迟与隐私细节） | 计划 |
+| 2026-12-07（AI 硬件主线新增，原计划 2026-12-18 试跑提前发布） | Local wake word vs cloud LLM on ESP32 voice（`esp32-voice-local-wake-word-vs-cloud-llm`） | offline wake word ESP32-S3、local voice assistant latency Singapore、ESP32 离线唤醒 延迟 | 硬件定制 | 无（补充语音助手指南的架构分工、延迟与隐私细节） | **已发布（PR 待合并）** |
 | 2027-01-08（AI 硬件主线新增） | Custom Singapore desk display: NEA weather, LTA bus & Home Assistant | LTA bus display ESP32、NEA weather desk screen Singapore、新加坡 巴士到站 桌面屏 | 桌面 AI 设备 / 硬件定制 | 无（基于新加坡公开数据接口与 `/products/` 既有四款设备能力） | 计划 |
 
 另：2026-11-29 上线四篇指南（中英各一篇，`published` / `updated` 均为 2026-11-29）。选题避开已有指南的同一意图：小店信息屏那篇仍讲“屏、播放器、内容和谁来更新”；平台对比、隐私、备份、触控面板都不重复写成第二篇。
