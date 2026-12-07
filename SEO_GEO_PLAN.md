@@ -2,7 +2,8 @@
 
 > 正式域名：**https://smartpanda.sg/**（canonical）。`www.smartpanda.sg`、`pandasmarthome.xunleix8.workers.dev` 301 到它；GitHub Pages 副本的 canonical 也指向它。
 > GEO = 面向 ChatGPT / Perplexity / Google AI Overviews / Copilot 等生成式引擎的优化。
-> 本文最后更新：2026-11-22。
+> 本文最后更新：2026-12-07。
+> 站点定位已升级为 **Panda Smart（Panda 智能）——Smart AI 硬件与本地化开放系统**；原智能家居业务作为旗舰系统产品独立于 `/smart-home/` 与 `/zh/smart-home/`，保留全部既有 URL。
 
 ## 1. 现状审计结论（基于 `npm run build` 的 dist/ 实际产物）
 
@@ -136,6 +137,10 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2026-11-22（计划外新增） | Looking after a home controller: backups, updates and failures（`home-assistant-controller-backups-updates`） | Home Assistant backup、smart home controller failure、智能家居主机 备份 | 智能家居安装 | 无（交付内容沿用站内已写明的管理员账号与文档、支持安排另行写明） | **已发布** |
 | 2027-01-22 | WhatsApp replies and bookings for a small shop: when custom is worth it | WhatsApp booking bot Singapore、SME booking system、小店 预约系统 定制 | 软件定制 | 是否使用 WhatsApp Business API 及其费用由谁承担；有无可演示的样例 | 计划 |
 | 2027-02-05 | How much does a smart home cost in Singapore? | smart home cost Singapore、新加坡智能家居 多少钱 | 智能家居安装 | **真实价格区间**（按户型或房间） | 待素材。备选题"太阳能 / EV 充电桩家庭的能耗监测"已于 2026-11-22 先行发布（`solar-ev-charger-energy-monitoring`），本题仍等真实价格区间 |
+| 2026-12-07（AI 硬件主线新增） | ESP32-S3 vs ESP32-P4 for custom AI hardware（`esp32-s3-vs-esp32-p4-custom-hardware`） | ESP32-S3 vs ESP32-P4、ESP32-P4 touch panel Singapore、ESP32-S3 和 ESP32-P4 区别 | 硬件定制 | 无（芯片规格来自乐鑫官方数据手册，联动 `/products/` 86 盒与桌面设备） | **已发布** |
+| 2026-12-07（AI 硬件主线新增） | Custom ESP32 hardware: prototype to small batch（`esp32-prototype-to-small-batch-hardware-handover`） | custom ESP32 hardware Singapore、ESP32 prototype small batch、ESP32 样机 小批量 交付 | 硬件定制 | 无（复述 `/custom-hardware/` 既有 1 台 / 2–10 台交付范围与源码归属，不写未确认交期或报价） | **已发布** |
+| 2026-12-18（AI 硬件主线新增） | Local wake word vs cloud LLM on an ESP32 voice device | offline wake word ESP32-S3、local voice assistant latency Singapore、ESP32 离线唤醒 延迟 | 硬件定制 | 无（补充语音助手指南的架构分工、延迟与隐私细节） | 计划 |
+| 2027-01-08（AI 硬件主线新增） | Custom Singapore desk display: NEA weather, LTA bus & Home Assistant | LTA bus display ESP32、NEA weather desk screen Singapore、新加坡 巴士到站 桌面屏 | 桌面 AI 设备 / 硬件定制 | 无（基于新加坡公开数据接口与 `/products/` 既有四款设备能力） | 计划 |
 
 另：2026-11-29 上线四篇指南（中英各一篇，`published` / `updated` 均为 2026-11-29）。选题避开已有指南的同一意图：小店信息屏那篇仍讲“屏、播放器、内容和谁来更新”；平台对比、隐私、备份、触控面板都不重复写成第二篇。
 

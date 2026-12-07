@@ -51,6 +51,8 @@ const FEATURED: Record<string, string> = { voice: 'voice', screen: 'panel', loca
 const numeral = (i: number) => String(i + 1).padStart(2, '0')
 
 const HARDWARE_GUIDES = [
+  'esp32-s3-vs-esp32-p4-custom-hardware',
+  'esp32-prototype-to-small-batch-hardware-handover',
   'home-assistant-mcp-ai-assistant',
   'esp32-ai-voice-assistant-what-it-can-do',
   'custom-esp32-device-or-off-the-shelf',

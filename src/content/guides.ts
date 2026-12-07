@@ -97,6 +97,8 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'ai-upgrade-existing-cctv': 'business',
   'esp32-camera-vision-what-it-can-do': 'business',
   'home-assistant-touch-panel-buy-or-build': 'business',
+  'esp32-s3-vs-esp32-p4-custom-hardware': 'business',
+  'esp32-prototype-to-small-batch-hardware-handover': 'business',
   'solar-ev-charger-energy-monitoring': 'devices',
 }
 
