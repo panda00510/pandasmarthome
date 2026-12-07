@@ -246,7 +246,11 @@ export function Contact({
       {inDialog ? null : (
         <>
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-ink-950" />
-          <h3 className="title-group text-ink-950">{c.form.title}</h3>
+          {isContactPage ? (
+            <h2 className="title-group text-ink-950">{c.form.title}</h2>
+          ) : (
+            <h3 className="title-group text-ink-950">{c.form.title}</h3>
+          )}
         </>
       )}
 

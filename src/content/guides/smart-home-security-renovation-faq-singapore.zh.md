@@ -40,7 +40,7 @@ Aqara 是大家会问的品牌。进清单之前我们核对型号。无线设�
 
 ### 智能门锁、可视门铃和摄像头能一起用吗？
 
-能。它们仍是分开的设备。Home Assistant 这类本地主机，可以在每一样都接得上的前提下，把它们放在同一个面板上。本地录像只在型号支持时选用。供电和走线一起规划。设备列在[窗帘、门锁与安防](/zh/products/#curtains-locks-security/)，面板怎么安排写在[智能门锁与家居安防](/zh/solutions/smart-door-locks/)。
+能。它们仍是分开的设备。Home Assistant 这类本地主机，可以在每一样都接得上的前提下，把它们放在同一个面板上。本地录像只在型号支持时选用。供电和走线一起规划。设备列在[窗帘、门锁与安防](/zh/products/#curtains-locks-security)，面板怎么安排写在[智能门锁与家居安防](/zh/solutions/smart-door-locks/)。
 
 ### 可视门铃和摄像头怎么配合？
 

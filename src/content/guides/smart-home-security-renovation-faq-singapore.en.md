@@ -40,7 +40,7 @@ If you want the wider choice of smart switches, yes. Many of them need a neutral
 
 ### Can a smart lock, a video doorbell and cameras work together?
 
-Yes. They stay separate devices, and a local controller such as Home Assistant can show them on one dashboard where each one can connect. Local recording is chosen where the model supports it. Power and cable routes are planned together. The devices are listed under [curtains, locks and security](/products/#curtains-locks-security/), and the dashboard is described on [smart door locks and home security](/solutions/smart-door-locks/).
+Yes. They stay separate devices, and a local controller such as Home Assistant can show them on one dashboard where each one can connect. Local recording is chosen where the model supports it. Power and cable routes are planned together. The devices are listed under [curtains, locks and security](/products/#curtains-locks-security), and the dashboard is described on [smart door locks and home security](/solutions/smart-door-locks/).
 
 ### How do a video doorbell and cameras work together?
 

@@ -99,7 +99,8 @@ export function GuidesIndex() {
   }, [])
   const [expanded, setExpanded] = useState(false)
 
-  const shown = all.filter((guide) => topic === 'all' || guide.topic === topic)
+  const featuredSlugs = new Set(featured.map((guide) => guide.slug))
+  const shown = all.filter((guide) => (topic === 'all' ? !featuredSlugs.has(guide.slug) : guide.topic === topic))
   const topics = TOPIC_IDS.filter((id) => all.some((guide) => guide.topic === id))
 
   const choose = (id: string) => {
@@ -122,16 +123,13 @@ export function GuidesIndex() {
       </p>
 
       {featured.length ? (
-        <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <div>
-            <h2 className="mb-2 text-xs font-semibold tracking-wider text-bamboo-700 uppercase">
-              {t.guides.featured}
-            </h2>
-            <GuideCard guide={featured[0]} lang={lang} feature />
-          </div>
-          <div className="grid gap-4 lg:pt-6">
-            {featured.slice(1).map((guide) => (
-              <GuideCard key={guide.slug} guide={guide} lang={lang} />
+        <div className="mt-8 lg:mt-10">
+          <h2 className="mb-3 text-xs font-semibold tracking-wider text-bamboo-700 uppercase">
+            {t.guides.featured}
+          </h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            {featured.map((guide, i) => (
+              <GuideCard key={guide.slug} guide={guide} lang={lang} feature={i === 0} />
             ))}
           </div>
         </div>
@@ -308,7 +306,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
               <h2 className="text-xl font-semibold sm:text-2xl">{t.guides.ctaTitle}</h2>
               <p className="mt-2 max-w-2xl leading-relaxed text-[#c7cdd2]">{t.guides.ctaBody}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Button as="a" href={pageHref(lang, 'contact/')} variant="glow">
+                <Button as="a" href={pageHref(lang, 'contact/')} data-contact-dialog variant="glow">
                   {t.guides.ctaButton}
                   <ArrowRight size={16} aria-hidden="true" />
                 </Button>
@@ -460,21 +458,25 @@ function Markdown({ source, slug, lang }: { source: string; slug: string; lang: 
   return source.split(/\n{2,}/).map((block, i) => {
     const lines = block.split('\n')
     if (block.startsWith('### ')) {
-      return <h3 key={i} className="mt-7 text-lg font-semibold text-ink-950">{inline(block.slice(4))}</h3>
+      return <h3 key={i} className="mt-7 text-lg font-semibold text-ink-950">{inline(block.slice(4), lang)}</h3>
     }
     // "## 1. Title": a numbered step, drawn on a vertical timeline
     const step = /^## (\d+)\.\s+(.*)$/.exec(block)
     if (step) {
+      section += 1
       return (
-        <h2
-          key={i}
-          className="mt-8 flex items-center gap-3 text-[1.375rem] leading-snug font-semibold tracking-[-0.02em] text-ink-950"
-        >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-[0.9375rem] font-semibold text-white tabular-nums">
-            {step[1]}
-          </span>
-          {inline(step[2])}
-        </h2>
+        <Fragment key={i}>
+          {section === 2 && slug ? <GuideFigure slug={slug} lang={lang} /> : null}
+          <h2
+            id={`s${section}`}
+            className="mt-8 flex scroll-mt-24 items-center gap-3 text-[1.375rem] leading-snug font-semibold tracking-[-0.02em] text-ink-950"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-[0.9375rem] font-semibold text-white tabular-nums">
+              {step[1]}
+            </span>
+            {inline(step[2], lang)}
+          </h2>
+        </Fragment>
       )
     }
     if (block.startsWith('## ')) {
@@ -486,7 +488,7 @@ function Markdown({ source, slug, lang }: { source: string; slug: string; lang: 
             id={`s${section}`}
             className="mt-10 scroll-mt-24 text-[1.5rem] leading-snug font-semibold tracking-[-0.02em] text-ink-950"
           >
-            {inline(block.slice(3))}
+            {inline(block.slice(3), lang)}
           </h2>
         </Fragment>
       )
@@ -501,7 +503,7 @@ function Markdown({ source, slug, lang }: { source: string; slug: string; lang: 
             return (
               <div key={j}>
                 <dt className="text-xs font-semibold tracking-wider text-bamboo-700 uppercase">{label}</dt>
-                <dd className="mt-0.5 text-[1.0625rem] leading-[1.6] text-ink-700">{inline(text)}</dd>
+                <dd className="mt-0.5 text-[1.0625rem] leading-[1.6] text-ink-700">{inline(text, lang)}</dd>
               </div>
             )
           })}
@@ -519,31 +521,38 @@ function Markdown({ source, slug, lang }: { source: string; slug: string; lang: 
           }`}
         >
           {lines.map((line, j) => (
-            <li key={j}>{inline(line.replace(/^(- |\d+\. )/, ''))}</li>
+            <li key={j}>{inline(line.replace(/^(- |\d+\. )/, ''), lang)}</li>
           ))}
         </List>
       )
     }
     return (
       <p key={i} className="mt-4 text-[1.125rem] leading-[1.65] text-ink-700">
-        {inline(lines.join(' '))}
+        {inline(lines.join(' '), lang)}
       </p>
     )
   })
 }
 
-function inline(text: string): ReactNode {
+function inline(text: string, lang: Lang): ReactNode {
   return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/).map((part, i) => {
     const bold = /^\*\*([^*]+)\*\*$/.exec(part)
     if (bold) return <strong key={i} className="font-semibold text-ink-950">{bold[1]}</strong>
     const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part)
     if (link) {
-      const href = link[2].startsWith('/') ? import.meta.env.BASE_URL + link[2].slice(1) : link[2]
+      const raw = link[2]
+      const isContactLink = /^\/(?:zh\/)?(?:#contact|contact\/)$/.test(raw)
+      const href = isContactLink
+        ? pageHref(lang, 'contact/')
+        : raw.startsWith('/')
+          ? import.meta.env.BASE_URL + raw.slice(1)
+          : raw
       const external = /^https?:/.test(href)
       return (
         <a
           key={i}
           href={href}
+          {...(isContactLink ? { 'data-contact-dialog': '' } : {})}
           {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           className="font-medium text-bamboo-700 underline decoration-bamboo-300 underline-offset-2 hover:decoration-bamboo-600"
         >

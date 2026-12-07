@@ -287,7 +287,7 @@ export const zh: Content = {
       lead: '家里的每一块各用一个页面讲清楚：我们做哪些设置、先要决定什么，以及大家常问的问题。',
       all: '全部解决方案',
       situations: '按情境看：出门在外、睡前夜间、几代同住、炎热潮湿',
-      metaTitle: '新加坡智能家居解决方案｜Panda智能家居',
+      metaTitle: '新加坡智能家居解决方案｜Panda 智能',
       metaDescription: '为新加坡组屋、公寓和有地住宅设计安装智能灯光、空调控制、电动窗帘、门锁与安防、家居控制和用电监测，并按出门、睡眠、家人和炎热潮湿等情境组合。',
     },
     homes: {
@@ -295,7 +295,7 @@ export const zh: Content = {
       title: '按住宅类型规划智能家居',
       lead: '新 BTO、老组屋、公寓和有地住宅，各需要不同的规划。从最接近你家的那一种看起。',
       all: '全部住宅类型',
-      metaTitle: '新加坡组屋、BTO、公寓与有地住宅智能家居｜Panda智能家居',
+      metaTitle: '新加坡组屋、BTO、公寓与有地住宅智能家居｜Panda 智能',
       metaDescription: '新 BTO、转售组屋和老房子、公寓、有地住宅各有不同的限制：布线、管理处规定和网络覆盖。按你的住宅类型看智能家居该怎么规划。',
     },
   },
@@ -304,7 +304,7 @@ export const zh: Content = {
     eyebrow: '产品',
     title: '桌面屏幕设备与智能家居设备',
     lead: '四款成品桌面设备，外壳、屏幕和固件都已装好，插上电就能用。现在接受预订，价格是参考起价，下单前在 WhatsApp 上确认。再往下是我们随方案供货并安装的智能家居设备。',
-    metaTitle: '桌面屏幕设备与智能家居设备｜Panda智能家居',
+    metaTitle: '桌面屏幕设备与智能家居设备｜Panda 智能',
     metaDescription:
       '可预订的成品屏幕设备：AI 语音助手、Home Assistant 触控面板、像素时钟和天气钟；以及我们随方案供货并安装的开关、传感器、窗帘电机、门锁和主机。',
     status: '预订中 / 即将上市',
@@ -485,7 +485,7 @@ export const zh: Content = {
     eyebrow: '软件',
     title: '软件系统定制',
     lead: '别再手动排预约、点库存、发提醒。我们为新加坡的小店和个体生意做小而实用的系统，开工前写明价格，中英文都能沟通。',
-    metaTitle: '软件系统定制｜新加坡小店与小生意｜Panda智能家居',
+    metaTitle: '软件系统定制｜新加坡小店与小生意｜Panda 智能',
     metaDescription:
       '为新加坡店铺、餐饮、沙龙、补习中心和小生意做预约、库存、WhatsApp 机器人和内部工具。参考价 S$600 起。一对一交付，中英文支持。',
     whoTitle: '适合谁',
@@ -712,7 +712,7 @@ export const zh: Content = {
     eyebrow: 'AI 硬件定制',
     title: 'ESP32 AI 硬件定制，从想法到成品',
     lead: '为新加坡的个人、店铺和小团队定制基于 ESP32 / ESP32-S3 的小设备：语音助手、摄像头与视觉设备、AI 陪伴设备、触摸屏、传感器和控制器。做原型和单台定制，固件与源码交给你。',
-    metaTitle: 'ESP32 AI 硬件定制（新加坡）| Panda Smart Home',
+    metaTitle: 'ESP32 AI 硬件定制（新加坡）｜Panda 智能',
     metaDescription:
       '新加坡 ESP32 / ESP32-S3 AI 硬件定制：语音助手、摄像头视觉、AI 陪伴设备、触摸屏与传感器，接入 Home Assistant、MQTT。原型与单台定制，书面报价。',
     whoTitle: '适合谁',
@@ -1576,7 +1576,7 @@ export const zh: Content = {
     eyebrow: '指南',
     title: '新加坡智能家居指南',
     lead: '把新加坡业主最常问我们的问题，用大白话讲明白。',
-    metaTitle: '新加坡智能家居指南｜Panda智能家居',
+    metaTitle: '新加坡智能家居与硬件指南｜Panda 智能',
     metaDescription:
       '面向新加坡组屋、公寓和有地住宅的智能家居实用指南：装修前怎么准备、设备怎么选、协议和平台怎么取舍，以及信息屏和硬件定制。',
     all: '全部指南',
@@ -1608,7 +1608,7 @@ export const zh: Content = {
   },
 
   checklist: {
-    metaTitle: '装修前智能家居清单（可打印）｜Panda智能家居',
+    metaTitle: '装修前智能家居清单（可打印）｜Panda 智能',
     metaDescription:
       '一页交给室内设计师和电工的清单：每个房间的控制、电源、网络，以及墙和天花封起来前要再核对的五件事。',
     eyebrow: '可打印清单',
@@ -1703,7 +1703,7 @@ export const zh: Content = {
   },
 
   notFound: {
-    metaTitle: '找不到页面｜Panda智能家居',
+    metaTitle: '找不到页面｜Panda 智能',
     metaDescription: '这个页面不存在。可以从这里前往 Panda智能家居的服务、产品、指南和 3D 样板间。',
     eyebrow: '错误 404',
     title: '这个页面不存在。',
@@ -1864,7 +1864,7 @@ export const zh: Content = {
 
   compare: {
     navLabel: '对比与选择',
-    metaTitle: '对比智能家居安装与信息屏｜Panda智能家居',
+    metaTitle: '对比智能家居安装与信息屏｜Panda 智能',
     metaDescription:
       '四款桌面屏幕设备逐项对比，以及智能家居安装、现成设备、硬件定制、软件定制、Panda Signage 各适合什么情况。',
     eyebrow: '对比',
@@ -1970,7 +1970,7 @@ export const zh: Content = {
 
   contactPage: {
     navLabel: '联系与询价',
-    metaTitle: '联系新加坡智能家居安装｜Panda智能家居',
+    metaTitle: '联系与询价｜Panda 智能',
     metaDescription:
       '咨询智能家居安装、Panda Signage 信息屏、桌面设备预购，或硬件与软件定制。',
     eyebrow: '联系',
@@ -2019,7 +2019,7 @@ export const zh: Content = {
 
   glossary: {
     navLabel: '术语表',
-    metaTitle: '智能家居术语表：Matter、Zigbee、零线是什么｜Panda智能家居',
+    metaTitle: '智能家居术语表：Matter、Zigbee、零线是什么｜Panda 智能',
     metaDescription: '用大白话解释指南里反复出现的智能家居术语：协议、网关、布线、传感器和新加坡住房用语，每条都链到相关指南。',
     eyebrow: '术语表',
     title: '智能家居术语，用大白话讲清楚',

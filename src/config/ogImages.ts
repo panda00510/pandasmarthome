@@ -100,13 +100,13 @@ export const OG_CARDS: Record<Key, { en?: OgCard; zh?: OgCard }> = {
       eyebrow: 'PRODUCTS',
       lines: ['Desk screen devices', '& smart home devices'],
       sub: ['Screen devices on pre-order, plus the devices', 'we supply and install as part of a plan.'],
-      alt: 'Panda Smart Home — desk screen devices and smart home devices',
+      alt: 'Panda Smart — desk screen devices and smart home devices',
     },
     zh: {
       eyebrow: '产品',
       lines: ['桌面屏幕设备', '与智能家居设备'],
       sub: ['成品屏幕设备开放预订，', '以及我们随方案供货并安装的设备。'],
-      alt: 'Panda智能家居 — 桌面屏幕设备与智能家居设备',
+      alt: 'Panda 智能 — 桌面屏幕设备与智能家居设备',
     },
   },
   software: {
@@ -114,13 +114,13 @@ export const OG_CARDS: Record<Key, { en?: OgCard; zh?: OgCard }> = {
       eyebrow: 'SOFTWARE',
       lines: ['Custom software for', 'small businesses'],
       sub: ['Booking, inventory, WhatsApp bots and simple', 'internal tools for Singapore shops.'],
-      alt: 'Panda Smart Home — custom software for small businesses in Singapore',
+      alt: 'Panda Smart — custom software for small businesses in Singapore',
     },
     zh: {
       eyebrow: '软件',
       lines: ['软件系统定制'],
       sub: ['为新加坡小店和小生意做预约、库存、', 'WhatsApp 机器人和内部工具。'],
-      alt: 'Panda智能家居 — 新加坡小生意软件系统定制',
+      alt: 'Panda 智能 — 新加坡小生意软件系统定制',
     },
   },
   'custom-hardware': {
@@ -128,13 +128,13 @@ export const OG_CARDS: Record<Key, { en?: OgCard; zh?: OgCard }> = {
       eyebrow: 'CUSTOM AI HARDWARE',
       lines: ['Custom ESP32 AI', '& IoT devices'],
       sub: ['Voice assistants, touch panels and sensors,', 'from idea to a working unit.'],
-      alt: 'Panda Smart Home — custom ESP32 AI and IoT hardware in Singapore',
+      alt: 'Panda Smart — custom ESP32 AI and IoT hardware in Singapore',
     },
     zh: {
       eyebrow: 'AI 硬件定制',
       lines: ['ESP32 AI', '硬件定制'],
       sub: ['AI 语音助手、触摸屏、传感器与继电器，', '从想法到能用的成品。'],
-      alt: 'Panda智能家居 — 新加坡 ESP32 AI 硬件定制',
+      alt: 'Panda 智能 — 新加坡 ESP32 AI 硬件定制',
     },
   },
   signage: {
@@ -173,13 +173,13 @@ export const OG_CARDS: Record<Key, { en?: OgCard; zh?: OgCard }> = {
       eyebrow: 'GUIDES',
       lines: ['Straight answers', 'before you buy'],
       sub: ['Practical smart home guides for HDB, condo', 'and landed homes in Singapore.'],
-      alt: 'Panda Smart Home — smart home guides for Singapore homes',
+      alt: 'Panda Smart — smart home and hardware guides in Singapore',
     },
     zh: {
       eyebrow: '指南',
       lines: ['新加坡', '智能家居指南'],
       sub: ['布线、本地控制、设备选择与规划，', '面向 HDB、公寓和有地住宅。'],
-      alt: 'Panda智能家居 — 新加坡智能家居指南',
+      alt: 'Panda 智能 — 新加坡智能家居与硬件指南',
     },
   },
   'how-it-works': {
@@ -187,13 +187,13 @@ export const OG_CARDS: Record<Key, { en?: OgCard; zh?: OgCard }> = {
       eyebrow: 'HOW IT WORKS',
       lines: ['First conversation', 'to handover'],
       sub: ['A written plan before any device is bought.', 'Five steps, from survey to support.'],
-      alt: 'Panda Smart Home — how we work, from first conversation to handover',
+      alt: 'Panda Smart — how we work, from first conversation to handover',
     },
     zh: {
       eyebrow: '服务流程',
       lines: ['从第一次沟通', '到正式交付'],
       sub: ['任何设备下单之前都有书面方案。', '从沟通、勘查到安装、交付和支持。'],
-      alt: 'Panda智能家居 — 从第一次沟通到正式交付的服务流程',
+      alt: 'Panda 智能 — 从第一次沟通到正式交付的服务流程',
     },
   },
 }
@@ -216,7 +216,7 @@ export function ogImageFor(lang: 'en' | 'zh', path: string, guideHeading?: strin
   if (slug && guideHeading) {
     return {
       src: guideImagePath(slug, lang),
-      alt: `${lang === 'zh' ? 'Panda智能家居' : 'Panda Smart Home'} — ${guideHeading}`,
+      alt: `${lang === 'zh' ? 'Panda 智能' : 'Panda Smart'} — ${guideHeading}`,
     }
   }
   const key = (path.split('/')[0] || 'home') as Key

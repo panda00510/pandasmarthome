@@ -132,7 +132,7 @@ export function SoftwarePage() {
           <div>
             <h2 className="title-section text-ink-950">{s.requests.title}</h2>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-600">{s.requests.lead}</p>
-            <a href={pageHref(lang, 'contact/')} className="link-more mt-5">
+            <a href={pageHref(lang, 'contact/')} data-contact-dialog className="link-more mt-5">
               {s.requests.contactCta}
               <ArrowRight size={15} aria-hidden="true" />
             </a>

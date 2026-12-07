@@ -141,7 +141,7 @@ export const en: Content = {
     overviewLabel: 'Smart home overview',
     metaTitle: 'Smart Home Installation Singapore | Panda Smart Home',
     metaDescription:
-      'Local-first smart home design and installation for HDB, BTO, condo and landed homes across Singapore. Lighting, aircon, curtains, locks and cameras on one open system.',
+      'Local-first smart home design and installation for HDB, BTO, condo and landed homes in Singapore. Lighting, aircon, curtains, locks and cameras.',
   },
 
   hero: {
@@ -288,7 +288,7 @@ export const en: Content = {
       lead: 'Each area of the home on its own page: what we set up, what to decide first, and the questions people ask.',
       all: 'All solutions',
       situations: 'By situation: time away, nights, a family home, heat and damp',
-      metaTitle: 'Smart Home Solutions in Singapore | Panda Smart Home',
+      metaTitle: 'Smart Home Solutions in Singapore | Panda Smart',
       metaDescription:
         'Smart lighting, aircon control, motorised curtains, door locks and security, home controls and energy monitoring for Singapore homes, also planned by situation.',
     },
@@ -297,7 +297,7 @@ export const en: Content = {
       title: 'Smart home plans by home type',
       lead: 'New BTO flats, older HDB flats, condominiums and landed homes each need a different plan. Start with the one closest to yours.',
       all: 'All home types',
-      metaTitle: 'Smart Home for HDB, BTO, Condo & Landed | Panda Smart Home',
+      metaTitle: 'Smart Home for HDB, BTO, Condo & Landed | Panda Smart',
       metaDescription:
         'Smart home planning for BTO flats, HDB resale and older homes, condominiums and landed houses in Singapore.',
     },
@@ -518,7 +518,7 @@ export const en: Content = {
     eyebrow: 'Software',
     title: 'Custom software for small businesses',
     lead: 'Stop doing bookings, stock counts and reminders by hand. We build small systems for Singapore shops and one-person businesses, with the price written down before work starts and support in English or Chinese.',
-    metaTitle: 'Small Business Software in Singapore | Panda Smart Home',
+    metaTitle: 'Small Business Software in Singapore | Panda Smart',
     metaDescription:
       'Booking, inventory, WhatsApp bots and simple internal tools for Singapore shops. Indicative prices from S$600, one-to-one, in English or Chinese.',
     whoTitle: 'Who this is for',
@@ -747,7 +747,7 @@ export const en: Content = {
     eyebrow: 'Custom AI hardware',
     title: 'Custom ESP32 AI and IoT devices, from idea to a working unit',
     lead: 'Small devices built on ESP32 and ESP32-S3 for individuals, shops and small teams in Singapore: voice assistants, camera and vision devices, AI companions, touch screens, sensors and controllers. Prototypes and one-off builds, with the firmware and source handed over to you.',
-    metaTitle: 'Custom ESP32 AI Hardware in Singapore | Panda Smart Home',
+    metaTitle: 'Custom ESP32 AI Hardware in Singapore | Panda Smart',
     metaDescription:
       'Custom ESP32 AI devices in Singapore: voice assistants, camera vision, AI companions, touch panels and sensors for Home Assistant or MQTT. Quoted in writing.',
     whoTitle: 'Who this is for',
@@ -1553,9 +1553,9 @@ export const en: Content = {
     form: {
       title: 'Enquiry',
       name: 'Name',
-      namePlaceholder: 'How should we address you?',
+      namePlaceholder: 'Your name',
       contact: 'Email or phone',
-      contactPlaceholder: 'you@example.com or +65 …',
+      contactPlaceholder: 'Email or +65 number',
       contactHelp: 'Used only to reply to this enquiry.',
       homeType: 'Home type',
       homeTypeOptions: [
@@ -1623,7 +1623,7 @@ export const en: Content = {
     eyebrow: 'Guides',
     title: 'Smart home guides for Singapore homes',
     lead: 'Plain-language notes on the questions Singapore homeowners ask us most.',
-    metaTitle: 'Smart Home Guides Singapore | Panda Smart Home',
+    metaTitle: 'Smart Home & Hardware Guides Singapore | Panda Smart',
     metaDescription:
       'Practical smart home guides for HDB, condo and landed homes in Singapore — wiring, local control, devices and planning.',
     all: 'All guides',
@@ -1655,7 +1655,7 @@ export const en: Content = {
   },
 
   checklist: {
-    metaTitle: 'Printable Smart Home Renovation Checklist | Panda Smart Home',
+    metaTitle: 'Printable Smart Home Renovation Checklist | Panda Smart',
     metaDescription:
       'A one-page list for your ID and electrician: control, power and network for each room, plus five checks before the walls and ceilings close.',
     eyebrow: 'Printable checklist',
@@ -1769,7 +1769,7 @@ export const en: Content = {
   },
 
   notFound: {
-    metaTitle: 'Page not found | Panda Smart Home',
+    metaTitle: 'Page not found | Panda Smart',
     metaDescription: 'This page does not exist. Find smart home services, products, guides and the 3D showroom from Panda Smart Home.',
     eyebrow: 'Error 404',
     title: 'This page doesn’t exist.',

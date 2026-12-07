@@ -79,7 +79,7 @@ export function ContactDialog() {
           >
             <X size={20} aria-hidden="true" />
           </button>
-          <Suspense fallback={null}>
+          <Suspense fallback={<div className="min-h-[26rem]" aria-hidden="true" />}>
             <Contact variant="dialog" titleId={TITLE_ID} />
           </Suspense>
         </div>
