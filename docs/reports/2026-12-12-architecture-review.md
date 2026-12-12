@@ -111,3 +111,20 @@ lint、typecheck、两个 Worker 自检、表单自检解析测试、样板间�
 `AGENTS.md` 开头新增“品牌名”一条，写明这条区分，避免以后又被改回去。
 
 检查：lint、typecheck、构建、49 项冒烟测试通过。
+
+## 线上核对
+
+两次部署都成功：`a90e960`（运行 48986476319）、`5a45e5a`（运行 48986728830）。**两次运行里的浏览器冒烟测试都在 CI 中通过**，这是它第一次在 CI 实际跑起来。
+
+- **返回状态**：首页、中文首页、智能家居、服务总览、两个专题页、预告页、产品、对比、询价、关于、中英隐私政策、sitemap 和网站图标清单，共 15 个地址都返回 200。
+- **线上桌面导航**：智能家居 ▾（总览、按功能与场景、3D 样板间）→ 商业方案 ▾（信息屏与会议室门牌、软件定制）→ 桌面 AI 设备 → AI 硬件定制 → 指南。
+- **线上面包屑**：
+  - `/solutions/smart-lighting/`：Panda Smart › Smart Home › By function and scenario › …
+  - `/zh/homes/condo-smart-home/`：Panda 智能 › 智能家居 › 按住宅类型 › …
+  - `/solutions/upcoming-products/`：Panda Smart › Desk AI devices › …
+  - `/solutions/`：Panda Smart › Smart Home › By function and scenario
+- **品牌名**：
+  - 智能家居页标题后缀是“| Panda Smart”。
+  - 隐私政策写明运营方是 Panda Smart。
+  - 网站图标名称是 Panda Smart。
+  - 线上 WhatsApp 开场白是 “Hi Panda Smart, …” 和 “你好，Panda 智能，…”。
