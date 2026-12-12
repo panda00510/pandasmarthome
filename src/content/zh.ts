@@ -139,7 +139,7 @@ export const zh: Content = {
   smartHomePage: {
     navLabel: 'Panda 智能家居',
     overviewLabel: '智能家居总览',
-    metaTitle: '新加坡智能家居安装｜Panda 智能家居',
+    metaTitle: '新加坡智能家居安装｜Panda 智能',
     metaDescription:
       '面向新加坡组屋、BTO、公寓与有地住宅的本地化智能家居设计与安装。灯光、空调、窗帘、门锁与摄像头接入同一套本地系统，不绑定品牌。',
   },
@@ -410,7 +410,7 @@ export const zh: Content = {
       lead: '这些是我们做全屋方案时会装进家里的设备。我们选用能通过 Zigbee、Thread 或 Matter 在本地网络运行的型号，断网也能用，也不绑定单一品牌。',
       note: '这里不标价。合适的型号取决于你家的布线、墙体和已有的设备，所以在看过现场之后，随方案一起报价。',
       cta: '咨询适合你家的设备',
-      message: '你好，Panda智能家居，我想咨询适合我家的智能家居设备。我的户型和想控制的东西：',
+      message: '你好，Panda 智能，我想咨询适合我家的智能家居设备。我的户型和想控制的东西：',
       learn: '了解我们怎么规划',
       groups: [
         {
@@ -632,7 +632,7 @@ export const zh: Content = {
       whatsappCta: '用 WhatsApp 发送',
       emailCta: '用电邮发送',
       emailSubject: '软件定制需求简表',
-      message: '你好，Panda智能家居，我在网站上填了软件定制需求简表。{answers}。生意情况补充：',
+      message: '你好，Panda 智能，我在网站上填了软件定制需求简表。{answers}。生意情况补充：',
       sep: '。',
       join: '、',
     },
@@ -819,7 +819,7 @@ export const zh: Content = {
     pairTitle: '设备端与软件端一起做',
     pairBody: '设备可以配套周边软件：后台、小程序或数据看板。两端一起设计、一起报价、一起交付。',
     enquire: '咨询硬件定制',
-    enquireAll: '你好，Panda Smart Home，我想咨询 ESP32 硬件定制。我希望设备能做到：',
+    enquireAll: '你好，Panda 智能，我想咨询 ESP32 硬件定制。我希望设备能做到：',
     homeTitle: 'AI 硬件定制',
     homeLead: '为家庭、店铺和小团队定制 ESP32 语音助手、触摸屏、传感器和控制器。原型与单台定制，源码交给你。',
     homeCta: '了解硬件定制',
@@ -893,7 +893,7 @@ export const zh: Content = {
       whatsappCta: '用 WhatsApp 发送',
       emailCta: '用电邮发送',
       emailSubject: '硬件定制需求简表',
-      message: '你好，Panda智能家居，我在网站上填了硬件定制需求简表。{answers}。补充说明：',
+      message: '你好，Panda 智能，我在网站上填了硬件定制需求简表。{answers}。补充说明：',
       sep: '。',
       join: '、',
     },
@@ -1059,7 +1059,7 @@ export const zh: Content = {
       },
     ],
     enquire: '咨询信息屏系统',
-    enquireAll: '你好，Panda Smart Home，我想咨询 Panda Signage 信息屏系统。屏幕数量 / 地点数量：',
+    enquireAll: '你好，Panda 智能，我想咨询 Panda Signage 信息屏系统。屏幕数量 / 地点数量：',
     homeTitle: 'Panda Signage 信息屏系统',
     homeLead: '面向办公室、学校、诊所和店铺的信息屏与会议室门牌，一个后台统一管理，部署在你自己的服务器上。',
     homeCta: '了解信息屏系统',
@@ -1379,7 +1379,7 @@ export const zh: Content = {
       },
     ],
     disclaimer:
-      'Panda智能家居通过支持的连接方式集成兼容的第三方产品。相关产品名称及商标归各自所有，设备兼容不代表与相关品牌存在官方合作或认可关系。',
+      'Panda 智能通过支持的连接方式集成兼容的第三方产品。相关产品名称及商标归各自所有，设备兼容不代表与相关品牌存在官方合作或认可关系。',
   },
 
   faq: {
@@ -1389,7 +1389,7 @@ export const zh: Content = {
     lead: '月费、断网、要不要重新布线、家人不用 App 怎么办，直接回答。',
     items: [
       {
-        q: 'Panda智能家居是做什么的？',
+        q: 'Panda 智能是做什么的？',
         a: '我们在新加坡为组屋、预购组屋、公寓与有地住宅设计和安装智能家居。不同品牌的灯光、空调、窗帘、门锁与摄像头接入同一套属于你的本地系统，不绑定单一品牌。另外也做 Panda Signage 信息屏系统、ESP32 AI 硬件定制，以及小生意的软件定制。',
       },
       {
@@ -1661,7 +1661,7 @@ export const zh: Content = {
 
   notFound: {
     metaTitle: '找不到页面｜Panda 智能',
-    metaDescription: '这个页面不存在。可以从这里前往 Panda智能家居的服务、产品、指南和 3D 样板间。',
+    metaDescription: '这个页面不存在。可以从这里前往 Panda 智能的服务、产品、指南和 3D 样板间。',
     eyebrow: '错误 404',
     title: '这个页面不存在。',
     lead: '链接可能已经过期或输入有误。其他内容都还在，选一个地方继续浏览吧。',
@@ -1786,7 +1786,7 @@ export const zh: Content = {
     learnMore: '了解更多',
     whatsappCta: '用 WhatsApp 发送',
     formCta: '用下方表单咨询',
-    message: '你好，Panda智能家居，我在网站上填了需求小问卷。户型：{home}，{rooms}。最在意：{priorities}。我想进一步了解：',
+    message: '你好，Panda 智能，我在网站上填了需求小问卷。户型：{home}，{rooms}。最在意：{priorities}。我想进一步了解：',
     join: '、',
   },
 

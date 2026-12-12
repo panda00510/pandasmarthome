@@ -2,10 +2,10 @@
 title: About us
 description: Who we are and how we work: smart home design and installation in Singapore, plus Panda Signage, custom ESP32 hardware and small-business software.
 published: 2026-11-13
-updated: 2026-11-29
+updated: 2026-12-12
 path: about/
 ---
-Panda Smart Home (Panda智能家居) designs and installs smart home systems for homes across Singapore: HDB flats, BTO and resale, condominiums and landed houses. We work in English and Chinese, and every page on this site exists in both.
+Panda Smart (Panda 智能) designs and installs smart home systems for homes across Singapore: HDB flats, BTO and resale, condominiums and landed houses. We work in English and Chinese, and every page on this site exists in both.
 
 ## What we do
 

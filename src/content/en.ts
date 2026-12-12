@@ -139,7 +139,7 @@ export const en: Content = {
   smartHomePage: {
     navLabel: 'Panda Smart Home',
     overviewLabel: 'Smart home overview',
-    metaTitle: 'Smart Home Installation Singapore | Panda Smart Home',
+    metaTitle: 'Smart Home Installation Singapore | Panda Smart',
     metaDescription:
       'Local-first smart home design and installation for HDB, BTO, condo and landed homes in Singapore. Lighting, aircon, curtains, locks and cameras.',
   },
@@ -312,9 +312,9 @@ export const en: Content = {
     priceFrom: 'from {amount}',
     illustration: 'Illustration',
     enquire: 'Pre-order on WhatsApp',
-    enquireTemplate: "Hi Panda Smart Home, I'd like to pre-order the {product} (indicative price {price}).",
+    enquireTemplate: "Hi Panda Smart, I'd like to pre-order the {product} (indicative price {price}).",
     enquireAll:
-      "Hi Panda Smart Home, I'd like to pre-order a desk screen device (voice assistant, touch panel, pixel clock or weather display). Please tell me the timing and the price.",
+      "Hi Panda Smart, I'd like to pre-order a desk screen device (voice assistant, touch panel, pixel clock or weather display). Please tell me the timing and the price.",
     homeTitle: 'Screen devices, ready to plug in',
     homeLead:
       'Four finished desk devices — a voice assistant, a touch panel, a pixel clock and a weather display. Not in stock yet: open for pre-order, with indicative prices.',
@@ -327,8 +327,8 @@ export const en: Content = {
       examples: ['Screen layout', 'NEA weather', 'Bus arrivals', 'Home Assistant', 'Languages', 'Shop or office branding'],
       cta: 'Request customization',
       message:
-        "Hi Panda Smart Home, I'd like custom features on a desk screen device (screen layout, data, Home Assistant, languages or branding). Here's what I need: ",
-      cardTemplate: "Hi Panda Smart Home, I'd like to customize the {product}. Here's what I need: ",
+        "Hi Panda Smart, I'd like custom features on a desk screen device (screen layout, data, Home Assistant, languages or branding). Here's what I need: ",
+      cardTemplate: "Hi Panda Smart, I'd like to customize the {product}. Here's what I need: ",
       tag: 'Customizable',
     },
     noteLabel: 'Worth knowing.',
@@ -420,7 +420,7 @@ export const en: Content = {
       lead: 'The devices that go into a home we set up. We pick models that run on your local network over Zigbee, Thread or Matter, so they keep working without the internet and are not tied to one brand.',
       note: 'No prices are listed here. The right model depends on your wiring, your walls and what you already own, so these are quoted as part of a plan after we have seen the home.',
       cta: 'Ask about devices for your home',
-      message: "Hi Panda Smart Home, I'd like to ask about smart home devices for my home. My home type and what I want to control: ",
+      message: "Hi Panda Smart, I'd like to ask about smart home devices for my home. My home type and what I want to control: ",
       learn: 'How we plan this',
       groups: [
         {
@@ -597,8 +597,8 @@ export const en: Content = {
     ],
     enquire: 'I need a custom system',
     enquireAll:
-      "Hi Panda Smart Home, I need a custom system for my small business. Here's what I need: ",
-    enquireTemplate: "Hi Panda Smart Home, I need a custom system: {package}. Here's what I need: ",
+      "Hi Panda Smart, I need a custom system for my small business. Here's what I need: ",
+    enquireTemplate: "Hi Panda Smart, I need a custom system: {package}. Here's what I need: ",
     homeTitle: 'Custom software for small businesses',
     homeLead:
       'Booking, inventory, WhatsApp bots and simple internal tools for shops and freelancers. Indicative prices, quoted before any build.',
@@ -667,7 +667,7 @@ export const en: Content = {
       whatsappCta: 'Send this on WhatsApp',
       emailCta: 'Send this by email',
       emailSubject: 'Custom software brief',
-      message: "Hi Panda Smart Home, I filled in the custom software brief on your site. {answers}. A bit more about the business: ",
+      message: "Hi Panda Smart, I filled in the custom software brief on your site. {answers}. A bit more about the business: ",
       sep: '. ',
       join: ', ',
     },
@@ -856,7 +856,7 @@ export const en: Content = {
     pairBody:
       'A device can come with the software around it: a back office, a mini-program or a dashboard. Both sides are designed, quoted and handed over together.',
     enquire: 'Discuss a custom device',
-    enquireAll: "Hi Panda Smart Home, I'd like to discuss a custom ESP32 device. Here's what it should do: ",
+    enquireAll: "Hi Panda Smart, I'd like to discuss a custom ESP32 device. Here's what it should do: ",
     homeTitle: 'Custom AI hardware',
     homeLead:
       'ESP32 voice assistants, touch screens, sensors and controllers for homes, shops and small teams. Prototypes and one-off builds, with the source handed over.',
@@ -931,7 +931,7 @@ export const en: Content = {
       whatsappCta: 'Send this on WhatsApp',
       emailCta: 'Send this by email',
       emailSubject: 'Custom hardware brief',
-      message: "Hi Panda Smart Home, I filled in the custom hardware brief on your site. {answers}. A bit more about it: ",
+      message: "Hi Panda Smart, I filled in the custom hardware brief on your site. {answers}. A bit more about it: ",
       sep: '. ',
       join: ', ',
     },
@@ -1098,7 +1098,7 @@ export const en: Content = {
       },
     ],
     enquire: 'Discuss your screens',
-    enquireAll: "Hi Panda Smart Home, I'd like to discuss Panda Signage. Number of screens / sites: ",
+    enquireAll: "Hi Panda Smart, I'd like to discuss Panda Signage. Number of screens / sites: ",
     homeTitle: 'Panda Signage',
     homeLead:
       'Information screens and meeting room door panels for offices, schools, clinics and shops, managed from one console and hosted on your own server.',
@@ -1421,7 +1421,7 @@ export const en: Content = {
       },
     ],
     disclaimer:
-      'Panda Smart Home integrates compatible third-party products through supported connection methods. Product names and trademarks belong to their respective owners. Compatibility does not imply official partnership or endorsement.',
+      'Panda Smart integrates compatible third-party products through supported connection methods. Product names and trademarks belong to their respective owners. Compatibility does not imply official partnership or endorsement.',
   },
 
   faq: {
@@ -1431,7 +1431,7 @@ export const en: Content = {
     lead: 'Monthly fees, internet outages, rewiring, and family who will not use an app: answered plainly.',
     items: [
       {
-        q: 'What does Panda Smart Home do?',
+        q: 'What does Panda Smart do?',
         a: 'We design and install smart homes in Singapore — HDB, BTO, condo and landed homes. Lighting, aircon, curtains, locks and cameras from different brands run on one local system you own, with no vendor lock-in. We also build Panda Signage displays, custom ESP32 hardware and custom software for small businesses.',
       },
       {
@@ -1564,7 +1564,7 @@ export const en: Content = {
       invalidContact: 'Enter a valid email address or phone number.',
     },
     whatsappCta: 'Message on WhatsApp',
-    whatsappGreeting: "Hi Panda Smart Home, I'd like to plan a smart home.",
+    whatsappGreeting: "Hi Panda Smart, I'd like to plan a smart home.",
     emailCta: 'Email us',
     mailSubject: 'Smart home enquiry',
   },
@@ -1727,7 +1727,7 @@ export const en: Content = {
 
   notFound: {
     metaTitle: 'Page not found | Panda Smart',
-    metaDescription: 'This page does not exist. Find smart home services, products, guides and the 3D showroom from Panda Smart Home.',
+    metaDescription: 'This page does not exist. Find smart home services, products, guides and the 3D showroom from Panda Smart.',
     eyebrow: 'Error 404',
     title: 'This page doesn’t exist.',
     lead: 'The link may be old or mistyped. Everything else is still here — pick a place to continue.',
@@ -1853,36 +1853,36 @@ export const en: Content = {
     learnMore: 'Learn more',
     whatsappCta: 'Send this on WhatsApp',
     formCta: 'Ask us with the form below',
-    message: "Hi Panda Smart Home, I used the plan starter on your site. Home: {home}, {rooms}. What matters most: {priorities}. I'd like to discuss: ",
+    message: "Hi Panda Smart, I used the plan starter on your site. Home: {home}, {rooms}. What matters most: {priorities}. I'd like to discuss: ",
     join: ', ',
   },
 
   whatsapp: {
     general: "Hi Panda Smart, I have a question.",
-    guide: 'Hi Panda Smart Home, I read your guide "{title}" and have a question: ',
-    notFound: "Hi Panda Smart Home, a link on your site didn't work for me. I was looking for: ",
+    guide: 'Hi Panda Smart, I read your guide "{title}" and have a question: ',
+    notFound: "Hi Panda Smart, a link on your site didn't work for me. I was looking for: ",
     pages: {
       'smart-home/': "Hi Panda Smart, I would like to plan a smart home.",
-      'solutions/': "Hi Panda Smart Home, I'm looking at your smart home solutions. My question: ",
-      'solutions/smart-lighting/': "Hi Panda Smart Home, I'd like to ask about smart lighting. My question: ",
-      'solutions/smart-aircon-control/': "Hi Panda Smart Home, I'd like to ask about smart aircon control. My question: ",
-      'solutions/motorised-curtains/': "Hi Panda Smart Home, I'd like to ask about motorised curtains. My question: ",
-      'solutions/smart-door-locks/': "Hi Panda Smart Home, I'd like to ask about smart door locks. My question: ",
-      'solutions/home-control/': "Hi Panda Smart Home, I'd like to ask about wall panels and smart switches. My question: ",
-      'solutions/energy-monitoring/': "Hi Panda Smart Home, I'd like to ask about energy monitoring and safety sensors. My question: ",
-      'solutions/upcoming-products/': "Hi Panda Smart Home, I'd like to ask about the AI box for CCTV / fall detection. My question: ",
-      'homes/': "Hi Panda Smart Home, I'm planning a smart home. My home type and situation: ",
-      'homes/bto-smart-home/': "Hi Panda Smart Home, I'm planning a smart home for a BTO flat. My situation: ",
-      'homes/hdb-resale-smart-home/': "Hi Panda Smart Home, I'm planning a smart home for an HDB resale flat. My situation: ",
-      'homes/condo-smart-home/': "Hi Panda Smart Home, I'm planning a smart home for a condo. My situation: ",
-      'homes/landed-smart-home/': "Hi Panda Smart Home, I'm planning a smart home for a landed home. My situation: ",
-      'homes/older-home-upgrade/': "Hi Panda Smart Home, I'm planning a smart home for an older home. My situation: ",
-      'guides/': 'Hi Panda Smart Home, I was reading your guides and have a question: ',
-      'glossary/': 'Hi Panda Smart Home, I was reading your glossary and have a question: ',
-      'how-it-works/': "Hi Panda Smart Home, I read how you work and I'd like to start. My home: ",
-      'renovation-checklist/': "Hi Panda Smart Home, I'm using your renovation checklist and have a question: ",
-      'about/': "Hi Panda Smart Home, I read your About page and I'd like to know: ",
-      'privacy/': 'Hi Panda Smart Home, I have a question about your privacy policy: ',
+      'solutions/': "Hi Panda Smart, I'm looking at your smart home solutions. My question: ",
+      'solutions/smart-lighting/': "Hi Panda Smart, I'd like to ask about smart lighting. My question: ",
+      'solutions/smart-aircon-control/': "Hi Panda Smart, I'd like to ask about smart aircon control. My question: ",
+      'solutions/motorised-curtains/': "Hi Panda Smart, I'd like to ask about motorised curtains. My question: ",
+      'solutions/smart-door-locks/': "Hi Panda Smart, I'd like to ask about smart door locks. My question: ",
+      'solutions/home-control/': "Hi Panda Smart, I'd like to ask about wall panels and smart switches. My question: ",
+      'solutions/energy-monitoring/': "Hi Panda Smart, I'd like to ask about energy monitoring and safety sensors. My question: ",
+      'solutions/upcoming-products/': "Hi Panda Smart, I'd like to ask about the AI box for CCTV / fall detection. My question: ",
+      'homes/': "Hi Panda Smart, I'm planning a smart home. My home type and situation: ",
+      'homes/bto-smart-home/': "Hi Panda Smart, I'm planning a smart home for a BTO flat. My situation: ",
+      'homes/hdb-resale-smart-home/': "Hi Panda Smart, I'm planning a smart home for an HDB resale flat. My situation: ",
+      'homes/condo-smart-home/': "Hi Panda Smart, I'm planning a smart home for a condo. My situation: ",
+      'homes/landed-smart-home/': "Hi Panda Smart, I'm planning a smart home for a landed home. My situation: ",
+      'homes/older-home-upgrade/': "Hi Panda Smart, I'm planning a smart home for an older home. My situation: ",
+      'guides/': 'Hi Panda Smart, I was reading your guides and have a question: ',
+      'glossary/': 'Hi Panda Smart, I was reading your glossary and have a question: ',
+      'how-it-works/': "Hi Panda Smart, I read how you work and I'd like to start. My home: ",
+      'renovation-checklist/': "Hi Panda Smart, I'm using your renovation checklist and have a question: ",
+      'about/': "Hi Panda Smart, I read your About page and I'd like to know: ",
+      'privacy/': 'Hi Panda Smart, I have a question about your privacy policy: ',
     },
   },
 

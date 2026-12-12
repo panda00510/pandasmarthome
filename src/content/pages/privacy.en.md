@@ -1,11 +1,11 @@
 ---
 title: Privacy policy
-description: How Panda Smart Home handles the details you send through the enquiry form, what this website records, and how to ask about your personal data.
+description: How Panda Smart handles the details you send through the enquiry form, what this website records, and how to ask about your personal data.
 published: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-12
 path: privacy/
 ---
-This policy explains what personal data this website collects, why, and what we do with it. It covers smartpanda.sg in English and Chinese, and the 3D showroom at /showroom/. The site is run by Panda Smart Home ("we", "us"), and we aim to handle personal data in line with Singapore's Personal Data Protection Act 2012 (PDPA).
+This policy explains what personal data this website collects, why, and what we do with it. It covers smartpanda.sg in English and Chinese, and the 3D showroom at /showroom/. The site is run by Panda Smart ("we", "us"), and we aim to handle personal data in line with Singapore's Personal Data Protection Act 2012 (PDPA).
 
 ## What the enquiry form sends
 

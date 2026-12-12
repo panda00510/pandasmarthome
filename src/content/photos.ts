@@ -1,7 +1,7 @@
 /**
  * Responsive photo set (480 / 800 / 1200 / 1600 px WebP) and the credit record for
  * every Pexels photograph on the site. The photos are stock imagery that
- * illustrates a home type or a room: none is a Panda Smart Home installation
+ * illustrates a home type or a room: none is a Panda Smart installation
  * or a client project, and the site never presents them as one.
  * Licence: https://www.pexels.com/license/ (free for commercial use).
  */

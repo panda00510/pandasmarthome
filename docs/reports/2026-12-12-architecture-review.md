@@ -90,6 +90,24 @@ lint、typecheck、两个 Worker 自检、表单自检解析测试、样板间�
 
 ## 留给站长
 
-1. 定对外的公司名：Panda Smart、Panda Smart Home 还是别的。
+1. ~~定对外的公司名~~：站长 12 月 12 日确认以 **Panda Smart** 为主，已落实（见下节）。
 2. 开转化统计（Plausible 或 GA），加外部可用性监控。
 3. 顺带发现：别人 12 月 11 日新增的指南 `singapore-desk-display-nea-weather-lta-bus-esp32` 缺中英文分享卡（构建有提示），要在 macOS 上跑 `npm run og` 并提交。
+
+## 后续：公司名统一为 Panda Smart（同日）
+
+站长确认对外公司名以 **Panda Smart**（中文 **Panda 智能**）为主。`brand.ts` 本来就是这个名字，问题在于很多地方把业务线名“Panda Smart Home / Panda 智能家居”当成了公司名。
+
+**改成 Panda Smart / Panda 智能的（指公司本身）**：
+- 所有 WhatsApp 预填开场白：英文 35 处“Hi Panda Smart Home,”，中文 6 处。
+- 兼容声明（“Panda Smart integrates compatible third-party products…”）。
+- 智能家居页常见问题第一条“What does Panda Smart do?”，这条的回答讲的是整个公司。
+- 404 页描述，以及智能家居页网页标题的后缀（其他页早已是“｜Panda Smart”）。
+- 隐私政策里的运营方和描述，关于页第一句。这两页的 `updated` 改为 2026-12-12。
+- 网站图标清单 `site.webmanifest` 的名称、订阅源标题、两处代码注释、`ASSET_SOURCES.md` 里引用的声明。
+
+**保留 Panda Smart Home / Panda 智能家居的（专指智能家居业务线，与 Panda Signage 并列）**：系统区块标题和按钮、导航里的业务名、咨询表单的项目类型、AI 硬件常见问题里“能接入 Panda Smart Home 吗”、页脚简介“包括 Panda Smart Home 与 Panda Signage”、`llms.txt` 的业务列表、智能家居页的分享卡。
+
+`AGENTS.md` 开头新增“品牌名”一条，写明这条区分，避免以后又被改回去。
+
+检查：lint、typecheck、构建、49 项冒烟测试通过。

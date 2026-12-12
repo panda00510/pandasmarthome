@@ -1,11 +1,13 @@
-# AGENTS.md — Panda Smart Home 官网
+# AGENTS.md — Panda Smart 官网
 
 本文件是 Claude Code 与 Codex 共用的项目记忆。`CLAUDE.md` 只有一行 `@AGENTS.md`，
 不要在两处写重复内容。README 是英文正文，保持英文；本文件用中文。
 
 ## 项目是什么
 
-Panda Smart Home（Panda智能家居）的双语静态营销站，线上 <https://smartpanda.sg>。
+Panda Smart（Panda 智能）的双语静态营销站，线上 <https://smartpanda.sg>。
+
+**品牌名（2026-12-12 站长确认）**：对外公司名是 **Panda Smart**，中文 **Panda 智能**（`src/config/brand.ts`）。凡是指公司本身的地方（WhatsApp 开场白、隐私政策里的运营方、关于页、兼容声明、网页标题后缀、网站图标名称）都用它。**Panda Smart Home / Panda 智能家居**和 **Panda Signage** 是业务线名，只在专指那条业务时用（系统区块标题、导航里的业务名、咨询表单的项目类型），不要再拿来当公司名。
 英文在 `/`，中文在 `/zh/`，无后端。Vite + React 19 + TypeScript + Tailwind CSS v4。
 
 业务线：
