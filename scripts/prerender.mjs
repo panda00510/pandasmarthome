@@ -4,12 +4,12 @@
  * Runs after `vite build --ssr src/entry-server.tsx` (see the build script).
  */
 import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 const at = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url))
-const { render, routes, notFoundRoutes, pageModules, crawlerFiles } = await import(new URL('../dist-ssr/entry-server.js', import.meta.url))
+const { render, routes, notFoundRoutes, pageModules, crawlerFiles, pageSources } = await import(new URL('../dist-ssr/entry-server.js', import.meta.url))
 
 const template = await readFile(at('dist/index.html'), 'utf8')
 if (!template.includes('<div id="root"></div>')) throw new Error('dist/index.html has no empty #root')
@@ -109,44 +109,36 @@ const gitDate = (...paths) => {
   }
 }
 // sitemap lastmod for the pages without their own front-matter date: the last
-// change to the copy that page shows (the named blocks of content/en.ts and
-// zh.ts, plus any data files). Styling and other pages' edits do not move it.
-const PAGE_SOURCES = {
-  '': { blocks: ['aiHome', 'products', 'hardware'] },
-  'smart-home/': {
-    blocks: ['smartHomePage', 'hero', 'solutions', 'situations', 'showroom', 'homes', 'process', 'deliver', 'planner', 'faq', 'compatibility', 'platform'],
-  },
-  'solutions/': { blocks: ['hubs'] },
-  'homes/': { blocks: ['hubs'] },
-  'guides/': { blocks: ['guides'] },
-  'products/': { blocks: ['products'], files: ['src/content/hardwareCases.en.ts', 'src/content/hardwareCases.zh.ts'] },
-  'software/': { blocks: ['software'] },
-  'signage/': { blocks: ['signage'] },
-  'custom-hardware/': { blocks: ['hardware'] },
-  'compare/': { blocks: ['compare'] },
-  'contact/': { blocks: ['contactPage'] },
-  'faq/': { blocks: ['faq', 'products', 'software', 'hardware', 'signage'] },
-  'glossary/': { blocks: ['glossary'], files: ['src/content/glossary.en.ts', 'src/content/glossary.zh.ts'] },
-  'renovation-checklist/': { blocks: ['checklist'] },
-}
+// change to the copy that page shows, as listed in src/config/routes.ts.
 
-/** Last commit that touched one top-level block (`  key: {` … `  },`) of a content file. */
+/**
+ * Last commit that touched one top-level block (`  key: {` … `  },`) of a
+ * content file. A name missing from the file on disk is a mistake in
+ * src/config/routes.ts and fails the build; a block that is new or renamed and not
+ * committed yet has no history, so it counts as changed today.
+ */
+const blockRange = (lines, key) => {
+  const start = lines.indexOf(`  ${key}: {`)
+  const end = start < 0 ? -1 : lines.indexOf('  },', start)
+  return start < 0 || end < 0 ? null : [start + 1, end + 1]
+}
 const blockDate = (file, key) => {
-  let lines
+  if (!blockRange(readFileSync(at(file), 'utf8').split('\n'), key)) {
+    throw new Error(`sitemap: no block "${key}" in ${file} (see src/config/routes.ts)`)
+  }
+  let committed
   try {
-    lines = execFileSync('git', ['show', `HEAD:${file}`], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).split('\n')
+    committed = execFileSync('git', ['show', `HEAD:${file}`], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).split('\n')
   } catch {
     return today
   }
-  const start = lines.indexOf(`  ${key}: {`)
-  const end = lines.indexOf('  },', start)
-  if (start < 0 || end < 0) throw new Error(`sitemap: no block "${key}" in ${file} (see PAGE_SOURCES)`)
-  const range = `-L${start + 1},${end + 1}:${file}`
-  return execFileSync('git', ['log', '-n1', '--format=%cs', '--no-patch', range], { encoding: 'utf8' }).split('\n')[0] || today
+  const range = blockRange(committed, key)
+  if (!range) return today
+  return execFileSync('git', ['log', '-n1', '--format=%cs', '--no-patch', `-L${range[0]},${range[1]}:${file}`], { encoding: 'utf8' }).split('\n')[0] || today
 }
 
 const pageDates = Object.fromEntries(
-  Object.entries(PAGE_SOURCES).map(([path, { blocks, files = [] }]) => {
+  Object.entries(pageSources).map(([path, { blocks, files = [] }]) => {
     const dates = ['src/content/en.ts', 'src/content/zh.ts'].flatMap((file) => blocks.map((key) => blockDate(file, key)))
     if (files.length) dates.push(gitDate(...files))
     return [path, dates.sort().at(-1)]

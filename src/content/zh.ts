@@ -41,7 +41,7 @@ export const zh: Content = {
     },
   },
 
-  aiHome: {
+  homePage: {
     eyebrow: '智能家居安装 · 新加坡',
     titleLead: '新加坡智能家居安装',
     titleAccent: '与数字信息屏。',
@@ -252,8 +252,6 @@ export const zh: Content = {
 
   situations: {
     eyebrow: '按情境',
-    title: '按你家一天的节奏来规划',
-    lead: '出门、睡觉、老少同住：每种情况下家能替你做什么，我们又怎么设置。',
     items: [
       {
         id: 'away',
@@ -277,7 +275,6 @@ export const zh: Content = {
         imageAlt: '3D 样板间全屋傍晚的渲染图，各房间亮着灯',
       },
     ],
-    cta: '和我们聊聊你家',
   },
 
   hubs: {
@@ -698,13 +695,6 @@ export const zh: Content = {
     ],
   },
 
-  custom: {
-    nav: '定制',
-    eyebrow: '产品与定制',
-    title: '自有产品，以及按需求定制',
-    lead: '我们自己的 Panda Signage 信息屏系统，加上基于 ESP32 的 AI 与 IoT 小硬件、面向店铺和小团队的软件。开工前书面报价。',
-    devicesCta: '或查看现成的带屏设备',
-  },
 
   hardware: {
     navLabel: 'AI 硬件定制',
@@ -1146,10 +1136,7 @@ export const zh: Content = {
   upcoming: {
     eyebrow: '即将推出',
     title: '不换整套摄像头，也能更聪明、更安心',
-    lead: '我们正在筹备两款产品，目前还没有上市。告诉我们你想用在哪里，有可以试用的版本时第一时间通知你。',
     status: '开发中',
-    strip: '我们正在筹备两款产品，尚未销售：给现有监控加 AI 的分析盒，以及不用摄像头的跌倒传感器。',
-    limitsLabel: '需要知道的',
     items: [
       {
         id: 'edge',
@@ -1176,14 +1163,10 @@ export const zh: Content = {
           '雷达仍然能感知移动和有人，而且单个传感器覆盖范围有限，较大的房间可能需要装几个。它只是额外的安全辅助，不是医疗器械，也不能替代照护。我们会先在真实家庭里测试，再给出准确率。',
       },
     ],
-    note: '统计人流和监控空间会涉及个人数据。在新加坡，使用监控的机构有 PDPA 规定的责任，包括告知拍摄目的。这部分我们会陪你一起规划。',
-    cta: '说说你的使用场景',
   },
 
   deliver: {
     eyebrow: '你会收到什么',
-    title: '可以核对的书面记录，而不是口头承诺',
-    lead: '任何设备下单之前，以及交付时，细节都以书面形式给到你。下面是这几类文件的示意图。',
     items: [
       {
         id: 'scope',
@@ -1204,37 +1187,11 @@ export const zh: Content = {
         body: '管理员账号、设备清单和现场讲解，让你日后可以自己接手系统。',
       },
     ],
-    demoCta: '体验演示系统',
-    note: '仅为示意。你家的文件会按你家的实际情况来写。',
   },
 
   platform: {
-    eyebrow: '技术平台',
-    title: '属于你的系统，运行在你家',
-    lead: '开源软件跑在你家的控制主机上。中间没有厂商云，也不会被搬到付费墙后面。',
-    points: [
-      {
-        title: '接得上你已有的设备',
-        body: '主流品牌、空调系统、逆变器、路由器与摄像头，接入同一套系统。',
-      },
-      {
-        title: '真正读得懂场景的自动化',
-        body: '规则可同时结合时间、日照、有人无人、温度与门窗状态，而不只是定时。',
-      },
-      {
-        title: '运行在你家的硬件上',
-        body: '我们负责选型并安装控制主机，尽可能使用有线网络。',
-      },
-      {
-        title: '远程访问由你决定',
-        body: '可选项，需单独配置。日常运作完全不依赖远程服务器。',
-      },
-    ],
-    outcomes: ['断网照常工作', '品牌自由混搭', '交付后容易维护'],
-    nodes: ['灯光', '冷气', '窗帘'],
     compatLabel: '兼容性与协议',
     protocolsTitle: '我们支持的协议',
-    hubLabel: '你的家',
     protocols: [
       { label: 'Matter', note: '跨品牌标准，设计上即为本地通信' },
       { label: 'Thread', note: '适合电池设备的低功耗网状网络' },

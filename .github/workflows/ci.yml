@@ -16,7 +16,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,6 +43,13 @@ jobs:
         env:
           VITE_SITE_URL: https://smartpanda.sg
         run: npm run build
+
+      - name: Browser smoke tests
+        # Builds its own copy with a stand-in form endpoint (playwright.config.ts) and
+        # checks every page loads, the enquiry dialog and form, and the menu.
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
 
       - name: Lint and build the 3D showroom
         working-directory: showroom

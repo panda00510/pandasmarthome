@@ -31,9 +31,14 @@ The dev server prints a local URL (default <http://localhost:5173>).
 | `npm run lint` | ESLint (flat config, typescript-eslint + React Hooks rules) |
 | `npm run typecheck` | TypeScript only, no emit |
 | `npm run og` | Regenerate `og-image.png` and the app icons from the brand SVGs |
+| `npm run test:e2e` | Browser smoke tests (`tests/smoke.spec.ts`, Playwright): builds the site with a stand-in form endpoint, then checks every sitemap page answers 200, one page of each kind renders with no errors in both languages, the enquiry dialog and form (POST intercepted, nothing sent), the menu order and the compare table. Runs in CI and before every deploy. Locally, `CHROMIUM=/path/to/chrome` reuses a browser you already have instead of `npx playwright install chromium` |
 | `node scripts/check-form.mjs --dry` | Self-test of the weekly live form check (no requests); see [Weekly form check](#weekly-form-check) |
 
-Run `npm run lint && npm run typecheck && npm run build` before deploying.
+Run `npm run lint && npm run typecheck && npm run build && npm run test:e2e` before deploying.
+
+### Adding a page
+
+Guides and topic pages are markdown (`src/content/guides/`, `src/content/pages/`) and need no registration beyond their front matter (and `TOPICS` in `content/guides.ts` for a guide). Any other page is one row in **`src/config/routes.ts`**: its path, the view (chunk) that renders it, and the copy blocks it shows. That row makes it prerendered in both languages, listed in the sitemap with a real `lastmod`, loaded with the right chunk and kept by the language toggle. A view name with no loader fails the type check; a copy block name that does not exist fails the build. Menus (`Header.tsx`, `Footer.tsx`) and any page-specific structured data (`Seo.tsx`) remain separate choices.
 
 ---
 
@@ -145,7 +150,7 @@ the message field the summary is appended once. The option mapping is by
 index into `contact.form.*Options` in `Planner.tsx`; keep it in step when
 reordering those options.
 
-To regression-test switching from a residential enquiry to a pre-order, start the dev server with `VITE_FORM_ENDPOINT=/test-enquiry npm run dev`. In a second terminal run `node scripts/check-enquiry.mjs http://localhost:5173`. The check uses a local Playwright installation (`PLAYWRIGHT_CORE` can point to it, and `CHROMIUM` can select a browser executable), intercepts the POST and verifies the fields and form reset in both languages.
+`npm run test:e2e` covers this form: switching from a residential enquiry to a pre-order sends only the pre-order fields, keeps the message and resets after sending, in both languages, with the POST intercepted.
 
 The form has three modes, picked automatically:
 
@@ -304,12 +309,14 @@ public/              favicon, social card, app icons, manifest
 scripts/make-og.mjs  rasterises the brand SVGs into PNGs (npm run og)
 scripts/prerender.mjs  writes one static HTML file per page into dist/
 scripts/indexnow.mjs   pings IndexNow with changed URLs after deploy
+tests/smoke.spec.ts    browser smoke tests (npm run test:e2e; playwright.config.ts)
 scripts/record-showroom.mjs  records the homepage showroom clip (see "Showroom clip")
 scripts/capture-showroom-stills.mjs  stills of the showroom for the homepage hero and picture cards (see "Showroom stills")
 serverless/          optional Cloudflare Worker: form -> Telegram relay
 src/
   index.css          the whole design system: colour, type, spacing, components
   config/
+    routes.ts        every page that is not a guide or topic page: path, view, copy blocks (see "Adding a page")
     brand.ts         brand names + logo asset paths  ← change the brand here
     site.ts          company, contact, SEO and social config, read from env
     ogImages.ts      per-page share cards: text, alt, and the path -> image lookup
@@ -335,15 +342,13 @@ src/
       SignageFigures.tsx   signage hero drawing (screen + door panel + console)
       GuideFigures.tsx     article figures
     sections/        one file per page section, including:
-      AiHero.tsx     the homepage first screen: headline, two actions, one picture with the four trust points beside it
-      AiHardwareSections.tsx  the homepage bands after it: systems (smart home, signage, software), desk devices, custom hardware, FAQ
+      HomeHero.tsx     the homepage first screen: headline, two actions, one picture with the four trust points beside it
+      HomeSections.tsx  the homepage bands after it: systems (smart home, signage, software), desk devices, custom hardware, FAQ
       Hero.tsx       first screen of /smart-home/: headline, actions, showroom render + live panel, trust strip
-      Situations.tsx homepage band: the three pages by situation as picture cards, then the main actions
-      Showroom.tsx   homepage 3D showroom band: lazy looping clip + links to /showroom/, ?plan=
-      Custom.tsx     homepage band: custom hardware + custom software + signage
+      Showroom.tsx   /smart-home/ 3D showroom band: lazy looping clip + links to /showroom/, ?plan=
       Hardware.tsx   the /custom-hardware/ page
       Signage.tsx    the /signage/ page (Panda Signage)
-      Home.tsx       the homepage: AiHero, then the AiHardwareSections bands (systems, desk devices, custom hardware, FAQ); the enquiry form is the dialog, not a band
+      Home.tsx       the homepage: HomeHero, then the HomeSections bands (systems, desk devices, custom hardware, FAQ); the enquiry form is the dialog, not a band
     ContactDialog.tsx  the enquiry form as a modal, opened by any link marked data-contact-dialog
       NotFound.tsx   the 404 page
       Glossary.tsx   the /glossary/ page (+ its DefinedTermSet JSON-LD)
@@ -429,7 +434,7 @@ as Tailwind v4 `@theme` utilities (`bg-paper`, `text-ink-950`, `bg-brand`,
   is added by JS and only below the fold.
 
 Breakpoints are Tailwind defaults. The layout was checked at 375, 390, 768
-and 1440 px. The desktop header links directly to Desk AI devices, Custom AI hardware and Guides. Smart Home groups the overview, solutions by function and scenario, and the 3D showroom. Business groups signage and room panels with custom software. The mobile menu keeps eight page links and the project enquiry button. Footer links are grouped under AI Hardware, Smart Home, Business and Resources. General WhatsApp links use a neutral opener; product pre-order links retain the selected model and indicative price.
+and 1440 px. The desktop header puts the installation business first: Smart Home (overview, solutions by function and scenario, 3D showroom), then Business (signage and room panels, custom software), then direct links to Desk AI devices and Custom AI hardware, then Guides. The mobile menu and the footer groups follow the same order (Smart Home, Business, AI Hardware, Resources), and the mobile menu keeps eight page links and the project enquiry button. Breadcrumbs follow the menu names: smart home topic pages read Home › Smart Home › By function and scenario (or By home type) › page; the upcoming-products page sits under Desk AI devices. General WhatsApp links use a neutral opener; product pre-order links retain the selected model and indicative price.
 
 ---
 
@@ -615,10 +620,10 @@ fails the type check until the other is updated too.
   owner's to-do list: [SEO_GEO_PLAN.md](SEO_GEO_PLAN.md).
 * Sitemap `lastmod` is real: guides and topic pages use their `updated` date;
   every other page uses the last git commit that touched the copy it shows —
-  the named blocks of `content/en.ts` / `zh.ts` plus data files, listed in
-  `PAGE_SOURCES` in `scripts/prerender.mjs`. Styling and edits to other pages do
-  not move it. A new page without front matter must be added there (the build
-  fails otherwise). The showroom uses the last commit in `showroom/`. CI checks
+  the named blocks of `content/en.ts` / `zh.ts` plus data files, listed per
+  page in `src/config/routes.ts`. Styling and edits to other pages do not move
+  it. A block name missing from the content files fails the build; a block
+  that is new or renamed and not committed yet counts as changed today. The showroom uses the last commit in `showroom/`. CI checks
   out full history (`fetch-depth: 0`) for this — a shallow clone would stamp
   every page with today.
 * **IndexNow.** After the Cloudflare deploy, `scripts/indexnow.mjs` sends the

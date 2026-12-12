@@ -4,7 +4,7 @@ import { businessProfile } from '../config/business'
 import { ogImageFor } from '../config/ogImages'
 import { site, socialLinks } from '../config/site'
 import { faqGroups } from '../content/faqGroups'
-import { guidePath, guidesIn, hubOf, pageMeta, pagesIn } from '../content/guides'
+import { guidePath, guidesIn, hubOf, pageMeta, pagesIn, UPCOMING_PATH } from '../content/guides'
 import { langPath, useI18n } from '../i18n/context'
 
 /** Upsert a `<meta>` tag by its name/property attribute. */
@@ -152,7 +152,7 @@ export function Seo() {
     '@type': 'FAQPage',
     '@id': id('faq'),
     isPartOf: site.url ? { '@id': `${site.url}#website` } : undefined,
-    mainEntity: t.aiHome.faq.items.map((item) => ({
+    mainEntity: t.homePage.faq.items.map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },
@@ -187,6 +187,9 @@ export function Seo() {
   // Article pages describe the article and its place in the site; the FAQ
   // belongs to the homepage only.
   const topicHub = guide?.kind === 'page' ? hubOf(guide.path.replace(/[^/]+\/$/, '')) : null
+  // Breadcrumb names follow the menu, so a crumb reads the same as the link that led there.
+  const navLabel = (id: string) => t.nav.items.find((item) => item.id === id)?.label ?? id
+  const smartHomeCrumb = site.url ? { name: t.nav.groups.smartHome, item: site.url + langPath(lang, 'smart-home/') } : null
   const article = guide
     ? [
         {
@@ -238,9 +241,15 @@ export function Seo() {
                 ...(guide.kind === 'guide'
                   ? [{ name: t.guides.eyebrow, item: site.url + langPath(lang, 'guides/') }]
                   : []),
-                // Topic pages sit under their hub (/homes/, /solutions/).
-                ...(topicHub
-                  ? [{ name: t.hubs[topicHub].eyebrow, item: site.url + langPath(lang, `${topicHub}/`) }]
+                // Smart home topic pages sit under the overview, then their hub (named as in the menu);
+                // the products-in-development page sits under /products/.
+                ...(guide.path === UPCOMING_PATH
+                  ? [{ name: navLabel('products'), item: site.url + langPath(lang, 'products/') }]
+                  : topicHub || guide.path === 'how-it-works/'
+                    ? [smartHomeCrumb]
+                    : []),
+                ...(topicHub && guide.path !== UPCOMING_PATH
+                  ? [{ name: navLabel(topicHub), item: site.url + langPath(lang, `${topicHub}/`) }]
                   : []),
                 { name: guide.title, item: site.url + langPath(lang, guide.path) },
               ].map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
@@ -466,7 +475,9 @@ export function Seo() {
             '@id': id('breadcrumb'),
             itemListElement: [
               { name: lang === 'zh' ? brand.nameZh : brand.name, item: site.url + langPath(lang) },
-              { name: title, item: url },
+              ...(hubOf(path) ? [smartHomeCrumb] : []),
+              // The menu name for a hub, otherwise the page title without the "| brand" part.
+              { name: hubOf(path) ? navLabel(hubOf(path)!) : title.split(/\s*[|｜]\s*/)[0], item: url },
             ].map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
           },
         ]

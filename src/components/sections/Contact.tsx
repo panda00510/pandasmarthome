@@ -70,7 +70,7 @@ export function Contact({
   const enabled = MODE !== 'none'
   const c = t.contact
   const isHardware = mode === 'hardware'
-  const project = t.aiHome.contact
+  const project = t.homePage.contact
   const isContactPage = path === 'contact/'
   const [projectType, setProjectType] = useState('')
   const residential = !isHardware || projectType === project.projectTypes.home
@@ -78,7 +78,7 @@ export function Contact({
   const sectionLead = isContactPage ? t.contactPage.lead : isHardware ? project.lead : c.lead
   const messagePlaceholder = residential ? c.form.messagePlaceholder : project.messagePlaceholder
   const whatsappGreeting = isHardware ? t.whatsapp.general : c.whatsappGreeting
-  const mailSubject = isHardware ? t.aiHome.contact.mailSubject : c.mailSubject
+  const mailSubject = isHardware ? t.homePage.contact.mailSubject : c.mailSubject
   const formRef = useRef<HTMLFormElement>(null)
   // What the last prefill wrote into each field. A field is only replaced while
   // it still holds exactly that (or is empty); anything the visitor typed or

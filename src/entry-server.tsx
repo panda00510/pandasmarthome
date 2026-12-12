@@ -1,3 +1,4 @@
+import { STATIC_PAGES } from './config/routes'
 import { renderToString } from 'react-dom/server'
 import App from './App'
 import { brand, brandAssets } from './config/brand'
@@ -48,6 +49,11 @@ for (const term of [glossaryEn, glossaryZh].flatMap((glossary) => glossary.group
 
 /** Every page to prerender: each path in each language. */
 export const routes = LANGS.flatMap((lang) => pagePaths.map((path) => ({ lang, path })))
+
+/** What each static page shows, for its sitemap lastmod (scripts/prerender.mjs). */
+export const pageSources = Object.fromEntries(
+  STATIC_PAGES.map((page) => [page.path, { blocks: page.copy, files: 'files' in page ? page.files : [] }]),
+)
 
 /**
  * Source files (Vite manifest keys) of the chunks a page loads before its
@@ -131,13 +137,13 @@ export function render(lang: Lang, path: string, hasOgImage: (src: string) => bo
 export function crawlerFiles(dates: { pages: Record<string, string>; showroom: string }) {
   const page = (lang: Lang, path = '') => `${site.url}${langPath(lang, path)}`
   // Guides and topic pages carry their own `updated`; every other page takes the
-  // date of the copy it shows (PAGE_SOURCES in prerender.mjs). The guides index
+  // date of the copy it shows (src/config/routes.ts). The guides index
   // and the two hubs also move when something they list is updated.
   const lastmod = (path: string) => {
     const own = [...guidesIn('en'), ...pagesIn('en')].find((item) => item.path === path)?.updated
     if (own) return own
     const base = dates.pages[path]
-    if (!base) throw new Error(`sitemap: no lastmod source for "${path}" (add it to PAGE_SOURCES in scripts/prerender.mjs)`)
+    if (!base) throw new Error(`sitemap: no lastmod source for "${path}" (add it to src/config/routes.ts)`)
     const listed =
       path === 'guides/'
         ? [latestGuideUpdate ?? '']

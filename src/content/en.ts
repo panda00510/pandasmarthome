@@ -41,7 +41,7 @@ export const en: Content = {
     },
   },
 
-  aiHome: {
+  homePage: {
     eyebrow: 'Smart home · Singapore',
     titleLead: 'Smart home installation and',
     titleAccent: 'digital signage in Singapore.',
@@ -253,8 +253,6 @@ export const en: Content = {
 
   situations: {
     eyebrow: 'By situation',
-    title: 'Planned around how your days actually go',
-    lead: 'Leaving the house, going to bed, and a home shared by parents and children: what the home does for you in each, and how we set it up.',
     items: [
       {
         id: 'away',
@@ -278,7 +276,6 @@ export const en: Content = {
         imageAlt: '3D render of the whole showroom flat in the evening, rooms lit',
       },
     ],
-    cta: 'Talk to us about your home',
   },
 
   hubs: {
@@ -733,13 +730,6 @@ export const en: Content = {
     ],
   },
 
-  custom: {
-    nav: 'Custom',
-    eyebrow: 'Products and custom builds',
-    title: 'Our own products, and builds made for the job',
-    lead: 'Our Panda Signage screen system, plus small AI and IoT devices built on ESP32 and software for shops and small teams. Quoted in writing before work starts.',
-    devicesCta: 'Or see the ready-made screen devices',
-  },
 
   hardware: {
     navLabel: 'Custom AI hardware',
@@ -1186,10 +1176,7 @@ export const en: Content = {
   upcoming: {
     eyebrow: 'Coming next',
     title: 'Smarter eyes and safer care, without a new camera system',
-    lead: 'Two products we are preparing. They are not on sale yet. Tell us what you would use them for and we will let you know when there is something to try.',
     status: 'In development',
-    strip: 'Two products we are preparing, not on sale yet: an AI box for existing CCTV and a camera-free fall sensor.',
-    limitsLabel: 'Worth knowing',
     items: [
       {
         id: 'edge',
@@ -1217,14 +1204,10 @@ export const en: Content = {
           'Radar still senses movement and presence, and one sensor covers a limited area, so larger rooms may need several. It is an extra safety aid, not a medical device or a replacement for care. We will test it in real homes before quoting accuracy.',
       },
     ],
-    note: 'Counting people and monitoring spaces involves personal data. In Singapore, organisations using CCTV have duties under the PDPA, including telling people why footage is collected. We plan for this with you.',
-    cta: 'Tell us your use case',
   },
 
   deliver: {
     eyebrow: 'What you receive',
-    title: 'Written records you can check, not promises',
-    lead: 'Before any device is ordered, and again at handover, you get the details in writing. These are illustrations of the document types.',
     items: [
       {
         id: 'scope',
@@ -1245,37 +1228,11 @@ export const en: Content = {
         body: 'Admin credentials, a device inventory and a walkthrough, so you can run the system yourself.',
       },
     ],
-    demoCta: 'Explore the demo system',
-    note: 'Illustrations only. The documents for your home are written for your home.',
   },
 
   platform: {
-    eyebrow: 'The platform',
-    title: 'Your own system, running at home',
-    lead: 'Open-source software on a controller in your home. No vendor cloud in the middle, and nothing that can be moved behind a paywall.',
-    points: [
-      {
-        title: 'Works with what you already own',
-        body: 'Mainstream brands, aircon systems, inverters, routers and cameras — on one system.',
-      },
-      {
-        title: 'Automations that read the room',
-        body: 'Rules combine time, sunlight, presence, temperature and door state — not just a timer.',
-      },
-      {
-        title: 'Runs on hardware in your home',
-        body: 'We size and install the controller, on wired network where possible.',
-      },
-      {
-        title: 'Remote access, on your terms',
-        body: 'Optional and configured deliberately. Nothing day-to-day depends on a remote server.',
-      },
-    ],
     protocolsTitle: 'Protocols we work with',
-    outcomes: ['Keeps working offline', 'Mix brands freely', 'Handed over, easy to maintain'],
-    nodes: ['Lights', 'Aircon', 'Curtains'],
     compatLabel: 'Compatibility and protocols',
-    hubLabel: 'Your home',
     protocols: [
       { label: 'Matter', note: 'Cross-brand standard, local by design' },
       { label: 'Thread', note: 'Low-power mesh for battery devices' },

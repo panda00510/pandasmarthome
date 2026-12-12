@@ -40,7 +40,7 @@ const HARDWARE_GUIDE_SLUGS = [
  */
 export function DeskDevicesSection() {
   const { t, lang } = useI18n()
-  const h = t.aiHome.devices
+  const h = t.homePage.devices
   const p = t.products
 
   return (
@@ -127,7 +127,7 @@ export function DeskDevicesSection() {
  */
 export function CustomHardwareSection() {
   const { t, lang } = useI18n()
-  const c = t.aiHome.customBand
+  const c = t.homePage.customBand
   const hw = t.hardware
   const featured = FEATURED_CAPABILITIES.map((id) => hw.groups.find((g) => g.id === id)!).filter(Boolean)
 
@@ -211,7 +211,7 @@ export function CustomHardwareSection() {
  */
 export function SystemsSection() {
   const { t, lang } = useI18n()
-  const s = t.aiHome.systems
+  const s = t.homePage.systems
   const sg = t.signage
   const sw = t.software
 
@@ -324,9 +324,9 @@ export function SystemsSection() {
  * Hardware-first FAQ accordion (matched to homepage FAQPage JSON-LD)
  * + curated hardware & local-AI guides reading list.
  */
-export function AiFaqSection() {
+export function HomeFaqSection() {
   const { t, lang } = useI18n()
-  const f = t.aiHome.faq
+  const f = t.homePage.faq
   const guides = HARDWARE_GUIDE_SLUGS.map((slug) => findGuide(lang, `guides/${slug}/`)).filter(
     (g): g is NonNullable<typeof g> => Boolean(g),
   )

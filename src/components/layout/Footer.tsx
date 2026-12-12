@@ -28,15 +28,6 @@ export function Footer() {
 
   const columns = [
     {
-      title: t.nav.groups.hardware,
-      links: [
-        { href: page('products/'), label: t.products.nav.devices },
-        { href: page('custom-hardware/'), label: t.hardware.navLabel },
-        { href: page('compare/'), label: t.compare.navLabel },
-        { href: page('solutions/upcoming-products/'), label: t.upcoming.eyebrow },
-      ],
-    },
-    {
       title: t.nav.groups.smartHome,
       links: [
         { href: page('smart-home/'), label: t.smartHomePage.navLabel },
@@ -52,6 +43,15 @@ export function Footer() {
       links: [
         { href: page('signage/'), label: t.signage.navLabel },
         { href: page('software/'), label: navLabel('software') },
+      ],
+    },
+    {
+      title: t.nav.groups.hardware,
+      links: [
+        { href: page('products/'), label: t.products.nav.devices },
+        { href: page('custom-hardware/'), label: t.hardware.navLabel },
+        { href: page('compare/'), label: t.compare.navLabel },
+        { href: page('solutions/upcoming-products/'), label: t.upcoming.eyebrow },
       ],
     },
     {

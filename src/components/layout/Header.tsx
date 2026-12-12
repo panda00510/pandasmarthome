@@ -109,9 +109,10 @@ export function Header() {
   }
 
   const mobileGroups = [
-    { id: 'hardware-menu', label: t.nav.groups.hardware, items: [deskDevicesLink, customHardwareLink] },
+    // Same order as the desktop bar: installation first, then business, then AI hardware.
     { id: 'smarthome-menu', label: t.nav.groups.smartHome, items: smartHomeLinks },
     { id: 'business-menu', label: t.nav.groups.business, items: businessLinks },
+    { id: 'hardware-menu', label: t.nav.groups.hardware, items: [deskDevicesLink, customHardwareLink] },
     { id: 'resources-menu', label: t.nav.groups.resources, items: [guidesLink] },
   ]
 
@@ -148,20 +149,6 @@ export function Header() {
         </a>
 
         <nav aria-label={t.a11y.navPrimary} className="hidden items-center gap-1 min-[1280px]:flex">
-          <a
-            href={deskDevicesLink.href}
-            aria-current={deskDevicesLink.current ? 'page' : undefined}
-            className={topLinkClass(deskDevicesLink.current)}
-          >
-            {deskDevicesLink.label}
-          </a>
-          <a
-            href={customHardwareLink.href}
-            aria-current={customHardwareLink.current ? 'page' : undefined}
-            className={topLinkClass(customHardwareLink.current)}
-          >
-            {customHardwareLink.label}
-          </a>
           <NavMenu
             id="smarthome-menu"
             label={t.nav.groups.smartHome}
@@ -176,6 +163,20 @@ export function Header() {
             active={businessActive}
             dark={dark}
           />
+          <a
+            href={deskDevicesLink.href}
+            aria-current={deskDevicesLink.current ? 'page' : undefined}
+            className={topLinkClass(deskDevicesLink.current)}
+          >
+            {deskDevicesLink.label}
+          </a>
+          <a
+            href={customHardwareLink.href}
+            aria-current={customHardwareLink.current ? 'page' : undefined}
+            className={topLinkClass(customHardwareLink.current)}
+          >
+            {customHardwareLink.label}
+          </a>
           <a
             href={guidesLink.href}
             aria-current={guidesLink.current ? 'page' : undefined}

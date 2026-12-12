@@ -95,6 +95,13 @@ jobs:
       # Showroom camera moves stay clear of walls on every plan (plain Node, no install).
       - run: node showroom/src/three/cameraPath.test.mjs
 
+      - name: Browser smoke tests
+        # Builds its own copy with a stand-in form endpoint (playwright.config.ts) and
+        # checks every page before anything is published: loads, the enquiry dialog and form, and the menu.
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
       # --- Build 1: GitHub Pages -------------------------------------------
       # A project page is served from /<repo>/, so the bundle needs a matching
       # base. github.event.repository.name survives a repo rename.

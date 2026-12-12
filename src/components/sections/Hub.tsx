@@ -1,7 +1,7 @@
 import { ArrowRight, Blinds, Gauge, History, LayoutDashboard, Lightbulb, Lock, Luggage, Moon, Sun, Thermometer, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { responsive } from '../../content/photos'
-import { pagesIn, type Guide, type Hub, SITUATION_PATHS } from '../../content/guides'
+import { pagesIn, type Guide, type Hub, SITUATION_PATHS, UPCOMING_PATH } from '../../content/guides'
 import '../../content/guideDescriptions'
 import { pageHref, useI18n, type Lang } from '../../i18n/context'
 import { PageCta } from '../PageCta'
@@ -31,7 +31,6 @@ const PHOTOS: Record<string, ReturnType<typeof responsive>> = {
   'homes/landed-smart-home/': responsive('home-landed'),
 }
 
-const UPCOMING = 'solutions/upcoming-products/'
 const OLDER = 'homes/older-home-upgrade/'
 
 /** /solutions/ and /homes/: the topic pages beneath each, as a short visual menu. */
@@ -56,7 +55,7 @@ export function HubPage({ hub }: { hub: Hub }) {
 }
 
 function SolutionsMenu({ items, lang, more, situations }: { items: Guide[]; lang: Lang; more: string; situations?: string }) {
-  const upcoming = items.find((page) => page.path === UPCOMING)
+  const upcoming = items.find((page) => page.path === UPCOMING_PATH)
   const bySituation = SITUATION_PATHS.flatMap((path) => items.filter((page) => page.path === path))
   return (
     <>

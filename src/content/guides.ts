@@ -1,3 +1,4 @@
+import { STATIC_PAGES } from '../config/routes'
 import { brand } from '../config/brand'
 import { dictionaries, type Lang } from '../i18n/context'
 
@@ -239,6 +240,13 @@ export const SITUATION_PATHS = [
   'solutions/heat-and-humidity/',
 ]
 
+/**
+ * The preview of products in development. Its address sits under /solutions/
+ * for history, but it belongs to AI hardware: breadcrumbs and the back link
+ * point to /products/, and it gets no "by situation" links.
+ */
+export const UPCOMING_PATH = 'solutions/upcoming-products/'
+
 export const HUBS = ['solutions', 'homes'] as const
 export type Hub = (typeof HUBS)[number]
 
@@ -246,22 +254,12 @@ export type Hub = (typeof HUBS)[number]
 export const hubOf = (path: string): Hub | null => HUBS.find((hub) => path === `${hub}/`) ?? null
 
 /** Every page path below a language root, for the prerender and the sitemap. */
+/** Every address that exists: the table in config/routes.ts, then the guides and topic pages, then the hubs. */
 export const pagePaths = [
-  '',
-  'smart-home/',
-  'guides/',
-  'products/',
-  'software/',
-  'custom-hardware/',
-  'signage/',
-  'renovation-checklist/',
-  'glossary/',
-  'faq/',
-  'compare/',
-  'contact/',
+  ...STATIC_PAGES.filter((page) => page.view !== 'hub').map((page) => page.path),
   ...guidesIn('en').map((guide) => guide.path),
   ...pagesIn('en').map((page) => page.path),
-  ...HUBS.map((hub) => `${hub}/`),
+  ...STATIC_PAGES.filter((page) => page.view === 'hub').map((page) => page.path),
 ]
 
 /** Newest `updated` date across all guides, or null when there are none. */

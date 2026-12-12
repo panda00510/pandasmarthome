@@ -1,4 +1,5 @@
-import { findGuide, hubOf } from './content/guides'
+import { STATIC_PAGES } from './config/routes'
+import { findGuide } from './content/guides'
 import type { Glossary } from './content/types'
 import type { Lang } from './i18n/context'
 
@@ -57,24 +58,11 @@ export async function loadView(view: View | null, lang: Lang) {
   if (view) Object.assign(views, { [view]: await loaders[view](lang) })
 }
 
-const PAGES: Record<string, View> = {
-  '': 'home',
-  'smart-home/': 'smartHome',
-  'guides/': 'guides',
-  'products/': 'products',
-  'software/': 'software',
-  'custom-hardware/': 'hardware',
-  'signage/': 'signage',
-  'renovation-checklist/': 'checklist',
-  'glossary/': 'glossary',
-  'faq/': 'faq',
-  'compare/': 'compare',
-  'contact/': 'contact',
-}
+// A page in config/routes.ts naming a view that has no loader fails the type check here.
+const PAGES: Record<string, View> = Object.fromEntries(STATIC_PAGES.map((page): [string, View] => [page.path, page.view]))
 
 /** Which chunk a page needs; null for an unknown address (the 404 view is in the main bundle). */
 export function viewOf(lang: Lang, path: string): View | null {
   if (findGuide(lang, path)) return 'guides'
-  if (hubOf(path)) return 'hub'
   return PAGES[path] ?? null
 }

@@ -35,3 +35,7 @@ public/asset-sources.txt
 # Local tooling
 .playwright-mcp/
 .claude/
+
+# Playwright (npm run test:e2e)
+test-results/
+playwright-report/

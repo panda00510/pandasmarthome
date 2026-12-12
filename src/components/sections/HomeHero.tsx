@@ -11,9 +11,9 @@ const HOME_VISUAL = responsive('hero-morning')
  * One picture with the four trust points beside it; the services themselves
  * are the next band, so they are not repeated here.
  */
-export function AiHero() {
+export function HomeHero() {
   const { t, lang } = useI18n()
-  const h = t.aiHome
+  const h = t.homePage
   const p = t.products
 
   return (

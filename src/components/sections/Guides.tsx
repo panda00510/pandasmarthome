@@ -5,6 +5,7 @@ import {
   FEATURED,
   guidesIn,
   HUBS,
+  UPCOMING_PATH,
   pagesIn,
   readMinutes,
   SITUATION_PATHS,
@@ -200,7 +201,8 @@ function nextInTopic(all: Guide[], guide: Guide) {
 export function GuidePage({ guide }: { guide: Guide }) {
   const { t, lang } = useI18n()
   const isPage = guide.kind === 'page'
-  const hub = HUBS.find((name) => guide.path.startsWith(`${name}/`)) ?? null
+  const upcoming = guide.path === UPCOMING_PATH
+  const hub = upcoming ? null : (HUBS.find((name) => guide.path.startsWith(`${name}/`)) ?? null)
   const others = isPage
     ? guide.related.flatMap((slug) => guidesIn(lang).filter((other) => other.slug === slug)).slice(0, 3)
     : nextInTopic(guidesIn(lang), guide)
@@ -222,11 +224,17 @@ export function GuidePage({ guide }: { guide: Guide }) {
         <div className="lg:grid lg:grid-cols-[minmax(0,41rem)_14rem] lg:justify-center lg:gap-14">
           <div className="min-w-0">
             <a
-              href={pageHref(lang, hub ? `${hub}/` : isPage ? '' : 'guides/')}
+              href={pageHref(lang, hub ? `${hub}/` : upcoming ? 'products/' : isPage ? '' : 'guides/')}
               className="eyebrow min-h-11 transition-colors hover:text-bamboo-600"
             >
               <ArrowLeft size={14} aria-hidden="true" />
-              {hub ? t.hubs[hub].all : isPage ? t.guides.backHome : t.guides.all}
+              {hub
+                ? t.hubs[hub].all
+                : upcoming
+                  ? t.nav.items.find((item) => item.id === 'products')!.label
+                  : isPage
+                    ? t.guides.backHome
+                    : t.guides.all}
             </a>
             <h1 className="title-article mt-2 text-ink-950">
               {guide.heading}

@@ -39,19 +39,22 @@ npm run build:all && npm run preview                 # 本地看主站 + 样板�
 npm run og                                           # 重新生成 favicon / 图标 / 分享图（仅 macOS 生成分享卡）
 node serverless/telegram-relay.test.mjs              # 中转 Worker 自检
 node worker/index.test.mjs                           # 站点 Worker 自检
+npm run test:e2e                                     # 浏览器冒烟测试（自己构建一份；本机可设 CHROMIUM 复用已有浏览器）
 node scripts/check-form.mjs --dry                    # 每周表单自检的解析自测（不发请求）
 (cd showroom && node src/three/cameraPath.test.mjs)  # 样板间镜头不穿墙自检（三个户型）
 ```
 
 ## 部署
 
-- PR（含 Dependabot 每周一开的依赖更新 PR）由 `.github/workflows/ci.yml` 检查：lint、typecheck、四个自检（含样板间镜头不穿墙）、主站与样板间构建，不部署、不用密钥。合并到 `main` 即部署，合并前等 CI 通过。
-- 推 `main` → `.github/workflows/deploy.yml` 一次运行同时发布 **GitHub Pages**（副本，`BASE_PATH=/pandasmarthome/`）与 **Cloudflare**（根路径，canonical）。CI 先跑 lint、typecheck、两个 Worker 自检，并检查 `VITE_*` 是否真的进了包。
+- PR（含 Dependabot 每周一开的依赖更新 PR）由 `.github/workflows/ci.yml` 检查：lint、typecheck、四个自检（含样板间镜头不穿墙）、主站与样板间构建、浏览器冒烟测试（`tests/smoke.spec.ts`），不部署、不用密钥。合并到 `main` 即部署，合并前等 CI 通过。
+- 推 `main` → `.github/workflows/deploy.yml` 一次运行同时发布 **GitHub Pages**（副本，`BASE_PATH=/pandasmarthome/`）与 **Cloudflare**（根路径，canonical）。CI 先跑 lint、typecheck、两个 Worker 自检和浏览器冒烟测试（不过就不发布），并检查 `VITE_*` 是否真的进了包。直接推 main 的提交不经过 PR 检查，所以冒烟测试也放在部署流程里。
 - canonical 是 `https://smartpanda.sg`（`VITE_SITE_URL`）；www 与旧 workers.dev 地址由 Worker 301。
 - **不要用 Cloudflare Workers Builds**（必须保持断开），否则两条流水线互相覆盖。原因见 README「Why not Cloudflare Workers Builds」。
 - 配置来自 GitHub 仓库变量（Actions → Variables），本地是 `.env.local`（不入库）。
 
 ## 内容约定
+
+- **加页面**：指南 / 专题页只需 md 文件（指南另在 `TOPICS` 登记）；其他页面在 `src/config/routes.ts` 加一行（路径、渲染它的 view、它显示的文案区块），预渲染、sitemap、日期、分包加载和语言切换都从这里读。view 写错类型检查报错，文案区块名写错构建失败。菜单（`Header.tsx` / `Footer.tsx`）和页面专属的结构化数据（`Seo.tsx`）仍要单独考虑。
 
 - 用户可见文案只在 `src/content/en.ts` 与 `zh.ts`，类型在 `types.ts`；**两种语言同一批改**（类型检查会拦住只改一边）。
 - 指南 / 专题页是 `src/content/guides/`、`src/content/pages/` 下的 `<slug>.en.md` + `.zh.md`，两种语言都必须有。
@@ -84,7 +87,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 
 - 当前视觉方向是 **Tropical Monograph**（暖色石灰石纸面 `#f4efe6`、植物绿墨 `#14221c` / 品牌绿 `#18523c`、黄铜 `ember`）。衬线标题（`--font-display` / `--font-display-zh`）配 Inter 正文与等宽规格标注。`ember` 用于眉标、编号和结构强调，不只用于灯光场景；`ember-500` 是文字色，已调到 `#855720`，在 `paper` / `paper-alt` / `surface` 上都 ≥ 4.5:1，别再调浅。设计令牌全在 `src/index.css`。详见 `docs/reports/2026-11-22-gemini-tropical-monograph.md`。
 - 标题用这几档类：`.title-display`（页 / 区块标题）、`.title-article`（指南和主题页的 h1）、`.title-section`（页内小节）、`.title-group`（FAQ / 术语表等长列表的分组标题）、`.title-card`（卡片标题），标题下的导语用 `.text-lead`，内页顶部留白用 `.page-head`，别再写一次性的字号。卡片图标用 `.icon-tile`，“了解更多 →”用 `.link-more`。区块眉标写成 `<p className="eyebrow">`（自带短横线），卡片里的眉标用 `<span>`。
-- 桌面页眉直达桌面 AI 设备、AI 硬件定制及指南；智能家居下分总览、功能与场景、3D 样板间；商业方案下分信息屏与会议室门牌、软件定制。手机菜单保留八个页面入口和咨询按钮。页脚按 AI 硬件、智能家居、商业方案、资料分组，配置在 `Footer.tsx` 的 `columns`。
+- 导航按“安装优先”排（2026-12-12 起，与首页定位一致）：桌面页眉依次是智能家居 ▾（总览、功能与场景、3D 样板间）、商业方案 ▾（信息屏与会议室门牌、软件定制）、桌面 AI 设备、AI 硬件定制、指南。手机菜单和页脚分组同序：智能家居、商业方案、AI 硬件、资料（`Footer.tsx` 的 `columns`）；手机菜单保留八个页面入口和咨询按钮。面包屑用菜单里的名称：智能家居专题页是“首页 › 智能家居 › 按功能与场景 / 按住宅类型 › 页面”，`/solutions/upcoming-products/` 归到“桌面 AI 设备”下（`UPCOMING_PATH`）。冒烟测试会检查页眉前两项。
 - 熊猫标识几何**只在** `src/components/brand/pandaPath.ts`；favicon、og-image.svg、分享卡都由 `npm run og` 从它生成，别手抄 path、别手改 `public/favicon.svg`。熊猫只用于 logo / favicon / 分享卡。
 - 图库照片必须标明 illustrative（`PhotoTag` + alt 以 "Illustrative photo" 开头），不能冒充本公司案例。
 - 首页用的样板间截图（`showroom-*.webp`，`scripts/capture-showroom-stills.mjs` 生成）是渲染图，每处都要带 `footer.renderTag`（“3D 样板间渲染”）标签，alt 以 “3D render” / “3D … 渲染图”开头。没有渲染图可用的卡片用 `CardArt.tsx` 的线稿，线稿里不放读数和数字。
@@ -128,7 +131,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 **需要站长提供的真实素材**
 - `/about/`：成立时间、团队介绍、真实照片。
 - 真实安装现场照片（替换首页户型卡片的图库图）、客户评价、Google Business Profile。
-- 预购设备的实物照片、运费、退货政策——齐了才恢复 Product 结构化标记（见 `Seo.tsx` 注释）；
+- 预购设备的实物照片、运费、退货政策——齐了补进已有的 Product 标记（图片、配送、退货），Google 商家列表的报错才会消失（见 `Seo.tsx` 的 productList）；
   有真实评价后再加 review / aggregateRating。
 - Panda Signage 的管理后台或门牌真实截图（现在是线稿示意图）。
 - "新加坡智能家居多少钱"这篇指南需要真实价格区间才能写。

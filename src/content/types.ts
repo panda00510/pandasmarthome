@@ -32,7 +32,7 @@ export type Content = {
     groups: { hardware: string; smartHome: string; business: string; resources: string }
   }
   /** Smart AI Hardware homepage copy (replaces Smart Home as the root page focus). */
-  aiHome: {
+  homePage: {
     eyebrow: string
     titleLead: string
     titleAccent: string
@@ -130,10 +130,7 @@ export type Content = {
   /** Homepage band linking the three pages by situation (solutions/away-from-home/ …). */
   situations: {
     eyebrow: string
-    title: string
-    lead: string
     items: { id: string; path: string; title: string; body: string; imageAlt: string }[]
-    cta: string
   }
   /** Index pages for the topic pages: /solutions/ and /homes/. */
   hubs: Record<
@@ -306,16 +303,6 @@ export type Content = {
     /** Floor plans the showroom opens directly with ?plan=<id>. */
     plans: { id: string; label: string }[]
   }
-  /** "Custom" group: header dropdown and the homepage band (hardware + software). */
-  custom: {
-    /** Header dropdown label. */
-    nav: string
-    eyebrow: string
-    title: string
-    lead: string
-    /** Link to the products page from the homepage band. */
-    devicesCta: string
-  }
   /**
    * Custom ESP32 AI / IoT hardware. Prototypes and small batches only; no
    * client list, no lead times, no certification claims, no prices.
@@ -419,37 +406,17 @@ export type Content = {
   upcoming: {
     eyebrow: string
     title: string
-    lead: string
     status: string
-    /** One-line teaser in the strip at the foot of the home page. */
-    strip: string
-    limitsLabel: string
     items: { id: string; title: string; body: string; bullets: string[]; limits: string }[]
-    note: string
-    cta: string
   }
   /** "What you receive": the written records of a job, shown as illustrations. */
   deliver: {
     eyebrow: string
-    title: string
-    lead: string
     items: { id: string; tag: string; title: string; body: string }[]
-    demoCta: string
-    note: string
   }
   platform: {
-    eyebrow: string
-    title: string
-    lead: string
-    points: { title: string; body: string }[]
     protocolsTitle: string
-    /** Three short outcomes shown beside the diagram. */
-    outcomes: string[]
-    /** Device groups on the hub diagram. */
-    nodes: string[]
     compatLabel: string
-    /** Centre of the protocol diagram — what everything connects into. */
-    hubLabel: string
     protocols: { label: string; note: string }[]
   }
   homes: {
