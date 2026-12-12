@@ -1,0 +1,36 @@
+import type { Content } from '../types'
+
+export const guides: Content['guides'] = {
+  eyebrow: '指南',
+  title: '新加坡智能家居指南',
+  lead: '把新加坡业主最常问我们的问题，用大白话讲明白。',
+  metaTitle: '新加坡智能家居与硬件指南｜Panda 智能',
+  metaDescription:
+    '面向新加坡组屋、公寓和有地住宅的智能家居实用指南：装修前怎么准备、设备怎么选、协议和平台怎么取舍，以及信息屏和硬件定制。',
+  all: '全部指南',
+  published: '发布于',
+  updated: '更新于',
+  more: '更多指南',
+  backHome: '返回首页',
+  related: '相关指南',
+  learnMore: '了解更多',
+  pagesTitle: '解决方案与住宅类型',
+  ctaTitle: '想按你的情况来规划？',
+  ctaBody: '说说你的房子、店铺或项目，我们用中文或英文回复适合怎么做、先做哪一步。',
+  ctaButton: '预约咨询',
+  topics: {
+    renovation: '装修前',
+    devices: '设备选型',
+    platforms: '协议与平台',
+    business: '信息屏与定制',
+  },
+  allTopics: '全部指南',
+  featured: '从这里开始',
+  readMin: '{n} 分钟阅读',
+  keyPoints: '先看这几点',
+  contents: '本页目录',
+  showMore: '显示更多指南',
+  companyTitle: '公司信息',
+  companyName: '名称',
+  registration: '注册号（UEN）',
+}

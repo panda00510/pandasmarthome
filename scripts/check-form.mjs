@@ -20,7 +20,7 @@
  */
 import assert from 'node:assert/strict'
 
-/** Copy shown when the form or the contact details are not configured (content/en.ts, zh.ts). */
+/** Copy shown when the form or the contact details are not configured (content/en/contact.ts, zh/contact.ts). */
 export const UNCONFIGURED = [
   'Form endpoint not configured',
   'Contact details to be confirmed',

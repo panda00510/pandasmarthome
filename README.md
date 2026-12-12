@@ -322,7 +322,8 @@ src/
     ogImages.ts      per-page share cards: text, alt, and the path -> image lookup
   content/
     types.ts         shape of the site copy
-    en.ts  zh.ts     all user-facing text, both languages
+    en/  zh/         all user-facing text, one file per copy block (en/products.ts, zh/products.ts, …)
+    en.ts  zh.ts     assemble those blocks into each language's dictionary
     guides/          articles, one Markdown file per language (see "Guides")
     pages/           topic pages (solutions, home types, how-it-works, about, privacy), same format
     guides.ts        loads the articles; page list and per-page title/description
@@ -547,9 +548,14 @@ detection or `localStorage`. Old `/?lang=zh` links redirect to `/zh/`.
 Helpers in `src/i18n/context.ts`: `pageHref(lang, path)` for links (includes
 `BASE_URL`), `langPath(lang, path)` for absolute URLs with `site.url`.
 
-All copy lives in `src/content/en.ts` and `src/content/zh.ts`, both typed
-against `Content` in `src/content/types.ts` — adding a field to one language
-fails the type check until the other is updated too.
+All copy lives in `src/content/en/` and `src/content/zh/`, one file per
+top-level block of `Content` (`src/content/types.ts`), named after the block:
+the products page copy is `en/products.ts` and `zh/products.ts`. Each file is
+typed as `Content['<block>']`, so adding a field to one language fails the type
+check until the other is updated too. `src/content/en.ts` and `zh.ts` only
+assemble the blocks; a new block needs its type in `types.ts`, a file in each
+folder and a line in both assemblers. The split (2026-12-12) changed no output:
+the built site, including the two copy chunks, was byte-identical.
 
 ---
 
@@ -588,7 +594,7 @@ fails the type check until the other is updated too.
   hydrates that markup (`hydrateRoot` in `src/main.tsx`) once the page's chunks
   have loaded, so the first client render has to match the prerender.
 * **Split per page.** The browser bundle carries only React, the header,
-  footer and head sync; the page's language (`content/en.ts` *or* `zh.ts`),
+  footer and head sync; the page's language (`content/en.ts` *or* `zh.ts` with its blocks),
   its view (`src/views.ts`) and, on an article, its Markdown body are separate
   chunks. `src/main.tsx` awaits exactly those, then renders — the
   prerendered HTML stays on screen until then, so nothing flashes. The
@@ -620,10 +626,13 @@ fails the type check until the other is updated too.
   owner's to-do list: [SEO_GEO_PLAN.md](SEO_GEO_PLAN.md).
 * Sitemap `lastmod` is real: guides and topic pages use their `updated` date;
   every other page uses the last git commit that touched the copy it shows —
-  the named blocks of `content/en.ts` / `zh.ts` plus data files, listed per
-  page in `src/config/routes.ts`. Styling and edits to other pages do not move
-  it. A block name missing from the content files fails the build; a block
-  that is new or renamed and not committed yet counts as changed today. The showroom uses the last commit in `showroom/`. CI checks
+  the copy blocks it shows (`content/en/<block>.ts` and `zh/<block>.ts`) plus
+  data files, listed per page in `src/config/routes.ts`. Styling and edits to
+  other pages do not move it. Dates from before the files were split are kept
+  in `scripts/content-lastmod-baseline.json`, and only commits from
+  2026-12-13 on count, so the commit that moved the text did not mark every
+  page as updated. A block name with no file fails the build; a new block not committed
+  yet counts as changed today. The showroom uses the last commit in `showroom/`. CI checks
   out full history (`fetch-depth: 0`) for this — a shallow clone would stamp
   every page with today.
 * **IndexNow.** After the Cloudflare deploy, `scripts/indexnow.mjs` sends the
@@ -807,8 +816,8 @@ Body in Markdown.
   stories or awards.
 * The printable checklist at `/renovation-checklist/` is not Markdown (the
   renderer has no tables or checkboxes): it is a small view,
-  `src/components/sections/Checklist.tsx`, with its copy in `content/en.ts` /
-  `zh.ts` (`checklist`) and its `@media print` rules at the end of
+  `src/components/sections/Checklist.tsx`, with its copy in `content/en/checklist.ts` /
+  `zh/checklist.ts` and its `@media print` rules at the end of
   `src/index.css`. Every line restates one of the guides it links to.
 
 ---

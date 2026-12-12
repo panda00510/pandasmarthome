@@ -1,4 +1,4 @@
-/** Shape of the site copy. `en.ts` and `zh.ts` must both satisfy this. */
+/** Shape of the site copy. Each top-level key is one block file in content/en/ and content/zh/; en.ts and zh.ts assemble them. */
 
 export type NavItem = { id: string; label: string }
 

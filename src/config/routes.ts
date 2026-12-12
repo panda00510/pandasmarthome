@@ -5,7 +5,7 @@
  * sitemap, loaded with the right chunk, and the language toggle keeps it.
  *
  * - `view`: which chunk renders it (the loaders in src/views.ts).
- * - `copy`: the top-level blocks of content/en.ts and zh.ts the page shows,
+ * - `copy`: the copy blocks the page shows (content/en/<block>.ts and zh/<block>.ts),
  *   plus any data `files`. The sitemap lastmod is the last commit that touched
  *   them (scripts/prerender.mjs), so a styling change or an edit to another
  *   page does not mark this one as updated. A wrong block name fails the build.

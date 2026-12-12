@@ -112,34 +112,32 @@ const gitDate = (...paths) => {
 // change to the copy that page shows, as listed in src/config/routes.ts.
 
 /**
- * Last commit that touched one top-level block (`  key: {` … `  },`) of a
- * content file. A name missing from the file on disk is a mistake in
- * src/config/routes.ts and fails the build; a block that is new or renamed and not
- * committed yet has no history, so it counts as changed today.
+ * Each copy block lives in src/content/en/<block>.ts and zh/<block>.ts. The
+ * files were split out of en.ts / zh.ts on 2026-12-12; every block's real date
+ * up to then is kept in content-lastmod-baseline.json, and only commits after
+ * that day count (so the commit that moved the text, whatever its message,
+ * does not mark every page as updated). A block named in src/config/routes.ts
+ * with no file fails the build; a new block not committed yet counts as today.
  */
-const blockRange = (lines, key) => {
-  const start = lines.indexOf(`  ${key}: {`)
-  const end = start < 0 ? -1 : lines.indexOf('  },', start)
-  return start < 0 || end < 0 ? null : [start + 1, end + 1]
-}
-const blockDate = (file, key) => {
-  if (!blockRange(readFileSync(at(file), 'utf8').split('\n'), key)) {
-    throw new Error(`sitemap: no block "${key}" in ${file} (see src/config/routes.ts)`)
+const AFTER_SPLIT = '2026-12-13'
+const baseline = JSON.parse(readFileSync(at('scripts/content-lastmod-baseline.json'), 'utf8'))
+const blockDate = (key) => {
+  const files = ['en', 'zh'].map((lang) => `src/content/${lang}/${key}.ts`)
+  for (const file of files) {
+    if (!existsSync(at(file))) throw new Error(`sitemap: no copy block "${key}" (${file}; see src/config/routes.ts)`)
   }
-  let committed
+  let logged = ''
   try {
-    committed = execFileSync('git', ['show', `HEAD:${file}`], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).split('\n')
+    logged = execFileSync('git', ['log', '-1', '--format=%cs', `--since=${AFTER_SPLIT}`, '--', ...files], { encoding: 'utf8' }).trim()
   } catch {
-    return today
+    // not a git checkout: fall back to the baseline, or today
   }
-  const range = blockRange(committed, key)
-  if (!range) return today
-  return execFileSync('git', ['log', '-n1', '--format=%cs', '--no-patch', `-L${range[0]},${range[1]}:${file}`], { encoding: 'utf8' }).split('\n')[0] || today
+  return [baseline[key] ?? '', logged].sort().at(-1) || today
 }
 
 const pageDates = Object.fromEntries(
   Object.entries(pageSources).map(([path, { blocks, files = [] }]) => {
-    const dates = ['src/content/en.ts', 'src/content/zh.ts'].flatMap((file) => blocks.map((key) => blockDate(file, key)))
+    const dates = blocks.map(blockDate)
     if (files.length) dates.push(gitDate(...files))
     return [path, dates.sort().at(-1)]
   }),

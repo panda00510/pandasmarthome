@@ -1,0 +1,36 @@
+import type { Content } from '../types'
+
+export const guides: Content['guides'] = {
+  eyebrow: 'Guides',
+  title: 'Smart home guides for Singapore homes',
+  lead: 'Plain-language notes on the questions Singapore homeowners ask us most.',
+  metaTitle: 'Smart Home & Hardware Guides Singapore | Panda Smart',
+  metaDescription:
+    'Practical smart home guides for HDB, condo and landed homes in Singapore — wiring, local control, devices and planning.',
+  all: 'All guides',
+  published: 'Published',
+  updated: 'Updated',
+  more: 'More guides',
+  backHome: 'Back to home',
+  related: 'Related guides',
+  learnMore: 'Learn more',
+  pagesTitle: 'Solutions and home types',
+  ctaTitle: 'Want this worked out for your home?',
+  ctaBody: 'Tell us about your home, shop or project. We reply in English or Chinese with what fits and what to do first.',
+  ctaButton: 'Book a consultation',
+  topics: {
+    renovation: 'Before renovation',
+    devices: 'Choosing devices',
+    platforms: 'Protocols and platforms',
+    business: 'Signage and custom builds',
+  },
+  allTopics: 'All guides',
+  featured: 'Start here',
+  readMin: '{n} min read',
+  keyPoints: 'The short version',
+  contents: 'On this page',
+  showMore: 'Show more guides',
+  companyTitle: 'Company details',
+  companyName: 'Name',
+  registration: 'Registration no. (UEN)',
+}

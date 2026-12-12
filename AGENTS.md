@@ -58,7 +58,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 
 - **加页面**：指南 / 专题页只需 md 文件（指南另在 `TOPICS` 登记）；其他页面在 `src/config/routes.ts` 加一行（路径、渲染它的 view、它显示的文案区块），预渲染、sitemap、日期、分包加载和语言切换都从这里读。view 写错类型检查报错，文案区块名写错构建失败。菜单（`Header.tsx` / `Footer.tsx`）和页面专属的结构化数据（`Seo.tsx`）仍要单独考虑。
 
-- 用户可见文案只在 `src/content/en.ts` 与 `zh.ts`，类型在 `types.ts`；**两种语言同一批改**（类型检查会拦住只改一边）。
+- 用户可见文案在 `src/content/en/` 与 `src/content/zh/`，每个文案区块一个文件、以区块命名（如产品页是 `en/products.ts` 和 `zh/products.ts`），类型在 `types.ts`；`en.ts` / `zh.ts` 只负责组装。**两种语言同一批改**（类型检查会拦住只改一边）。下文说的“content 的 `xxx` 块”就是 `en/xxx.ts` 和 `zh/xxx.ts`。新增区块要同时加类型、两个文件和两个组装文件里的一行。
 - 指南 / 专题页是 `src/content/guides/`、`src/content/pages/` 下的 `<slug>.en.md` + `.zh.md`，两种语言都必须有。
 - 常见问题页 `/faq/` 自动汇总首页、产品、软件、硬件定制、信息屏各页的 FAQ（`src/content/faqGroups.ts`），不单独写问题；改问题去各页的 content 块。
 - 询价页 `/contact/` 复用首页的 `Contact` 表单（同一端点、同一 CSP），文案在 content 的 `contactPage` 块；不承诺档期、不写回复时限。独立询价页先放表单，再放后续流程。预购选型号，住宅选户型和需求；切换项目时只提交当前类型的字段。**首页没有联系区块**：咨询按钮（页眉“咨询项目”、首屏、问题区、各页收尾块）都是指向 `/contact/` 的真链接，带 `data-contact-dialog`，点击时由 `ContactDialog`（`src/components/ContactDialog.tsx`，原生 `<dialog>`，表单只在打开时才渲染）拦截并弹出；无 JS 时直接打开 `/contact/`。`/smart-home/` 和 `/contact/` 自带表单，按钮滚到 `#contact`（名单在 `src/lib/contact.ts` 的 `hasInlineContact`）。旧的 `/#contact` 链接（指南正文里还有）到首页后自动弹出。新加咨询按钮时记得加 `data-contact-dialog`。
