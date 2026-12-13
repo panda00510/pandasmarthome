@@ -38,9 +38,7 @@ const HOME_GUIDE_SLUGS = [
   'esp32-ai-voice-assistant-what-it-can-do',
 ] as const
 
-/**
- * Band 2: Ready-to-customize Desk AI & Screen Hardware (4 enclosed ESP32 devices).
- */
+/** The four pre-order desk devices, linking to their specs on /products/. */
 export function DeskDevicesSection() {
   const { t, lang } = useI18n()
   const h = t.homePage.devices
@@ -125,9 +123,7 @@ export function DeskDevicesSection() {
   )
 }
 
-/**
- * Band 3: Custom ESP32 AI Hardware — deep botanical forest engineering band.
- */
+/** Custom ESP32 AI hardware: three capabilities and the three price levels. */
 export function CustomHardwareSection() {
   const { t, lang } = useI18n()
   const c = t.homePage.customBand
@@ -143,7 +139,6 @@ export function CustomHardwareSection() {
       <div className="shell">
         <SectionHeading eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="dark" shortOnPhone split />
 
-        {/* 6 flagship AI hardware capabilities */}
         <ul className="reveal-group mt-10 grid overflow-hidden rounded-card border border-paper/14 bg-paper/[0.03] lg:mt-12 lg:grid-cols-3">
           {featured.map((group, i) => {
             const Icon = CAPABILITY_ICONS[group.id] ?? Mic
@@ -209,8 +204,8 @@ export function CustomHardwareSection() {
 }
 
 /**
- * Band 4: Systems built on our open hardware — Panda Smart Home as one flagship
- * product alongside Panda Signage and Companion Software.
+ * What we install: Panda Smart Home (home types, the five process steps),
+ * then Panda Signage and custom software.
  */
 export function SystemsSection() {
   const { t, lang } = useI18n()
@@ -233,12 +228,12 @@ export function SystemsSection() {
             <h3 className="title-section mt-3 text-ink-950">{s.smartHomeTitle}</h3>
             <p className="mt-3 text-[0.96rem] leading-relaxed text-ink-700">{s.smartHomeLead}</p>
             {/* One link per home type page: the homepage's only body links to them. */}
-            <ul className="mt-5 flex flex-wrap gap-2">
+            <ul className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {t.homes.items.map((item) => (
-                <li key={item.id}>
+                <li key={item.id} className="flex">
                   <a
                     href={pageHref(lang, HOME_TYPE_PAGES[item.id] ?? 'homes/')}
-                    className="inline-flex min-h-9 items-center rounded-[2px] border border-ink-950/15 bg-paper px-3 text-sm font-medium text-ink-800 transition-colors hover:border-ink-950/40 hover:text-brand"
+                    className="inline-flex min-h-11 w-full items-center rounded-[2px] border border-ink-950/15 bg-paper px-3 py-1.5 text-sm leading-snug font-medium text-ink-800 transition-colors hover:border-ink-950/40 hover:text-brand sm:min-h-9 sm:w-auto"
                   >
                     {item.title}
                   </a>
@@ -257,9 +252,31 @@ export function SystemsSection() {
               {s.showroomCta}
             </Button>
           </div>
+
+          {/* The five step names only; the steps themselves are on /how-it-works/. */}
+          <div className="flex flex-col gap-3 border-t border-ink-950/12 px-6 py-4 sm:px-8 lg:col-span-2 lg:flex-row lg:items-center lg:gap-6 lg:px-9">
+            <p className="shrink-0 font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-ember-500 uppercase">
+              {t.process.eyebrow}
+            </p>
+            <ol className="grid flex-1 gap-x-5 gap-y-1.5 text-sm text-ink-800 sm:grid-cols-2 lg:flex lg:flex-wrap lg:gap-y-1">
+              {t.process.steps.map((step, i) => (
+                <li key={step.title} className="flex items-baseline gap-2">
+                  <span className="numeral text-[0.6875rem] font-semibold text-ember-500">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  {step.title}
+                </li>
+              ))}
+            </ol>
+            <a href={pageHref(lang, 'how-it-works/')} className="link-more min-h-11 shrink-0 text-sm hover:text-ink-950 lg:min-h-0">
+              {t.guides.learnMore}
+              <span className="sr-only">: {t.process.title}</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </a>
+          </div>
         </article>
 
-        {/* 02 · Panda Signage & 03 · Companion Software */}
+        {/* 02 · Panda Signage & 03 · custom software */}
         <ul className="reveal-group mt-5 grid gap-5 lg:grid-cols-2">
           <li data-reveal className="flex">
             <a href={pageHref(lang, 'signage/')} className="card group flex w-full flex-col p-6 sm:p-7">
@@ -349,14 +366,16 @@ export function HomeFaqSection() {
       <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading eyebrow={f.eyebrow} title={f.title} lead={f.lead} shortOnPhone />
-          <Button as="a" href={pageHref(lang, 'contact/')} data-contact-dialog variant="primary" size="md" className="mt-6 w-full sm:w-auto">
-            {t.nav.cta}
-            <ArrowRight size={16} aria-hidden="true" />
-          </Button>
-          <a href={pageHref(lang, 'faq/')} className="link-more mt-4 hidden hover:text-ink-950 lg:inline-flex">
-            {t.faq.all}
-            <ArrowRight size={15} aria-hidden="true" />
-          </a>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Button as="a" href={pageHref(lang, 'contact/')} data-contact-dialog variant="primary" size="md" className="w-full sm:w-auto">
+              {t.nav.cta}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Button>
+            <a href={pageHref(lang, 'faq/')} className="link-more hidden hover:text-ink-950 lg:inline-flex">
+              {t.faq.all}
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div>

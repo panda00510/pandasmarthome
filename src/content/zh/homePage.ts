@@ -41,7 +41,7 @@ export const homePage: Content['homePage'] = {
     smartHomeCta: '了解 Panda 智能家居',
     showroomCta: '体验 3D 样板间',
     signageBadge: '02 · 数字信息屏',
-    softwareBadge: '03 · 配套业务软件',
+    softwareBadge: '03 · 软件定制',
   },
   faq: {
     eyebrow: '常见问题',

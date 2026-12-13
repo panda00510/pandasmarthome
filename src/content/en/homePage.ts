@@ -20,7 +20,7 @@ export const homePage: Content['homePage'] = {
   devices: {
     eyebrow: 'Ready-to-customize devices',
     title: 'Desk AI & screen hardware',
-    lead: 'Four enclosed ESP32 screen devices open for pre-order, with Singapore data, Home Assistant integration and custom firmware available before anything is ordered.',
+    lead: 'Four ESP32 desk devices with enclosure, screen and firmware, open for pre-order. They can show NEA weather and LTA bus times, work with Home Assistant and take a custom interface.',
     viewAll: 'See all desk & smart-home devices',
     compareCta: 'Compare all four devices',
   },
@@ -41,7 +41,7 @@ export const homePage: Content['homePage'] = {
     smartHomeCta: 'Explore Panda Smart Home',
     showroomCta: 'Try the 3D showroom',
     signageBadge: '02 · Digital signage',
-    softwareBadge: '03 · Companion Software',
+    softwareBadge: '03 · Custom software',
   },
   faq: {
     eyebrow: 'FAQ',

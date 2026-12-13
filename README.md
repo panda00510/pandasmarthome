@@ -344,7 +344,7 @@ src/
       GuideFigures.tsx     article figures
     sections/        one file per page section, including:
       HomeHero.tsx     the homepage first screen: headline, two actions, one picture with the four trust points beside it
-      HomeSections.tsx  the homepage bands after it: systems (smart home, signage, software), desk devices, custom hardware, FAQ
+      HomeSections.tsx  the homepage bands after it: systems (smart home with home type links and the five process step names, signage, software), desk devices, custom hardware, FAQ
       Hero.tsx       first screen of /smart-home/: headline, actions, showroom render + live panel, trust strip
       Showroom.tsx   /smart-home/ 3D showroom band: lazy looping clip + links to /showroom/, ?plan=
       Hardware.tsx   the /custom-hardware/ page

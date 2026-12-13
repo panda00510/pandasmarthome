@@ -14,7 +14,7 @@
  * in what order) and page-specific structured data in components/Seo.tsx.
  */
 export const STATIC_PAGES = [
-  { path: '', view: 'home', copy: ['homePage', 'products', 'hardware', 'faq'] },
+  { path: '', view: 'home', copy: ['homePage', 'homes', 'process', 'signage', 'software', 'products', 'hardware', 'faq'] },
   {
     path: 'smart-home/',
     view: 'smartHome',
