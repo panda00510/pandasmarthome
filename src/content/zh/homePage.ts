@@ -34,7 +34,6 @@ export const homePage: Content['homePage'] = {
   systems: {
     eyebrow: '安装与信息屏',
     title: '为住宅和商用空间落地的系统',
-    lead: 'Panda 智能家居面向组屋、BTO、公寓与有地住宅；Panda Signage 面向办公室和店铺；软件定制面向小生意。',
     smartHomeBadge: '01 · 智能家居安装',
     smartHomeTitle: 'Panda 智能家居',
     smartHomeLead:
@@ -46,29 +45,13 @@ export const homePage: Content['homePage'] = {
   },
   faq: {
     eyebrow: '常见问题',
-    title: '下单或定制前，先把关键问题说清楚',
-    lead: '关于预购状态、功能定制、新币起步价、源码归属以及如何与智能家居联动。',
-    guidesTitle: 'AI 硬件与本地系统指南',
+    title: '开始之前，先把关键问题说清楚',
+    lead: '服务范围、装修规定、工期、页面价格的含义，以及图片是不是实拍。',
+    guidesTitle: '先读这几篇指南',
     items: [
-      {
-        q: '四款桌面 AI 设备现在有现货吗？',
-        a: '目前没有现货，均处于预购 / 即将推出状态。你可以通过 WhatsApp 告诉我们需要的型号或定制想法，确认排期与细节后再决定是否下单。',
-      },
-      {
-        q: '可以定制界面、数据或 AI 角色吗？',
-        a: '可以。屏幕排版、新加坡 NEA 天气或 LTA 巴士到站、Home Assistant / MQTT 接入、中英文语音角色与 MCP 工具调用，以及门店品牌界面都可按需定制，报价前书面确认。',
-      },
-      {
-        q: '定制硬件完成后，固件和源码归我吗？',
-        a: '归你。定制 ESP32 硬件项目交付时，样机、固件、源代码和说明文档都会交到你手上，不绑定我们的服务器。',
-      },
       {
         q: '页面上的“S$XX 起”是最终成交价吗？',
         a: '不是，它是新币参考起步价。实际价格取决于屏幕尺寸、外壳、元器件与功能范围，会在动工前通过书面报价确认。',
-      },
-      {
-        q: '这些 AI 硬件能接入 Panda 智能家居或 Home Assistant 吗？',
-        a: '可以。Home Assistant 触控面板、智能像素时钟与定制 ESP32 节点都原生支持 Home Assistant、ESPHome、MQTT 或 Matter，也可直接打包进全屋智能方案。',
       },
       {
         q: '页面上的产品图和室内图是实拍吗？',

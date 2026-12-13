@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Box, Cpu, MessageCircle } from 'lucide-react'
+import { ArrowRight, Box, MessageCircle } from 'lucide-react'
 import { ContactDialog } from './components/ContactDialog'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
@@ -12,6 +12,7 @@ import { pageHref, useI18n } from './i18n/context'
 import { pageWhatsappMessage, whatsappHref } from './lib/whatsapp'
 import { viewOf, views } from './views'
 import { showroomHref } from './lib/showroom'
+import { hasInlineContact } from './lib/contact'
 
 export default function App() {
   const { t, lang, path } = useI18n()
@@ -99,13 +100,14 @@ export default function App() {
           ) : (
             <Button
               as="a"
-              href={pageHref(lang, path === 'products/' ? 'custom-hardware/' : 'products/')}
-              variant="secondary"
+              href={hasInlineContact(path) ? '#contact' : pageHref(lang, 'contact/')}
+              data-contact-dialog={hasInlineContact(path) ? undefined : ''}
+              variant={whatsapp ? 'secondary' : 'primary'}
               size="sm"
               className="flex-1"
             >
-              <Cpu size={16} aria-hidden="true" className="text-brand" />
-              {path === 'products/' ? t.hardware.navLabel : t.products.nav.devices}
+              {t.nav.cta}
+              <ArrowRight size={16} aria-hidden="true" />
             </Button>
           )}
         </nav>

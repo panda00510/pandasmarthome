@@ -2,7 +2,7 @@ import type { Content } from '../types'
 
 export const footer: Content['footer'] = {
   blurb:
-    'Smart AI hardware, custom ESP32 devices, and open local systems — including Panda Smart Home and Panda Signage — built and supported in Singapore.',
+    'Smart home installation and Panda Signage screens, plus desk AI devices, custom ESP32 hardware and small-business software — built and supported in Singapore.',
   navTitle: 'Explore',
   groups: { home: 'Solutions', resources: 'Resources' },
   legalTitle: 'Legal',

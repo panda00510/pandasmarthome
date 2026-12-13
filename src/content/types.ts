@@ -61,7 +61,6 @@ export type Content = {
     systems: {
       eyebrow: string
       title: string
-      lead: string
       smartHomeBadge: string
       smartHomeTitle: string
       smartHomeLead: string

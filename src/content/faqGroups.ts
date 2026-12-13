@@ -5,6 +5,16 @@ import type { Content } from './types'
  * all, and <Seo> marks them up there as one FAQPage. No question is written
  * for /faq/ alone: edit the copy on the page that owns it.
  */
+/**
+ * The homepage FAQ: four smart home questions (by position in the `faq` block:
+ * areas, renovation rules, rewiring, how long) plus the two site-wide ones in
+ * `homePage.faq`. Its FAQPage markup reads the same list.
+ */
+export const homeFaqItems = (t: Content) => [
+  ...[1, 2, 5, 11].map((i) => t.faq.items[i]),
+  ...t.homePage.faq.items,
+]
+
 export const faqGroups = (t: Content) => [
   { id: 'smart-home', path: '', title: t.faq.page.homeGroup, items: t.faq.items },
   { id: 'products', path: 'products/', title: t.products.eyebrow, items: t.products.faq },

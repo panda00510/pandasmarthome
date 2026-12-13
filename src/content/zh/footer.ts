@@ -2,7 +2,7 @@ import type { Content } from '../types'
 
 export const footer: Content['footer'] = {
   blurb:
-    'Smart AI 硬件、ESP32 定制设备与开放式本地系统——包含 Panda 智能家居与 Panda Signage 信息屏。新加坡本地设计与支持。',
+    '智能家居安装与 Panda Signage 信息屏，以及桌面 AI 设备、ESP32 定制硬件和小生意软件。新加坡本地设计与支持。',
   navTitle: '浏览',
   groups: { home: '方案', resources: '资料' },
   legalTitle: '法律信息',

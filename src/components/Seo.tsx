@@ -3,7 +3,7 @@ import { brand, brandAssets } from '../config/brand'
 import { businessProfile } from '../config/business'
 import { ogImageFor } from '../config/ogImages'
 import { site, socialLinks } from '../config/site'
-import { faqGroups } from '../content/faqGroups'
+import { faqGroups, homeFaqItems } from '../content/faqGroups'
 import { guidePath, guidesIn, hubOf, pageMeta, pagesIn, UPCOMING_PATH } from '../content/guides'
 import { langPath, useI18n } from '../i18n/context'
 
@@ -152,7 +152,7 @@ export function Seo() {
     '@type': 'FAQPage',
     '@id': id('faq'),
     isPartOf: site.url ? { '@id': `${site.url}#website` } : undefined,
-    mainEntity: t.homePage.faq.items.map((item) => ({
+    mainEntity: homeFaqItems(t).map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },

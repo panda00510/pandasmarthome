@@ -13,6 +13,7 @@ import type { LucideIcon } from 'lucide-react'
 import { ProductArt } from '../graphics/ProductFigures'
 import { findGuide } from '../../content/guides'
 import { Button, PhotoTag, SectionHeading } from '../ui'
+import { homeFaqItems } from '../../content/faqGroups'
 import { pageHref, useI18n } from '../../i18n/context'
 import { showroomHref } from '../../lib/showroom'
 
@@ -29,10 +30,11 @@ const CAPABILITY_ICONS: Record<string, LucideIcon> = {
 /** Three on the homepage; the full list of twelve is on /custom-hardware/. */
 const FEATURED_CAPABILITIES = ['voice', 'agent', 'vision'] as const
 
-const HARDWARE_GUIDE_SLUGS = [
+/** One guide per line of work: smart home, signage, AI hardware. */
+const HOME_GUIDE_SLUGS = [
+  'renovation-smart-home-prep',
+  'digital-signage-small-office-shop-singapore',
   'esp32-ai-voice-assistant-what-it-can-do',
-  'home-assistant-mcp-ai-assistant',
-  'esp32-camera-vision-what-it-can-do',
 ] as const
 
 /**
@@ -218,7 +220,7 @@ export function SystemsSection() {
   return (
     <section id="systems" className="band border-t border-ink-950/12 bg-paper-alt">
       <div className="shell">
-        <SectionHeading eyebrow={s.eyebrow} title={s.title} lead={s.lead} shortOnPhone split />
+        <SectionHeading eyebrow={s.eyebrow} title={s.title} />
 
         {/* 01 · Featured Flagship System Product: Panda Smart Home */}
         <article
@@ -320,14 +322,11 @@ export function SystemsSection() {
   )
 }
 
-/**
- * Hardware-first FAQ accordion (matched to homepage FAQPage JSON-LD)
- * + curated hardware & local-AI guides reading list.
- */
+/** FAQ accordion (same list as the homepage FAQPage JSON-LD) and three guides to read first. */
 export function HomeFaqSection() {
   const { t, lang } = useI18n()
   const f = t.homePage.faq
-  const guides = HARDWARE_GUIDE_SLUGS.map((slug) => findGuide(lang, `guides/${slug}/`)).filter(
+  const guides = HOME_GUIDE_SLUGS.map((slug) => findGuide(lang, `guides/${slug}/`)).filter(
     (g): g is NonNullable<typeof g> => Boolean(g),
   )
 
@@ -348,7 +347,7 @@ export function HomeFaqSection() {
 
         <div>
           <div className="card divide-y divide-ink-950/12 overflow-hidden">
-            {f.items.map((item) => (
+            {homeFaqItems(t).map((item) => (
               <details key={item.q} className="group transition-colors open:bg-paper/65">
                 <summary className="flex min-h-15 cursor-pointer list-none items-center justify-between gap-5 px-5 py-4 text-left [&::-webkit-details-marker]:hidden">
                   <h3 className="font-display text-[1.0625rem] leading-snug font-medium text-ink-950 transition-colors group-hover:text-brand">

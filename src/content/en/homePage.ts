@@ -34,7 +34,6 @@ export const homePage: Content['homePage'] = {
   systems: {
     eyebrow: 'Installation and signage',
     title: 'What we install for homes and businesses',
-    lead: 'Panda Smart Home for HDB, BTO, condo and landed homes, Panda Signage for offices and shops, and custom software for small businesses.',
     smartHomeBadge: '01 · Smart home installation',
     smartHomeTitle: 'Panda Smart Home',
     smartHomeLead:
@@ -46,29 +45,13 @@ export const homePage: Content['homePage'] = {
   },
   faq: {
     eyebrow: 'FAQ',
-    title: 'Straight answers before you order or build',
-    lead: 'How pre-orders, custom firmware, indicative SGD pricing and local systems actually work.',
-    guidesTitle: 'Hardware & local-AI guides',
+    title: 'Straight answers before you start',
+    lead: 'Where we work, renovation rules, how long it takes, what the prices mean and what the pictures show.',
+    guidesTitle: 'Guides to read first',
     items: [
-      {
-        q: 'Are the desk AI devices in stock?',
-        a: 'No. All four desk screen devices are open for pre-order and marked coming soon. Message us on WhatsApp and we confirm timing and any customisation before you commit.',
-      },
-      {
-        q: 'Can you customise the firmware, layout or AI persona?',
-        a: 'Yes. We can adjust the screen layout, add NEA weather or LTA bus arrivals, wire in Home Assistant or MQTT, set up Chinese/English voice personas and MCP tool calls, or brand the UI for a shop or office.',
-      },
-      {
-        q: 'Do I keep the firmware and source code on a custom hardware build?',
-        a: 'Yes. When a custom ESP32 hardware build is handed over, the working unit, firmware, source code and documentation belong to you — no vendor lock-in.',
-      },
       {
         q: 'Are the prices shown final checkout prices?',
         a: 'No. Every “from S$X” figure is an indicative starting price in Singapore dollars. Your actual quote depends on enclosure, screen size, parts and scope, and is confirmed in writing before work starts.',
-      },
-      {
-        q: 'Do your AI devices work with Panda Smart Home and Home Assistant?',
-        a: 'Yes. Our Home Assistant touch panel, smart pixel clock and custom ESP32 nodes integrate natively with Home Assistant, ESPHome, MQTT and Matter — and can be bundled with a Panda Smart Home installation.',
       },
       {
         q: 'Are the images on this site photographs of finished units or client projects?',
