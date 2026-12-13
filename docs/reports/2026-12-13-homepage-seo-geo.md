@@ -45,3 +45,12 @@
   - FAQPage 的 7 个问题与页面上显示的逐条一致；
   - 首页正文有四个住宅类型链接。
 - 截图看过桌面和手机的首页智能家居卡片，以及 BTO 方案页的新路径。
+
+## 线上核对（2026-12-13，提交 `194671d`）
+
+部署流水线（Deploy run 49076551815）通过，Cloudflare 与 GitHub Pages 同时发布。线上逐项核对：
+
+- `/`、`/zh/`、`/smart-home/`、`/homes/bto-smart-home/`、`/zh/homes/bto-smart-home/`、改了标题的那篇指南、`/faq/` 均返回 200。
+- 中英文首页：新 description（断网可用、无月费）和新标语（JSON-LD slogan）已生效；FAQPage 7 问，第一问是“Panda 智能是做什么的？”/“What does Panda Smart do?”；正文有四个住宅类型链接。
+- `/homes/bto-smart-home/` 与中文版标题上方有“智能家居 ›”链接，分别指向 `/smart-home/` 和 `/zh/smart-home/`。
+- 指南标题线上为 “ESP32 desk display for Singapore: NEA weather and LTA bus times”。
