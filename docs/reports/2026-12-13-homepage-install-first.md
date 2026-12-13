@@ -46,3 +46,13 @@
 - 浏览器冒烟测试 49 项全部通过。
 - 中英文首页的 FAQPage 标记与页面上显示的 6 个问题逐条一致。
 - 手机底栏：用测试号码构建、开启 WhatsApp 后实测，首页、`/zh/`、`/products/` 显示“WhatsApp + 咨询项目”，点咨询能弹出表单；`/smart-home/` 显示“WhatsApp + 3D 样板间”。
+
+## 线上核对
+
+部署于提交 `1101054`，GitHub Actions Deploy 运行 49052539977，结果 success。浏览器冒烟测试、Cloudflare 发布、IndexNow 推送都成功。
+
+- **返回状态**：首页、`/zh/`、产品页、智能家居页、常见问题、询价页和 sitemap 都返回 200。
+- **新文案已上线**：
+  - 英文首页能读到新问题“How long does an installation take?”、“Guides to read first”和新的页脚简介；旧问题“Are the desk AI devices in stock?”已经不在。
+  - 中文首页能读到“开始之前，先把关键问题说清楚”和“先读这几篇指南”。
+- **手机底栏**（线上已配 WhatsApp）：首页、`/zh/`、`/products/` 显示“WhatsApp + 咨询项目”，点咨询都弹出了表单；`/smart-home/` 显示“WhatsApp + 3D 样板间”。
