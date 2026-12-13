@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, ChevronDown, Info, MapPin } from 'lucide-react'
 import { responsive } from '../../content/photos'
 import { PhotoTag, SectionHeading } from '../ui'
+import { HOME_TYPE_PAGES } from '../../lib/homes'
 import { pageHref, useI18n } from '../../i18n/context'
 
 const PHOTOS: Record<string, ReturnType<typeof responsive>> = {
@@ -10,12 +11,6 @@ const PHOTOS: Record<string, ReturnType<typeof responsive>> = {
   landed: responsive('home-landed'),
 }
 
-const PAGES: Record<string, string> = {
-  bto: 'homes/bto-smart-home/',
-  hdb: 'homes/hdb-resale-smart-home/',
-  condo: 'homes/condo-smart-home/',
-  landed: 'homes/landed-smart-home/',
-}
 
 /** Four Singapore residential typologies as clean framed editorial photo plates, then the service area directory. */
 export function Homes() {
@@ -32,7 +27,7 @@ export function Homes() {
             return (
               <li key={item.id} data-reveal>
                 <a
-                  href={pageHref(lang, PAGES[item.id] ?? 'homes/')}
+                  href={pageHref(lang, HOME_TYPE_PAGES[item.id] ?? 'homes/')}
                   className="card group flex h-full flex-col overflow-hidden"
                 >
                   <span className="relative block overflow-hidden border-b border-ink-950/12 bg-ink-900">

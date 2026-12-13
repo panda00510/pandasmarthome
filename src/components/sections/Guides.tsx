@@ -223,11 +223,18 @@ export function GuidePage({ guide }: { guide: Guide }) {
       <article className="shell page-head pb-14">
         <div className="lg:grid lg:grid-cols-[minmax(0,41rem)_14rem] lg:justify-center lg:gap-14">
           <div className="min-w-0">
+            {/* Pages under /homes/ and /solutions/ show the trail their breadcrumb markup has: Smart Home › hub. */}
+            {hub ? (
+              <a href={pageHref(lang, 'smart-home/')} className="eyebrow mr-3 min-h-11 transition-colors hover:text-bamboo-600">
+                {t.nav.groups.smartHome}
+                <span aria-hidden="true">›</span>
+              </a>
+            ) : null}
             <a
               href={pageHref(lang, hub ? `${hub}/` : upcoming ? 'products/' : isPage ? '' : 'guides/')}
               className="eyebrow min-h-11 transition-colors hover:text-bamboo-600"
             >
-              <ArrowLeft size={14} aria-hidden="true" />
+              {hub ? null : <ArrowLeft size={14} aria-hidden="true" />}
               {hub
                 ? t.hubs[hub].all
                 : upcoming

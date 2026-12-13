@@ -16,6 +16,7 @@ import { Button, PhotoTag, SectionHeading } from '../ui'
 import { homeFaqItems } from '../../content/faqGroups'
 import { pageHref, useI18n } from '../../i18n/context'
 import { showroomHref } from '../../lib/showroom'
+import { HOME_TYPE_PAGES } from '../../lib/homes'
 
 function formatPrice(template: string, amount: number) {
   return template.replaceAll('{amount}', `S$${amount}`)
@@ -231,6 +232,19 @@ export function SystemsSection() {
             <p className="eyebrow">{s.smartHomeBadge}</p>
             <h3 className="title-section mt-3 text-ink-950">{s.smartHomeTitle}</h3>
             <p className="mt-3 text-[0.96rem] leading-relaxed text-ink-700">{s.smartHomeLead}</p>
+            {/* One link per home type page: the homepage's only body links to them. */}
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {t.homes.items.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={pageHref(lang, HOME_TYPE_PAGES[item.id] ?? 'homes/')}
+                    className="inline-flex min-h-9 items-center rounded-[2px] border border-ink-950/15 bg-paper px-3 text-sm font-medium text-ink-800 transition-colors hover:border-ink-950/40 hover:text-brand"
+                  >
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="flex flex-col justify-center gap-2.5 border-t border-ink-950/12 bg-paper p-6 sm:p-8 lg:border-t-0 lg:border-l lg:p-9">

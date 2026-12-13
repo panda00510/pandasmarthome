@@ -1,5 +1,5 @@
 ---
-title: Singapore desk display with NEA weather and LTA bus times on an ESP32
+title: ESP32 desk display for Singapore: NEA weather and LTA bus times
 heading: A Singapore desk display: NEA weather, LTA bus times and Home Assistant
 description: How a small ESP32 desk screen can show NEA weather and LTA bus arrivals in Singapore: which data is free, what needs a key, and when Home Assistant helps.
 published: 2026-12-08

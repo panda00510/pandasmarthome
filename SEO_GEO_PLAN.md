@@ -2,8 +2,86 @@
 
 > 正式域名：**https://smartpanda.sg/**（canonical）。`www.smartpanda.sg`、`pandasmarthome.xunleix8.workers.dev` 301 到它；GitHub Pages 副本的 canonical 也指向它。
 > GEO = 面向 ChatGPT / Perplexity / Google AI Overviews / Copilot 等生成式引擎的优化。
-> 本文最后更新：2026-12-07。
-> 站点定位已升级为 **Panda Smart（Panda 智能）——Smart AI 硬件与本地化开放系统**；原智能家居业务作为旗舰系统产品独立于 `/smart-home/` 与 `/zh/smart-home/`，保留全部既有 URL。
+> 本文最后更新：2026-12-13。
+> 站点定位（2026-12-12 起）：**安装优先**。公司名 **Panda Smart（Panda 智能）**；主业是新加坡住宅智能家居安装（业务线名 Panda Smart Home / Panda 智能家居，`/smart-home/`）和 Panda Signage 信息屏（`/signage/`），其次是桌面 AI 设备（预购）、ESP32 硬件定制和小生意软件。导航、首页、页脚、结构化数据都按这个顺序。最新的整体规划见 §0。
+
+## 0. 2026-12-13 规划：安装优先之后的 SEO / GEO
+
+依据：
+- 线上首页和中文首页的原始 HTML；
+- 本地构建（`VITE_SITE_URL=https://smartpanda.sg`）的 152 个页面全量扫描：标题宽度、description、正文内链；
+- 按 `~/ai-skills/seo-audit-consultant.md` 的步骤做。
+
+没有 Search Console 的按页数据，所以下面不判断排名，只判断“搜索引擎和 AI 能不能读懂、该把哪个词交给哪个页面”。
+
+### 0.1 页面分工（一个意图一个页面）
+
+| 查询意图 | 交给哪个页面 | 说明 |
+| --- | --- | --- |
+| 品牌：Panda Smart、Panda 智能、smartpanda | `/`、`/zh/` | 首页是公司实体页：LocalBusiness、FAQPage、“Panda 智能是做什么的”问答都在这里 |
+| smart home installation Singapore、新加坡智能家居安装 | `/smart-home/`、`/zh/smart-home/` | 服务详情页，有流程、FAQ、表单和样板间入口 |
+| 智能家居 + 信息屏合称（smart home and digital signage Singapore） | 首页 | 首页 h1 就是这句 |
+| BTO / HDB resale / condo / landed smart home | `/homes/<类型>/` | 首页智能家居卡片已直接链到四个页面（本次） |
+| 单项设备：smart lighting、aircon、curtains、door lock…… | `/solutions/<主题>/` | — |
+| digital signage Singapore、会议室门牌 | `/signage/` | — |
+| 桌面设备、ESP32 定制、小生意软件 | `/products/`、`/custom-hardware/`、`/software/` | — |
+| 怎么做 / 要注意什么（信息型） | `/guides/…` | 每篇链回对应的落地页 |
+
+**首页与 `/smart-home/` 的标题**：
+- 两者都以 “Smart Home Installation Singapore” 开头。目前首页的角度是“智能家居 + 信息屏”，`/smart-home/` 只讲智能家居，按审计方法不算互相抢词，所以这次不改。
+- 如果 Search Console 显示这个词的展示在两个网址之间来回换，再把首页标题改成品牌在前，例如 “Panda Smart | Smart Home & Digital Signage, Singapore”，把这个词完全交给 `/smart-home/`。
+
+### 0.2 本次已改（2026-12-13）
+
+| 问题 | 证据 | 改法 |
+| --- | --- | --- |
+| `/smart-home/` 是核心服务页，但全站只有 2 个页面在正文里链到它（首页、Home Assistant 安装指南） | 构建扫描 | `/homes/`、`/solutions/` 下 15 个方案页（中英各一份）的标题上方加“智能家居 › 全部住宅类型 / 按功能”路径，与已有的面包屑结构化数据一致。正文链到它的页面从 2 个变成 17 个（英文），中文同样 |
+| 首页正文没有链到四个住宅类型页 | 线上首页 23 个站内链接里没有 `/homes/*-smart-home/` | 智能家居卡片下加四个链接，文字用 `homes` 块已有的名称（BTO & new keys、HDB resale & existing flats……） |
+| 首页 FAQ 缺实体问答 | 上一轮改版把“Panda 智能是做什么的”拿掉了 | 放回首位。首页 FAQ 现为 7 问，FAQPage 标记同源 |
+| 结构化数据的 `slogan` 还是 “Smart AI hardware and local systems” | 线上 JSON-LD | 改为 “Smart home installation and digital signage in Singapore / 新加坡智能家居安装与数字信息屏”（`src/config/brand.ts`），与 h1 一致 |
+| 首页 description 后半句用来说“桌面设备没有现货” | 线上 meta | 改成卖点：断网可用、无月费（智能家居 FAQ 已写明）。英文 156 字符，中文宽度 128。“没有现货”仍在首屏导语和产品页 |
+| 唯一一个超长标题 | `/guides/singapore-desk-display-nea-weather-lta-bus-esp32/` 宽度 69 | 改为 “ESP32 desk display for Singapore: NEA weather and LTA bus times”（62）。页面大标题和分享卡读 `heading`，不变 |
+
+扫描结果中没有问题的项：
+- 152 页的 title 都不重复，description 都不为空，没有超过 160 宽度的；
+- 每个页面都有一个 h1；
+- canonical、hreflang 成对；
+- 首页正文已在原始 HTML 里，不靠 JS 渲染。
+
+### 0.3 接下来的优先级
+
+| 优先级 | 问题 | 为什么重要 | 做法 | 谁来做 |
+| --- | --- | --- | --- | --- |
+| P1 | 没有 Google 商家资料（GBP） | “smart home installation near me / Singapore”这类本地查询主要看本地包；AI 引擎也常引用商家资料 | 按 §4 开服务区域商家，名称写 Panda Smart，类别选智能家居安装相关，NAP 与页脚逐字一致 | 站长 |
+| P1 | 没有真实项目照片和评价 | 首页和方案页的图都标着“示意”，信任度和点击率都受限 | 有真实安装现场照片就替换首页和 `/homes/` 卡片；评价先放 GBP | 站长提供素材 |
+| P2 | 作者是笔名“Panda” | 43 篇指南和 19 个专题页都署这个名字；审计方法要求真名、照片和专业背景 | 站长给出真名（或决定署公司名）和一段背景，改 `AuthorByline` 与 `Seo.tsx` 的 `authorNode`，`/about/` 补团队介绍 | 站长决定，代码 10 分钟 |
+| P2 | 统计没开 | 看不到哪页带来咨询，没法按转化排内容 | 配 `VITE_PLAUSIBLE_DOMAIN` 或 GA，并同步改 `/privacy/` | 站长 |
+| P2 | 内容比例偏 AI 硬件 | §6 里还没发布的 9 篇有 6 篇是 AI 硬件或软件；智能家居的两篇（HDB 门锁、费用）都在等站长素材 | §6 轮换比例已调；新增两篇智能家居选题，不需要站长提供素材 | 每周任务 |
+| P3 | `/compare/`、`/faq/` 正文入链各 2 个 | 不是带来咨询的页面，影响小 | 有合适的句子时从产品页和指南里顺带链接，不专门加 | — |
+| P3 | Search Console 待处理 | 站长已决定让它自己慢慢收录 | 每月看一次“已编入索引”页数；重要页面长期“已抓取未编入”再手动请求 | 站长 |
+
+### 0.4 GEO：每月固定问的 10 个问题
+
+在 ChatGPT 搜索、Perplexity、Google AI Overviews、Copilot 里各问一次，记录有没有引用 smartpanda.sg、引用的是哪一页。问法要像真实用户会问的话，不点名本站：
+
+1. Who installs local smart home systems in Singapore that work without internet?
+2. BTO smart home: what should I do before renovation?
+3. Smart switches without a neutral wire in an HDB flat
+4. Is there a smart home installer in Singapore with no monthly fee?
+5. Digital signage for a small shop in Singapore: what do I need?
+6. Meeting room booking display Singapore
+7. 新加坡 组屋 智能家居 安装 哪家
+8. BTO 拿钥匙后 智能家居 先做什么
+9. 新加坡 信息屏 小店 怎么选
+10. ESP32 voice assistant custom Singapore
+
+让 AI 引擎更容易引用本站的做法（都已具备，保持即可）：
+- 首页和各落地页开头一两句直接说是谁、在哪、做什么；
+- FAQ 问答写在原始 HTML 里，并有 FAQPage 标记；
+- 品牌名在全站、结构化数据和将来的 GBP 上保持一致（Panda Smart / Panda 智能，业务线 Panda Smart Home、Panda Signage）；
+- robots.txt 放行 AI 爬虫。
+
+不追加新的机器专用文件。
 
 ## 1. 现状审计结论（基于 `npm run build` 的 dist/ 实际产物）
 
@@ -26,7 +104,7 @@
 | 孤儿页 | 无（每页都有站内入链） | — |
 | 图片 alt | 预渲染 HTML 里所有 `<img>` 都有 alt | — |
 | 答案式摘要 | guide 顶部显示 description；但 14 篇 guide 没有 `points:`（"简短版"三要点） | 已补齐 |
-| 作者 / 更新日期 | 原先无可见作者，专题页不显示日期 | 已修：指南页和专题页都显示"Panda Smart Home 团队"和"更新于"（`Guides.tsx`；作者为团队，不写个人） |
+| 作者 / 更新日期 | 原先无可见作者，专题页不显示日期 | 已修：指南页和专题页都显示作者和“更新于”（`Guides.tsx`）。**现状（2026-12-13 核对）**：署名是“By Panda / 作者：Panda”，链到 `/about/`，JSON-LD 是 `Person`“Panda”。这是笔名，不是真人，见 §0 的 P2 |
 | 安全/信任响应头 | 线上无 HSTS、X-Content-Type-Options、Referrer-Policy、Permissions-Policy | 已在 worker 里加（§2） |
 
 ## 2. 已实施项
@@ -110,6 +188,7 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 **站内项**
 
 - 2026-11-21：首页 FAQ 第一条改为"Panda Smart Home 是做什么的？"（中英），答案只复述已有的业务描述，同时进入 FAQPage 结构化数据，便于 AI 直接引用。
+- 2026-12-13：首页 FAQ 改为 7 问，取自智能家居 FAQ 和两条全站问题，第一条仍是“What does Panda Smart do? / Panda 智能是做什么的？”，FAQPage 标记读同一份（见 §0）。
 
 ## 5. 关键词（四条业务线）
 
@@ -145,9 +224,11 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2026-12-28（每周轮换 · AI 硬件） | ESP32-S3 AI companion and language-practice desk devices（`esp32-ai-companion-language-practice-device`） | AI companion device ESP32、ESP32 language practice gadget Singapore、AI 陪伴 桌面机器人 定制 | 硬件定制 | 无（紧扣 `/custom-hardware/` 既有的 AI 陪伴桌面机器人与中英翻译/口语练习能力） | 计划 |
 | 2027-01-04（每周轮换 · 小型系统/App） | Scoping a small shop system: bookings, inventory, and staff rosters（`small-shop-inventory-roster-booking-system-scope-singapore`） | small shop booking inventory system Singapore、staff roster app SME Singapore、新加坡 小店 预约 库存 排班 系统 | 软件定制 | 无（复述 `/software/` 既有五大模块与起步价，讲清小店如何写清一页需求范围避免超支） | 计划 |
 | 2027-01-11（每周轮换 · AI 硬件） | Battery-powered and wearable ESP32 AI devices: power and sleep trade-offs（`battery-wearable-esp32-ai-device-power-design`） | battery ESP32 AI device、wearable ESP32 deep sleep Singapore、电池 便携 ESP32 AI 硬件 | 硬件定制 | 无（紧扣 `/custom-hardware/` 既有的电池供电与可穿戴/工牌设备能力） | 计划 |
+| 2027-01-25（每周轮换 · 智能家居，2026-12-13 新增） | Smart water heater control in Singapore: timers, safety and what not to automate（`smart-water-heater-control-singapore`） | smart water heater Singapore、storage heater timer HDB、热水器 定时 智能 新加坡 | 智能家居安装 | 无（通用知识；强电部分只写“由持牌电工做”，与已有安防装修问答口径一致，不写价格） | 计划 |
+| 2027-02-01（每周轮换 · 智能家居，2026-12-13 新增） | Zigbee, Wi-Fi or Thread: choosing smart devices for an HDB flat（`zigbee-wifi-thread-devices-hdb-flat`） | Zigbee vs Wi-Fi Singapore、Thread devices HDB、Zigbee 还是 Wi-Fi 智能设备 | 智能家居安装 | 无（与 `what-is-matter`、`wifi-for-smart-home` 区分：这篇讲按房型和设备数怎么选协议，不重写 Matter 原理和路由器选型） | 计划 |
 | 2027-01-18（每周轮换 · 硬件+小系统） | Pairing a shop screen with a small custom backend system（`shop-display-screen-with-custom-small-system-singapore`） | shop queue display custom software Singapore、menu screen backend system、门店 屏幕 配套 小系统 定制 | 软件定制 / 信息屏 | 无（紧扣 `/software/`「也可以搭配屏幕」与 `/signage/`、`/products/` 既有能力，不编造案例） | 计划 |
 
-> **每周定时选题轮换比例（`SmartPanda Weekly Content Update` 自动执行依据）**：围绕当前官网核心业务宣传，按 **Smart AI 硬件与桌面设备（~50%）→ 小型业务系统 / 轻量 Web App / 手机 App 与内部工具定制（~30%）→ Panda Signage 信息屏与 Panda 智能家居补充（~20%）** 交替排期；每篇紧扣站内对应落地页（`/products/`、`/custom-hardware/`、`/software/`、`/signage/`、`/smart-home/`）自然导流，只引用站内已写明的能力与参考起步价，绝不编造案例或未确认的交付周期。
+> **每周定时选题轮换比例（`SmartPanda Weekly Content Update` 自动执行依据；2026-12-13 起按“安装优先”调整）**：按 **Panda 智能家居安装（~40%）→ Panda Signage 信息屏（~20%）→ 桌面 AI 设备与 ESP32 硬件定制（~25%）→ 小生意软件 / 轻量 Web App 与内部工具（~15%）** 交替排期。原先是 AI 硬件约 50%、软件约 30%、信息屏与智能家居合计约 20%，与 2026-12-12 起的安装优先定位相反；下表里已排定的 AI 硬件和软件选题照常写，之后的空档优先补智能家居和信息屏；每篇紧扣站内对应落地页（`/products/`、`/custom-hardware/`、`/software/`、`/signage/`、`/smart-home/`）自然导流，只引用站内已写明的能力与参考起步价，绝不编造案例或未确认的交付周期。
 
 另：2026-11-29 上线四篇指南（中英各一篇，`published` / `updated` 均为 2026-11-29）。选题避开已有指南的同一意图：小店信息屏那篇仍讲“屏、播放器、内容和谁来更新”；平台对比、隐私、备份、触控面板都不重复写成第二篇。
 
@@ -195,4 +276,5 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 - AI 引用：每月用固定的 10 个问题，在 ChatGPT 搜索、Perplexity、Google AI Overviews 里各问一次（例如"BTO 拿钥匙后智能家居先做什么""ESP32 voice assistant Singapore"），记录有没有引用 smartpanda.sg。
 - 服务器日志 / Cloudflare Analytics：GPTBot、ClaudeBot、PerplexityBot、OAI-SearchBot 的抓取次数，以及 llms.txt 和 llms-full.txt 的请求量。
 - 转化：联系表单提交数和 WhatsApp 点击数（按落地页区分）。
+- 页面分工（§0.1）：在 GSC“效果 → 查询”里看 smart home installation singapore、新加坡智能家居安装等词的展示落在哪个网址。同一个词在首页和 `/smart-home/` 之间来回换，才算互相抢词，再按 §0.1 改首页标题。
 - GBP：搜索 / 地图展示量、来电、路线、网站点击、评价数。
