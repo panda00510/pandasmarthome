@@ -39,7 +39,7 @@ export const software: Content['software'] = {
     {
       id: 'booking',
       title: '预约、排期与会员',
-      body: '用日历管理预约和会员，并通过 WhatsApp 提醒。如果你现有的日历允许同步，可以和它对上。',
+      body: '用日历管理预约和会员，并通过 WhatsApp 提醒。如果你现有的日历允许同步，可以和它对上。我们也有一套给店铺用的 WhatsApp 预约平台，可以演示给你看。',
       priceSgd: 1200,
       includes: ['预约与会员', '日历同步', 'WhatsApp 提醒'],
       cta: '咨询预约与会员系统',

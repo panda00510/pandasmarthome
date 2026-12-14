@@ -39,7 +39,7 @@ export const software: Content['software'] = {
     {
       id: 'booking',
       title: 'Booking, scheduling and membership',
-      body: 'A calendar for appointments and memberships, with reminders on WhatsApp. It can stay in sync with a calendar you already use, where that calendar allows it.',
+      body: 'A calendar for appointments and memberships, with reminders on WhatsApp. It can stay in sync with a calendar you already use, where that calendar allows it. We also have a WhatsApp booking platform for shops that we can show you.',
       priceSgd: 1200,
       includes: ['Appointments and memberships', 'Calendar sync', 'WhatsApp reminders'],
       cta: 'Enquire about a booking system',

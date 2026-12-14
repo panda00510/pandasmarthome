@@ -12,8 +12,8 @@ Still taking bookings by scrolling through WhatsApp? Two customers, one slot, on
 
 ## 2. WhatsApp 状态（短）
 
-**EN** I recently built a WhatsApp-based booking platform for small shops. Want to see it? Reply "demo".
-**中文** 最近做了一个基于 WhatsApp 的小店在线预约平台，想看演示的回我“演示”。
+**EN** I built a WhatsApp booking platform for small shops: customers book in the chat, get a reminder the day before, and reschedule on their own. Want to see it? Reply "demo".
+**中文** 做了一套给小店的 WhatsApp 预约平台：客户在聊天里订时间，前一天收到提醒，改期自己来。想看演示回我“演示”。
 
 ## 3. 网页应用还是 App
 

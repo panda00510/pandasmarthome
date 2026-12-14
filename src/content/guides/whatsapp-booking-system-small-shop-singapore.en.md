@@ -16,6 +16,19 @@ Many small shops in Singapore already take bookings on WhatsApp: a salon, a tuit
 
 The third level is what stops double booking. A chat alone does not know what is already taken.
 
+## What our booking platform does
+
+We have built a WhatsApp booking platform for small shops, the third level above:
+
+- **Booking in the chat:** the customer picks a service and a time, or types something like "book haircut Saturday 3pm". A slot that is already taken cannot be booked again.
+- **Reminders and changes:** a reminder goes out 24 hours before, and customers can reschedule or cancel themselves.
+- **A person when needed:** a customer can ask for staff, and you take over the chat.
+- **English and Chinese** replies to customers, following the language they use.
+- **For shops that sell:** a menu, orders with daily limits and PayNow transfer instructions. You mark payment yourself; it does not collect or check money automatically.
+- **For the owner:** a web page for bookings, orders, chats, services, staff schedules and holidays, with alerts for new bookings. You can export or delete a customer's data.
+
+It does not sync with Google Calendar today. Connecting it to your own WhatsApp number needs a Meta business setup and approved message templates, which we go through with you.
+
 ## Meta's rules that shape the design
 
 As read on Meta's developer and policy pages on 14 December 2026:
@@ -34,7 +47,7 @@ As read on Meta's developer and policy pages on 14 December 2026:
 
 ## What it costs with us
 
-Our [software page](/software/) lists a WhatsApp or Telegram bot from S$800 and booking, scheduling and membership from S$1,200, both including 3 months of basic support. These are indicative starting prices; the quote says what is and is not included. We have also recently built a WhatsApp-based online booking platform for small shops, and can show you how it works.
+Our [software page](/software/) lists a WhatsApp or Telegram bot from S$800 and booking, scheduling and membership from S$1,200, both including 3 months of basic support. These are indicative starting prices; the quote says what is and is not included.
 
 ## Common questions
 
