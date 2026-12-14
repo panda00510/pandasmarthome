@@ -19,7 +19,7 @@ Created specifically for the site's Tropical Monograph design system and served 
 
 | Files | Where used | Notes |
 | --- | --- | --- |
-| `hero-morning-*.webp`, `hero-movie-*.webp`, `hero-away-*.webp` | Home page hero (interactive scene plate) & Products installed-devices cards | Illustrative architectural interior visualizations (Good morning, Movie night, Away); 16:9 |
+| `hero-morning-*.webp`, `hero-holiday-*.webp`, `hero-movie-*.webp`, `hero-away-*.webp` | Home page hero (interactive scene plate) & Products installed-devices cards | Illustrative architectural interior visualizations (Good morning, Christmas holiday evening, Movie night, Away); 16:9 |
 | `home-bto-*.webp` | Home types: BTO & new keys; Products sensors card | Illustrative Singapore BTO living room interior; 16:9 |
 | `home-hdb-*.webp` | Home types: HDB resale | Illustrative renovated HDB living & dining interior; 16:9 |
 | `home-condo-*.webp` | Home types: condominiums | Illustrative Singapore condo living & balcony interior; 16:9 |

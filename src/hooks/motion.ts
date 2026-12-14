@@ -38,9 +38,9 @@ export function useReveal() {
           observer.unobserve(entry.target)
         }
       },
-      // Trigger a little before the element reaches the bottom edge, so the
-      // motion finishes about when it is comfortably in view.
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+      // Trigger slightly before the element enters the viewport so fast scrolls
+      // never leave lower cards half-faded or momentarily blank.
+      { rootMargin: '0px 0px 80px 0px', threshold: 0.01 },
     )
 
     for (const el of elements) observer.observe(el)

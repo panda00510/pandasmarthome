@@ -10,17 +10,17 @@ A small desk screen that shows today's weather and the next bus to your stop is 
 
 ## Where the data comes from
 
-- **NEA weather:** the National Environment Agency publishes real-time weather data through data.gov.sg, including the 2-hour forecast by area and air temperature by station. As of 8 December 2026 these endpoints answered without an API key. data.gov.sg says rate limits are lower without a key (6 requests per 10 seconds) than with a free key from its dashboard (up to 30), so a desk display that checks every few minutes is far below the limit.
-- **LTA bus arrivals:** the Land Transport Authority's DataMall has a Bus Arrival API. You give it a bus stop code, and optionally a service number, and it returns the estimated arrival time of the next three buses, how crowded each bus is and whether it is wheelchair accessible. LTA lists its update frequency as 20 seconds. It needs an AccountKey, which you request on the DataMall site and send in a request header.
+- **NEA weather:** The National Environment Agency publishes real-time weather data through data.gov.sg, including the 2-hour forecast by area and air temperature by station. As of 8 December 2026 these endpoints answered without an API key. data.gov.sg says rate limits are lower without a key (6 requests per 10 seconds) than with a free key from its dashboard (up to 30), so a desk display that checks every few minutes is far below the limit.
+- **LTA bus arrivals:** The Land Transport Authority's DataMall has a Bus Arrival API. You give it a bus stop code, and optionally a service number, and it returns the estimated arrival time of the next three buses, how crowded each bus is and whether it is wheelchair accessible. LTA lists its update frequency as 20 seconds. It needs an AccountKey, which you request on the DataMall site and send in a request header.
 
 Both sets of data are covered by the Singapore Open Data Licence. LTA's terms of service also say the key must be kept secret, and LTA may change or suspend access, so a display should cope with the data being unavailable.
 
 ## What the screen can show
 
-- **Weather:** the 2-hour forecast for your area, as a short phrase and an icon, plus the temperature.
-- **Bus arrivals:** for one bus stop, the minutes until the next bus on one to three services.
+- **Weather:** The 2-hour forecast for your area, as a short phrase and an icon, plus the temperature.
+- **Bus arrivals:** For one bus stop, the minutes until the next bus on one to three services.
 - **Crowding:** LTA suggests green for seats available, amber for standing available and red for limited standing.
-- **Time and date:** from the network, so the clock never drifts.
+- **Time and date:** From the network, so the clock never drifts.
 
 LTA's own guidance for bus displays is worth following: round the arrival time down to whole minutes, show "Arr" when it is under a minute, and show a plain message such as "No Est. Available" when the data is missing instead of a blank or a stale number.
 

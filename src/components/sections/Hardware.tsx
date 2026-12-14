@@ -104,7 +104,7 @@ export function HardwarePage() {
           <p className="eyebrow text-bamboo-300!">
             {h.eyebrow}
           </p>
-          <h1 className="mt-5 max-w-4xl text-[2.25rem] leading-[1.04] font-semibold tracking-[-0.04em] sm:text-[3.5rem] lg:text-[3.75rem] lg:leading-[1.02]">
+          <h1 className="title-display mt-5 max-w-4xl text-paper">
             {h.title}
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-300 sm:text-lg lg:text-xl lg:leading-relaxed">

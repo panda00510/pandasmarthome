@@ -42,6 +42,7 @@ export const software: Content['software'] = {
       body: 'A calendar for appointments and memberships, with reminders on WhatsApp. It can stay in sync with a calendar you already use, where that calendar allows it.',
       priceSgd: 1200,
       includes: ['Appointments and memberships', 'Calendar sync', 'WhatsApp reminders'],
+      cta: 'Enquire about a booking system',
     },
     {
       id: 'inventory',
@@ -49,6 +50,7 @@ export const software: Content['software'] = {
       body: 'Stock counts, a simple way to take orders, and reports you can read. It is a small system for one shop, not a full retail suite.',
       priceSgd: 1800,
       includes: ['Stock counts', 'Simple POS or ordering', 'Reports'],
+      cta: 'Enquire about stock & ordering',
     },
     {
       id: 'bot',
@@ -56,6 +58,7 @@ export const software: Content['software'] = {
       body: 'A bot that answers common questions, takes bookings and sends notifications. What it is allowed to answer is written in the plan before it is built.',
       priceSgd: 800,
       includes: ['FAQ replies', 'Bookings', 'Notifications'],
+      cta: 'Enquire about a chat bot',
     },
     {
       id: 'tool',
@@ -63,6 +66,7 @@ export const software: Content['software'] = {
       body: 'A small site, a dashboard, or a tool for a job you repeat. The quote lists exactly what it includes.',
       priceSgd: 600,
       includes: ['Website, dashboard or internal tool', 'Scope written in the quote'],
+      cta: 'Enquire about a site or tool',
     },
     {
       id: 'roster',
@@ -70,6 +74,7 @@ export const software: Content['software'] = {
       body: 'Shifts, attendance and the routine steps between them, so the same checklist is not copied by hand.',
       priceSgd: 1000,
       includes: ['Rosters', 'Attendance', 'Routine workflows'],
+      cta: 'Enquire about staff rostering',
     },
   ],
   hardwareTitle: 'Screens as well as software',

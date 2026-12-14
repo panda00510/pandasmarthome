@@ -34,6 +34,14 @@ export type Content = {
   /** Smart AI Hardware homepage copy (replaces Smart Home as the root page focus). */
   homePage: {
     eyebrow: string
+    seasonal: {
+      greeting: string
+      sceneLabel: string
+      sceneDaylight: string
+      sceneHoliday: string
+      holidayAlt: string
+      holidayReadout: string
+    }
     titleLead: string
     titleAccent: string
     lead: string
@@ -259,6 +267,7 @@ export type Content = {
       body: string
       priceSgd: number
       includes: string[]
+      cta: string
     }[]
     hardwareTitle: string
     hardwareBody: string

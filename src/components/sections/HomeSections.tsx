@@ -186,7 +186,10 @@ export function CustomHardwareSection() {
           </div>
           <ol className="mt-5 grid gap-5 lg:grid-cols-3 lg:divide-x lg:divide-paper/12">
             {hw.tiers.map((tier, i) => (
-              <li key={tier.title} className={i > 0 ? 'lg:pl-6' : ''}>
+              <li
+                key={tier.title}
+                className={`${i > 0 ? 'lg:pl-6' : ''} ${i < hw.tiers.length - 1 ? 'lg:pr-6' : ''}`.trim()}
+              >
                 <span className="numeral text-xs font-semibold text-ember-300">
                   {formatPrice(hw.tierPriceFrom, tier.priceSgd)}
                 </span>
@@ -233,7 +236,7 @@ export function SystemsSection() {
                 <li key={item.id} className="flex">
                   <a
                     href={pageHref(lang, HOME_TYPE_PAGES[item.id] ?? 'homes/')}
-                    className="inline-flex min-h-11 w-full items-center rounded-[2px] border border-ink-950/15 bg-paper px-3 py-1.5 text-sm leading-snug font-medium text-ink-800 transition-colors hover:border-ink-950/40 hover:text-brand sm:min-h-9 sm:w-auto"
+                    className="inline-flex min-h-11 w-full items-center rounded-[2px] border border-ink-950/15 bg-paper px-2.5 py-1.5 text-[0.8125rem] leading-snug font-medium text-ink-800 transition-colors hover:border-ink-950/40 hover:text-brand sm:min-h-9 sm:w-auto sm:whitespace-nowrap"
                   >
                     {item.title}
                   </a>
@@ -300,7 +303,7 @@ export function SystemsSection() {
                 {sg.homeLead}
               </span>
               <ul className="mt-4 hidden flex-wrap gap-1.5 sm:flex">
-                {sg.groups.slice(0, 4).map((g) => (
+                {sg.groups.slice(0, 3).map((g) => (
                   <li key={g.id} className="rounded-[2px] border border-ink-950/12 bg-paper px-2.5 py-1 text-xs font-medium text-ink-700">
                     {g.title}
                   </li>
@@ -335,7 +338,7 @@ export function SystemsSection() {
                 {sw.homeLead}
               </span>
               <ul className="mt-4 hidden flex-wrap gap-1.5 sm:flex">
-                {sw.packages.slice(0, 4).map((pkg) => (
+                {sw.packages.slice(0, 3).map((pkg) => (
                   <li key={pkg.id} className="rounded-[2px] border border-ink-950/12 bg-paper px-2.5 py-1 text-xs font-medium text-ink-700">
                     {pkg.title}
                   </li>

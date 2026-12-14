@@ -42,6 +42,7 @@ export const software: Content['software'] = {
       body: '用日历管理预约和会员，并通过 WhatsApp 提醒。如果你现有的日历允许同步，可以和它对上。',
       priceSgd: 1200,
       includes: ['预约与会员', '日历同步', 'WhatsApp 提醒'],
+      cta: '咨询预约与会员系统',
     },
     {
       id: 'inventory',
@@ -49,6 +50,7 @@ export const software: Content['software'] = {
       body: '库存数量、简单的点单或收银，以及能看懂的报表。这是给一家店用的小系统，不是整套零售软件。',
       priceSgd: 1800,
       includes: ['库存数量', '简易收银或点单', '报表'],
+      cta: '咨询库存与点单系统',
     },
     {
       id: 'bot',
@@ -56,6 +58,7 @@ export const software: Content['software'] = {
       body: '回答常见问题、接收预约、发送通知。它能回答什么，会在开工前写进计划。',
       priceSgd: 800,
       includes: ['常见问题', '预约', '通知'],
+      cta: '咨询 WhatsApp / Telegram 机器人',
     },
     {
       id: 'tool',
@@ -63,6 +66,7 @@ export const software: Content['software'] = {
       body: '一个小网站、一块仪表盘，或一个用来处理重复工作的内部工具。报价会写明具体包含什么。',
       priceSgd: 600,
       includes: ['网站、仪表盘或内部工具', '范围写在报价里'],
+      cta: '咨询网站或内部工具',
     },
     {
       id: 'roster',
@@ -70,6 +74,7 @@ export const software: Content['software'] = {
       body: '班次、出勤，以及中间那些重复的步骤，不用再手工抄同一张清单。',
       priceSgd: 1000,
       includes: ['排班', '考勤', '日常流程'],
+      cta: '咨询排班与考勤流程',
     },
   ],
   hardwareTitle: '也可以搭配屏幕',

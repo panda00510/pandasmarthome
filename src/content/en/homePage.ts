@@ -2,9 +2,17 @@ import type { Content } from '../types'
 
 export const homePage: Content['homePage'] = {
   eyebrow: 'Smart home · Singapore',
+  seasonal: {
+    greeting: 'Season’s greetings',
+    sceneLabel: 'Hero room lighting scene',
+    sceneDaylight: 'Daylight',
+    sceneHoliday: 'Holiday',
+    holidayAlt: 'Illustrative Singapore living room dressed for a warm Christmas evening lighting scene',
+    holidayReadout: 'Holiday scene · 2700K · 35%',
+  },
   titleLead: 'Smart home installation and',
   titleAccent: 'digital signage in Singapore.',
-  lead: 'We design and install local smart homes for HDB, BTO, condo and landed homes, and set up Panda Signage for offices, schools, clinics and shops. Desk screen devices are open for pre-order, not in stock yet.',
+  lead: 'We design and install local smart homes for HDB, BTO, condo and landed homes, and set up Panda Signage for offices, schools, clinics and shops. Desk AI screen devices are open for pre-order alongside custom ESP32 builds.',
   primaryCta: 'Book a consultation',
   secondaryCta: 'Explore Panda Signage',
   ctaNote: 'In English or Chinese · Written quote before work starts',

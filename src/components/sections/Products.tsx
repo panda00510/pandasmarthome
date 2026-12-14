@@ -120,7 +120,28 @@ export function ProductsPage() {
             ))}
           </ul>
 
-          <div className="mt-7 border-t border-ink-950/12 pt-3">
+          <nav
+            aria-label={p.install.title}
+            className="-mx-5 mt-7 flex gap-2 overflow-x-auto border-t border-ink-950/12 px-5 pt-4 pb-1 lg:hidden"
+          >
+            <a
+              href="#desk-specs"
+              className="inline-flex min-h-10 shrink-0 items-center rounded-[2px] border border-ink-950/18 bg-surface px-3 text-xs font-medium whitespace-nowrap text-ink-900 transition-colors hover:border-brand hover:text-brand"
+            >
+              {p.nav.devices}
+            </a>
+            {p.install.groups.map((group) => (
+              <a
+                key={group.id}
+                href={`#${group.id}`}
+                className="inline-flex min-h-10 shrink-0 items-center rounded-[2px] border border-ink-950/18 bg-surface px-3 text-xs font-medium whitespace-nowrap text-ink-900 transition-colors hover:border-brand hover:text-brand"
+              >
+                {group.title}
+              </a>
+            ))}
+          </nav>
+
+          <div className="mt-7 hidden border-t border-ink-950/12 pt-3 lg:block">
             <a href="#smart-home-devices" className="link-more hover:text-ink-950">
               {p.install.title}
               <ArrowRight size={15} aria-hidden="true" />
@@ -188,7 +209,7 @@ export function ProductsPage() {
       </section>
 
       {/* Detailed Hardware Specification Sheets */}
-      <section className="band bg-paper-alt" aria-label={p.eyebrow}>
+      <section id="desk-specs" className="band scroll-mt-24 bg-paper-alt" aria-label={p.eyebrow}>
         <div className="shell">
           <ul className="grid gap-6 lg:gap-8">
             {p.items.map((item, i) => {

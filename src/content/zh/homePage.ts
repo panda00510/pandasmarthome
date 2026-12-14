@@ -2,9 +2,17 @@ import type { Content } from '../types'
 
 export const homePage: Content['homePage'] = {
   eyebrow: '智能家居安装 · 新加坡',
+  seasonal: {
+    greeting: '圣诞快乐',
+    sceneLabel: '客厅灯光场景切换',
+    sceneDaylight: '日常',
+    sceneHoliday: '圣诞灯景',
+    holidayAlt: '示意图：新加坡客厅圣诞夜暖光灯光场景',
+    holidayReadout: '圣诞灯景 · 2700K 暖光 · 35%',
+  },
   titleLead: '新加坡智能家居安装',
   titleAccent: '与数字信息屏。',
-  lead: '我们为组屋、BTO、公寓和有地住宅设计安装本地智能家居，也为办公室、学校、诊所和店铺部署 Panda Signage 信息屏。桌面屏幕设备开放预购，目前没有现货。',
+  lead: '我们为组屋、BTO、公寓和有地住宅设计安装本地智能家居，也为办公室、学校、诊所和店铺部署 Panda Signage 信息屏；同时开放四款桌面 AI 屏幕设备预购与 ESP32 硬件定制。',
   primaryCta: '预约咨询',
   secondaryCta: '了解信息屏',
   ctaNote: '中英文沟通 · 动工前书面报价',

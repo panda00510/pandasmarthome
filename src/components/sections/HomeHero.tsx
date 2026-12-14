@@ -1,10 +1,13 @@
-import { ArrowRight, Box, Check } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowRight, Box, Check, Sparkles, Sun } from 'lucide-react'
+import { CHRISTMAS_THEME } from '../../config/seasonal'
 import { responsive } from '../../content/photos'
 import { Button, PhotoTag } from '../ui'
 import { pageHref, useI18n } from '../../i18n/context'
 import { showroomHref } from '../../lib/showroom'
 
 const HOME_VISUAL = responsive('hero-morning')
+const HOLIDAY_VISUAL = responsive('hero-holiday')
 
 /**
  * Homepage hero. The headline is smart home installation and digital signage.
@@ -15,12 +18,20 @@ export function HomeHero() {
   const { t, lang } = useI18n()
   const h = t.homePage
   const p = t.products
+  const [scene, setScene] = useState<'holiday' | 'daylight'>(CHRISTMAS_THEME ? 'holiday' : 'daylight')
+  const isHoliday = CHRISTMAS_THEME && scene === 'holiday'
 
   return (
     <section id="top" className="relative bg-paper text-ink-950">
       <div className="border-b border-ink-950/12">
-        <div className="shell py-3">
+        <div className="shell flex flex-wrap items-center justify-between gap-2 py-3">
           <p className="eyebrow">{h.eyebrow}</p>
+          {CHRISTMAS_THEME && (
+            <p className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.14em] text-ember-500 uppercase">
+              <Sparkles size={12} aria-hidden="true" />
+              <span>{h.seasonal.greeting}</span>
+            </p>
+          )}
         </div>
       </div>
 
@@ -68,14 +79,72 @@ export function HomeHero() {
                 src={HOME_VISUAL.src}
                 srcSet={HOME_VISUAL.srcSet}
                 sizes="(min-width: 1200px) 720px, (min-width: 1024px) 58vw, 100vw"
-                alt={t.hero.imageAlt}
+                alt={isHoliday ? '' : t.hero.imageAlt}
+                aria-hidden={isHoliday || undefined}
                 width={1376}
                 height={768}
-                fetchPriority="high"
+                fetchPriority={isHoliday ? undefined : 'high'}
                 decoding="async"
                 className="absolute inset-0 block size-full object-cover"
               />
-              <PhotoTag className="top-3! bottom-auto! left-3!">{t.footer.imageTag}</PhotoTag>
+              {CHRISTMAS_THEME && (
+                <img
+                  src={HOLIDAY_VISUAL.src}
+                  srcSet={HOLIDAY_VISUAL.srcSet}
+                  sizes="(min-width: 1200px) 720px, (min-width: 1024px) 58vw, 100vw"
+                  alt={isHoliday ? h.seasonal.holidayAlt : ''}
+                  aria-hidden={!isHoliday || undefined}
+                  width={1344}
+                  height={756}
+                  fetchPriority="high"
+                  decoding="async"
+                  className={`absolute inset-0 block size-full object-cover transition-opacity duration-500 motion-reduce:transition-none ${
+                    isHoliday ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              )}
+              <PhotoTag className="top-3! bottom-auto! left-3! z-10">{t.footer.imageTag}</PhotoTag>
+              {CHRISTMAS_THEME && (
+                <>
+                  <div
+                    role="group"
+                    aria-label={h.seasonal.sceneLabel}
+                    className="absolute top-3 right-3 z-10 inline-flex items-center rounded-full border border-paper/20 bg-ink-950/75 p-0.5 text-[0.6875rem] font-medium text-paper backdrop-blur-md"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={!isHoliday}
+                      onClick={() => setScene('daylight')}
+                      className={`inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 transition-colors ${
+                        !isHoliday ? 'bg-paper text-ink-950' : 'text-paper/80 hover:text-paper'
+                      }`}
+                    >
+                      <Sun size={11} aria-hidden="true" />
+                      <span>{h.seasonal.sceneDaylight}</span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={isHoliday}
+                      onClick={() => setScene('holiday')}
+                      className={`inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 transition-colors ${
+                        isHoliday ? 'bg-ember-300 text-ink-950' : 'text-paper/80 hover:text-paper'
+                      }`}
+                    >
+                      <Sparkles size={11} aria-hidden="true" />
+                      <span>{h.seasonal.sceneHoliday}</span>
+                    </button>
+                  </div>
+                  <span
+                    aria-hidden={!isHoliday}
+                    className={`pointer-events-none absolute right-3 bottom-3 z-10 hidden items-center gap-1.5 rounded-[2px] border border-paper/15 bg-ink-950/75 px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.1em] text-paper/90 uppercase backdrop-blur-sm transition-opacity duration-500 motion-reduce:transition-none sm:inline-flex ${
+                      isHoliday ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    <span className="size-1.5 rounded-full bg-ember-300" aria-hidden="true" />
+                    {h.seasonal.holidayReadout}
+                  </span>
+                </>
+              )}
             </div>
           </figure>
 
@@ -95,14 +164,14 @@ export function HomeHero() {
                 </li>
               ))}
             </ul>
-            <p className="flex flex-wrap items-center gap-x-5 gap-y-1 px-1 pt-2 text-sm text-ink-600">
-              <a href={showroomHref(lang)} className="inline-flex min-h-11 items-center gap-1.5 hover:text-ink-950">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 pt-2 text-[0.8125rem] text-ink-600">
+              <a href={showroomHref(lang)} className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap hover:text-ink-950">
                 <Box size={14} aria-hidden="true" className="text-ember-500" />
                 {t.hero.showroomCta}
               </a>
-              <a href={pageHref(lang, 'products/')} className="inline-flex min-h-11 items-center hover:text-ink-950">
+              <a href={pageHref(lang, 'products/')} className="inline-flex min-h-11 items-center whitespace-nowrap hover:text-ink-950">
                 {p.nav.devices}
-                <span className="ml-1.5 font-mono text-[0.65rem] tracking-[0.06em] text-ink-500 uppercase">{p.status}</span>
+                <span className="ml-1.5 font-mono text-[0.625rem] tracking-[0.05em] text-ink-500 uppercase">{p.status}</span>
               </a>
             </p>
           </div>

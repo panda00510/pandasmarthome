@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { CHRISTMAS_THEME } from '../../config/seasonal'
 import type { Lang } from '../../i18n/context'
 
 /**
@@ -33,7 +34,32 @@ const GLYPH: Record<string, string[]> = {
 /** 5×5 sun, lit cells as "row,col" inside the glyph. */
 const SUN = ['0,2', '1,1', '1,2', '1,3', '2,0', '2,1', '2,2', '2,3', '2,4', '3,1', '3,2', '3,3', '4,2']
 
-function stamp(text: string, col: number, row: number, on: Map<string, 'time' | 'sun'>, kind: 'time' | 'sun') {
+/** 7×5 pixel pine tree for the seasonal AWTRIX face: star + ornaments (amber), pine (green), trunk. */
+const TREE: { cell: string; kind: 'tree' | 'star' | 'trunk' }[] = [
+  { cell: '0,2', kind: 'star' },
+  { cell: '1,2', kind: 'tree' },
+  { cell: '2,1', kind: 'tree' },
+  { cell: '2,2', kind: 'tree' },
+  { cell: '2,3', kind: 'tree' },
+  { cell: '3,1', kind: 'tree' },
+  { cell: '3,2', kind: 'star' },
+  { cell: '3,3', kind: 'tree' },
+  { cell: '4,0', kind: 'tree' },
+  { cell: '4,1', kind: 'tree' },
+  { cell: '4,2', kind: 'tree' },
+  { cell: '4,3', kind: 'tree' },
+  { cell: '4,4', kind: 'tree' },
+  { cell: '5,0', kind: 'tree' },
+  { cell: '5,1', kind: 'star' },
+  { cell: '5,2', kind: 'tree' },
+  { cell: '5,3', kind: 'star' },
+  { cell: '5,4', kind: 'tree' },
+  { cell: '6,2', kind: 'trunk' },
+]
+
+type PixelKind = 'time' | 'sun' | 'tree' | 'star' | 'trunk'
+
+function stamp(text: string, col: number, row: number, on: Map<string, PixelKind>, kind: PixelKind) {
   let x = col
   for (const ch of text) {
     const glyph = GLYPH[ch]
@@ -98,7 +124,15 @@ export function ProductArt({ id, lang }: { id: string; lang: Lang }) {
 
 /** Small speaker box with a square LCD (Xiaozhi-style face), mic holes and a grille. */
 function VoiceArt({ lang, p }: { lang: Lang; p: string }) {
-  const listening = lang === 'zh' ? '聆听中…' : 'Listening…'
+  const listening = CHRISTMAS_THEME
+    ? lang === 'zh'
+      ? '圣诞快乐'
+      : 'Merry Christmas'
+    : lang === 'zh'
+      ? '聆听中…'
+      : 'Listening…'
+  const faceTint = CHRISTMAS_THEME ? '#fff4e2' : '#d9f2e4'
+  const barTint = CHRISTMAS_THEME ? AMBER : GREEN
   const holes = []
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 7; c++) {
@@ -120,19 +154,32 @@ function VoiceArt({ lang, p }: { lang: Lang; p: string }) {
       {/* screen */}
       <rect x="88" y="36" width="64" height="64" rx="9" fill="#0f1215" />
       <rect x="92" y="40" width="56" height="56" rx="5" fill="#06080a" />
-      <text x="120" y="51" fill={UI_DIM} fontSize="6" fontFamily="inherit" textAnchor="middle">
+      <text
+        x="120"
+        y="51"
+        fill={CHRISTMAS_THEME ? AMBER : UI_DIM}
+        fontSize={CHRISTMAS_THEME && lang === 'en' ? '5.2' : '6'}
+        fontFamily="inherit"
+        textAnchor="middle"
+      >
         {listening}
       </text>
-      <rect x="104" y="60" width="9" height="13" rx="4.5" fill="#d9f2e4" />
-      <rect x="127" y="60" width="9" height="13" rx="4.5" fill="#d9f2e4" />
-      <path d="M111 79 q9 5 18 0" stroke="#d9f2e4" strokeWidth="2" fill="none" strokeLinecap="round" />
+      {CHRISTMAS_THEME && (
+        <>
+          <path d="M98 55 l0.8 2 l2 0.8 l-2 0.8 l-0.8 2 l-0.8 -2 l-2 -0.8 l2 -0.8 z" fill={AMBER} opacity="0.85" />
+          <path d="M142 56 l0.6 1.5 l1.5 0.6 l-1.5 0.6 l-0.6 1.5 l-0.6 -1.5 l-1.5 -0.6 l1.5 -0.6 z" fill={AMBER} opacity="0.7" />
+        </>
+      )}
+      <rect x="104" y="60" width="9" height="13" rx="4.5" fill={faceTint} />
+      <rect x="127" y="60" width="9" height="13" rx="4.5" fill={faceTint} />
+      <path d="M111 79 q9 5 18 0" stroke={faceTint} strokeWidth="2" fill="none" strokeLinecap="round" />
       {[0, 1, 2, 3, 4].map((i) => (
-        <rect key={i} x={110 + i * 4.4} y={93 - [2, 4, 6, 3, 2][i]} width="2.2" height={[2, 4, 6, 3, 2][i]} rx="1" fill={GREEN} />
+        <rect key={i} x={110 + i * 4.4} y={93 - [2, 4, 6, 3, 2][i]} width="2.2" height={[2, 4, 6, 3, 2][i]} rx="1" fill={barTint} />
       ))}
       <rect x="88" y="36" width="64" height="64" rx="9" fill={`url(#${p}-glass)`} />
       {/* speaker grille and status LED */}
       {holes}
-      <circle cx="120" cy="113" r="1.3" fill={GREEN} />
+      <circle cx="120" cy="113" r="1.3" fill={barTint} />
     </svg>
   )
 }
@@ -160,6 +207,15 @@ function PanelArt({ lang, p }: { lang: Lang; p: string }) {
       <text x="60" y="38.5" fill={UI_DIM} fontSize="7" fontFamily="inherit">
         Home Assistant
       </text>
+      {CHRISTMAS_THEME && (
+        <g>
+          <rect x="136" y="30.5" width="54" height="11" rx="5.5" fill="#2d2417" stroke={AMBER} strokeWidth="0.6" strokeOpacity="0.7" />
+          <circle cx="143" cy="36" r="1.7" fill={AMBER} />
+          <text x="148" y="38.2" fill={AMBER} fontSize="5.8" fontFamily="inherit" fontWeight="600">
+            {lang === 'zh' ? '圣诞灯景' : 'Holiday'}
+          </text>
+        </g>
+      )}
       <text x="222" y="38.5" fill={UI_TEXT} fontSize="7.5" fontFamily="inherit" fontWeight="600" textAnchor="end">
         08:30
       </text>
@@ -202,11 +258,18 @@ function PixelArt({ p }: { p: string }) {
   const cell = 5.4
   const gap = 1.8
   const step = cell + gap
-  const on = new Map<string, 'time' | 'sun'>()
+  const on = new Map<string, PixelKind>()
   stamp('08:30', 3, 1, on, 'time')
-  for (const cellId of SUN) {
-    const [y, x] = cellId.split(',').map(Number)
-    on.set(`${1 + y},${23 + x}`, 'sun')
+  if (CHRISTMAS_THEME) {
+    for (const { cell: cellId, kind } of TREE) {
+      const [y, x] = cellId.split(',').map(Number)
+      on.set(`${y},${23 + x}`, kind)
+    }
+  } else {
+    for (const cellId of SUN) {
+      const [y, x] = cellId.split(',').map(Number)
+      on.set(`${1 + y},${23 + x}`, 'sun')
+    }
   }
   const gridW = cols * cell + (cols - 1) * gap
   const gridH = rows * cell + (rows - 1) * gap
@@ -214,11 +277,17 @@ function PixelArt({ p }: { p: string }) {
   const oy = 58
   const lit = []
   const dark = []
+  const pixelFill = (kind: PixelKind) => {
+    if (kind === 'sun' || kind === 'star') return AMBER
+    if (kind === 'tree') return GREEN
+    if (kind === 'trunk') return '#a97446'
+    return '#fff4e2'
+  }
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
       const kind = on.get(`${y},${x}`)
       const r = { x: ox + x * step, y: oy + y * step, width: cell, height: cell, rx: 1 }
-      if (kind) lit.push(<rect key={`${x}-${y}`} {...r} fill={kind === 'sun' ? AMBER : '#fff4e2'} />)
+      if (kind) lit.push(<rect key={`${x}-${y}`} {...r} fill={pixelFill(kind)} />)
       else dark.push(<rect key={`${x}-${y}`} {...r} fill="#20242a" />)
     }
   }
@@ -257,7 +326,14 @@ function PixelArt({ p }: { p: string }) {
 
 /** Small cube with a square colour screen: time, date, NEA weather and a week strip. */
 function WeatherArt({ lang, p }: { lang: Lang; p: string }) {
-  const date = lang === 'zh' ? '11月11日 周二' : 'Tue 11 Nov'
+  const date = CHRISTMAS_THEME
+    ? lang === 'zh'
+      ? '12月25日 圣诞'
+      : 'Fri 25 Dec'
+    : lang === 'zh'
+      ? '11月11日 周二'
+      : 'Tue 11 Nov'
+  const activeDay = CHRISTMAS_THEME ? 4 : 1
   const days = lang === 'zh' ? ['一', '二', '三', '四', '五'] : ['M', 'T', 'W', 'T', 'F']
   return (
     <svg viewBox="0 0 240 180" className="h-full w-full" aria-hidden="true">
@@ -277,10 +353,13 @@ function WeatherArt({ lang, p }: { lang: Lang; p: string }) {
       {/* screen */}
       <rect x="72" y="40" width="96" height="96" rx="5" fill="#0d1014" />
       <rect x="76" y="44" width="88" height="88" rx="2" fill={`url(#${p}-screen)`} />
+      {CHRISTMAS_THEME && (
+        <path d="M154 51 l1 2.8 l2.8 1 l-2.8 1 l-1 2.8 l-1 -2.8 l-2.8 -1 l2.8 -1 z" fill={AMBER} opacity="0.9" />
+      )}
       <text x="83" y="70" fill={UI_TEXT} fontSize="22" fontFamily="inherit" fontWeight="600">
         08:30
       </text>
-      <text x="84" y="82" fill={UI_DIM} fontSize="7" fontFamily="inherit">
+      <text x="84" y="82" fill={CHRISTMAS_THEME ? AMBER : UI_DIM} fontSize="7" fontFamily="inherit">
         {date}
       </text>
       <circle cx="90" cy="100" r="6" fill={AMBER} />
@@ -293,8 +372,23 @@ function WeatherArt({ lang, p }: { lang: Lang; p: string }) {
       </text>
       {days.map((d, i) => (
         <g key={i}>
-          <rect x={83 + i * 15} y="115" width="12" height="11" rx="2" fill={i === 1 ? GREEN : '#1d3048'} />
-          <text x={89 + i * 15} y="123" fill={i === 1 ? '#fff' : UI_DIM} fontSize="6" fontFamily="inherit" textAnchor="middle">
+          <rect
+            x={83 + i * 15}
+            y="115"
+            width="12"
+            height="11"
+            rx="2"
+            fill={i === activeDay ? (CHRISTMAS_THEME ? AMBER : GREEN) : '#1d3048'}
+          />
+          <text
+            x={89 + i * 15}
+            y="123"
+            fill={i === activeDay ? (CHRISTMAS_THEME ? '#14221c' : '#fff') : UI_DIM}
+            fontSize="6"
+            fontFamily="inherit"
+            fontWeight={i === activeDay ? '600' : '400'}
+            textAnchor="middle"
+          >
             {d}
           </text>
         </g>

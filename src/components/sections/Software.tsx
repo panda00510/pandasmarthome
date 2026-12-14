@@ -113,10 +113,10 @@ export function SoftwarePage() {
                         rel="noopener noreferrer"
                         size="lg"
                         className="mt-4 w-full sm:w-auto"
-                        aria-label={`${s.enquire}: ${item.title}`}
+                        aria-label={`${item.cta}: ${item.title}`}
                       >
                         <MessageCircle size={18} aria-hidden="true" />
-                        {s.enquire}
+                        {item.cta}
                       </Button>
                     </div>
                   </article>
