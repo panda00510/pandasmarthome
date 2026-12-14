@@ -102,6 +102,8 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'esp32-prototype-to-small-batch-hardware-handover': 'business',
   'singapore-desk-display-nea-weather-lta-bus-esp32': 'business',
   'esp32-voice-local-wake-word-vs-cloud-llm': 'business',
+  'whatsapp-booking-system-small-shop-singapore': 'business',
+  'small-business-custom-web-app-vs-mobile-app-vs-saas-singapore': 'business',
   'solar-ev-charger-energy-monitoring': 'devices',
 }
 

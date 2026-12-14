@@ -1,0 +1,27 @@
+# 软件定制站外文案（站长本人发布）
+
+计划见 `SEO_GEO_PLAN.md` 的 7A 节。链接在对应指南合并上线后才能用。价格以 `/software/` 页为准。不写未经确认的客户、数量或效果。
+
+## 1. WhatsApp 预约（痛点）
+
+**EN** (Facebook group / LinkedIn)
+Still taking bookings by scrolling through WhatsApp? Two customers, one slot, one awkward reply. I build small booking systems for Singapore shops: one calendar, reminders on WhatsApp, from S$1,200 with 3 months of basic support. Not sure you need one? This says when you don't: https://smartpanda.sg/guides/whatsapp-booking-system-small-shop-singapore/
+
+**中文**（小红书 / 朋友圈）
+还在翻 WhatsApp 记预约？两个客人撞了同一个时间，最尴尬。我给新加坡小店做预约系统：一份日历、WhatsApp 提醒，S$1,200 起，含 3 个月基础支持。先看看你到底需不需要：https://smartpanda.sg/zh/guides/whatsapp-booking-system-small-shop-singapore/
+
+## 2. WhatsApp 状态（短）
+
+**EN** I recently built a WhatsApp-based booking platform for small shops. Want to see it? Reply "demo".
+**中文** 最近做了一个基于 WhatsApp 的小店在线预约平台，想看演示的回我“演示”。
+
+## 3. 网页应用还是 App
+
+**EN** "I need an app." Often a link is enough, and sometimes a ready-made tool is better than anything I could build. How to tell: https://smartpanda.sg/guides/small-business-custom-web-app-vs-mobile-app-vs-saas-singapore/
+
+**中文**“我想做个 App。”很多时候发个链接就够了，有时现成软件比定制更划算。怎么判断：https://smartpanda.sg/zh/guides/small-business-custom-web-app-vs-mobile-app-vs-saas-singapore/
+
+## 4. 免费需求梳理
+
+**EN** One-person business or small shop in Singapore? Tell me the one job you still do by hand. I will write a short plan for free, in English or Chinese.
+**中文** 新加坡个体户或小店：说一件你现在还在手动做的事，我免费帮你写一页方案，中英文都行。
