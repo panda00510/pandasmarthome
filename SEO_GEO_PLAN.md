@@ -220,7 +220,8 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2026-12-07（AI 硬件主线新增） | Custom ESP32 hardware: prototype to small batch（`esp32-prototype-to-small-batch-hardware-handover`） | custom ESP32 hardware Singapore、ESP32 prototype small batch、ESP32 样机 小批量 交付 | 硬件定制 | 无（复述 `/custom-hardware/` 既有 1 台 / 2–10 台交付范围与源码归属，不写未确认交期或报价） | **已发布** |
 | 2026-12-07（AI 硬件主线新增，已合并） | Local wake word vs cloud LLM on ESP32 voice（`esp32-voice-local-wake-word-vs-cloud-llm`） | offline wake word ESP32-S3、local voice assistant latency Singapore、ESP32 离线唤醒 延迟 | 硬件定制 | 无（补充语音助手指南的架构分工、延迟与隐私细节） | **已发布（PR #24）** |
 | 2026-12-14（每周轮换 · AI 硬件） | Custom Singapore desk display: NEA weather, LTA bus & Home Assistant（`singapore-desk-display-nea-weather-lta-bus-esp32`） | LTA bus display ESP32、NEA weather desk screen Singapore、新加坡 巴士到站 桌面屏 | 桌面 AI 设备 / 硬件定制 | 无（基于新加坡公开数据接口与 `/products/` 既有四款设备能力） | **已发布（PR #25）** |
-| 2026-12-21（每周轮换 · 小型系统/App） | Custom web app, mobile app, or SaaS for a small Singapore business（`small-business-custom-web-app-vs-mobile-app-vs-saas-singapore`） | custom web app small business Singapore、custom app development SME Singapore、新加坡 小型系统 App 定制 | 软件定制 | 无（紧扣 `/software/` 既有预约、库存、内部工具与 S$600–S$1,800 起参考价，对比 Web App/PWA、原生 App 与现成 SaaS） | 计划 |
+| 2026-12-14（软件营销加发） | WhatsApp booking for small shops（`whatsapp-booking-system-small-shop-singapore`） | WhatsApp booking system Singapore、WhatsApp bot small business Singapore、新加坡 WhatsApp 预约系统 | 软件定制 | 预约平台演示、截图、可否提商家 | **PR 待合并** |
+| 2026-12-21（每周轮换 · 小型系统/App） | Custom web app, mobile app, or SaaS for a small Singapore business（`small-business-custom-web-app-vs-mobile-app-vs-saas-singapore`） | custom web app small business Singapore、custom app development SME Singapore、新加坡 小型系统 App 定制 | 软件定制 | 无（紧扣 `/software/` 既有预约、库存、内部工具与 S$600–S$1,800 起参考价，对比 Web App/PWA、原生 App 与现成 SaaS） | **提前起草，PR 待合并** |
 | 2026-12-28（每周轮换 · AI 硬件） | ESP32-S3 AI companion and language-practice desk devices（`esp32-ai-companion-language-practice-device`） | AI companion device ESP32、ESP32 language practice gadget Singapore、AI 陪伴 桌面机器人 定制 | 硬件定制 | 无（紧扣 `/custom-hardware/` 既有的 AI 陪伴桌面机器人与中英翻译/口语练习能力） | 计划 |
 | 2027-01-04（每周轮换 · 小型系统/App） | Scoping a small shop system: bookings, inventory, and staff rosters（`small-shop-inventory-roster-booking-system-scope-singapore`） | small shop booking inventory system Singapore、staff roster app SME Singapore、新加坡 小店 预约 库存 排班 系统 | 软件定制 | 无（复述 `/software/` 既有五大模块与起步价，讲清小店如何写清一页需求范围避免超支） | 计划 |
 | 2027-01-11（每周轮换 · AI 硬件） | Battery-powered and wearable ESP32 AI devices: power and sleep trade-offs（`battery-wearable-esp32-ai-device-power-design`） | battery ESP32 AI device、wearable ESP32 deep sleep Singapore、电池 便携 ESP32 AI 硬件 | 硬件定制 | 无（紧扣 `/custom-hardware/` 既有的电池供电与可穿戴/工牌设备能力） | 计划 |
@@ -278,3 +279,15 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 - 转化：联系表单提交数和 WhatsApp 点击数（按落地页区分）。
 - 页面分工（§0.1）：在 GSC“效果 → 查询”里看 smart home installation singapore、新加坡智能家居安装等词的展示落在哪个网址。同一个词在首页和 `/smart-home/` 之间来回换，才算互相抢词，再按 §0.1 改首页标题。
 - GBP：搜索 / 地图展示量、来电、路线、网站点击、评价数。
+
+## 7A. 软件定制营销计划（2026-12-14 起 8 周，站长要求加大个人 / 小公司软件定制方向）
+
+目标客户：新加坡个体经营者和小店（美发、补习、清洁、维修、Carousell / Shopee 卖家）。主推：WhatsApp 预约。转化动作：WhatsApp 咨询或表单。
+
+- 选题比例改为软件定制约 50%、AI 硬件约 35%、其余约 15%（覆盖下方原轮换比例）。
+- 站内：指南链到 `/software/`，只引用该页已有的套餐和起步价。
+- 站外：文案见 `docs/marketing/software-copy.md`，由站长本人发布；代理不代发、不群发、不冒充客户。WhatsApp 只发给同意接收的人。
+- 节奏：每周站外 2 条（一条讲痛点，一条讲做法），每两周至少 1 篇软件类指南。
+- 只有站长能做：Google 商家资料添加软件服务和帖子；提供预约平台演示和截图；征得商家同意后写案例。
+- 衡量：每月看 Search Console 中软件类查询的展示和点击、表单与 WhatsApp 咨询条数（问一句“从哪看到的”）。
+- 8 周后复盘：没有软件类咨询就换渠道或换主推行业，不加量硬发。
