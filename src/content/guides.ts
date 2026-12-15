@@ -104,6 +104,7 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'esp32-voice-local-wake-word-vs-cloud-llm': 'business',
   'whatsapp-booking-system-small-shop-singapore': 'business',
   'small-business-custom-web-app-vs-mobile-app-vs-saas-singapore': 'business',
+  'smart-home-with-pets': 'devices',
   'solar-ev-charger-energy-monitoring': 'devices',
 }
 
