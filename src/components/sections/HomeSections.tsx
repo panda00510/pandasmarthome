@@ -193,7 +193,7 @@ export function CustomHardwareSection() {
                 <span className="numeral text-xs font-semibold text-ember-300">
                   {formatPrice(hw.tierPriceFrom, tier.priceSgd)}
                 </span>
-                <h3 className="mt-1.5 font-display text-[1.0625rem] font-medium text-paper">
+                <h3 className="mt-1.5 font-display text-[1.0625rem] leading-snug font-medium text-paper lg:min-h-[3.25rem]">
                   {tier.title}
                 </h3>
                 <p className="mt-1.5 hidden text-sm leading-relaxed text-ink-300 sm:block">{tier.body}</p>
@@ -413,7 +413,7 @@ export function HomeFaqSection() {
                 <h3 className="font-mono text-[0.71875rem] font-semibold tracking-[0.16em] text-ember-500 uppercase">
                   {f.guidesTitle}
                 </h3>
-                <a href={pageHref(lang, 'guides/')} className="link-more min-h-0 py-2 text-xs hover:text-ink-950">
+                <a href={pageHref(lang, 'guides/')} className="link-more text-xs hover:text-ink-950">
                   {t.guides.all}
                   <ArrowRight size={14} aria-hidden="true" />
                 </a>

@@ -29,6 +29,7 @@ export const businessProfile = {
   },
   /** Visible line on the contact page, footer, and about/privacy details. */
   locationLabel: 'Singapore 330066',
+  locationLabelZh: '新加坡 330066',
 
   /**
    * TODO(owner): founder, a real person's name only after you supply it.

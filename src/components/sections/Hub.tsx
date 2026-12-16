@@ -102,7 +102,7 @@ function IconCards({ pages, icons, lang, more, heading: Heading = 'h2', cols = '
                   <Icon size={24} aria-hidden="true" />
                 </span>
                 <Heading className="mt-4 title-card text-ink-950">{page.title}</Heading>
-                <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-ink-600">{page.description}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">{page.description}</p>
                 <span className="link-more mt-auto pt-3">
                   {more}
                   <ArrowRight size={15} aria-hidden="true" />

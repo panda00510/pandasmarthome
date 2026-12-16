@@ -64,18 +64,18 @@ export default function App() {
       <Footer />
       <ContactDialog />
 
-      {/* Floating WhatsApp shortcut, only when a number is configured. */}
-      {whatsapp && !atContact && path !== 'products/' && path !== 'software/' && path !== 'custom-hardware/' && path !== 'signage/' ? (
+      {/* Floating WhatsApp shortcut on desktop once past the hero (phones use the sticky bottom bar below). */}
+      {whatsapp && pastFirstScreen && !atContact && !notFound && path !== 'contact/' ? (
         <a
           href={whatsapp}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t.contact.whatsappCta}
           data-track-source="floating"
-          className={`${bar ? 'max-sm:hidden ' : ''}fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center gap-2 rounded-full bg-[#25d366] text-ink-950 shadow-lift transition-transform motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-950 motion-reduce:transition-none sm:right-6 sm:bottom-6 sm:size-auto sm:px-5 sm:py-3.5`}
+          className="fixed right-6 bottom-6 z-40 hidden items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-3.5 text-ink-950 shadow-lift transition-transform motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-950 motion-reduce:transition-none sm:inline-flex print:hidden"
         >
-          <MessageCircle size={24} aria-hidden="true" />
-          <span aria-hidden="true" className="hidden text-sm font-semibold sm:inline">
+          <MessageCircle size={22} aria-hidden="true" />
+          <span aria-hidden="true" className="text-sm font-semibold">
             {t.contact.whatsappCta}
           </span>
         </a>

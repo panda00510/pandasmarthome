@@ -77,7 +77,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 
 - **不编造**价格、库存、客户、评价、案例、认证、奖项、合作关系、成立时间、联系方式。要加就带证据、有意识地加。
 - 电话、邮箱、WhatsApp、UEN 只来自 `VITE_*` 环境变量；没配就不显示，绝不放占位值。
-  公开地点是站长 2026-11-29 确认的新加坡邮编 330066（`addressLocality` Singapore、`addressCountry` SG，没有街道），写在 `src/config/business.ts`，联系页和页脚显示 “Singapore 330066”。`VITE_OFFICE_ADDRESS_*` 可以覆盖它。不要编造街道。
+  公开地点是站长 2026-11-29 确认的新加坡邮编 330066（`addressLocality` Singapore、`addressCountry` SG，没有街道），写在 `src/config/business.ts`，页脚及关于/隐私页英文显示 “Singapore 330066”、中文显示 “新加坡 330066”。`VITE_OFFICE_ADDRESS_*` 可以覆盖它。不要编造街道。
 - Worker 发 CSP（`worker/index.js`）。换表单端点（如 Telegram 中转）或统计脚本域名前，**先在 CSP 里放行**，否则表单会静默失败，每周自检也发现不了。
 - `VITE_*` 会被内联进前端包，**绝不放密钥**。`VITE_FORM_ACCESS_KEY` 是公开提交 key，例外。
 - Telegram bot token 只在 Worker 里，前端永远不直接调 Telegram API。
@@ -93,7 +93,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 - 熊猫标识几何**只在** `src/components/brand/pandaPath.ts`；favicon、og-image.svg、分享卡都由 `npm run og` 从它生成，别手抄 path、别手改 `public/favicon.svg`。熊猫只用于 logo / favicon / 分享卡。
 - 图库照片必须标明 illustrative（`PhotoTag` + alt 以 "Illustrative photo" 开头），不能冒充本公司案例。
 - 首页用的样板间截图（`showroom-*.webp`，`scripts/capture-showroom-stills.mjs` 生成）是渲染图，每处都要带 `footer.renderTag`（“3D 样板间渲染”）标签，alt 以 “3D render” / “3D … 渲染图”开头。没有渲染图可用的卡片用 `CardArt.tsx` 的线稿，线稿里不放读数和数字。
-- 产品、硬件定制、信息屏页与首页同风格：深色首屏（页眉在页顶随之变深，名单在 `Header.tsx` 的 `dark`）、大图卡（`FeatureCard.tsx` / `media-card`）。页眉当前页用绿字加浅绿底，不要只靠淡底色区分。
+- 全站一级页面（首页、产品、硬件定制、信息屏、软件定制、智能家居、指南、FAQ 等）统一使用浅色纸面首屏（`bg-paper`）配 `.title-display` 衬线大标题与浅色页眉，深色植物绿只作对比色带与页脚。大图卡用 `FeatureCard.tsx` / `media-card`。页眉当前页用品牌绿文字与下划线（下拉菜单内用绿字加浅底色）。
 - 首页以浅色纸面为主，深色植物绿只作对比色带，顺序（`Home.tsx`）：hero（纸面：标题 + 一张图 + 四条要点）→ 系统（智能家居 / 信息屏 / 软件，浅灰；智能家居卡片带四个住宅类型链接和五步服务流程的步骤名，步骤详情只在 `/how-it-works/`）→ 桌面设备（浅）→ 定制硬件（深）→ 常见问题（浅）→ 页脚（深）；咨询表单是弹窗，不占首页版面。首页同一个说法只出现一次（住宅类型、本地运行、交付清单、信息屏部署方式）：首屏导语和四条要点、系统区块各讲各的，改其中一处先对照另一处，别又重复。首页常见问题按“安装优先”取题：智能家居 FAQ（content 的 `faq` 块）里的五条（Panda 智能做什么、地区、装修规定、布线、工期，按位置取，见 `faqGroups.ts` 的 `homeFaqItems`）加 `homePage.faq` 的两条全站问题（价格、图片），首页的 FAQPage 标记读同一份；下面的三篇指南智能家居、信息屏、AI 硬件各一篇。手机底栏是 WhatsApp + 咨询项目（智能家居各页换成 3D 样板间）。加区块时保持浅色节奏，不要再把首屏做成通屏深色 3D 舞台；首页要瘦：手机上设备卡两列，定制硬件只列三项，完整清单留给各自的页面。
 - 联系方式（邮箱 / 电话 / WhatsApp / 地址 / 服务范围）只在页脚完整列出，`Contact` 表单和弹窗里都不再重复这份清单。
 - 分享卡（`public/og/*.png`）在 macOS 本机生成并**提交入库**，CI 不生成（Ubuntu 无苹方，中文会缺字）。改后逐张看图，每张 ≤ 60 KB。每篇指南另有一张 `public/og/guides/<slug>-<lang>.jpg`，由 `npm run og` 从 front matter 的标题生成；新增指南或改标题后要重跑并提交。

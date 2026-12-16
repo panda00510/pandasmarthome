@@ -24,10 +24,10 @@ export function HomeHero() {
   return (
     <section id="top" className="relative bg-paper text-ink-950">
       <div className="border-b border-ink-950/12">
-        <div className="shell flex flex-wrap items-center justify-between gap-2 py-3">
+        <div className="shell flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3">
           <p className="eyebrow">{h.eyebrow}</p>
           {CHRISTMAS_THEME && (
-            <p className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.14em] text-ember-500 uppercase">
+            <p className="inline-flex items-center gap-1.5 font-mono text-[0.625rem] tracking-[0.1em] text-ember-500 uppercase sm:text-[0.6875rem] sm:tracking-[0.14em]">
               <Sparkles size={12} aria-hidden="true" />
               <span>{h.seasonal.greeting}</span>
             </p>
@@ -115,7 +115,7 @@ export function HomeHero() {
                       type="button"
                       aria-pressed={!isHoliday}
                       onClick={() => setScene('daylight')}
-                      className={`inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 transition-colors ${
+                      className={`inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full px-2.5 transition-colors sm:min-h-7 ${
                         !isHoliday ? 'bg-paper text-ink-950' : 'text-paper/80 hover:text-paper'
                       }`}
                     >
@@ -126,7 +126,7 @@ export function HomeHero() {
                       type="button"
                       aria-pressed={isHoliday}
                       onClick={() => setScene('holiday')}
-                      className={`inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 transition-colors ${
+                      className={`inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full px-2.5 transition-colors sm:min-h-7 ${
                         isHoliday ? 'bg-ember-300 text-ink-950' : 'text-paper/80 hover:text-paper'
                       }`}
                     >

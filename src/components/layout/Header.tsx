@@ -66,7 +66,7 @@ export function Header() {
     const page = PAGE_ITEMS[id]
     return { key: id, label: item.label, href: pageHref(lang, page), current: inSection(page) }
   }
-  const dark = (path === 'custom-hardware/' || path === 'signage/') && !scrolled && !open
+  const dark = false
 
   const deskDevicesLink: NavLink = {
     key: 'devices',
@@ -105,7 +105,7 @@ export function Header() {
     key: 'guides',
     label: t.guides.eyebrow,
     href: pageHref(lang, 'guides/'),
-    current: inSection('guides/') || inSection('faq/') || inSection('glossary/'),
+    current: inSection('guides/'),
   }
 
   const mobileGroups = [

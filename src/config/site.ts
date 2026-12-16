@@ -120,3 +120,12 @@ export const formattedAddress = hasAddress
     ? [site.address.street, site.address.locality, site.address.postalCode].filter(Boolean).join(', ')
     : `${site.address.locality} ${site.address.postalCode}`
   : null
+
+/** Language-aware published location ("新加坡 330066" in Chinese when locality is Singapore). */
+export function formattedAddressFor(lang: 'en' | 'zh') {
+  if (!hasAddress) return null
+  if (lang === 'zh' && !site.address.street && site.address.locality === 'Singapore') {
+    return `${site.serviceAreaZh} ${site.address.postalCode}`
+  }
+  return formattedAddress
+}

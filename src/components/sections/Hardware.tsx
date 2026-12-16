@@ -58,28 +58,29 @@ const HARDWARE_GUIDES = [
   'custom-esp32-device-or-off-the-shelf',
 ] as const
 
-/** Three device drawings from the products page, layered on light tiles. */
+/** Three device drawings from the products page, layered on an architectural studio plate. */
 function HeroDevices({ tag }: { tag: string }) {
   const { lang } = useI18n()
   return (
-    <div aria-hidden="true" className="relative mx-auto aspect-[5/4] w-full max-w-lg">
-      <span className="absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,rgb(63_174_126/0.3),transparent)] blur-2xl" />
-      <div className="absolute top-0 right-0 w-[70%] rotate-[1.5deg] rounded-panel bg-paper p-3 shadow-stage">
-        <div className="aspect-[7/5]">
-          <ProductArt id="panel" lang={lang} />
+    <div aria-hidden="true" className="art-stage relative mx-auto aspect-[5/4] w-full max-w-lg overflow-hidden rounded-panel border border-ink-950/14 p-5 shadow-soft">
+      <div className="relative h-full w-full">
+        <div className="absolute top-0 right-0 w-[68%] rotate-[1.2deg] rounded-card border border-ink-950/12 bg-surface p-2.5 shadow-soft">
+          <div className="aspect-[7/5]">
+            <ProductArt id="panel" lang={lang} />
+          </div>
+        </div>
+        <div className="absolute bottom-[10%] left-0 w-[44%] -rotate-2 rounded-card border border-ink-950/12 bg-surface p-2.5 shadow-soft">
+          <div className="aspect-[4/3]">
+            <ProductArt id="voice" lang={lang} />
+          </div>
+        </div>
+        <div className="absolute right-[2%] bottom-0 w-[50%] rounded-card border border-ink-950/12 bg-surface p-2 shadow-soft">
+          <div className="aspect-[2/1]">
+            <ProductArt id="pixel" lang={lang} />
+          </div>
         </div>
       </div>
-      <div className="absolute bottom-[8%] left-0 w-[44%] -rotate-2 rounded-panel bg-paper p-3 shadow-stage">
-        <div className="aspect-[4/3]">
-          <ProductArt id="voice" lang={lang} />
-        </div>
-      </div>
-      <div className="absolute right-[2%] bottom-0 w-[50%] rounded-card bg-paper p-2 shadow-stage">
-        <div className="aspect-[2/1]">
-          <ProductArt id="pixel" lang={lang} />
-        </div>
-      </div>
-      <PhotoTag className="top-0! right-0! bottom-auto! left-auto!">{tag}</PhotoTag>
+      <PhotoTag className="top-3! bottom-auto! left-3!">{tag}</PhotoTag>
     </div>
   )
 }
@@ -94,50 +95,50 @@ export function HardwarePage() {
 
   return (
     <>
-      {/* Hero on ink, matching the homepage. */}
-      <section className="relative isolate overflow-hidden bg-ink-950 text-paper">
-        <div aria-hidden="true" className="stage-grid pointer-events-none absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="stage-glow pointer-events-none absolute -inset-[10%] -z-10" />
-        <div className="shell pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-28">
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
-          <div>
-          <p className="eyebrow text-bamboo-300!">
-            {h.eyebrow}
-          </p>
-          <h1 className="title-display mt-5 max-w-4xl text-paper">
-            {h.title}
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-300 sm:text-lg lg:text-xl lg:leading-relaxed">
-            {h.lead}
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-10">
-            <Button
-              as="a"
-              href={enquireHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="glow"
-              size="lg"
-              className="w-full sm:w-auto"
-            >
-              <MessageCircle size={18} aria-hidden="true" />
-              {h.enquire}
-            </Button>
-            <Button as="a" href="#capabilities" variant="outlineDark" size="lg" className="w-full sm:w-auto">
-              {h.groupsTitle}
-            </Button>
+      {/* Daylight Architectural Monograph Hero, unified with Home and Products. */}
+      <section className="relative border-b border-ink-950/12 bg-paper text-ink-950">
+        <div className="border-b border-ink-950/12">
+          <div className="shell py-3">
+            <p className="eyebrow">{h.eyebrow}</p>
           </div>
-          </div>
-          <div className="hidden sm:block">
-            <HeroDevices tag={t.products.illustration} />
-          </div>
+        </div>
+        <div className="shell pt-9 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+            <div>
+              <h1 className="title-display max-w-4xl text-ink-950">
+                {h.title}
+              </h1>
+              <p className="text-lead mt-5 max-w-2xl text-ink-700">
+                {h.lead}
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
+                <Button
+                  as="a"
+                  href={enquireHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="primary"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
+                  <MessageCircle size={18} aria-hidden="true" />
+                  {h.enquire}
+                </Button>
+                <Button as="a" href="#capabilities" variant="secondary" size="lg" className="w-full sm:w-auto">
+                  {h.groupsTitle}
+                </Button>
+              </div>
+            </div>
+            <div className="hidden sm:block">
+              <HeroDevices tag={t.products.illustration} />
+            </div>
           </div>
 
-          <div className="mt-12 border-t border-white/10 pt-6 lg:mt-16">
-            <h2 className="text-xs font-semibold tracking-[0.14em] text-ink-400 uppercase">{h.whoTitle}</h2>
+          <div className="mt-10 border-t border-ink-950/12 pt-6 lg:mt-12">
+            <h2 className="font-mono text-xs font-semibold tracking-[0.14em] text-ember-500 uppercase">{h.whoTitle}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {h.audiences.map((name) => (
-                <li key={name} className="rounded-full bg-white/8 px-3 py-1.5 text-[0.8125rem] font-medium text-ink-200 ring-1 ring-white/10">
+                <li key={name} className="rounded-[2px] border border-ink-950/14 bg-surface px-3 py-1.5 text-[0.8125rem] font-medium text-ink-800">
                   {name}
                 </li>
               ))}

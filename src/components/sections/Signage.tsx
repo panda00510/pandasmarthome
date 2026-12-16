@@ -82,53 +82,52 @@ export function SignagePage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink-950 text-paper">
-        <div aria-hidden="true" className="stage-grid pointer-events-none absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="stage-glow pointer-events-none absolute -inset-[10%] -z-10" />
-        <div className="shell pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-28">
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+      <section className="relative border-b border-ink-950/12 bg-paper text-ink-950">
+        <div className="border-b border-ink-950/12">
+          <div className="shell py-3">
+            <p className="eyebrow">{s.eyebrow}</p>
+          </div>
+        </div>
+        <div className="shell pt-9 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
             <div>
-              <p className="eyebrow text-bamboo-300!">
-                {s.eyebrow}
-              </p>
-              <h1 className="mt-5 max-w-4xl text-[2.25rem] leading-[1.04] font-semibold tracking-[-0.04em] sm:text-[3.5rem] lg:text-[3.5rem] lg:leading-[1.03]">
+              <h1 className="title-display max-w-4xl text-ink-950">
                 {s.title}
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-300 sm:text-lg lg:text-xl lg:leading-relaxed">
+              <p className="text-lead mt-5 max-w-2xl text-ink-700">
                 {s.lead}
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-10">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
                 <Button
                   as="a"
                   href={enquireHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="glow"
+                  variant="primary"
                   size="lg"
                   className="w-full sm:w-auto"
                 >
                   <MessageCircle size={18} aria-hidden="true" />
                   {s.enquire}
                 </Button>
-                <Button as="a" href="#capabilities" variant="outlineDark" size="lg" className="w-full sm:w-auto">
+                <Button as="a" href="#capabilities" variant="secondary" size="lg" className="w-full sm:w-auto">
                   {s.groupsTitle}
                 </Button>
               </div>
             </div>
-            <div aria-hidden="true" className="relative mx-auto hidden aspect-[13/10] w-full max-w-xl sm:block">
-              <span className="absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,rgb(63_174_126/0.3),transparent)] blur-2xl" />
+            <div aria-hidden="true" className="art-stage relative mx-auto hidden aspect-[13/10] w-full max-w-xl overflow-hidden rounded-panel border border-ink-950/14 p-4 shadow-soft sm:block sm:p-5">
               <div className="relative h-full w-full">
                 <SignageArt labels={s.art} />
               </div>
-              <PhotoTag className="top-0! right-0! bottom-auto! left-auto!">{t.products.illustration}</PhotoTag>
+              <PhotoTag className="top-3! right-3! bottom-auto! left-auto!">{t.products.illustration}</PhotoTag>
             </div>
           </div>
 
-          <div className="mt-12 border-t border-white/10 pt-6 lg:mt-16">
-            <h2 className="text-xs font-semibold tracking-[0.14em] text-ink-400 uppercase">{s.whoTitle}</h2>
+          <div className="mt-10 border-t border-ink-950/12 pt-6 lg:mt-12">
+            <h2 className="font-mono text-xs font-semibold tracking-[0.14em] text-ember-500 uppercase">{s.whoTitle}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {s.audiences.map((name) => (
-                <li key={name} className="rounded-full bg-white/8 px-3 py-1.5 text-[0.8125rem] font-medium text-ink-200 ring-1 ring-white/10">
+                <li key={name} className="rounded-[2px] border border-ink-950/14 bg-surface px-3 py-1.5 text-[0.8125rem] font-medium text-ink-800">
                   {name}
                 </li>
               ))}

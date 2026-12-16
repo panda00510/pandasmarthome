@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ChevronDown, Clock, MessageCircle } from 'lucide-react'
-import { formattedAddress, site } from '../../config/site'
+import { formattedAddressFor, site } from '../../config/site'
 import {
   FEATURED,
   guidesIn,
@@ -59,16 +59,16 @@ function GuideCard({
         </span>
       </span>
       <h3
-        className={`mt-3 line-clamp-3 leading-snug font-semibold text-ink-950 transition-colors group-hover:text-bamboo-700 ${
+        className={`mt-3 leading-snug font-semibold text-ink-950 transition-colors group-hover:text-bamboo-700 ${
           feature ? 'text-xl sm:text-2xl' : 'text-[1.0625rem]'
         }`}
       >
         {guide.heading}
       </h3>
       <p
-        className={`mt-2 line-clamp-2 text-[0.9375rem] leading-relaxed text-ink-600 ${
+        className={`mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-ink-600 ${
           brief ? 'hidden sm:block' : ''
-        } ${feature ? 'sm:line-clamp-3' : ''}`}
+        } ${feature ? 'sm:line-clamp-4' : ''}`}
       >
         {guide.description}
       </p>
@@ -243,15 +243,19 @@ export function GuidePage({ guide }: { guide: Guide }) {
                     ? t.guides.backHome
                     : t.guides.all}
             </a>
-            <h1 className="title-article mt-2 text-ink-950">
+            <h1 className={`${guide.path === 'about/' ? 'title-display mt-3' : 'title-article mt-2'} text-ink-950`}>
               {guide.heading}
             </h1>
             <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-600">
-              <AuthorByline linked={guide.path !== 'about/'} />
-              <span>
-                {t.guides.published}{' '}
-                <time dateTime={guide.published}>{formatDate(guide.published, lang)}</time>
-              </span>
+              {legal ? null : (
+                <>
+                  <AuthorByline linked />
+                  <span>
+                    {t.guides.published}{' '}
+                    <time dateTime={guide.published}>{formatDate(guide.published, lang)}</time>
+                  </span>
+                </>
+              )}
               <span>
                 {t.guides.updated}{' '}
                 <time dateTime={guide.updated}>{formatDate(guide.updated, lang)}</time>
@@ -435,7 +439,7 @@ function CompanyDetails() {
   const rows = [
     [t.guides.companyName, lang === 'zh' ? site.companyNameZh : site.companyName],
     [t.guides.registration, site.registrationNumber],
-    [t.contact.labels.address, formattedAddress],
+    [t.contact.labels.address, formattedAddressFor(lang)],
     [t.contact.labels.email, site.email],
     [t.contact.labels.serviceArea, lang === 'zh' ? site.serviceAreaZh : site.serviceArea],
   ].filter((row): row is [string, string] => Boolean(row[1]))

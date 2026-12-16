@@ -1,6 +1,6 @@
 import { ExternalLink, Mail, MessageCircle, Phone } from 'lucide-react'
 import { Wordmark } from '../brand/Wordmark'
-import { formattedAddress, hasAnyContactDetail, site, socialLinks } from '../../config/site'
+import { formattedAddressFor, hasAnyContactDetail, site, socialLinks } from '../../config/site'
 import { pageHref, useI18n } from '../../i18n/context'
 import { pageWhatsappMessage, whatsappHref } from '../../lib/whatsapp'
 import { showroomHref } from '../../lib/showroom'
@@ -14,8 +14,8 @@ const SOCIAL_LABELS: Record<string, string> = {
   xiaohongshu: '小红书',
 }
 
-const LINK = 'inline-flex min-h-11 items-center text-sm text-paper/78 transition-colors hover:text-ember-300'
-const LINK_ICON = 'inline-flex min-h-11 items-center gap-2 transition-colors hover:text-ember-300'
+const LINK = 'inline-flex min-h-11 items-center text-sm text-paper/78 transition-colors hover:text-ember-300 lg:min-h-9'
+const LINK_ICON = 'inline-flex min-h-11 items-center gap-2 transition-colors hover:text-ember-300 lg:min-h-9'
 const HEAD = 'font-mono text-[0.6875rem] font-semibold tracking-[0.16em] text-ember-300 uppercase'
 
 export function Footer() {
@@ -23,6 +23,7 @@ export function Footer() {
   const home = path ? pageHref(lang) : ''
   const year = new Date().getFullYear()
   const companyName = lang === 'zh' ? site.companyNameZh : site.companyName
+  const address = formattedAddressFor(lang)
   const page = (to: string) => pageHref(lang, to)
   const navLabel = (id: string) => t.nav.items.find((item) => item.id === id)!.label
 
@@ -70,8 +71,8 @@ export function Footer() {
   return (
     <footer className="relative bg-ink-950 text-paper/80 max-sm:pb-[calc(4rem+env(safe-area-inset-bottom))] print:pb-0">
       <div aria-hidden="true" className="hairline-dark" />
-      <div className="shell pt-14 pb-10 lg:pt-20 lg:pb-12">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,2.2fr)] lg:gap-16">
+      <div className="shell pt-12 pb-8 lg:pt-15 lg:pb-10">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,2.2fr)] lg:gap-14">
           {/* Architectural colophon & contact ledger */}
           <div className="lg:border-r lg:border-paper/12 lg:pr-12">
             <a
@@ -135,7 +136,7 @@ export function Footer() {
                     </a>
                   </li>
                 ) : null}
-                {formattedAddress ? <li className="py-1.5 text-ink-300">{formattedAddress}</li> : null}
+                {address ? <li className="py-1.5 text-ink-300">{address}</li> : null}
                 {!hasAnyContactDetail ? (
                   <li className="py-1.5 text-ink-400 italic">{t.contact.pendingDetails}</li>
                 ) : null}
@@ -172,7 +173,7 @@ export function Footer() {
         </div>
 
         {/* Credits and legal colophon row */}
-        <div className="mt-12 flex flex-wrap items-center gap-x-6 border-t border-paper/12 pt-4 text-sm text-ink-400">
+        <div className="mt-9 flex flex-wrap items-center gap-x-6 border-t border-paper/12 pt-4 text-sm text-ink-400">
           <a href={pageHref(lang, 'privacy/')} className={LINK_ICON + ' min-h-11'}>
             {t.footer.privacy}
           </a>

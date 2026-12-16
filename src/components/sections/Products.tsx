@@ -122,31 +122,33 @@ export function ProductsPage() {
 
           <nav
             aria-label={p.install.title}
-            className="-mx-5 mt-7 flex gap-2 overflow-x-auto border-t border-ink-950/12 px-5 pt-4 pb-1 lg:hidden"
+            className="relative -mx-5 mt-7 border-t border-ink-950/12 pt-4 lg:mx-0 lg:pt-5"
           >
-            <a
-              href="#desk-specs"
-              className="inline-flex min-h-10 shrink-0 items-center rounded-[2px] border border-ink-950/18 bg-surface px-3 text-xs font-medium whitespace-nowrap text-ink-900 transition-colors hover:border-brand hover:text-brand"
-            >
-              {p.nav.devices}
-            </a>
-            {p.install.groups.map((group) => (
+            <div className="flex gap-2 overflow-x-auto px-5 pb-1 [mask-image:linear-gradient(to_right,black_calc(100%-28px),transparent)] lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0 lg:[mask-image:none]">
               <a
-                key={group.id}
-                href={`#${group.id}`}
-                className="inline-flex min-h-10 shrink-0 items-center rounded-[2px] border border-ink-950/18 bg-surface px-3 text-xs font-medium whitespace-nowrap text-ink-900 transition-colors hover:border-brand hover:text-brand"
+                href="#desk-specs"
+                className="inline-flex min-h-11 shrink-0 items-center rounded-[2px] border border-ink-950/18 bg-surface px-3.5 text-xs font-medium whitespace-nowrap text-ink-900 transition-colors hover:border-brand hover:text-brand lg:min-h-10"
               >
-                {group.title}
+                {p.nav.devices}
               </a>
-            ))}
+              {p.install.groups.map((group) => (
+                <a
+                  key={group.id}
+                  href={`#${group.id}`}
+                  className="inline-flex min-h-11 shrink-0 items-center rounded-[2px] border border-ink-950/18 bg-surface px-3.5 text-xs font-medium whitespace-nowrap text-ink-900 transition-colors hover:border-brand hover:text-brand lg:min-h-10"
+                >
+                  {group.title}
+                </a>
+              ))}
+              <a
+                href="#smart-home-devices"
+                className="link-more ml-auto hidden shrink-0 hover:text-ink-950 lg:inline-flex"
+              >
+                {p.install.title}
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           </nav>
-
-          <div className="mt-7 hidden border-t border-ink-950/12 pt-3 lg:block">
-            <a href="#smart-home-devices" className="link-more hover:text-ink-950">
-              {p.install.title}
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
-          </div>
         </div>
       </section>
 
