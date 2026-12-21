@@ -1,5 +1,6 @@
 ---
-title: About us
+title: About us: Singapore smart home, signage and software
+heading: About us
 description: Who we are and how we work: smart home design and installation in Singapore, plus Panda Signage, custom ESP32 hardware and small-business software.
 published: 2026-11-13
 updated: 2026-12-12

@@ -1,5 +1,5 @@
 ---
-title: Smart home with pets: sensors, aircon and cameras that work with cats and dogs
+title: Smart home with pets: sensors, aircon and cameras
 heading: Planning a smart home with pets — what to adjust for cats and dogs
 description: Pets set off motion sensors, sit in empty rooms and chew cables. What to adjust in sensors, aircon automations, cameras and curtains in a home with pets.
 published: 2026-12-15

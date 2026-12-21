@@ -1,5 +1,6 @@
 ---
-title: 关于我们
+title: 关于我们：新加坡智能家居与信息屏
+heading: 关于我们
 description: 我们是谁、怎么做事：新加坡住宅智能家居设计与安装，以及 Panda Signage 信息屏、ESP32 AI 硬件定制和小生意软件定制。
 published: 2026-11-13
 updated: 2026-12-12
