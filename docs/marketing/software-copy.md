@@ -25,3 +25,15 @@ Still taking bookings by scrolling through WhatsApp? Two customers, one slot, on
 
 **EN** One-person business or small shop in Singapore? Tell me the one job you still do by hand. I will write a short plan for free, in English or Chinese.
 **中文** 新加坡个体户或小店：说一件你现在还在手动做的事，我免费帮你写一页方案，中英文都行。
+
+## 5. AI 陪伴设备（2026-12-21 一周，痛点；指南合并上线后再发）
+
+**EN** Bought a talking gadget and it only repeats canned lines? A desk companion is a screen, a voice, a personality you write, and a model behind it. The part people skip is deciding what it should and should not say. What to settle first: https://smartpanda.sg/guides/esp32-ai-companion-language-practice-device/
+
+**中文** 买了个会说话的小玩意，结果只会背固定台词？桌面 AI 陪伴设备其实是：屏幕 + 声音 + 你写的角色设定 + 背后的大模型。大家最常跳过的是想清楚它该说什么、不该说什么。动工前先定什么：https://smartpanda.sg/zh/guides/esp32-ai-companion-language-practice-device/
+
+## 6. 中英口语练习设备（2026-12-21 一周，做法）
+
+**EN** One build I do: a push-to-talk device for Chinese–English translation or speaking practice. Hold the button, speak, hear the answer. Firmware and source are handed over, and you pay the AI provider directly. Custom builds start from S$150 (new firmware for a device you already have), S$350 (off-the-shelf board with custom firmware) or S$800 (prototype from scratch). Have an idea? Tell me and I will say plainly whether an ESP32 can do it: https://smartpanda.sg/custom-hardware/
+
+**中文** 我接的一类定制：按键说话的中英互译 / 口语练习小设备。按住说话，听到回答；固件和源码交给你，AI 费用由你直接付给服务商。定制 S$150 起（已有设备换固件）、S$350 起（现成开发板加定制固件）、S$800 起（从零做原型）。有想法就告诉我，我直说 ESP32 能不能做：https://smartpanda.sg/zh/custom-hardware/
