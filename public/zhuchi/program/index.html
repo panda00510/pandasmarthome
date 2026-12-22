@@ -4,65 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>3.5班“辞旧迎新 展望未来”元旦汇演节目单 · 现场 PPT 大屏</title>
+  <title>3.5班“辞旧迎新 展望未来”元旦文艺汇演 · 现场大屏 PPT</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="view-slides print-ppt-1">
-  <!-- 顶部控制栏（全屏大屏时可一键收起，打印时隐藏） -->
+<body>
+  <!-- 极简顶部控制栏（仅大屏播放相关，打印/全屏自动隐藏） -->
   <header class="toolbar no-print">
     <div class="toolbar-inner">
-      <div class="nav-links">
-        <a class="back-link" href="../" title="回到主持词提词卡">🎤 主持词</a>
-      </div>
-
-      <div class="seg-group view-tabs" role="tablist" aria-label="显示模式">
-        <button id="view-slides" type="button" class="seg-btn is-active" data-view="slides">
-          🖥️ 现场 PPT 播放
-        </button>
-        <button id="view-list" type="button" class="seg-btn" data-view="list">
-          📋 完整节目单
-        </button>
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <span>3.5班元旦汇演大屏</span>
       </div>
 
       <div class="tool-actions">
-        <button id="menuBtn" type="button" class="pill-btn" title="快速跳转到任意节目">
-          📑 目录
+        <button id="menuBtn" type="button" class="pill-btn" title="快速跳转到任意节目（快捷键 M）">
+          📑 节目目录
         </button>
-        <button id="confettiBtn" type="button" class="pill-btn is-festive" title="放一波庆祝彩带（快捷键 C）">
-          🎉 放彩带
+        <button id="confettiBtn" type="button" class="pill-btn is-festive" title="放一波烟花与彩带（快捷键 C）">
+          🎆 放烟花彩带
         </button>
-        <button id="fullscreenBtn" type="button" class="pill-btn" title="全屏大屏播放（快捷键 F）">
+        <button id="fullscreenBtn" type="button" class="pill-btn is-accent" title="全屏大屏播放（快捷键 F）">
           ⛶ 全屏播放
         </button>
-        <div class="print-control">
-          <select id="printLayout" class="print-select" aria-label="导出打印样式">
-            <option value="ppt-1">PPT 横版 · 1页1张</option>
-            <option value="list">节目单总览 · A4 竖版</option>
-          </select>
-          <button id="printBtn" type="button" class="export-btn">
-            🖨️ 导出 PDF / 打印
-          </button>
-        </div>
+        <button id="printBtn" type="button" class="export-btn" title="导出 16:9 横版 PPT 样式 PDF">
+          🖨️ 导出 PPT PDF
+        </button>
       </div>
-    </div>
-
-    <div class="toolbar-tip">
-      <span>✨ <strong>现场播放提示：</strong>按 <strong>F</strong> 全屏、<strong>← / → / 空格</strong> 翻页、<strong>C</strong> 放彩带庆祝；第 20 个节目歌名与主持词页自动同步（点歌名即可改）；导出 PDF 选「另存为 PDF」并勾选<strong>「背景图形」</strong>！</span>
     </div>
   </header>
 
-  <!-- 模式 A：现场大屏 PPT 播放视图 -->
-  <main id="slidesView" class="slides-shell no-print" aria-label="现场 PPT 节目大屏">
+  <!-- 纯粹的 16:9 现场大屏 PPT 舞台 -->
+  <main id="slidesView" class="slides-shell no-print" aria-label="元旦文艺汇演现场 PPT 大屏">
     <div id="slideStageWrap" class="stage-wrap">
-      <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+      <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
       <div id="slideStage" class="slide-stage"></div>
 
-      <!-- 全屏时显示的半透明悬浮翻页控制 -->
+      <!-- 全屏悬浮极简控制条 -->
       <div class="fs-hud">
         <button id="fsPrevBtn" type="button" class="fs-btn" title="上一页">←</button>
         <span id="fsCounter" class="fs-counter">01 / 30</span>
         <button id="fsNextBtn" type="button" class="fs-btn" title="下一页">→</button>
-        <button id="fsConfettiBtn" type="button" class="fs-btn" title="放彩带（C）">🎉</button>
+        <button id="fsTocBtn" type="button" class="fs-btn" title="目录（M）">📑</button>
+        <button id="fsConfettiBtn" type="button" class="fs-btn" title="放烟花彩带（C）">🎆</button>
         <button id="fsExitBtn" type="button" class="fs-btn" title="退出全屏（Esc）">✕</button>
       </div>
     </div>
@@ -73,6 +56,7 @@
         <div class="slide-counter-row">
           <span id="slideCounter" class="slide-counter">1 / 30</span>
           <span id="slideTitlePreview" class="slide-preview-name">封面</span>
+          <span class="hotkey-hint">F 全屏 · ← / → / 空格 翻页 · C 放烟花 · M 目录</span>
         </div>
         <div class="progress-track">
           <div id="progressBar" class="progress-bar"></div>
@@ -84,30 +68,18 @@
     <div id="slideDots" class="slide-dots" aria-label="页面快速跳转"></div>
   </main>
 
-  <!-- 模式 B：完整节目单总览（也可 A4 竖版打印） -->
-  <section id="listView" class="list-shell" hidden aria-label="完整节目单">
-    <div class="list-header">
-      <div class="eyebrow-pill">🏮 2027 喜迎新年 · 完整节目单 ✨</div>
-      <h1 class="list-title">3.5班“辞旧迎新 展望未来”元旦汇演节目单</h1>
-      <p class="list-meta">时间：2026年12月28日 &nbsp;|&nbsp; 主持人：冯墨箖、王悦诚 &nbsp;|&nbsp; 共 22 个节目</p>
-    </div>
-    <div id="listContainer" class="list-container"></div>
-    <footer class="list-footer">🎈 3.5班元旦汇演 · 点击任意节目即可切换至现场 PPT 大屏播放 🎆</footer>
-  </section>
-
-  <!-- 快速跳转目录抽屉 -->
+  <!-- 快速跳转目录弹窗 -->
   <dialog id="tocDialog" class="toc-dialog">
     <div class="toc-head">
-      <h2>📑 快速跳转到任意页面</h2>
+      <h2>📑 快速跳转到任意节目</h2>
       <button id="closeTocBtn" type="button" class="toc-close" aria-label="关闭目录">✕</button>
     </div>
     <div id="tocList" class="toc-list"></div>
   </dialog>
 
-  <!-- 打印专属容器（仅 @media print 显示） -->
+  <!-- 打印专属容器（仅导出 16:9 横版 PPT PDF 时显示） -->
   <div id="printDeck" class="print-deck" aria-hidden="true"></div>
 
-  <style id="dynamicPageStyle"></style>
   <script src="./app.js" defer></script>
 </body>
 </html>

@@ -2,8 +2,8 @@
   'use strict';
 
   /**
-   * 3.5班“辞旧迎新 展望未来”元旦汇演完整节目单（共 22 个节目）
-   * 与 ../app.js 主持词完全一致，第 20 个节目歌名共享同一个 localStorage key。
+   * 3.5班“辞旧迎新 展望未来”元旦文艺汇演 · 现场大屏动态 PPT（共 30 页）
+   * 严格保持全部 22 个节目、表演者姓名与篇章顺序。
    */
   const CHAPTERS = [
     {
@@ -12,6 +12,7 @@
       title: '第一篇章：欢聚迎新',
       range: '节目 1 — 5',
       theme: 'theme-ch1',
+      motif: 'firework',
       programs: [
         { num: 1, icon: '🎋', type: '竹笛独奏', title: '《祝福祖国》', performers: '蔡羚熙' },
         { num: 2, icon: '🕺', type: '酷炫街舞', title: '《Radio》', performers: '王墨丹' },
@@ -26,6 +27,7 @@
       title: '第二篇章：童心筑梦',
       range: '节目 6 — 11',
       theme: 'theme-ch2',
+      motif: 'rainbow',
       programs: [
         { num: 6, icon: '🌟', type: '歌曲', title: '《我的未来不是梦》', performers: '徐滋远' },
         { num: 7, icon: '☀️', type: '歌曲', title: '《小城夏天》', performers: '文若汐' },
@@ -41,6 +43,7 @@
       title: '第三篇章：快乐成长',
       range: '节目 12 — 17',
       theme: 'theme-ch3',
+      motif: 'sun',
       programs: [
         { num: 12, icon: '📖', type: '讲故事', title: '《难忘的关心》', performers: '邓乔恩' },
         { num: 13, icon: '🎵', type: '歌曲', title: '《如愿》', performers: '汪梓辰' },
@@ -56,29 +59,27 @@
       title: '第四篇章：携手向未来',
       range: '节目 18 — 22',
       theme: 'theme-ch4',
+      motif: 'rocket',
       programs: [
         { num: 18, icon: '🌲', type: '古诗朗诵', title: '《松树》', performers: '吴承航' },
         { num: 19, icon: '✈️', type: '讲故事', title: '《全美1549》', performers: '魏源骏' },
         { num: 20, icon: '🎤', type: '歌曲', title: '{{SONG_PLACEHOLDER}}', performers: '谢子萱、吴宛霏' },
         { num: 21, icon: '🎩', type: '魔术表演', title: '神秘魔术', performers: '王语琛' },
-        { num: 22, icon: '🎆', type: '大合唱', title: '《新年好》', performers: '全体同学' }
+        { num: 22, icon: '🎊', type: '大合唱', title: '《新年好》', performers: '全体同学' }
       ]
     }
   ];
 
-  // 与 ../app.js 共享同一个歌曲名缓存 key
   const STORAGE_KEY_SONG = 'zhuchi_35_song_name';
   const DEFAULT_SONG = '【待填：歌曲名】';
 
   const state = {
-    view: 'slides', // 'slides' | 'list'
-    printLayout: 'ppt-1', // 'ppt-1' | 'list'
     slideIndex: 0,
+    direction: 'next',
     songName: DEFAULT_SONG
   };
 
   let slides = [];
-  const programSlideMap = new Map();
 
   function loadSong() {
     try {
@@ -117,43 +118,144 @@
     return `《<span contenteditable="true" class="editable-slot" data-slot="song" title="点击直接修改歌曲名">${safeSong}</span>》`;
   }
 
+  /* ---------- 精致 SVG 节日插画素材 ---------- */
   const BUNTING_SVG = `
-    <svg class="ppt-bunting" viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,4 Q400,22 800,4" fill="none" stroke="#E5B98A" stroke-width="2" />
-      <polygon points="40,6 70,9 53,30" fill="#FF6B6B" />
-      <polygon points="120,10 152,12 135,34" fill="#FFD166" />
-      <polygon points="205,13 237,15 220,36" fill="#4ECDC4" />
-      <polygon points="295,15 327,16 310,37" fill="#FF9F1C" />
-      <polygon points="385,16 417,16 401,37" fill="#8B5CF6" />
-      <polygon points="473,15 505,14 489,36" fill="#FF6B6B" />
-      <polygon points="563,13 595,11 579,34" fill="#4ECDC4" />
-      <polygon points="648,10 680,8 665,31" fill="#FFD166" />
-      <polygon points="730,6 760,4 747,26" fill="#FF9F1C" />
+    <svg class="ppt-bunting" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,6 Q600,32 1200,6" fill="none" stroke="#E0A96D" stroke-width="2.5" />
+      <polygon points="48,9 94,13 68,46" fill="#FF5E62" />
+      <polygon points="154,14 202,17 174,50" fill="#FFD166" />
+      <polygon points="274,19 322,22 294,53" fill="#2EC4B6" />
+      <polygon points="396,23 444,24 416,54" fill="#FF9F1C" />
+      <polygon points="520,25 568,25 542,54" fill="#8B5CF6" />
+      <polygon points="642,24 690,23 668,54" fill="#EC4899" />
+      <polygon points="766,22 814,19 792,53" fill="#2EC4B6" />
+      <polygon points="888,18 936,15 914,50" fill="#FFD166" />
+      <polygon points="1008,14 1054,10 1034,47" fill="#FF5E62" />
+      <polygon points="1116,9 1160,6 1140,42" fill="#FF9F1C" />
     </svg>`;
 
-  const LANTERNS_SVG = `
-    <svg class="ppt-lantern is-left" viewBox="0 0 44 64" aria-hidden="true">
-      <line x1="22" y1="0" x2="22" y2="10" stroke="#B45309" stroke-width="2" />
-      <rect x="14" y="9" width="16" height="4" rx="2" fill="#F59E0B" />
-      <ellipse cx="22" cy="28" rx="16" ry="15" fill="#E11D48" />
-      <ellipse cx="22" cy="28" rx="9" ry="14" fill="#FB7185" opacity="0.35" />
-      <rect x="14" y="42" width="16" height="4" rx="2" fill="#F59E0B" />
-      <line x1="22" y1="46" x2="22" y2="60" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
-    </svg>
-    <svg class="ppt-lantern is-right" viewBox="0 0 44 64" aria-hidden="true">
-      <line x1="22" y1="0" x2="22" y2="10" stroke="#B45309" stroke-width="2" />
-      <rect x="14" y="9" width="16" height="4" rx="2" fill="#F59E0B" />
-      <ellipse cx="22" cy="28" rx="16" ry="15" fill="#E11D48" />
-      <ellipse cx="22" cy="28" rx="9" ry="14" fill="#FB7185" opacity="0.35" />
-      <rect x="14" y="42" width="16" height="4" rx="2" fill="#F59E0B" />
-      <line x1="22" y1="46" x2="22" y2="60" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
+  function lanternSvg(side) {
+    return `
+      <svg class="ppt-lantern is-${side}" viewBox="0 0 72 112" aria-hidden="true">
+        <defs>
+          <radialGradient id="lg-${side}" cx="45%" cy="42%" r="60%">
+            <stop offset="0%" stop-color="#FF8A65"/>
+            <stop offset="55%" stop-color="#E53935"/>
+            <stop offset="100%" stop-color="#B71C1C"/>
+          </radialGradient>
+        </defs>
+        <line x1="36" y1="0" x2="36" y2="16" stroke="#B45309" stroke-width="2.5"/>
+        <ellipse cx="36" cy="44" rx="34" ry="30" fill="#FFB74D" opacity="0.22"/>
+        <rect x="22" y="14" width="28" height="6" rx="3" fill="#F59E0B"/>
+        <ellipse cx="36" cy="44" rx="26" ry="25" fill="url(#lg-${side})"/>
+        <path d="M36,19 C22,30 22,58 36,69" fill="none" stroke="#FCD34D" stroke-width="1.3" opacity="0.55"/>
+        <path d="M36,19 C50,30 50,58 36,69" fill="none" stroke="#FCD34D" stroke-width="1.3" opacity="0.55"/>
+        <ellipse cx="26" cy="36" rx="6" ry="11" fill="#FFFFFF" opacity="0.22" transform="rotate(-12 26 36)"/>
+        <rect x="22" y="67" width="28" height="6" rx="3" fill="#F59E0B"/>
+        <rect x="30" y="75" width="12" height="12" rx="2" fill="#F59E0B" transform="rotate(45 36 81)"/>
+        <line x1="36" y1="88" x2="36" y2="108" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="89" x2="30" y2="105" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+        <line x1="40" y1="89" x2="42" y2="105" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+  }
+
+  function balloonsSvg() {
+    return `
+      <svg class="ppt-balloon is-left" viewBox="0 0 60 110" aria-hidden="true">
+        <path d="M30,58 Q24,78 32,106" fill="none" stroke="#E0A96D" stroke-width="2"/>
+        <ellipse cx="30" cy="31" rx="22" ry="26" fill="#FF758F"/>
+        <ellipse cx="22" cy="22" rx="6" ry="10" fill="#FFFFFF" opacity="0.35" transform="rotate(-16 22 22)"/>
+        <polygon points="26,56 34,56 30,62" fill="#E11D48"/>
+      </svg>
+      <svg class="ppt-balloon is-right" viewBox="0 0 60 110" aria-hidden="true">
+        <path d="M30,58 Q36,78 28,106" fill="none" stroke="#93C5FD" stroke-width="2"/>
+        <ellipse cx="30" cy="31" rx="22" ry="26" fill="#60A5FA"/>
+        <ellipse cx="22" cy="22" rx="6" ry="10" fill="#FFFFFF" opacity="0.35" transform="rotate(-16 22 22)"/>
+        <polygon points="26,56 34,56 30,62" fill="#2563EB"/>
+      </svg>`;
+  }
+
+  const MOTIFS = {
+    firework: `
+      <svg class="ppt-motif is-firework" viewBox="0 0 120 120" aria-hidden="true">
+        <g stroke-linecap="round" stroke-width="4">
+          <line x1="60" y1="14" x2="60" y2="34" stroke="#FF5E62"/>
+          <line x1="60" y1="86" x2="60" y2="106" stroke="#FF9F1C"/>
+          <line x1="14" y1="60" x2="34" y2="60" stroke="#FBBF24"/>
+          <line x1="86" y1="60" x2="106" y2="60" stroke="#FF5E62"/>
+          <line x1="27" y1="27" x2="41" y2="41" stroke="#F472B6"/>
+          <line x1="79" y1="79" x2="93" y2="93" stroke="#FBBF24"/>
+          <line x1="93" y1="27" x2="79" y2="41" stroke="#FF9F1C"/>
+          <line x1="41" y1="79" x2="27" y2="93" stroke="#F472B6"/>
+        </g>
+        <circle cx="60" cy="60" r="8" fill="#FBBF24"/>
+      </svg>`,
+    rainbow: `
+      <svg class="ppt-motif is-rainbow" viewBox="0 0 300 160" aria-hidden="true">
+        <path d="M20,150 A130,130 0 0,1 280,150" fill="none" stroke="#FF6B6B" stroke-width="18" stroke-linecap="round"/>
+        <path d="M40,150 A110,110 0 0,1 260,150" fill="none" stroke="#FFD166" stroke-width="18" stroke-linecap="round"/>
+        <path d="M60,150 A90,90 0 0,1 240,150" fill="none" stroke="#4ECDC4" stroke-width="18" stroke-linecap="round"/>
+        <path d="M80,150 A70,70 0 0,1 220,150" fill="none" stroke="#A78BFA" stroke-width="18" stroke-linecap="round"/>
+      </svg>`,
+    sun: `
+      <svg class="ppt-motif is-sun" viewBox="0 0 120 120" aria-hidden="true">
+        <g stroke="#FBBF24" stroke-width="7" stroke-linecap="round">
+          <line x1="60" y1="10" x2="60" y2="24"/>
+          <line x1="60" y1="96" x2="60" y2="110"/>
+          <line x1="10" y1="60" x2="24" y2="60"/>
+          <line x1="96" y1="60" x2="110" y2="60"/>
+          <line x1="25" y1="25" x2="35" y2="35"/>
+          <line x1="85" y1="85" x2="95" y2="95"/>
+          <line x1="95" y1="25" x2="85" y2="35"/>
+          <line x1="35" y1="85" x2="25" y2="95"/>
+        </g>
+        <circle cx="60" cy="60" r="28" fill="#FDE047"/>
+      </svg>`,
+    rocket: `
+      <svg class="ppt-motif is-rocket" viewBox="0 0 140 120" aria-hidden="true">
+        <path d="M10,108 Q50,90 88,52" fill="none" stroke="#A78BFA" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+        <g transform="translate(88 22) rotate(35)">
+          <path d="M18,0 C32,14 34,36 28,50 L8,50 C2,36 4,14 18,0 Z" fill="#FFFFFF" stroke="#6D28D9" stroke-width="3"/>
+          <circle cx="18" cy="24" r="6" fill="#60A5FA"/>
+          <polygon points="8,40 -4,52 8,50" fill="#FF5E62"/>
+          <polygon points="28,40 40,52 28,50" fill="#FF5E62"/>
+          <path d="M12,50 Q18,68 24,50 Z" fill="#FBBF24"/>
+        </g>
+      </svg>`
+  };
+
+  const SPARKLES_SVG = `
+    <svg class="ppt-sparkles" viewBox="0 0 1200 675" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#FBBF24">
+        <path class="tw" d="M128 148 l7 18 l18 7 l-18 7 l-7 18 l-7 -18 l-18 -7 l18 -7 z" />
+        <path class="tw tw-2" d="M1072 162 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6 z" />
+        <path class="tw tw-3" d="M178 498 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 l15 -6 z" />
+        <path class="tw tw-4" d="M1028 482 l8 19 l19 8 l-19 8 l-8 19 l-8 -19 l-19 -8 l19 -8 z" />
+      </g>
+      <g fill="#FB7185" opacity="0.72">
+        <circle class="tw tw-2" cx="88" cy="316" r="8" />
+        <circle class="tw tw-3" cx="1116" cy="346" r="9" />
+        <circle class="tw" cx="305" cy="112" r="6" />
+        <circle class="tw tw-4" cx="896" cy="126" r="7" />
+      </g>
+      <g fill="#38BDF8" opacity="0.72">
+        <circle class="tw tw-4" cx="148" cy="416" r="6" />
+        <circle class="tw" cx="1062" cy="268" r="7" />
+        <circle class="tw tw-2" cx="332" cy="548" r="7" />
+        <circle class="tw tw-3" cx="878" cy="542" r="6" />
+      </g>
+    </svg>`;
+
+  const CLOUD_BOTTOM_SVG = `
+    <svg class="ppt-cloud-bottom" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,104 C110,48 210,126 330,82 C450,36 550,114 680,74 C800,36 900,116 1020,72 C1100,44 1150,78 1200,62 L1200,160 L0,160 Z" fill="rgba(255,255,255,0.52)" />
+      <path d="M0,126 C140,86 260,144 410,108 C560,72 690,136 860,102 C1000,74 1110,120 1200,98 L1200,160 L0,160 Z" fill="rgba(255,255,255,0.45)" />
     </svg>`;
 
   function buildSlides() {
-    programSlideMap.clear();
-    const flatPrograms = CHAPTERS.flatMap((ch) => ch.programs);
+    const flat = CHAPTERS.flatMap((ch) => ch.programs);
     const list = [
-      { kind: 'cover', label: '封面', theme: 'theme-opening' },
+      { kind: 'cover', label: '封面 · 元旦文艺汇演', theme: 'theme-opening' },
       { kind: 'overview', label: '节目总览（上）', partLabel: '节目 1 — 11', cols: [CHAPTERS[0], CHAPTERS[1]], theme: 'theme-opening' },
       { kind: 'overview', label: '节目总览（下）', partLabel: '节目 12 — 22', cols: [CHAPTERS[2], CHAPTERS[3]], theme: 'theme-opening' }
     ];
@@ -166,67 +268,39 @@
         chapter,
         theme: chapter.theme
       });
-
       chapter.programs.forEach((prog) => {
-        const nextProg = flatPrograms[prog.num] || null; // prog.num is 1-based
-        programSlideMap.set(prog.num, list.length);
         list.push({
           kind: 'program',
           label: `节目 ${prog.num} · ${resolveTitleText(prog.title)}`,
           chapter,
           prog,
-          nextProg,
+          nextProg: flat[prog.num] || null,
           theme: chapter.theme
         });
       });
     });
 
-    list.push({ kind: 'ending', label: '圆满落幕 · 新年快乐', theme: 'theme-ending' });
+    list.push({ kind: 'ending', label: '谢幕 · 新年快乐', theme: 'theme-ending' });
     return list;
   }
 
-  const SPARKLES_SVG = `
-    <svg class="ppt-sparkles" viewBox="0 0 1200 675" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="#FBBF24" opacity="0.85">
-        <path d="M120 140 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6 z" />
-        <path d="M1085 160 l5 14 l14 5 l-14 5 l-5 14 l-5 -14 l-14 -5 l14 -5 z" />
-        <path d="M180 510 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5 z" />
-        <path d="M1030 485 l7 17 l17 7 l-17 7 l-7 17 l-7 -17 l-17 -7 l17 -7 z" />
-      </g>
-      <g fill="#FB7185" opacity="0.65">
-        <circle cx="95" cy="320" r="8" />
-        <circle cx="1110" cy="350" r="9" />
-        <circle cx="290" cy="110" r="6" />
-        <circle cx="910" cy="120" r="7" />
-      </g>
-      <g fill="#38BDF8" opacity="0.65">
-        <circle cx="145" cy="420" r="6" />
-        <circle cx="1065" cy="270" r="7" />
-        <circle cx="330" cy="545" r="7" />
-        <circle cx="880" cy="540" r="6" />
-      </g>
-    </svg>`;
-
-  const CLOUD_BOTTOM_SVG = `
-    <svg class="ppt-cloud-bottom" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,95 C100,45 190,115 310,75 C430,35 520,105 650,70 C780,35 880,110 1010,68 C1100,38 1150,75 1200,58 L1200,150 L0,150 Z" fill="rgba(255,255,255,0.55)" />
-    </svg>`;
-
-  function renderSlideHtml(slide, index, total, editable = true) {
+  function renderSlideHtml(slide, index, total, editable = true, animateClass = '') {
     const pageNum = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
 
     if (slide.kind === 'cover') {
       return `
-        <article class="ppt-slide ${slide.theme}">
+        <article class="ppt-slide ${slide.theme} ${animateClass}">
           ${BUNTING_SVG}
-          ${LANTERNS_SVG}
+          ${lanternSvg('left')}
+          ${lanternSvg('right')}
+          ${balloonsSvg()}
           ${SPARKLES_SVG}
           ${CLOUD_BOTTOM_SVG}
           <div class="ppt-cover-body">
-            <div class="cover-badge">🏮 2027 喜迎新年 · 现场大屏节目单 ✨</div>
+            <div class="year-ribbon">🏮 2027 喜迎新年 · 现场大屏节目单 ✨</div>
             <h2 class="cover-title">
               3.5班“辞旧迎新 展望未来”<br />
-              <span class="cover-title-ribbon">元旦文艺汇演</span>
+              <span class="ribbon-mark">元旦文艺汇演</span>
             </h2>
             <p class="cover-subtitle">2026年12月28日 &nbsp;·&nbsp; 共 4 大篇章 · 22 个精彩节目</p>
             <div class="cover-hosts">
@@ -262,7 +336,7 @@
         .join('');
 
       return `
-        <article class="ppt-slide ${slide.theme}">
+        <article class="ppt-slide ${slide.theme} ${animateClass}">
           <div class="ppt-topbar">
             <div class="ppt-topbar-left">
               <span class="ppt-topbar-icon">📋</span>
@@ -270,6 +344,7 @@
             </div>
             <span class="ppt-topbar-tag">${escHtml(slide.partLabel)}</span>
           </div>
+          ${CLOUD_BOTTOM_SVG}
           <div class="overview-grid">${colsHtml}</div>
           <div class="ppt-footer">
             <span>3.5班“辞旧迎新 展望未来”元旦汇演 · 2026年12月28日</span>
@@ -280,13 +355,18 @@
 
     if (slide.kind === 'chapter') {
       return `
-        <article class="ppt-slide ${slide.theme}">
+        <article class="ppt-slide ${slide.theme} ${animateClass}">
           ${BUNTING_SVG}
-          ${LANTERNS_SVG}
+          ${lanternSvg('left')}
+          ${lanternSvg('right')}
+          ${MOTIFS[slide.chapter.motif] || ''}
           ${SPARKLES_SVG}
           ${CLOUD_BOTTOM_SVG}
           <div class="chapter-body">
-            <div class="chapter-medal">${slide.chapter.icon}</div>
+            <div class="medal-halo-wrap">
+              <span class="medal-halo-ring" aria-hidden="true"></span>
+              <div class="chapter-medal">${slide.chapter.icon}</div>
+            </div>
             <div class="chapter-kicker">${escHtml(slide.chapterNo)}</div>
             <h2 class="chapter-title">${escHtml(slide.chapter.title)}</h2>
             <div class="chapter-range">${escHtml(slide.chapter.range)}</div>
@@ -305,7 +385,7 @@
         : '本节目之后就是 <strong>全场大谢幕</strong>！';
 
       return `
-        <article class="ppt-slide ${slide.theme}">
+        <article class="ppt-slide ${slide.theme} ${animateClass}">
           <div class="ppt-topbar">
             <div class="ppt-topbar-left">
               <span class="ppt-topbar-icon">${slide.chapter.icon}</span>
@@ -313,6 +393,7 @@
             </div>
             <span class="ppt-topbar-tag">3.5班元旦汇演 · 2026.12.28</span>
           </div>
+          ${MOTIFS[slide.chapter.motif] || ''}
           ${SPARKLES_SVG}
           ${CLOUD_BOTTOM_SVG}
           <div class="program-body">
@@ -321,11 +402,12 @@
               <span class="prog-type-badge">${escHtml(p.type)}</span>
             </div>
             <div class="prog-medal-wrap">
+              <span class="medal-halo-ring" aria-hidden="true"></span>
               <span class="prog-star is-left" aria-hidden="true">✨</span>
               <div class="prog-medal">${p.icon}</div>
               <span class="prog-star is-right" aria-hidden="true">🌟</span>
             </div>
-            <h2 class="prog-title"><span class="prog-title-ribbon">${formatProgramTitle(p.title, editable)}</span></h2>
+            <h2 class="prog-title"><span class="ribbon-mark">${formatProgramTitle(p.title, editable)}</span></h2>
             <div class="prog-performers">
               <span class="prog-performers-label">⭐ 表演者</span>
               <span>${escHtml(p.performers)}</span>
@@ -339,9 +421,11 @@
     }
 
     return `
-      <article class="ppt-slide ${slide.theme}">
+      <article class="ppt-slide ${slide.theme} ${animateClass}">
         ${BUNTING_SVG}
-        ${LANTERNS_SVG}
+        ${lanternSvg('left')}
+        ${lanternSvg('right')}
+        ${balloonsSvg()}
         ${SPARKLES_SVG}
         ${CLOUD_BOTTOM_SVG}
         <div class="chapter-body">
@@ -368,11 +452,11 @@
     if (state.slideIndex >= slides.length) state.slideIndex = Math.max(0, slides.length - 1);
     const current = slides[state.slideIndex];
     const stage = document.getElementById('slideStage');
-    stage.innerHTML = renderSlideHtml(current, state.slideIndex, slides.length, true);
+    const anim = state.direction === 'prev' ? 'enter-prev' : 'enter-next';
+    stage.innerHTML = renderSlideHtml(current, state.slideIndex, slides.length, true, anim);
     bindEditableSong(stage);
 
-    const counter = `${state.slideIndex + 1} / ${slides.length}`;
-    document.getElementById('slideCounter').textContent = counter;
+    document.getElementById('slideCounter').textContent = `${state.slideIndex + 1} / ${slides.length}`;
     document.getElementById('fsCounter').textContent = `${String(state.slideIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     document.getElementById('slideTitlePreview').textContent = current.label;
     document.getElementById('progressBar').style.width = `${((state.slideIndex + 1) / slides.length) * 100}%`;
@@ -388,70 +472,28 @@
         const cls = ['slide-dot'];
         if (s.kind === 'chapter' || s.kind === 'cover' || s.kind === 'ending') cls.push('is-chapter');
         if (i === state.slideIndex) cls.push('is-active');
-        const label = s.kind === 'program' ? String(s.prog.num) : s.kind === 'cover' ? '封' : s.kind === 'overview' ? '目' : s.kind === 'ending' ? '终' : s.chapter.icon;
+        const label =
+          s.kind === 'program'
+            ? String(s.prog.num)
+            : s.kind === 'cover'
+              ? '封'
+              : s.kind === 'overview'
+                ? '目'
+                : s.kind === 'ending'
+                  ? '终'
+                  : s.chapter.icon;
         return `<button type="button" class="${cls.join(' ')}" data-slide="${i}" title="${escHtml(s.label)}">${label}</button>`;
       })
       .join('');
-
     dots.querySelectorAll('.slide-dot').forEach((btn) => {
       btn.addEventListener('click', () => goSlide(Number(btn.dataset.slide)));
     });
   }
 
-  function renderList() {
-    const container = document.getElementById('listContainer');
-    container.innerHTML = CHAPTERS.map(
-      (ch) => `
-      <section class="list-chapter ${ch.theme}">
-        <div class="list-chapter-head">
-          <span>${ch.icon} ${escHtml(ch.title)}</span>
-          <span>${escHtml(ch.range)}</span>
-        </div>
-        <table class="list-table">
-          <tbody>
-            ${ch.programs
-              .map(
-                (p) => `
-                <tr class="list-row" data-prog="${p.num}">
-                  <td class="list-cell list-cell-num">${String(p.num).padStart(2, '0')}</td>
-                  <td class="list-cell list-cell-type">${p.icon} ${escHtml(p.type)}</td>
-                  <td class="list-cell list-cell-title">${formatProgramTitle(p.title, false)}</td>
-                  <td class="list-cell list-cell-who">${escHtml(p.performers)}</td>
-                </tr>`
-              )
-              .join('')}
-          </tbody>
-        </table>
-      </section>`
-    ).join('');
-
-    container.querySelectorAll('.list-row[data-prog]').forEach((row) => {
-      row.addEventListener('click', () => {
-        const target = programSlideMap.get(Number(row.dataset.prog)) ?? 0;
-        state.view = 'slides';
-        state.slideIndex = target;
-        syncView();
-        renderSlides();
-      });
-    });
-  }
-
   function renderPrintDeck() {
     const deck = document.getElementById('printDeck');
-    const styleTag = document.getElementById('dynamicPageStyle');
-
-    document.body.classList.remove('print-ppt-1', 'print-list');
-    document.body.classList.add(`print-${state.printLayout}`);
-
-    if (state.printLayout === 'list') {
-      styleTag.textContent = '@page { size: A4 portrait; margin: 12mm; }';
-      deck.innerHTML = '';
-      return;
-    }
-
-    styleTag.textContent = '@page { size: A4 landscape; margin: 10mm; }';
     deck.innerHTML = slides
-      .map((s, i) => `<div class="print-sheet-1">${renderSlideHtml(s, i, slides.length, false)}</div>`)
+      .map((s, i) => `<div class="print-sheet-1">${renderSlideHtml(s, i, slides.length, false, '')}</div>`)
       .join('');
   }
 
@@ -468,8 +510,6 @@
       .join('');
     list.querySelectorAll('.toc-item').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.view = 'slides';
-        syncView();
         goSlide(Number(btn.dataset.slide));
         document.getElementById('tocDialog').close();
       });
@@ -487,7 +527,6 @@
         e.target.textContent = state.songName;
         saveSong();
         slides = buildSlides();
-        renderList();
         renderPrintDeck();
       });
       slot.addEventListener('keydown', (e) => {
@@ -499,22 +538,14 @@
     });
   }
 
-  function syncView() {
-    document.body.classList.toggle('view-slides', state.view === 'slides');
-    document.body.classList.toggle('view-list', state.view === 'list');
-    document.getElementById('slidesView').hidden = state.view !== 'slides';
-    document.getElementById('listView').hidden = state.view !== 'list';
-    document.querySelectorAll('.view-tabs .seg-btn').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.view === state.view);
-    });
-  }
-
   function goSlide(idx) {
     const next = Math.max(0, Math.min(slides.length - 1, idx));
     if (next === state.slideIndex) return;
+    state.direction = next < state.slideIndex ? 'prev' : 'next';
     state.slideIndex = next;
     renderSlides();
-    if (slides[state.slideIndex]?.kind === 'ending') launchConfetti();
+    if (slides[state.slideIndex]?.kind === 'ending') launchFireworksAndConfetti();
+    else if (slides[state.slideIndex]?.kind === 'chapter') launchConfettiBurst(0.65);
   }
 
   function toggleFullscreen() {
@@ -522,80 +553,134 @@
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
     } else if (stageWrap.requestFullscreen) {
-      state.view = 'slides';
-      syncView();
-      renderSlides();
       stageWrap.requestFullscreen().catch(() => {});
     }
   }
 
-  /* 轻量的本地彩带庆祝动效（零第三方库，纯 Canvas） */
-  let confettiFrame = null;
-  function launchConfetti() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const canvas = document.getElementById('confettiCanvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    canvas.width = rect.width;
-    canvas.height = rect.height;
+  /* ---------- 现场大屏氛围粒子：烟花绽放 + 飘落彩带 ---------- */
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+  let particles = [];
+  let fxRaf = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLORS = ['#FF5E62', '#FFD166', '#2EC4B6', '#60A5FA', '#A78BFA', '#F472B6', '#FF9F1C'];
 
-    const colors = ['#EF4444', '#F59E0B', '#10B981', '#3B82F6', '#8B5CF6', '#EC4899'];
-    const pieces = Array.from({ length: 90 }, () => ({
-      x: canvas.width * (0.15 + Math.random() * 0.7),
-      y: canvas.height * 0.12 - Math.random() * 40,
-      vx: (Math.random() - 0.5) * 8,
-      vy: 2 + Math.random() * 4.5,
-      size: 6 + Math.random() * 6,
-      rot: Math.random() * Math.PI * 2,
-      vr: (Math.random() - 0.5) * 0.25,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      life: 1
-    }));
+  function sizeCanvas() {
+    if (!fxCanvas) return;
+    const rect = fxCanvas.getBoundingClientRect();
+    if (rect.width && rect.height && (fxCanvas.width !== rect.width || fxCanvas.height !== rect.height)) {
+      fxCanvas.width = rect.width;
+      fxCanvas.height = rect.height;
+    }
+  }
 
-    if (confettiFrame) cancelAnimationFrame(confettiFrame);
+  function startFxLoop() {
+    if (fxRaf || !fxCtx || reducedMotion) return;
     const tick = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      let alive = false;
-      for (const p of pieces) {
+      sizeCanvas();
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      const next = [];
+      for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.11;
-        p.vx *= 0.99;
-        p.rot += p.vr;
-        if (p.y > canvas.height * 0.78) p.life -= 0.03;
-        if (p.life > 0 && p.y < canvas.height + 20) {
-          alive = true;
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.life);
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-          ctx.restore();
+        if (p.kind === 'spark') {
+          p.vy += 0.08;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.life -= 0.02;
+        } else {
+          p.vy += 0.12;
+          p.vx *= 0.99;
+          p.rot += p.vr;
+          if (p.y > fxCanvas.height * 0.72) p.life -= 0.025;
+        }
+        if (p.life > 0 && p.y < fxCanvas.height + 30) {
+          next.push(p);
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, p.life);
+          fxCtx.fillStyle = p.color;
+          if (p.kind === 'spark') {
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            fxCtx.fill();
+          } else {
+            fxCtx.translate(p.x, p.y);
+            fxCtx.rotate(p.rot);
+            fxCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+          }
+          fxCtx.restore();
         }
       }
-      if (alive) confettiFrame = requestAnimationFrame(tick);
-      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = next;
+      if (particles.length) {
+        fxRaf = requestAnimationFrame(tick);
+      } else {
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        fxRaf = null;
+      }
     };
-    tick();
+    fxRaf = requestAnimationFrame(tick);
+  }
+
+  function launchConfettiBurst(scale = 1) {
+    if (reducedMotion || !fxCanvas) return;
+    sizeCanvas();
+    const count = Math.round(90 * scale);
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        kind: 'confetti',
+        x: fxCanvas.width * (0.12 + Math.random() * 0.76),
+        y: fxCanvas.height * 0.08 - Math.random() * 30,
+        vx: (Math.random() - 0.5) * 9,
+        vy: 1.5 + Math.random() * 4.5,
+        size: 7 + Math.random() * 7,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.28,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        life: 1
+      });
+    }
+    startFxLoop();
+  }
+
+  function launchFirework(cx, cy) {
+    if (reducedMotion || !fxCanvas) return;
+    sizeCanvas();
+    const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    for (let i = 0; i < 36; i++) {
+      const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.1;
+      const speed = 2.6 + Math.random() * 4.2;
+      particles.push({
+        kind: 'spark',
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        size: 3 + Math.random() * 3,
+        color: i % 3 === 0 ? '#FFFFFF' : color,
+        life: 1
+      });
+    }
+    startFxLoop();
+  }
+
+  function launchFireworksAndConfetti() {
+    if (reducedMotion || !fxCanvas) return;
+    sizeCanvas();
+    launchConfettiBurst(1.1);
+    launchFirework(fxCanvas.width * 0.24, fxCanvas.height * 0.28);
+    setTimeout(() => launchFirework(fxCanvas.width * 0.76, fxCanvas.height * 0.26), 220);
+    setTimeout(() => launchFirework(fxCanvas.width * 0.5, fxCanvas.height * 0.2), 460);
   }
 
   function init() {
     loadSong();
     slides = buildSlides();
-    syncView();
     renderSlides();
-    renderList();
     renderPrintDeck();
 
-    document.querySelectorAll('.view-tabs .seg-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.view = btn.dataset.view;
-        syncView();
-      });
-    });
+    // 封面首次进入时放一小波欢迎彩带
+    setTimeout(() => launchConfettiBurst(0.6), 350);
 
     document.getElementById('prevSlideBtn').addEventListener('click', () => goSlide(state.slideIndex - 1));
     document.getElementById('nextSlideBtn').addEventListener('click', () => goSlide(state.slideIndex + 1));
@@ -606,23 +691,21 @@
     });
 
     document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
-    document.getElementById('confettiBtn').addEventListener('click', launchConfetti);
-    document.getElementById('fsConfettiBtn').addEventListener('click', launchConfetti);
+    document.getElementById('confettiBtn').addEventListener('click', launchFireworksAndConfetti);
+    document.getElementById('fsConfettiBtn').addEventListener('click', launchFireworksAndConfetti);
 
     const dialog = document.getElementById('tocDialog');
-    document.getElementById('menuBtn').addEventListener('click', () => {
+    const openToc = () => {
       renderToc();
       dialog.showModal();
-    });
+    };
+    document.getElementById('menuBtn').addEventListener('click', openToc);
+    document.getElementById('fsTocBtn').addEventListener('click', openToc);
     document.getElementById('closeTocBtn').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
     });
 
-    document.getElementById('printLayout').addEventListener('change', (e) => {
-      state.printLayout = e.target.value;
-      renderPrintDeck();
-    });
     document.getElementById('printBtn').addEventListener('click', () => {
       slides = buildSlides();
       renderPrintDeck();
@@ -640,14 +723,12 @@
       if (e.key === 'f' || e.key === 'F') {
         e.preventDefault();
         toggleFullscreen();
-        return;
-      }
-      if (e.key === 'c' || e.key === 'C') {
-        launchConfetti();
-        return;
-      }
-      if (state.view !== 'slides') return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      } else if (e.key === 'c' || e.key === 'C') {
+        launchFireworksAndConfetti();
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        openToc();
+      } else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
         e.preventDefault();
         goSlide(state.slideIndex + 1);
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
