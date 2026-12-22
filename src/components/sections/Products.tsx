@@ -23,6 +23,21 @@ const INSTALL_VISUALS: Record<string, ReturnType<typeof responsive>> = {
   'curtains-locks-security': responsive('hero-away'),
 }
 
+const INSTALL_VISUAL_ALTS: Record<string, Record<'en' | 'zh', string>> = {
+  'switches-lighting': {
+    en: 'Illustrative Singapore living room with wall switch keypad and morning lighting',
+    zh: '示意图：新加坡客厅晨间灯光与墙面开关面板效果',
+  },
+  sensors: {
+    en: 'Illustrative Singapore BTO living room interior for sensor planning',
+    zh: '示意图：新加坡 BTO 客厅传感器布置室内参考',
+  },
+  'curtains-locks-security': {
+    en: 'Illustrative Singapore apartment living room in away lighting scene',
+    zh: '示意图：新加坡公寓离家场景室内效果',
+  },
+}
+
 function formatPrice(template: string, amount: number) {
   return template.replaceAll('{amount}', `S$${amount}`)
 }
@@ -350,7 +365,7 @@ export function ProductsPage() {
                             src={visual.src}
                             srcSet={visual.srcSet}
                             sizes="(min-width: 1024px) 352px, 100vw"
-                            alt=""
+                            alt={INSTALL_VISUAL_ALTS[group.id]?.[lang] ?? ''}
                             width={1376}
                             height={768}
                             loading="lazy"

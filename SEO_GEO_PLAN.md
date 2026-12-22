@@ -2,8 +2,8 @@
 
 > 正式域名：**https://smartpanda.sg/**（canonical）。`www.smartpanda.sg`、`pandasmarthome.xunleix8.workers.dev` 301 到它；GitHub Pages 副本的 canonical 也指向它。
 > GEO = 面向 ChatGPT / Perplexity / Google AI Overviews / Copilot 等生成式引擎的优化。
-> 本文最后更新：2026-12-13。
-> 站点定位（2026-12-12 起）：**安装优先**。公司名 **Panda Smart（Panda 智能）**；主业是新加坡住宅智能家居安装（业务线名 Panda Smart Home / Panda 智能家居，`/smart-home/`）和 Panda Signage 信息屏（`/signage/`），其次是桌面 AI 设备（预购）、ESP32 硬件定制和小生意软件。导航、首页、页脚、结构化数据都按这个顺序。最新的整体规划见 §0。
+> 本文最后更新：2026-12-21。
+> 站点定位（2026-12-12 起）：对外公司名 **Panda Smart（Panda 智能）**；四大业务线分为**安装线**（新加坡住宅智能家居安装 `/smart-home/`、Panda Signage 信息屏 `/signage/`）和**定制与软件线**（小生意软件定制 `/software/`、桌面 AI 设备与 ESP32 硬件定制 `/products/`、`/custom-hardware/`）。2026-12-21 起站长确认每周内容按 **50% / 50%** 双主线推进（见 §6 与 §7A）。
 
 ## 0. 2026-12-13 规划：安装优先之后的 SEO / GEO
 
@@ -230,7 +230,7 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2027-02-01（每周轮换 · 智能家居，2026-12-13 新增） | Zigbee, Wi-Fi or Thread: choosing smart devices for an HDB flat（`zigbee-wifi-thread-devices-hdb-flat`） | Zigbee vs Wi-Fi Singapore、Thread devices HDB、Zigbee 还是 Wi-Fi 智能设备 | 智能家居安装 | 无（与 `what-is-matter`、`wifi-for-smart-home` 区分：这篇讲按房型和设备数怎么选协议，不重写 Matter 原理和路由器选型） | 计划 |
 | 2027-01-18（每周轮换 · 硬件+小系统） | Pairing a shop screen with a small custom backend system（`shop-display-screen-with-custom-small-system-singapore`） | shop queue display custom software Singapore、menu screen backend system、门店 屏幕 配套 小系统 定制 | 软件定制 / 信息屏 | 无（紧扣 `/software/`「也可以搭配屏幕」与 `/signage/`、`/products/` 既有能力，不编造案例） | 计划 |
 
-> **每周定时选题轮换比例（`SmartPanda Weekly Content Update` 自动执行依据；2026-12-13 起按“安装优先”调整）**：按 **Panda 智能家居安装（~40%）→ Panda Signage 信息屏（~20%）→ 桌面 AI 设备与 ESP32 硬件定制（~25%）→ 小生意软件 / 轻量 Web App 与内部工具（~15%）** 交替排期。原先是 AI 硬件约 50%、软件约 30%、信息屏与智能家居合计约 20%，与 2026-12-12 起的安装优先定位相反；下表里已排定的 AI 硬件和软件选题照常写，之后的空档优先补智能家居和信息屏；每篇紧扣站内对应落地页（`/products/`、`/custom-hardware/`、`/software/`、`/signage/`、`/smart-home/`）自然导流，只引用站内已写明的能力与参考起步价，绝不编造案例或未确认的交付周期。
+> **每周定时选题轮换比例（`SmartPanda Weekly Content Update` 自动执行依据；2026-12-21 站长确认 50% / 50% 双主线）**：按 **安装线 50%（Panda 智能家居安装 + Panda Signage 信息屏）** 与 **定制与软件线 50%（小生意软件 / 轻量 Web App 与内部工具 + 桌面 AI 设备与 ESP32 硬件定制）** 交替排期；每篇紧扣站内对应落地页（`/smart-home/`、`/signage/`、`/software/`、`/products/`、`/custom-hardware/`）自然导流，只引用站内已写明的能力与参考起步价，绝不编造案例或未确认的交付周期。
 
 另：2026-11-29 上线四篇指南（中英各一篇，`published` / `updated` 均为 2026-11-29）。选题避开已有指南的同一意图：小店信息屏那篇仍讲“屏、播放器、内容和谁来更新”；平台对比、隐私、备份、触控面板都不重复写成第二篇。
 
@@ -285,7 +285,7 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 
 目标客户：新加坡个体经营者和小店（美发、补习、清洁、维修、Carousell / Shopee 卖家）。主推：WhatsApp 预约。转化动作：WhatsApp 咨询或表单。
 
-- 选题比例改为软件定制约 50%、AI 硬件约 35%、其余约 15%（覆盖下方原轮换比例）。
+- **选题比例（2026-12-21 站长确认）**：按 **安装线 50%（智能家居 + Panda Signage 信息屏） / 定制与软件线 50%（小生意软件定制 + 桌面 AI / ESP32 硬件定制）** 双主线交替发布，与 §6 保持一致。
 - 站内：指南链到 `/software/`，只引用该页已有的套餐和起步价。
 - 站外：文案见 `docs/marketing/software-copy.md`，由站长本人发布；代理不代发、不群发、不冒充客户。WhatsApp 只发给同意接收的人。
 - 节奏：每周站外 2 条（一条讲痛点，一条讲做法），每两周至少 1 篇软件类指南。

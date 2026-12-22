@@ -698,6 +698,7 @@ export type Content = {
     servicesLead: string
     labels: { fits: string; get: string; quote: string; more: string }
     services: { id: string; path: string; title: string; fits: string; get: string; quote: string }[]
+    methodology: { title: string; body: string; updated: string }
   }
   contactPage: {
     navLabel: string

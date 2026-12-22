@@ -58,7 +58,7 @@ Going from one working unit to many is its own project: enclosure, testing, cert
 
 ## What you get at handover
 
-You receive the device, its firmware, the source code and the documentation. There is no lock-in: because you have the source, you are not tied to us for later changes. Support and maintenance terms are written into the quote for each build.
+You receive the device, its firmware, the source code and the documentation. There is no lock-in: because you have the source, you are not tied to us for later changes. Support and maintenance terms are written into the quote for each build. If you are still deciding between a finished desk device, custom hardware or another service, see [how our devices and services compare](/compare/).
 
 Two things to settle before work starts, because they shape the design:
 

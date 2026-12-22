@@ -136,16 +136,62 @@ export function Seo() {
       addressCountry: site.address.country,
     },
     sameAs: socialLinks.length ? socialLinks.map(([, url]) => url) : undefined,
-    makesOffer: t.solutions.items.map((item) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: item.title,
-        description: item.body,
-        serviceType: 'Smart home installation',
-        areaServed,
+    makesOffer: [
+      ...t.solutions.items.map((item) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item.title,
+          description: item.body,
+          serviceType: 'Smart home installation',
+          areaServed,
+        },
+      })),
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: t.signage.homeTitle,
+          description: t.signage.homeLead,
+          serviceType: t.signage.eyebrow,
+          url: site.url ? site.url + langPath(lang, 'signage/') : undefined,
+          areaServed,
+        },
       },
-    })),
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: t.hardware.title,
+          description: t.hardware.lead,
+          serviceType: t.hardware.eyebrow,
+          url: site.url ? site.url + langPath(lang, 'custom-hardware/') : undefined,
+          areaServed,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: t.software.homeTitle,
+          description: t.software.homeLead,
+          serviceType: t.software.eyebrow,
+          url: site.url ? site.url + langPath(lang, 'software/') : undefined,
+          areaServed,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: t.products.title,
+          description: t.products.lead,
+          serviceType: t.products.eyebrow,
+          url: site.url ? site.url + langPath(lang, 'products/') : undefined,
+          areaServed,
+        },
+      },
+    ],
   }
 
   const homeFaq = {
@@ -205,7 +251,7 @@ export function Seo() {
           inLanguage: lang === 'zh' ? 'zh-Hans-SG' : 'en-SG',
           mainEntityOfPage: url,
           url,
-          image: site.url ? site.url + brandAssets.ogImage : undefined,
+          image: site.url ? site.url + (card?.src ?? brandAssets.ogImage) : undefined,
           author: authorId ? { '@id': authorId } : { '@type': 'Person', name: businessProfile.author.name },
           publisher: site.url ? { '@id': `${site.url}#business` } : undefined,
         },
@@ -320,7 +366,7 @@ export function Seo() {
               offers: {
                 '@type': 'Offer',
                 priceCurrency: 'SGD',
-                price: item.priceSgd,
+                priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'SGD', minPrice: item.priceSgd },
                 url: url ? `${url}#${item.id}` : undefined,
                 description: t.software.priceLabel,
               },

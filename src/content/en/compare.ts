@@ -104,4 +104,9 @@ export const compare: Content['compare'] = {
       quote: 'In writing, before work starts.',
     },
   ],
+  methodology: {
+    title: 'How this comparison is put together',
+    body: 'Every row and card summarises only facts already published on Panda Smart’s own product and service pages — no third-party competitors, no unconfirmed quotes and no affiliate links. Prices and current availability are kept on each linked page.',
+    updated: 'Last checked: 21 December 2026',
+  },
 }

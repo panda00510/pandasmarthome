@@ -82,4 +82,4 @@ A licensed electrical worker. EMA requires new wiring, rewiring, alteration, rep
 
 The controller we install is meant to run in the home: Zigbee, Thread, Matter and Home Assistant. Automations on that controller do not need a monthly fee. Camera and doorbell recording stays in the home where the model supports it. Phone apps can still be used. A cloud service you choose to keep is separate, and it is stated on its own. See [what keeps working without internet](/guides/smart-home-without-internet/).
 
-WhatsApp is on this page, and it is the quickest way to start. You can also write through the [contact page](/contact/). We reply in English or Chinese. The work is in Singapore. Installation is quoted after a look at the home. This page does not list a price for it.
+WhatsApp is on this page, and it is the quickest way to start. You can also write through the [contact page](/contact/). For more questions on installation, devices, signage, hardware and software, browse the [full FAQ](/faq/). We reply in English or Chinese. The work is in Singapore. Installation is quoted after a look at the home. This page does not list a price for it.

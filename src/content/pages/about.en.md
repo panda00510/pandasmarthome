@@ -21,7 +21,7 @@ Panda Smart (Panda 智能) designs and installs smart home systems for homes acr
 - **No single brand.** We choose devices on merit, not on which hub you already own, and connect them through open standards such as Matter, Zigbee and Thread on open-source software. There is no subscription between you and your own light switch.
 - **In writing first.** Before any device is ordered, you get a written scope and device list, and the price is agreed. Signage, hardware and software work follows the same rule: scope and price in writing before work starts.
 - **Handed over to you.** At the end you get the admin credentials, a written device inventory and a walkthrough. For custom hardware, the firmware, source code and documentation are yours too. You can run the system yourself.
-- **Honest labels.** Stock photos on this site are marked as illustrative; they are not our installations or client projects. Devices that are not in stock are marked pre-order. Prices are indicative starting prices, and the amount you pay is agreed before anything is ordered.
+- **Honest labels.** Illustrative visuals on this site are marked as illustrative; they are not our installations or client projects. Devices that are not in stock are marked pre-order. Prices are indicative starting prices, and the amount you pay is agreed before anything is ordered.
 
 ## What we do not do
 

@@ -103,6 +103,13 @@ export function ComparePage() {
           ))}
         </div>
       </section>
+      <aside className="mt-12 rounded-card border border-ink-950/14 bg-paper-alt/65 p-5 sm:p-6">
+        <p className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-ember-500 uppercase">
+          {c.methodology.updated}
+        </p>
+        <h2 className="mt-2 font-display text-[1.0625rem] font-medium text-ink-950">{c.methodology.title}</h2>
+        <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-700">{c.methodology.body}</p>
+      </aside>
       <PageCta className="mt-14 lg:mt-20" />
     </article>
   )

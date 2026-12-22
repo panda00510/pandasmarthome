@@ -104,4 +104,9 @@ export const compare: Content['compare'] = {
       quote: '动工前书面报价。',
     },
   ],
+  methodology: {
+    title: '对比依据说明',
+    body: '本页表格与卡片仅汇总 Panda 智能各产品与服务页面已公开的信息，不对比外部竞品、不含未确认报价，也不含任何推广或返佣链接。参考价与供货状态请以各对应页面为准。',
+    updated: '最近核对：2026 年 12 月 21 日',
+  },
 }

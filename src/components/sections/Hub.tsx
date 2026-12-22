@@ -31,6 +31,25 @@ const PHOTOS: Record<string, ReturnType<typeof responsive>> = {
   'homes/landed-smart-home/': responsive('home-landed'),
 }
 
+const PHOTO_ALTS: Record<string, Record<Lang, string>> = {
+  'homes/bto-smart-home/': {
+    en: 'Illustrative Singapore BTO flat living room interior',
+    zh: '示意图：新加坡 BTO 新组屋客厅室内效果',
+  },
+  'homes/hdb-resale-smart-home/': {
+    en: 'Illustrative renovated Singapore HDB resale flat living and dining area',
+    zh: '示意图：新加坡转售组屋翻新后客餐厅室内效果',
+  },
+  'homes/condo-smart-home/': {
+    en: 'Illustrative Singapore condominium living room and balcony interior',
+    zh: '示意图：新加坡公寓客厅与阳台室内效果',
+  },
+  'homes/landed-smart-home/': {
+    en: 'Illustrative tropical-modernist Singapore landed home living atrium',
+    zh: '示意图：新加坡有地住宅挑高客厅室内效果',
+  },
+}
+
 const OLDER = 'homes/older-home-upgrade/'
 
 /** /solutions/ and /homes/: the topic pages beneath each, as a short visual menu. */
@@ -134,7 +153,7 @@ function HomesMenu({ items, lang, more, tag }: { items: Guide[]; lang: Lang; mor
                   src={photo.src}
                   srcSet={photo.srcSet}
                   sizes="(min-width: 1200px) 560px, (min-width: 640px) 45vw, 100vw"
-                  alt=""
+                  alt={PHOTO_ALTS[page.path]?.[lang] ?? ''}
                   width={1200}
                   height={675}
                   loading="lazy"
