@@ -37,3 +37,15 @@ Still taking bookings by scrolling through WhatsApp? Two customers, one slot, on
 **EN** One build I do: a push-to-talk device for Chinese–English translation or speaking practice. Hold the button, speak, hear the answer. Firmware and source are handed over, and you pay the AI provider directly. Custom builds start from S$150 (new firmware for a device you already have), S$350 (off-the-shelf board with custom firmware) or S$800 (prototype from scratch). Have an idea? Tell me and I will say plainly whether an ESP32 can do it: https://smartpanda.sg/custom-hardware/
 
 **中文** 我接的一类定制：按键说话的中英互译 / 口语练习小设备。按住说话，听到回答；固件和源码交给你，AI 费用由你直接付给服务商。定制 S$150 起（已有设备换固件）、S$350 起（现成开发板加定制固件）、S$800 起（从零做原型）。有想法就告诉我，我直说 ESP32 能不能做：https://smartpanda.sg/zh/custom-hardware/
+
+## 7. 小店系统越做越贵（2026-12-22 一周，痛点；指南合并上线后再发）
+
+**EN** "We just need a simple system." Then bookings, stock, rosters and five reports get added halfway through, and the price grows with them. Most small shop systems go over budget because the scope is written during the build, not before. A one-page way to avoid that: https://smartpanda.sg/guides/small-shop-inventory-roster-booking-system-scope-singapore/
+
+**中文**“就要一个简单的系统。”做到一半，预约、库存、排班、五份报表都加进来了，价格也跟着涨。小店系统超预算，多半是范围边做边补。动工前写一页纸，就能避开：https://smartpanda.sg/zh/guides/small-shop-inventory-roster-booking-system-scope-singapore/
+
+## 8. 一次只做一块（2026-12-22 一周，做法）
+
+**EN** How I scope a shop system: pick the one job that costs you the most time, write down who does it and how often, and build that first. Bookings from S$1,200, stock and simple ordering from S$1,800, rosters and attendance from S$1,000, each with 3 months of basic support. The requirement review is free, and the scope and price are written down before I start: https://smartpanda.sg/software/
+
+**中文** 我做小店系统的方法：先挑最花时间的那一件事，写清谁在做、多久一次，先把它做好。预约 S$1,200 起，库存与简易点单 S$1,800 起，排班与考勤 S$1,000 起，每项含 3 个月基础支持。需求梳理免费，动工前先把范围和价格写下来：https://smartpanda.sg/zh/software/
