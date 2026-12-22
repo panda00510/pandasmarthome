@@ -21,7 +21,7 @@ import { pageHref, useI18n } from '../../i18n/context'
 /**
  * Panda Control (/room-control/): meeting room AV control, plus the meeting
  * room package (control + Panda Signage door panels and screens). Same shape
- * as the signage page. No published price: quoted per room.
+ * as the signage page. Indicative starting prices per room.
  */
 
 const ICONS: Record<string, LucideIcon> = {
@@ -231,10 +231,24 @@ export function ControlPage() {
 
       <section className="border-t border-ink-200/70 bg-paper-alt">
         <div className="shell py-12 lg:py-20">
-          <div className="grid gap-4 lg:grid-cols-2">
+          <h2 className="title-section text-ink-950">{c.priceTitle}</h2>
+          <ul className="mt-8 grid gap-4 lg:grid-cols-3">
+            {c.prices.map((item) => (
+              <li key={item.title} className="card flex flex-col p-6">
+                <h3 className="text-[1.125rem] leading-snug font-semibold tracking-[-0.015em] text-ink-950">{item.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">{item.body}</p>
+                <p className="mt-auto pt-5">
+                  <span className="block text-xs font-semibold tracking-wide text-ink-500 uppercase">{c.priceLabel}</span>
+                  <span className="numeral mt-1 block text-[1.375rem] font-semibold tracking-[-0.02em] text-ink-950">
+                    {c.priceFrom.replaceAll('{amount}', `S$${item.priceSgd.toLocaleString('en-SG')}`)}
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
             <div className="card flex flex-col p-6 sm:p-8">
-              <h2 className="title-section text-ink-950">{c.priceTitle}</h2>
-              <p className="mt-3 flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-ink-600">
+              <p className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-ink-600">
                 <Info size={16} className="mt-1 shrink-0 text-ink-500" aria-hidden="true" />
                 {c.priceBody}
               </p>

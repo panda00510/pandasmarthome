@@ -2,8 +2,11 @@ import type { Content } from '../types'
 
 /**
  * Panda Control (/room-control/). Capabilities come from the site owner's
- * av-control system; the device list from its driver catalogue. No price is
- * published (site owner, 2026-12-22): it is quoted per room.
+ * av-control system; the device list from its driver catalogue. Starting
+ * prices set 2026-12-22 at the site owner's request, aimed well below a
+ * brand-name small-room control system (processor + touch panel about
+ * US$4,500 plus about US$3,500 programming, kingsystemsllc.com; Crestron
+ * TSW-770 panel alone US$2,390, fullcompass.com). Change here and in zh.
  */
 export const control: Content['control'] = {
   navLabel: 'Panda Control room control',
@@ -13,7 +16,7 @@ export const control: Content['control'] = {
   lead: 'One tablet runs the room: start the meeting, pick the source, set the volume, move the camera, end the meeting. Panda Control is set up in a browser on a small computer in your building, so changes take minutes, not a programming job.',
   metaTitle: 'Meeting Room Control Singapore | Panda Control',
   metaDescription:
-    'Panda Control: meeting room AV control for Singapore offices, training rooms and classrooms. Tablet control set up in a browser, runs on site.',
+    'Panda Control: meeting room AV control for Singapore offices, training rooms and classrooms. Set up in a browser, runs on site. From S$1,200 per room.',
   whoTitle: 'Who this is for',
   audiences: ['Small and mid-size meeting rooms', 'Training rooms', 'Classrooms', 'Clinics and offices', 'Event and multi-purpose rooms'],
   groupsTitle: 'What it does',
@@ -132,7 +135,26 @@ export const control: Content['control'] = {
   ],
   priceTitle: 'Pricing',
   priceBody:
-    'Priced per room after we have seen the equipment list. The quote is in writing before anything starts. The tablet and the on-site computer are listed in the quote.',
+    'These are indicative starting prices. The tablet and the small on-site computer are not included; one computer can run several rooms on the same site, and both are listed in the quote at cost. The price you pay is written in the quote after we have seen the equipment list.',
+  priceLabel: 'Indicative price',
+  priceFrom: 'from {amount}',
+  prices: [
+    {
+      title: 'First room',
+      body: 'Panda Control set up for one room: equipment connected and tested on site, the room’s scenes and tablet layout, and staff shown how to use it.',
+      priceSgd: 1200,
+    },
+    {
+      title: 'Each additional room',
+      body: 'Another room on the same site, sharing the same on-site computer.',
+      priceSgd: 800,
+    },
+    {
+      title: 'Meeting room package',
+      body: 'Panda Control in the room plus a Panda Signage door panel outside it, booked and run from one place.',
+      priceSgd: 1500,
+    },
+  ],
   pilotTitle: 'Start with one room',
   pilotBody: 'Try Panda Control in one room first. Ask us about a pilot room.',
   enquire: 'Discuss your rooms',

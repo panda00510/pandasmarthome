@@ -1,25 +1,20 @@
-import { useState } from 'react'
-import { ArrowRight, Box, Check, Sparkles, Sun } from 'lucide-react'
+import { ArrowRight, Box, Check, Sparkles } from 'lucide-react'
 import { CHRISTMAS_THEME } from '../../config/seasonal'
-import { responsive } from '../../content/photos'
+import { MeetingRoomArt } from '../graphics/MeetingRoomFigures'
 import { Button, PhotoTag } from '../ui'
 import { pageHref, useI18n } from '../../i18n/context'
 import { showroomHref } from '../../lib/showroom'
 
-const HOME_VISUAL = responsive('hero-morning')
-const HOLIDAY_VISUAL = responsive('hero-holiday')
-
 /**
  * Homepage hero. The headline is meeting room control, signage and WhatsApp
  * booking for businesses (2026-12-22); smart homes follow in the next band.
+ * The picture is a drawing of a meeting room (MeetingRoomArt), not a photo.
  * One picture with the four trust points beside it; the services themselves
  * are the next band, so they are not repeated here.
  */
 export function HomeHero() {
   const { t, lang } = useI18n()
   const h = t.homePage
-  const [scene, setScene] = useState<'holiday' | 'daylight'>(CHRISTMAS_THEME ? 'holiday' : 'daylight')
-  const isHoliday = CHRISTMAS_THEME && scene === 'holiday'
 
   return (
     <section id="top" className="relative bg-paper text-ink-950">
@@ -74,77 +69,10 @@ export function HomeHero() {
 
         <div className="mt-8 grid gap-4 sm:mt-10 lg:grid-cols-[minmax(0,1.34fr)_minmax(0,1fr)] lg:items-stretch lg:gap-6">
           <figure className="plate-frame flex flex-col">
-            <div className="relative aspect-[16/10] w-full flex-1 overflow-hidden rounded-[2px] bg-ink-950">
-              <img
-                src={HOME_VISUAL.src}
-                srcSet={HOME_VISUAL.srcSet}
-                sizes="(min-width: 1200px) 720px, (min-width: 1024px) 58vw, 100vw"
-                alt={isHoliday ? '' : t.hero.imageAlt}
-                aria-hidden={isHoliday || undefined}
-                width={1376}
-                height={768}
-                fetchPriority={isHoliday ? undefined : 'high'}
-                decoding="async"
-                className="absolute inset-0 block size-full object-cover"
-              />
-              {CHRISTMAS_THEME && (
-                <img
-                  src={HOLIDAY_VISUAL.src}
-                  srcSet={HOLIDAY_VISUAL.srcSet}
-                  sizes="(min-width: 1200px) 720px, (min-width: 1024px) 58vw, 100vw"
-                  alt={isHoliday ? h.seasonal.holidayAlt : ''}
-                  aria-hidden={!isHoliday || undefined}
-                  width={1344}
-                  height={756}
-                  fetchPriority="high"
-                  decoding="async"
-                  className={`absolute inset-0 block size-full object-cover transition-opacity duration-500 motion-reduce:transition-none ${
-                    isHoliday ? 'opacity-100' : 'opacity-0'
-                  }`}
-                />
-              )}
-              <PhotoTag className="top-3! bottom-auto! left-3! z-10">{t.footer.imageTag}</PhotoTag>
-              {CHRISTMAS_THEME && (
-                <>
-                  <div
-                    role="group"
-                    aria-label={h.seasonal.sceneLabel}
-                    className="absolute top-3 right-3 z-10 inline-flex items-center rounded-full border border-paper/20 bg-ink-950/75 p-0.5 text-[0.6875rem] font-medium text-paper backdrop-blur-md"
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={!isHoliday}
-                      onClick={() => setScene('daylight')}
-                      className={`inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full px-2.5 transition-colors sm:min-h-7 ${
-                        !isHoliday ? 'bg-paper text-ink-950' : 'text-paper/80 hover:text-paper'
-                      }`}
-                    >
-                      <Sun size={11} aria-hidden="true" />
-                      <span>{h.seasonal.sceneDaylight}</span>
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={isHoliday}
-                      onClick={() => setScene('holiday')}
-                      className={`inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full px-2.5 transition-colors sm:min-h-7 ${
-                        isHoliday ? 'bg-ember-300 text-ink-950' : 'text-paper/80 hover:text-paper'
-                      }`}
-                    >
-                      <Sparkles size={11} aria-hidden="true" />
-                      <span>{h.seasonal.sceneHoliday}</span>
-                    </button>
-                  </div>
-                  <span
-                    aria-hidden={!isHoliday}
-                    className={`pointer-events-none absolute right-3 bottom-3 z-10 hidden items-center gap-1.5 rounded-[2px] border border-paper/15 bg-ink-950/75 px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.1em] text-paper/90 uppercase backdrop-blur-sm transition-opacity duration-500 motion-reduce:transition-none sm:inline-flex ${
-                      isHoliday ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  >
-                    <span className="size-1.5 rounded-full bg-ember-300" aria-hidden="true" />
-                    {h.seasonal.holidayReadout}
-                  </span>
-                </>
-              )}
+            {/* A drawing of a meeting room run by Panda Control: labelled as an illustration, not a client installation. */}
+            <div className="art-stage relative aspect-[16/10] w-full flex-1 overflow-hidden rounded-[2px]">
+              <MeetingRoomArt labels={h.heroArt} />
+              <PhotoTag className="top-3! bottom-auto! left-3! z-10">{t.products.illustration}</PhotoTag>
             </div>
           </figure>
 
