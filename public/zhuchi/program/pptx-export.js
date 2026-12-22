@@ -557,20 +557,21 @@
     // 4. 底部白雾云层
     drawClouds(ctx);
 
-    // 5. 星星与彩点
+    // 5. 星星与彩点（避开主题插画、标题与名牌区域）
     if (options.sparkles !== false) {
-      drawStar(ctx, 128, 174, 24, 6.5, '#FBBF24');
-      drawStar(ctx, 1072, 186, 21, 5.8, '#FBBF24');
-      drawStar(ctx, 178, 518, 20, 5.5, '#FBBF24');
-      drawStar(ctx, 1028, 506, 26, 7, '#FBBF24');
-      ctx.fillStyle = 'rgba(251, 113, 133, 0.72)';
-      [[88, 316, 8], [1116, 346, 9], [305, 116, 6], [896, 128, 7]].forEach(([x, y, r]) => {
+      const m = options.motif || '';
+      drawStar(ctx, 128, 174, 23, 6.2, '#FBBF24');
+      if (m !== 'firework' && m !== 'sun') drawStar(ctx, 1072, 184, 21, 5.8, '#FBBF24');
+      if (m !== 'rainbow') drawStar(ctx, 174, 514, 19, 5.2, '#FBBF24');
+      if (m !== 'rocket') drawStar(ctx, 1028, 496, 24, 6.6, '#FBBF24');
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.62)';
+      [[76, 322, 7], [1124, 352, 8], [212, 108, 5.5], [988, 116, 6]].forEach(([x, y, r]) => {
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();
       });
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.72)';
-      [[148, 416, 6], [1062, 268, 7], [332, 548, 7], [878, 542, 6]].forEach(([x, y, r]) => {
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.62)';
+      [[136, 408, 5.5], [1068, 276, 6], [242, 560, 6], [958, 554, 5.5]].forEach(([x, y, r]) => {
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();
@@ -830,6 +831,11 @@
 
     const total = slides.length;
     const slideEntries = [];
+    const measureCtx = document.createElement('canvas').getContext('2d');
+    const measureTitlePx = (txt, ptSize) => {
+      measureCtx.font = `900 ${Math.round(ptSize * 1.25)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+      return measureCtx.measureText(txt).width;
+    };
 
     slides.forEach((slide, idx) => {
       const t = THEMES[slide.theme] || THEMES['theme-opening'];
@@ -859,39 +865,49 @@
         const bgFile = getBg('cover', slide.theme, { festive: true, balloons: true, sparkles: true });
         shapes.push(spPic(nextId++, 'Bg', addImgRel(bgFile), 0, 0, W, H));
 
-        // 顶部年份丝带
-        shapes.push(spRect(nextId++, 'YearPill', 370, 152, 460, 50, { round: true, fill: 'FFFFFF', line: 'F79B96', lineW: 3, shadow: true }));
-        shapes.push(spText(nextId++, 'YearText', 370, 152, 460, 50, [{ text: '2027 喜迎新年 · 现场大屏节目单', size: 17, color: 'D63031', spc: 1 }], { align: 'ctr', anchor: 'ctr' }));
-
-        // 金色丝带底条（衬托“元旦文艺汇演”）
-        shapes.push(spRect(nextId++, 'TitleRibbon', 388, 355, 424, 24, { round: true, radius: 22000, fill: t.ribbon }));
-
-        // 主标题
+        // 精简海报主标题
         shapes.push(
           spText(
             nextId++,
             'CoverTitle',
             100,
-            222,
+            136,
             1000,
-            168,
+            188,
             [
-              { text: '3.5班“辞旧迎新 展望未来”', size: 43, color: '8A1B17', linePct: 122000, spcAft: 6 },
-              { text: '元旦文艺汇演', size: 46, color: '8A1B17', linePct: 118000 }
+              { text: '“辞旧迎新 展望未来”', size: 48, color: '8A1B17', linePct: 124000, spcAft: 10 },
+              { text: '新年文艺汇演', size: 52, color: '8A1B17', linePct: 118000 }
             ],
             { align: 'ctr', anchor: 'ctr' }
           )
         );
 
-        // 日期副标题
-        shapes.push(spText(nextId++, 'CoverSub', 220, 404, 760, 40, [{ text: '2026年12月28日   ·   共 4 大篇章  ·  22 个精彩节目', size: 18, color: '6B4331' }], { align: 'ctr', anchor: 'ctr' }));
+        // 暖金红色短装饰线
+        shapes.push(spRect(nextId++, 'CoverDivider', 550, 342, 100, 6, { round: true, grad: ['F59E0B', 'EF4444'] }));
+
+        // 翠绿双行班级与日期
+        shapes.push(
+          spText(
+            nextId++,
+            'CoverSub',
+            220,
+            364,
+            760,
+            94,
+            [
+              { text: '三年级五班', size: 26, color: '157347', linePct: 138000, spcAft: 4 },
+              { text: '2026 年 12 月 28 日', size: 24, color: '157347', linePct: 138000 }
+            ],
+            { align: 'ctr', anchor: 'ctr' }
+          )
+        );
 
         // 主持人双名牌
-        shapes.push(spRect(nextId++, 'Host1Bg', 322, 468, 258, 56, { round: true, fill: 'FFFFFF', line: 'F89C97', lineW: 3, shadow: true }));
-        shapes.push(spText(nextId++, 'Host1Text', 322, 468, 258, 56, [{ text: '主持人：冯墨箖', size: 18.5, color: 'E53935' }], { align: 'ctr', anchor: 'ctr' }));
+        shapes.push(spRect(nextId++, 'Host1Bg', 318, 480, 266, 58, { round: true, fill: 'FFFFFF', line: 'F89C97', lineW: 3, shadow: true }));
+        shapes.push(spText(nextId++, 'Host1Text', 318, 480, 266, 58, [{ text: '主持人：冯墨箖', size: 19, color: 'E53935' }], { align: 'ctr', anchor: 'ctr' }));
 
-        shapes.push(spRect(nextId++, 'Host2Bg', 620, 468, 258, 56, { round: true, fill: 'FFFFFF', line: '85C1F5', lineW: 3, shadow: true }));
-        shapes.push(spText(nextId++, 'Host2Text', 620, 468, 258, 56, [{ text: '主持人：王悦诚', size: 18.5, color: '1E88E5' }], { align: 'ctr', anchor: 'ctr' }));
+        shapes.push(spRect(nextId++, 'Host2Bg', 616, 480, 266, 58, { round: true, fill: 'FFFFFF', line: '85C1F5', lineW: 3, shadow: true }));
+        shapes.push(spText(nextId++, 'Host2Text', 616, 480, 266, 58, [{ text: '主持人：王悦诚', size: 19, color: '1E88E5' }], { align: 'ctr', anchor: 'ctr' }));
 
         pushFooter(null, '让我们用最热烈的掌声，迎接每一个精彩节目！');
       } else if (slide.kind === 'overview') {
@@ -900,7 +916,7 @@
 
         const topIcon = getMedal('m_list', '📋', { bgA: '#FFFFFF', bgB: '#FFF4D8', border: '#FFFFFF', halo: null });
         shapes.push(spPic(nextId++, 'TopIcon', addImgRel(topIcon), 34, 15, 44, 44));
-        shapes.push(spText(nextId++, 'TopTitle', 90, 14, 720, 46, [{ text: '3.5班元旦汇演 · 节目总览', size: 22, color: 'FFFFFF' }], { align: 'l', anchor: 'ctr' }));
+        shapes.push(spText(nextId++, 'TopTitle', 90, 14, 720, 46, [{ text: '新年汇演 · 节目总览', size: 22, color: 'FFFFFF' }], { align: 'l', anchor: 'ctr' }));
         shapes.push(spRect(nextId++, 'TopTagBg', 1006, 20, 158, 34, { round: true, fill: 'FFFFFF' }));
         shapes.push(spText(nextId++, 'TopTagText', 1006, 20, 158, 34, [{ text: slide.partLabel, size: 13, color: t.accent }], { align: 'ctr', anchor: 'ctr' }));
 
@@ -931,7 +947,7 @@
           });
         });
 
-        pushFooter(null, '3.5班“辞旧迎新 展望未来”元旦汇演 · 2026年12月28日');
+        pushFooter(null, '3.5班“辞旧迎新 展望未来”新年汇演 · 2026年12月28日');
       } else if (slide.kind === 'chapter') {
         const bgFile = getBg(`chapter_${slide.chapter.id}`, slide.theme, { festive: true, motif: slide.chapter.motif, sparkles: true });
         shapes.push(spPic(nextId++, 'Bg', addImgRel(bgFile), 0, 0, W, H));
@@ -952,7 +968,7 @@
         shapes.push(spRect(nextId++, 'ChapterRangeBg', 474, 490, 252, 50, { round: true, fill: 'FFFFFF', line: t.frame, lineW: 3, shadow: true }));
         shapes.push(spText(nextId++, 'ChapterRange', 474, 490, 252, 50, [{ text: slide.chapter.range, size: 19, color: '5B3F30' }], { align: 'ctr', anchor: 'ctr' }));
 
-        pushFooter(null, '3.5班“辞旧迎新 展望未来”元旦汇演');
+        pushFooter(null, '3.5班“辞旧迎新 展望未来”新年汇演');
       } else if (slide.kind === 'program') {
         const p = slide.prog;
         const bgFile = getBg(`prog_${slide.chapter.id}`, slide.theme, { topbar: true, motif: slide.chapter.motif, sparkles: true });
@@ -962,7 +978,7 @@
         shapes.push(spPic(nextId++, 'TopIcon', addImgRel(topIcon), 34, 15, 44, 44));
         shapes.push(spText(nextId++, 'TopTitle', 90, 14, 720, 46, [{ text: slide.chapter.title, size: 22, color: 'FFFFFF' }], { align: 'l', anchor: 'ctr' }));
         shapes.push(spRect(nextId++, 'TopTagBg', 918, 20, 246, 34, { round: true, fill: 'FFFFFF' }));
-        shapes.push(spText(nextId++, 'TopTagText', 918, 20, 246, 34, [{ text: '3.5班元旦汇演 · 2026.12.28', size: 12.5, color: t.accent }], { align: 'ctr', anchor: 'ctr' }));
+        shapes.push(spText(nextId++, 'TopTagText', 918, 20, 246, 34, [{ text: '3.5班新年汇演 · 2026.12.28', size: 12.5, color: t.accent }], { align: 'ctr', anchor: 'ctr' }));
 
         // 编号 + 类型双胶囊
         shapes.push(spRect(nextId++, 'NumBadgeBg', 392, 118, 204, 46, { round: true, grad: [t.bar[0].slice(1), t.bar[2].slice(1)], line: 'FFFFFF', lineW: 3, shadow: true }));
@@ -989,11 +1005,11 @@
         });
         shapes.push(spPic(nextId++, 'ProgMedal', addImgRel(medalFile), 510, 180, 180, 180));
 
-        // 标题丝带条
+        // 标题丝带条（按实测字宽精准贴合）
         const titleStr = resolveTitleText(p.title);
-        const ribbonW = Math.min(920, Math.max(260, titleStr.length * 64 + 60));
-        shapes.push(spRect(nextId++, 'TitleRibbon', (W - ribbonW) / 2, 434, ribbonW, 24, { round: true, radius: 22000, fill: t.ribbon }));
         const titleSize = titleStr.length > 9 ? 42 : titleStr.length > 7 ? 48 : 54;
+        const ribbonW = Math.min(960, Math.max(220, Math.round(measureTitlePx(titleStr, titleSize) + 46)));
+        shapes.push(spRect(nextId++, 'TitleRibbon', (W - ribbonW) / 2, 439, ribbonW, 22, { round: true, radius: 22000, fill: t.ribbon }));
         shapes.push(spText(nextId++, 'ProgTitle', 70, 372, 1060, 96, [{ text: titleStr, size: titleSize, color: '2B1811' }], { align: 'ctr', anchor: 'ctr' }));
 
         // 表演者名牌
@@ -1025,29 +1041,26 @@
         const end1 = getMedal('me_1', '🎊', { bgA: '#FFFFFF', bgB: '#FFF9EC', border: '#' + t.frame, halo: null });
         const end2 = getMedal('me_2', '✨', { bgA: '#FFFFFF', bgB: '#FFF9EC', border: '#' + t.frame, halo: null });
         const end3 = getMedal('me_3', '🎉', { bgA: '#FFFFFF', bgB: '#FFF9EC', border: '#' + t.frame, halo: null });
-        shapes.push(spPic(nextId++, 'EndBadge1', addImgRel(end1), 432, 134, 98, 98));
-        shapes.push(spPic(nextId++, 'EndBadge2', addImgRel(end2), 546, 126, 112, 112));
-        shapes.push(spPic(nextId++, 'EndBadge3', addImgRel(end3), 674, 134, 98, 98));
+        shapes.push(spPic(nextId++, 'EndBadge1', addImgRel(end1), 432, 166, 98, 98));
+        shapes.push(spPic(nextId++, 'EndBadge2', addImgRel(end2), 546, 158, 112, 112));
+        shapes.push(spPic(nextId++, 'EndBadge3', addImgRel(end3), 674, 166, 98, 98));
 
-        shapes.push(spText(nextId++, 'EndTitle', 100, 260, 1000, 86, [{ text: '谢谢大家！新年快乐！', size: 48, color: '8A1B17' }], { align: 'ctr', anchor: 'ctr' }));
+        shapes.push(spText(nextId++, 'EndTitle', 100, 304, 1000, 86, [{ text: '谢谢大家！新年快乐！', size: 48, color: '8A1B17' }], { align: 'ctr', anchor: 'ctr' }));
         shapes.push(
           spText(
             nextId++,
             'EndBlessing',
             160,
-            364,
+            412,
             880,
-            100,
+            106,
             [
-              { text: '祝各位老师工作顺利、身体健康！', size: 22, color: '6B4331', linePct: 145000, spcAft: 4 },
-              { text: '祝 3.5班 的同学们 2027 快乐成长、天天向上！', size: 22, color: '6B4331', linePct: 145000 }
+              { text: '祝各位老师工作顺利、身体健康！', size: 22, color: '6B4331', linePct: 148000, spcAft: 6 },
+              { text: '祝 3.5班 的同学们 2027 快乐成长、天天向上！', size: 22, color: '6B4331', linePct: 148000 }
             ],
             { align: 'ctr', anchor: 'ctr' }
           )
         );
-
-        shapes.push(spRect(nextId++, 'EndPillBg', 310, 488, 580, 54, { round: true, fill: 'FFFFFF', line: t.frame, lineW: 3, shadow: true }));
-        shapes.push(spText(nextId++, 'EndPillTxt', 310, 488, 580, 54, [{ text: '3.5班“辞旧迎新 展望未来”元旦汇演 · 圆满落幕', size: 17.5, color: '5B3F30' }], { align: 'ctr', anchor: 'ctr' }));
 
         pushFooter(null, '掌声送给每一位勇敢上台的小演员！');
       }
@@ -1088,7 +1101,7 @@
 
     const coreXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/">
-  <dc:title>3.5班“辞旧迎新 展望未来”元旦文艺汇演节目单</dc:title>
+  <dc:title>3.5班“辞旧迎新 展望未来”新年文艺汇演节目单</dc:title>
 </cp:coreProperties>`;
 
     const appXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -1202,7 +1215,7 @@
     ];
 
     const blob = buildZip(zipFiles);
-    const filename = '3.5班元旦汇演节目单.pptx';
+    const filename = '3.5班新年汇演节目单.pptx';
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

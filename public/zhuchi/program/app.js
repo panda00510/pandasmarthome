@@ -32,7 +32,7 @@
         { num: 6, icon: '🌟', type: '歌曲', title: '《我的未来不是梦》', performers: '徐滋远' },
         { num: 7, icon: '☀️', type: '歌曲', title: '《小城夏天》', performers: '文若汐' },
         { num: 8, icon: '🌸', type: '歌曲', title: '《最美的花》', performers: '涂锦怡、蒋雨欣' },
-        { num: 9, icon: '📅', type: '诗歌朗诵', title: '《新年，你好》', performers: '颜子诚' },
+        { num: 9, icon: '🌅', type: '诗歌朗诵', title: '《新年，你好》', performers: '颜子诚' },
         { num: 10, icon: '❄️', type: '舞蹈', title: '《半生雪》', performers: '张欣瑜、秦艺桐' },
         { num: 11, icon: '🎶', type: '长笛演奏', title: '《就是哪吒》', performers: '谢子萱、吴宛霏' }
       ]
@@ -65,7 +65,7 @@
         { num: 19, icon: '✈️', type: '讲故事', title: '《全美1549》', performers: '魏源骏' },
         { num: 20, icon: '🎤', type: '歌曲', title: '{{SONG_PLACEHOLDER}}', performers: '谢子萱、吴宛霏' },
         { num: 21, icon: '🎩', type: '魔术表演', title: '神秘魔术', performers: '王语琛' },
-        { num: 22, icon: '🎊', type: '大合唱', title: '《新年好》', performers: '全体同学' }
+        { num: 22, icon: '🎉', type: '歌曲', title: '《新年好》', performers: '冯墨箖、王悦诚' }
       ]
     }
   ];
@@ -224,27 +224,32 @@
       </svg>`
   };
 
-  const SPARKLES_SVG = `
-    <svg class="ppt-sparkles" viewBox="0 0 1200 675" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="#FBBF24">
-        <path class="tw" d="M128 148 l7 18 l18 7 l-18 7 l-7 18 l-7 -18 l-18 -7 l18 -7 z" />
-        <path class="tw tw-2" d="M1072 162 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6 z" />
-        <path class="tw tw-3" d="M178 498 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 l15 -6 z" />
-        <path class="tw tw-4" d="M1028 482 l8 19 l19 8 l-19 8 l-8 19 l-8 -19 l-19 -8 l19 -8 z" />
-      </g>
-      <g fill="#FB7185" opacity="0.72">
-        <circle class="tw tw-2" cx="88" cy="316" r="8" />
-        <circle class="tw tw-3" cx="1116" cy="346" r="9" />
-        <circle class="tw" cx="305" cy="112" r="6" />
-        <circle class="tw tw-4" cx="896" cy="126" r="7" />
-      </g>
-      <g fill="#38BDF8" opacity="0.72">
-        <circle class="tw tw-4" cx="148" cy="416" r="6" />
-        <circle class="tw" cx="1062" cy="268" r="7" />
-        <circle class="tw tw-2" cx="332" cy="548" r="7" />
-        <circle class="tw tw-3" cx="878" cy="542" r="6" />
-      </g>
-    </svg>`;
+  function sparklesSvg(motif = '') {
+    const showTopRightStar = motif !== 'firework' && motif !== 'sun';
+    const showBottomLeftStar = motif !== 'rainbow';
+    const showBottomRightStar = motif !== 'rocket';
+    return `
+      <svg class="ppt-sparkles" viewBox="0 0 1200 675" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#FBBF24">
+          <path class="tw" d="M128 164 l7 18 l18 7 l-18 7 l-7 18 l-7 -18 l-18 -7 l18 -7 z" />
+          ${showTopRightStar ? '<path class="tw tw-2" d="M1072 178 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6 z" />' : ''}
+          ${showBottomLeftStar ? '<path class="tw tw-3" d="M174 510 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 l15 -6 z" />' : ''}
+          ${showBottomRightStar ? '<path class="tw tw-4" d="M1028 492 l8 19 l19 8 l-19 8 l-8 19 l-8 -19 l-19 -8 l19 -8 z" />' : ''}
+        </g>
+        <g fill="#FB7185" opacity="0.62">
+          <circle class="tw tw-2" cx="76" cy="322" r="7" />
+          <circle class="tw tw-3" cx="1124" cy="352" r="8" />
+          <circle class="tw" cx="212" cy="108" r="5.5" />
+          <circle class="tw tw-4" cx="988" cy="116" r="6" />
+        </g>
+        <g fill="#38BDF8" opacity="0.62">
+          <circle class="tw tw-4" cx="136" cy="408" r="5.5" />
+          <circle class="tw" cx="1068" cy="276" r="6" />
+          <circle class="tw tw-2" cx="242" cy="560" r="6" />
+          <circle class="tw tw-3" cx="958" cy="554" r="5.5" />
+        </g>
+      </svg>`;
+  }
 
   const CLOUD_BOTTOM_SVG = `
     <svg class="ppt-cloud-bottom" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
@@ -255,7 +260,7 @@
   function buildSlides() {
     const flat = CHAPTERS.flatMap((ch) => ch.programs);
     const list = [
-      { kind: 'cover', label: '封面 · 元旦文艺汇演', theme: 'theme-opening' },
+      { kind: 'cover', label: '封面 · 新年文艺汇演', theme: 'theme-opening' },
       { kind: 'overview', label: '节目总览（上）', partLabel: '节目 1 — 11', cols: [CHAPTERS[0], CHAPTERS[1]], theme: 'theme-opening' },
       { kind: 'overview', label: '节目总览（下）', partLabel: '节目 12 — 22', cols: [CHAPTERS[2], CHAPTERS[3]], theme: 'theme-opening' }
     ];
@@ -294,15 +299,18 @@
           ${lanternSvg('left')}
           ${lanternSvg('right')}
           ${balloonsSvg()}
-          ${SPARKLES_SVG}
+          ${sparklesSvg('cover')}
           ${CLOUD_BOTTOM_SVG}
           <div class="ppt-cover-body">
-            <div class="year-ribbon">🏮 2027 喜迎新年 · 现场大屏节目单 ✨</div>
             <h2 class="cover-title">
-              3.5班“辞旧迎新 展望未来”<br />
-              <span class="ribbon-mark">元旦文艺汇演</span>
+              “辞旧迎新 展望未来”<br />
+              新年文艺汇演
             </h2>
-            <p class="cover-subtitle">2026年12月28日 &nbsp;·&nbsp; 共 4 大篇章 · 22 个精彩节目</p>
+            <div class="cover-divider" aria-hidden="true"></div>
+            <p class="cover-subtitle">
+              三年级五班<br />
+              2026 年 12 月 28 日
+            </p>
             <div class="cover-hosts">
               <span class="cover-host-pill is-feng">☀️ 主持人：冯墨箖</span>
               <span class="cover-host-pill is-wang">⭐ 主持人：王悦诚</span>
@@ -340,14 +348,14 @@
           <div class="ppt-topbar">
             <div class="ppt-topbar-left">
               <span class="ppt-topbar-icon">📋</span>
-              <h2 class="ppt-topbar-title">3.5班元旦汇演 · 节目总览</h2>
+              <h2 class="ppt-topbar-title">新年汇演 · 节目总览</h2>
             </div>
             <span class="ppt-topbar-tag">${escHtml(slide.partLabel)}</span>
           </div>
           ${CLOUD_BOTTOM_SVG}
           <div class="overview-grid">${colsHtml}</div>
           <div class="ppt-footer">
-            <span>3.5班“辞旧迎新 展望未来”元旦汇演 · 2026年12月28日</span>
+            <span>3.5班“辞旧迎新 展望未来”新年汇演 · 2026年12月28日</span>
             <span class="ppt-page-num">${pageNum}</span>
           </div>
         </article>`;
@@ -360,7 +368,7 @@
           ${lanternSvg('left')}
           ${lanternSvg('right')}
           ${MOTIFS[slide.chapter.motif] || ''}
-          ${SPARKLES_SVG}
+          ${sparklesSvg(slide.chapter.motif)}
           ${CLOUD_BOTTOM_SVG}
           <div class="chapter-body">
             <div class="medal-halo-wrap">
@@ -372,7 +380,7 @@
             <div class="chapter-range">${escHtml(slide.chapter.range)}</div>
           </div>
           <div class="ppt-footer">
-            <span>3.5班“辞旧迎新 展望未来”元旦汇演</span>
+            <span>3.5班“辞旧迎新 展望未来”新年汇演</span>
             <span class="ppt-page-num">${pageNum}</span>
           </div>
         </article>`;
@@ -391,10 +399,10 @@
               <span class="ppt-topbar-icon">${slide.chapter.icon}</span>
               <h2 class="ppt-topbar-title">${escHtml(slide.chapter.title)}</h2>
             </div>
-            <span class="ppt-topbar-tag">3.5班元旦汇演 · 2026.12.28</span>
+            <span class="ppt-topbar-tag">3.5班新年汇演 · 2026.12.28</span>
           </div>
           ${MOTIFS[slide.chapter.motif] || ''}
-          ${SPARKLES_SVG}
+          ${sparklesSvg(slide.chapter.motif)}
           ${CLOUD_BOTTOM_SVG}
           <div class="program-body">
             <div class="prog-num-row">
@@ -426,7 +434,7 @@
         ${lanternSvg('left')}
         ${lanternSvg('right')}
         ${balloonsSvg()}
-        ${SPARKLES_SVG}
+        ${sparklesSvg('ending')}
         ${CLOUD_BOTTOM_SVG}
         <div class="chapter-body">
           <div class="ending-medals">
@@ -439,7 +447,6 @@
             祝各位老师工作顺利、身体健康！<br />
             祝 3.5班 的同学们 2027 快乐成长、天天向上！
           </p>
-          <div class="chapter-range">3.5班“辞旧迎新 展望未来”元旦汇演 · 圆满落幕</div>
         </div>
         <div class="ppt-footer">
           <span>🎈 掌声送给每一位勇敢上台的小演员！</span>
