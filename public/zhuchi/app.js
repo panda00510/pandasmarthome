@@ -2,8 +2,8 @@
   'use strict';
 
   /**
-   * 3.5班“辞旧迎新 展望未来”元旦汇演完整主持词数据
-   * 严格保持原稿全部名字、节目与台词一致。
+   * 3.5班“辞旧迎新 展望未来”新年汇演完整主持词数据
+   * 严格保持最新打印稿全部台词与顺序一致（甲 = 冯墨箖，乙 = 王悦诚）。
    * speaker: 'feng' (冯墨箖) | 'wang' (王悦诚) | 'both' (合)
    */
   const SCRIPT_DATA = [
@@ -20,10 +20,10 @@
         { speaker: 'feng', text: '听，新年的钟声快要敲响啦！' },
         { speaker: 'wang', text: '看，咱们3.5班的教室里张灯结彩，多热闹呀！' },
         { speaker: 'feng', text: '过去的一年，我们在课堂上举手发言，在操场上奔跑欢笑，学到了好多新本领。' },
-        { speaker: 'wang', text: '新的一年，我们即将迎来“辞旧迎新，展望未来”的元旦大联欢！' },
+        { speaker: 'wang', text: '新的一年，我们即将迎来“辞旧迎新，展望未来”的新年大联欢！' },
         { speaker: 'feng', text: '今天，同学们准备了唱歌、跳舞、乐器、朗诵、讲故事，还有超神秘的魔术！' },
         { speaker: 'wang', toneAfter: '引导鼓掌', text: '大家准备好了吗？让我听听你们的掌声！' },
-        { speaker: 'feng', text: '3.5班元旦汇演——' },
+        { speaker: 'feng', text: '3.5班新年汇演——' },
         { speaker: 'both', text: '现在开始！' }
       ]
     },
@@ -63,7 +63,7 @@
         { speaker: 'wang', text: '在老师和爸爸妈妈的关心下，我们就像一朵朵向阳生长的小花。' },
         { speaker: 'feng', tag: '🌸 节目8 · 歌曲', text: '下面请涂锦怡、蒋雨欣为我们唱响《最美的花》，掌声欢迎！' },
         { speaker: 'wang', text: '2027年就要来啦，我们一起大声跟它打个招呼吧！' },
-        { speaker: 'feng', tag: '📅 节目9 · 朗诵', text: '请欣赏诗歌朗诵《新年，你好》，表演者：颜子诚！' },
+        { speaker: 'feng', tag: '🌅 节目9 · 朗诵', text: '请欣赏诗歌朗诵《新年，你好》，表演者：颜子诚！' },
         { speaker: 'wang', tone: '轻声，带画面感', text: '下雪啦，雪花轻轻飘落，舞步也跟着旋转起来，一定特别美。' },
         { speaker: 'feng', tag: '❄️ 节目10 · 舞蹈', text: '请欣赏舞蹈《半生雪》，表演者：张欣瑜、秦艺桐！' },
         { speaker: 'wang', text: '还记得刚才霸气的古筝版《就是哪吒》吗？' },
@@ -111,8 +111,7 @@
         { speaker: 'wang', tone: '神秘地压低声音', text: '注意啦！注意啦！接下来是见证奇迹的时刻！大家千万别眨眼哦！' },
         { speaker: 'feng', tag: '🎩 节目21 · 魔术', text: '有请王语琛同学带来神秘的魔术表演，请大家睁大眼睛看仔细！' },
         { speaker: 'wang', text: '太神奇啦！快乐的时光总是过得飞快，转眼间就到了最后一个节目。' },
-        { speaker: 'feng', tag: '🎆 节目22 · 大合唱', text: '下面，让我们全体起立，挥起双手，一起大合唱《新年好》！把最棒的祝福送给每一个人！' },
-        { speaker: 'both', text: '预备——唱！' }
+        { speaker: 'feng', tag: '🎉 节目22 · 合唱', text: '下面，让我们挥起双手，跟我们一起合唱《新年好》！把最棒的祝福送给每一个人！' }
       ]
     },
     {
@@ -129,7 +128,7 @@
         { speaker: 'feng', text: '新的一年，祝我们3.5班团结友爱、越来越棒！' },
         { speaker: 'wang', text: '祝各位老师工作顺利、身体健康！' },
         { speaker: 'feng', text: '祝同学们新年快乐、天天向上！' },
-        { speaker: 'wang', text: '3.5班元旦汇演——' },
+        { speaker: 'wang', text: '3.5班新年汇演——' },
         { speaker: 'both', text: '到此结束！谢谢大家！' }
       ]
     }
@@ -360,7 +359,7 @@
       {
         kind: 'cover',
         label: '封面',
-        title: '3.5班“辞旧迎新 展望未来”元旦汇演主持词',
+        title: '3.5班“辞旧迎新 展望未来”新年汇演主持词',
         modeTitle
       }
     ];
@@ -438,7 +437,7 @@
             <line x1="22" y1="46" x2="22" y2="60" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
           </svg>
           <div class="ppt-cover-badge">🏮 2027 喜迎新年 · ${escHtml(slide.modeTitle)} ✨</div>
-          <h2 class="ppt-cover-title">3.5班“辞旧迎新 展望未来”<br />元旦汇演主持词</h2>
+          <h2 class="ppt-cover-title">3.5班“辞旧迎新 展望未来”<br />新年汇演主持词</h2>
           <p class="ppt-cover-meta">时间：2026年12月28日 &nbsp;·&nbsp; 共 ${total} 页</p>
           <div class="ppt-cover-hosts">${hostsHtml}</div>
           <p class="ppt-cover-note">🎈 微笑站直 · 眼神看同学 · 声音响亮有精神</p>
@@ -491,7 +490,7 @@
         </div>
         <div class="ppt-body">${linesHtml}</div>
         <div class="ppt-footer">
-          <span>3.5班“辞旧迎新 展望未来”元旦汇演 · 2026年12月28日</span>
+          <span>3.5班“辞旧迎新 展望未来”新年汇演 · 2026年12月28日</span>
           <span class="ppt-page-num">${pageNum}</span>
         </div>
       </article>`;
