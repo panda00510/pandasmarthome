@@ -1,5 +1,5 @@
 ---
-title: A smart home for the whole family: parents, children and helpers
+title: A smart home for the whole family: parents, kids, helpers
 heading: A smart home for a multi-generation household — older parents, children, a helper and guests
 description: Wall switches anyone can use, a door code for each person, gentle checks on older parents without cameras, and clear rules about what is sensed or recorded.
 published: 2026-11-22

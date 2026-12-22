@@ -1,5 +1,5 @@
 ---
-title: WhatsApp booking for small Singapore shops: app, bot or booking system
+title: WhatsApp booking for Singapore shops: app, bot or system
 heading: Taking bookings on WhatsApp: what a small shop actually needs
 description: WhatsApp Business app, a bot on the Business Platform, or a booking system with WhatsApp reminders: what each does, Meta's messaging rules and starting prices.
 published: 2026-12-14
