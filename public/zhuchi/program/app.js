@@ -698,7 +698,8 @@
     });
 
     document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
-    document.getElementById('confettiBtn').addEventListener('click', launchFireworksAndConfetti);
+    const confettiBtn = document.getElementById('confettiBtn');
+    if (confettiBtn) confettiBtn.addEventListener('click', launchFireworksAndConfetti);
     document.getElementById('fsConfettiBtn').addEventListener('click', launchFireworksAndConfetti);
 
     const dialog = document.getElementById('tocDialog');

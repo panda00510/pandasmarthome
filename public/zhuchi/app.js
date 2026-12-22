@@ -604,14 +604,6 @@
     });
 
     document.documentElement.style.setProperty('--script-font-size', `${state.fontSize}px`);
-    document.getElementById('fontSlider').value = String(state.fontSize);
-    document.getElementById('fontSizeLabel').textContent = `${state.fontSize}px`;
-
-    document.getElementById('toneToggleBtn').setAttribute('aria-pressed', String(state.showTones));
-    document.getElementById('toneDot').classList.toggle('is-on', state.showTones);
-    document.getElementById('toneLabel').textContent = state.showTones ? '语气提示' : '已隐藏语气';
-
-    document.getElementById('printLayout').value = state.printLayout;
   }
 
   function renderAll() {
@@ -644,32 +636,28 @@
       });
     });
 
-    const setFont = (val) => {
-      state.fontSize = Math.max(16, Math.min(34, parseInt(val, 10) || 22));
-      saveState();
-      syncControls();
-    };
-
-    document.getElementById('fontSlider').addEventListener('input', (e) => setFont(e.target.value));
-    document.getElementById('fontMinus').addEventListener('click', () => setFont(state.fontSize - 2));
-    document.getElementById('fontPlus').addEventListener('click', () => setFont(state.fontSize + 2));
-
-    document.getElementById('toneToggleBtn').addEventListener('click', () => {
-      state.showTones = !state.showTones;
-      saveState();
-      syncControls();
-    });
-
-    document.getElementById('printLayout').addEventListener('change', (e) => {
-      state.printLayout = e.target.value;
-      saveState();
-      renderPrintDeck();
-    });
-
-    document.getElementById('printBtn').addEventListener('click', () => {
-      renderPrintDeck();
-      window.print();
-    });
+    const exportBtn = document.getElementById('exportPptxBtn');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', async () => {
+        if (exportBtn.disabled || typeof window.exportScriptPptx !== 'function') return;
+        const origText = exportBtn.textContent;
+        exportBtn.disabled = true;
+        exportBtn.textContent = '⏳ 生成中...';
+        try {
+          await window.exportScriptPptx({
+            mode: state.mode,
+            scriptData: SCRIPT_DATA,
+            songName: state.songName
+          });
+        } catch (err) {
+          console.error('Script PPTX export failed:', err);
+          alert('导出失败，请刷新页面重试。');
+        } finally {
+          exportBtn.disabled = false;
+          exportBtn.textContent = origText;
+        }
+      });
+    }
 
     document.getElementById('prevSlideBtn').addEventListener('click', () => {
       if (state.slideIndex > 0) {
@@ -682,15 +670,6 @@
       if (state.slideIndex < slides.length - 1) {
         state.slideIndex += 1;
         renderSlidesView();
-      }
-    });
-
-    document.getElementById('fullscreenBtn').addEventListener('click', () => {
-      const target = document.getElementById('slidesView');
-      if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-      } else if (target.requestFullscreen) {
-        target.requestFullscreen().catch(() => {});
       }
     });
 

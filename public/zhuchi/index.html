@@ -8,71 +8,35 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="mode-both view-script">
-  <!-- 顶部固定工具栏（打印时隐藏） -->
+  <!-- 极简顶部导航（专为小学生设计，只留最需要的按钮） -->
   <header class="toolbar no-print">
     <div class="toolbar-inner">
-      <!-- 视图切换：对话排练 vs PPT 幻灯片 -->
-      <div class="seg-group view-tabs" role="tablist" aria-label="显示模式">
-        <button id="view-script" type="button" class="seg-btn is-active" data-view="script">
-          💬 对话排练版
-        </button>
-        <button id="view-slides" type="button" class="seg-btn" data-view="slides">
-          🖥️ PPT 幻灯片版
-        </button>
-      </div>
-
-      <!-- 主持人视角切换 -->
-      <div class="seg-group role-tabs" role="tablist" aria-label="主持人视角">
+      <div class="seg-group role-tabs" role="tablist" aria-label="选主持人">
         <button id="tab-both" type="button" class="seg-btn is-active" data-mode="both">
-          合体版
+          全部
         </button>
         <button id="tab-feng" type="button" class="seg-btn" data-mode="feng">
-          🔴 冯墨箖
+          冯墨箖
         </button>
         <button id="tab-wang" type="button" class="seg-btn" data-mode="wang">
-          🔵 王悦诚
+          王悦诚
         </button>
       </div>
 
-      <!-- 字号 + 语气提示 + 打印菜单 -->
       <div class="tool-actions">
-        <div class="font-control" aria-label="字号调节">
-          <button id="fontMinus" type="button" class="mini-btn" title="缩小字号">A-</button>
-          <input id="fontSlider" type="range" min="16" max="34" step="1" value="22" aria-label="字号大小" />
-          <button id="fontPlus" type="button" class="mini-btn" title="放大字号">A+</button>
-          <span id="fontSizeLabel" class="font-label">22px</span>
-        </div>
-
-        <button id="toneToggleBtn" type="button" class="pill-btn" aria-pressed="true">
-          <span id="toneDot" class="dot is-on"></span>
-          <span id="toneLabel">语气提示</span>
-        </button>
-
-        <button id="fullscreenBtn" type="button" class="pill-btn hide-in-script" title="全屏翻页提词">
-          ⛶ 全屏
-        </button>
-
-        <a class="pill-btn program-link" href="./program/" title="打开现场大屏播放 PPT 节目单">
-          🎭 节目单大屏
-        </a>
-
-        <div class="print-control">
-          <select id="printLayout" class="print-select" aria-label="导出打印样式">
-            <option value="ppt-1">PPT 横版 · 1页1张</option>
-            <option value="ppt-2">手卡拼版 · 1页2张</option>
-            <option value="portrait">竖版台词稿 · A4</option>
-          </select>
-          <button id="printBtn" type="button" class="export-btn">
-            🖨️ 导出 PDF / 打印
+        <div class="seg-group view-tabs" role="tablist" aria-label="看的方式">
+          <button id="view-script" type="button" class="seg-btn is-active" data-view="script">
+            台词
+          </button>
+          <button id="view-slides" type="button" class="seg-btn" data-view="slides">
+            幻灯片
           </button>
         </div>
-      </div>
-    </div>
 
-    <div class="toolbar-tip">
-      <span>✨ <strong>使用小提示：</strong>点击</span>
-      <span class="tip-slot">【待填：歌曲名】</span>
-      <span>可直接修改（自动保存并同步所有页面）；切到 <strong>「PPT 幻灯片版」</strong> 支持键盘 ← / → 翻页，导出 PDF 选「另存为 PDF」并勾选<strong>「背景图形」</strong>更好看！</span>
+        <button id="exportPptxBtn" type="button" class="export-btn">
+          📥 导出 PPTX
+        </button>
+      </div>
     </div>
   </header>
 
@@ -180,6 +144,7 @@
   <!-- 动态注入 @page 方向 -->
   <style id="dynamicPageStyle"></style>
 
+  <script src="./pptx-export.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
