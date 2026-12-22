@@ -1,6 +1,6 @@
 import type { Content } from '../types'
 
-/** /zh/room-control/：与 ../en/control.ts 同一批改。不公开价格，按房间报价。 */
+/** /zh/room-control/：与 ../en/control.ts 同一批改。参考起价的来由写在英文文件顶部。 */
 export const control: Content['control'] = {
   navLabel: 'Panda Control 会议室中控',
   sectionEyebrows: { capabilities: '功能', devices: '可控设备', package: '会议室方案', process: '流程' },
@@ -8,7 +8,7 @@ export const control: Content['control'] = {
   title: '会议室中控，不用请编程师',
   lead: '一块平板管好整间会议室：开会、切信号源、调音量、转摄像机、散会。Panda Control 装在你大楼里的一台小电脑上，在浏览器里配置，改动几分钟就能完成，不必再请人编程。',
   metaTitle: '新加坡会议室中控｜Panda Control',
-  metaDescription: 'Panda Control：为新加坡办公室、培训室和教室提供会议室 AV 中控。平板控制，在浏览器里配置，系统跑在现场。',
+  metaDescription: 'Panda Control：为新加坡办公室、培训室和教室提供会议室 AV 中控。在浏览器里配置，系统跑在现场，每间 S$1,200 起。',
   whoTitle: '适合谁',
   audiences: ['中小会议室', '培训室', '教室', '诊所和办公室', '活动与多功能厅'],
   groupsTitle: '能做什么',
@@ -123,7 +123,26 @@ export const control: Content['control'] = {
     { title: '交付', body: '带你的团队用平板，并交付管理员权限和设备清单。' },
   ],
   priceTitle: '价格',
-  priceBody: '看过设备清单后按房间报价。开工前先给书面报价。平板和现场电脑会在报价里列明。',
+  priceBody: '以下是参考起价。平板和现场小电脑不含在内；同一地点的几间会议室可以共用一台电脑，两者都按成本列在报价里。实际价格在看过设备清单后写进书面报价。',
+  priceLabel: '参考价',
+  priceFrom: '{amount} 起',
+  prices: [
+    {
+      title: '第一间会议室',
+      body: '为一间会议室装好 Panda Control：现场接好并测试设备，配置房间场景和平板界面，并教员工使用。',
+      priceSgd: 1200,
+    },
+    {
+      title: '每多一间',
+      body: '同一地点再加一间会议室，共用同一台现场电脑。',
+      priceSgd: 800,
+    },
+    {
+      title: '会议室方案',
+      body: '房间里的 Panda Control，加上门外的 Panda Signage 门牌，预约和控制在一个地方完成。',
+      priceSgd: 1500,
+    },
+  ],
   pilotTitle: '先从一间开始',
   pilotBody: '可以先在一间会议室试用 Panda Control。欢迎咨询试点房间。',
   enquire: '聊聊你的会议室',

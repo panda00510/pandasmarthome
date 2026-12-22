@@ -19,7 +19,7 @@ Created specifically for the site's Tropical Monograph design system and served 
 
 | Files | Where used | Notes |
 | --- | --- | --- |
-| `hero-morning-*.webp`, `hero-holiday-*.webp`, `hero-movie-*.webp`, `hero-away-*.webp` | Home page hero (interactive scene plate) & Products installed-devices cards | Illustrative architectural interior visualizations (Good morning, Christmas holiday evening, Movie night, Away); 16:9 |
+| `hero-morning-*.webp`, `hero-holiday-*.webp`, `hero-movie-*.webp`, `hero-away-*.webp` | Smart home pages and the installed-devices cards on /smart-home/ (the home page hero used them until 2026-12-22) | Illustrative architectural interior visualizations (Good morning, Christmas holiday evening, Movie night, Away); 16:9 |
 | `home-bto-*.webp` | Home types: BTO & new keys; Products sensors card | Illustrative Singapore BTO living room interior; 16:9 |
 | `home-hdb-*.webp` | Home types: HDB resale | Illustrative renovated HDB living & dining interior; 16:9 |
 | `home-condo-*.webp` | Home types: condominiums | Illustrative Singapore condo living & balcony interior; 16:9 |
@@ -141,6 +141,7 @@ observe, and they can be replaced freely.
 | `src/components/brand/Wordmark.tsx` | Brand lockup (glyph + live text) |
 | `src/components/graphics/HomePanel.tsx` | The illustrative control panel in the hero — built from live DOM, not a screenshot of any real product |
 | `src/components/graphics/CardArt.tsx` | Drawings on the homepage aircon, controls and energy cards (no readings or numbers) |
+| `src/components/graphics/MeetingRoomFigures.tsx` | The homepage hero drawing (since 2026-12-22): a meeting room with a wall display, a door panel and a Panda Control tablet. Drawn for this site in its colour tokens; labelled "Illustration" on the page, not a photograph of an installation |
 | `src/assets/photos/showroom-{home,living,movie,sleep,away}-*.webp`, `showroom-door-*.webp` | Stills of our own 3D showroom (`showroom/`), taken by `scripts/capture-showroom-stills.mjs`. Renders, not photographs of an installation: every use carries the "3D showroom render" label (`footer.renderTag`) |
 
 Icons throughout the interface come from **[Lucide](https://lucide.dev)**

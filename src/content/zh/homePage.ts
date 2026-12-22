@@ -22,6 +22,14 @@ export const homePage: Content['homePage'] = {
     '跑在你自己的网络和服务器上',
     '先写清范围和价格再动工',
   ],
+  heroArt: {
+    source: 'HDMI 1 · 笔记本',
+    room: '3 号会议室',
+    status: '使用中',
+    until: '至 10:30',
+    buttons: ['开始会议', '投屏', '视频会议', '结束会议'],
+    volume: '音量',
+  },
   systems: {
     eyebrow: '我们做什么',
     title: '会议室、信息屏和顾客消息，也做智能家居',

@@ -327,7 +327,7 @@ export function Seo() {
         }
       : null
 
-  // Panda Control: one Service with its capabilities as an OfferCatalog. No prices (quoted per room).
+  // Panda Control: one Service with its capabilities as an OfferCatalog, and its indicative starting prices.
   const controlService =
     path === 'room-control/'
       ? {
@@ -346,6 +346,13 @@ export function Seo() {
               itemOffered: { '@type': 'Service', name: group.title, description: group.body },
             })),
           },
+          offers: t.control.prices.map((item) => ({
+            '@type': 'Offer',
+            name: item.title,
+            description: item.body,
+            priceCurrency: 'SGD',
+            priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'SGD', minPrice: item.priceSgd },
+          })),
         }
       : null
 

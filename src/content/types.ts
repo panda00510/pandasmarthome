@@ -49,6 +49,15 @@ export type Content = {
     secondaryCta: string
     ctaNote: string
     trust: string[]
+    /** Text drawn inside the hero meeting room illustration (MeetingRoomArt). Keep it short. */
+    heroArt: {
+      source: string
+      room: string
+      status: string
+      until: string
+      buttons: [string, string, string, string]
+      volume: string
+    }
     systems: {
       eyebrow: string
       title: string
@@ -349,7 +358,8 @@ export type Content = {
   }
   /**
    * /room-control/: Panda Control, meeting room control (the site owner's
-   * av-control system). No prices: quoted on request. Brands are named only
+   * av-control system). Indicative starting prices per room (set 2026-12-22);
+   * the tablet and the on-site computer are quoted separately. Brands are named only
    * where a protocol driver exists; "official-spec" drivers are written from
    * the published protocol and checked on site before handover.
    */
@@ -379,6 +389,10 @@ export type Content = {
     steps: { title: string; body: string }[]
     priceTitle: string
     priceBody: string
+    /** Indicative starting prices, shown as "from S$X". */
+    priceLabel: string
+    priceFrom: string
+    prices: { title: string; body: string; priceSgd: number }[]
     pilotTitle: string
     pilotBody: string
     enquire: string

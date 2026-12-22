@@ -22,6 +22,14 @@ export const homePage: Content['homePage'] = {
     'Runs on your own network and server',
     'Scope and price in writing first',
   ],
+  heroArt: {
+    source: 'HDMI 1 · Laptop',
+    room: 'Room 3',
+    status: 'In use',
+    until: 'Until 10:30',
+    buttons: ['Start meeting', 'Present', 'Video call', 'End meeting'],
+    volume: 'Volume',
+  },
   systems: {
     eyebrow: 'What we set up',
     title: 'Meeting rooms, screens and customer chats, then smart homes',
