@@ -706,11 +706,25 @@
       if (e.target === dialog) dialog.close();
     });
 
-    document.getElementById('printBtn').addEventListener('click', () => {
-      slides = buildSlides();
-      renderPrintDeck();
-      window.print();
-    });
+    const exportBtn = document.getElementById('exportPptxBtn');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', async () => {
+        if (exportBtn.disabled || typeof window.exportProgramPptx !== 'function') return;
+        const origText = exportBtn.textContent;
+        exportBtn.disabled = true;
+        exportBtn.textContent = '⏳ 正在生成 PPTX...';
+        try {
+          slides = buildSlides();
+          await window.exportProgramPptx({ slides, resolveTitleText });
+        } catch (err) {
+          console.error('PPTX export failed:', err);
+          alert('导出失败，请刷新页面重试。');
+        } finally {
+          exportBtn.disabled = false;
+          exportBtn.textContent = origText;
+        }
+      });
+    }
 
     window.addEventListener('beforeprint', () => {
       slides = buildSlides();
