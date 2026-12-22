@@ -3,7 +3,7 @@ title: WhatsApp booking for Singapore shops: app, bot or system
 heading: Taking bookings on WhatsApp: what a small shop actually needs
 description: WhatsApp Business app, a bot on the Business Platform, or a booking system with WhatsApp reminders: what each does, Meta's messaging rules and starting prices.
 published: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-22
 points: The free WhatsApp Business app is enough while one person can answer every message | Automated bots use the Business Platform, where messages outside a 24-hour window need approved templates and customers must opt in | A booking system keeps one calendar as the record, and WhatsApp is how customers reach it
 ---
 Many small shops in Singapore already take bookings on WhatsApp: a salon, a tuition centre, a cleaner, a repair counter. It works until two people ask for the same slot, or a message gets buried, or the owner is busy with a customer. The question is not whether to use WhatsApp but what should sit behind it.
@@ -47,7 +47,7 @@ As read on Meta's developer and policy pages on 14 December 2026:
 
 ## What it costs with us
 
-Our [software page](/software/) lists a WhatsApp or Telegram bot from S$800 and booking, scheduling and membership from S$1,200, both including 3 months of basic support. These are indicative starting prices; the quote says what is and is not included.
+Our [WhatsApp AI booking](/ai-booking/) service runs bookings or orders, reminders and answers from your own FAQ for one shop and one WhatsApp number from S$99 a month. Meta’s own fees for template messages, such as reminders, are separate. It is an indicative starting price; what you pay is agreed in writing before you start.
 
 ## Common questions
 

@@ -8,7 +8,7 @@ export const faq: Content['faq'] = {
   items: [
     {
       q: 'What does Panda Smart do?',
-      a: 'We design and install smart homes in Singapore — HDB, BTO, condo and landed homes. Lighting, aircon, curtains, locks and cameras from different brands run on one local system you own, with no vendor lock-in. We also build Panda Signage displays, custom ESP32 hardware and custom software for small businesses.',
+      a: 'We design and install smart homes in Singapore — HDB, BTO, condo and landed homes. Lighting, aircon, curtains, locks and cameras from different brands run on one local system you own, with no vendor lock-in. For businesses we set up Panda Control meeting room control, Panda Signage displays and WhatsApp AI booking.',
     },
     {
       q: 'Which areas of Singapore do you cover?',
@@ -57,10 +57,10 @@ export const faq: Content['faq'] = {
   ],
   all: 'All questions',
   page: {
-    metaTitle: 'Smart Home FAQ Singapore | Installation & Signage',
+    metaTitle: 'FAQ | Meeting Room Control, Signage & Smart Home',
     metaDescription:
-      'Answers in one place: smart home installation in Singapore, pre-order desk devices, custom software and AI hardware, and Panda Signage screens.',
-    title: 'Questions on smart home installation and signage',
+      'Answers in one place: Panda Control meeting room control, Panda Signage screens, WhatsApp AI booking and smart home installation in Singapore.',
+    title: 'Questions on room control, signage, booking and smart homes',
     lead: 'Every question answered on our pages, collected in one place and grouped by what we do. Each group links to the page with the full details.',
     homeGroup: 'Smart home installation',
     jumpTo: 'Jump to',

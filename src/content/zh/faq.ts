@@ -8,7 +8,7 @@ export const faq: Content['faq'] = {
   items: [
     {
       q: 'Panda 智能是做什么的？',
-      a: '我们在新加坡为组屋、预购组屋、公寓与有地住宅设计和安装智能家居。不同品牌的灯光、空调、窗帘、门锁与摄像头接入同一套属于你的本地系统，不绑定单一品牌。另外也做 Panda Signage 信息屏系统、ESP32 AI 硬件定制，以及小生意的软件定制。',
+      a: '我们在新加坡为组屋、预购组屋、公寓与有地住宅设计和安装智能家居。不同品牌的灯光、空调、窗帘、门锁与摄像头接入同一套属于你的本地系统，不绑定单一品牌。面向企业，我们提供 Panda Control 会议室中控、Panda Signage 信息屏和 WhatsApp AI 客服。',
     },
     {
       q: '服务覆盖新加坡哪些地区？',
@@ -57,10 +57,10 @@ export const faq: Content['faq'] = {
   ],
   all: '全部问题',
   page: {
-    metaTitle: '新加坡智能家居常见问题｜安装与信息屏',
+    metaTitle: '常见问题｜会议室中控、信息屏与智能家居',
     metaDescription:
-      '集中回答：新加坡智能家居设计安装、预购桌面设备、软件与 AI 硬件定制，以及 Panda Signage 信息屏。',
-    title: '智能家居安装与信息屏的常见问题',
+      '集中回答：Panda Control 会议室中控、Panda Signage 信息屏、WhatsApp AI 客服，以及新加坡智能家居安装。',
+    title: '会议室中控、信息屏、客服与智能家居的常见问题',
     lead: '各页面已经回答过的问题，按业务集中在这里。每一组都链到详细说明的页面。',
     homeGroup: '智能家居安装',
     jumpTo: '跳到',

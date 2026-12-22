@@ -19,8 +19,8 @@ export const hero: Content['hero'] = {
   also: {
     label: '我们还做',
     signage: 'Panda Signage 信息屏',
-    hardware: 'AI 硬件定制',
-    software: '软件定制',
+    hardware: 'Panda Control 会议室中控',
+    software: 'WhatsApp AI 客服',
   },
   protocols: '支持 Zigbee · Thread · Matter',
   imageAlt: '示意图：配有转角沙发、窗帘和轨道灯的现代客厅',

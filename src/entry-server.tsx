@@ -10,17 +10,15 @@ import { fillGuideBodies, findGuide, guidePath, guidesIn, latestGuideUpdate, pag
 import { dictionaries, langPath, type Lang } from './i18n/context'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import * as Checklist from './components/sections/Checklist'
-import * as ComparePage from './components/sections/ComparePage'
+import * as Control from './components/sections/Control'
 import * as ContactPage from './components/sections/ContactPage'
 import * as FaqPage from './components/sections/FaqPage'
 import * as Glossary from './components/sections/Glossary'
 import { glossary as glossaryEn } from './content/glossary.en'
 import { glossary as glossaryZh } from './content/glossary.zh'
 import * as Guides from './components/sections/Guides'
-import * as Hardware from './components/sections/Hardware'
 import * as Home from './components/sections/Home'
 import * as Hub from './components/sections/Hub'
-import * as Products from './components/sections/Products'
 import * as Signage from './components/sections/Signage'
 import * as SmartHomePage from './components/sections/SmartHomePage'
 import * as Software from './components/sections/Software'
@@ -29,7 +27,7 @@ import { viewFiles, viewOf, views } from './views'
 // The browser loads copy, page chunks and article bodies on demand (main.tsx);
 // the prerender has everything up front, so render() stays synchronous.
 Object.assign(dictionaries, { en, zh })
-Object.assign(views, { checklist: Checklist, compare: ComparePage, contact: ContactPage, faq: FaqPage, glossary: { ...Glossary, glossaries: { en: glossaryEn, zh: glossaryZh } }, guides: Guides, hardware: Hardware, home: Home, hub: Hub, products: Products, signage: Signage, smartHome: SmartHomePage, software: Software })
+Object.assign(views, { checklist: Checklist, contact: ContactPage, control: Control, faq: FaqPage, glossary: { ...Glossary, glossaries: { en: glossaryEn, zh: glossaryZh } }, guides: Guides, home: Home, hub: Hub, signage: Signage, smartHome: SmartHomePage, software: Software })
 fillGuideBodies(
   Object.fromEntries(
     Object.entries(
@@ -204,11 +202,11 @@ ${['/showroom/', '/showroom/zh/']
     site.url ? `Website: ${page('en')} (中文: ${page('zh')})` : '',
     '',
     '## About',
-    `- Who: ${brand.name} (${brand.nameZh}) designs and installs smart homes in Singapore, and deploys Panda Signage.`,
-    '- Core focus: smart home installation for HDB, BTO, condo and landed homes (local control, open protocols), and self-hosted digital signage and meeting room panels. Desk AI screen devices are pre-order and not in stock. Custom ESP32 hardware includes firmware and source handover.',
-    '- Systems & products: Panda Smart Home (whole-home local automation for HDB, BTO, condo and landed homes across Singapore, with an interactive 3D showroom), Panda Signage (self-hosted digital signage and meeting room displays), and custom companion software.',
+    `- Who: ${brand.name} (${brand.nameZh}) sets up meeting room control (Panda Control), digital signage (Panda Signage) and WhatsApp AI booking for Singapore businesses, and designs and installs smart homes.`,
+    '- Core focus: meeting room AV control set up in a browser (Panda Control), self-hosted digital signage and meeting room panels (Panda Signage), WhatsApp booking and ordering for shops as a monthly service, and smart home installation for HDB, BTO, condo and landed homes (local control, open protocols).',
+    '- Systems & products: Panda Control (meeting room control), Panda Signage (self-hosted digital signage and meeting room displays), WhatsApp AI booking (monthly), and Panda Smart Home (whole-home local automation, with an interactive 3D showroom).',
     '- Languages: English and Simplified Chinese; every page exists in both.',
-    '- Approach: local-first hardware and open platforms (ESPHome, Home Assistant, MQTT, Matter, Zigbee, Thread) with no vendor lock-in.',
+    '- Approach: systems that run on site, on open platforms (Home Assistant, Matter, Zigbee, Thread for homes; each maker’s published control protocol for AV), with no vendor lock-in.',
     '- Prices on this site are indicative starting prices in SGD, not checkout prices; the amount is agreed before anything is ordered.',
     site.email ? `- Email: ${site.email}` : '',
     site.url ? `- Contact form: ${page('en')}#contact` : '',
@@ -228,29 +226,13 @@ ${['/showroom/', '/showroom/zh/']
     '## Services',
     ...en.solutions.items.map((item) => `- ${item.title}: ${item.body}`),
     '',
-    `## Products (${en.products.status}; not in stock; indicative prices, no checkout)`,
-    en.products.lead,
-    `${en.products.custom.title}: ${en.products.custom.body}`,
-    ...en.products.items.map(
-      (item) => `- ${item.title}: ${item.body} Indicative price from S$${item.priceSgd}.`,
-    ),
-    ...en.products.finePrint.map((line) => `- ${line}`),
-    '',
-    `### ${en.products.install.title} (no list prices; quoted as part of a plan)`,
-    en.products.install.lead,
-    ...en.products.install.groups.map((group) => `- ${group.title}: ${group.items.join('; ')}.`),
-    '',
-    `## ${en.software.title} (indicative starting prices, quoted before work starts)`,
-    en.software.lead,
-    ...en.software.packages.map(
-      (item) => `- ${item.title}: ${item.body} Indicative price from S$${item.priceSgd}. ${en.software.support}`,
-    ),
-    '',
-    `## ${en.hardware.title} (prototypes and one-off builds; indicative starting prices, quoted in writing before work starts)`,
-    en.hardware.lead,
-    ...en.hardware.groups.map((group) => `- ${group.title}: ${group.body}`),
-    ...en.hardware.tiers.map((tier) => `- ${tier.title}: ${tier.body} Indicative price from S$${tier.priceSgd}.`),
-    ...en.hardware.finePrint.map((line) => `- ${line}`),
+    `## ${en.control.eyebrow}: ${en.control.title} (quoted per room after the equipment list is checked; no published price)`,
+    en.control.lead,
+    ...en.control.groups.map((group) => `- ${group.title}: ${group.body}`),
+    ...en.control.devices.map((group) => `- ${group.title}: ${group.items.join('; ')}.`),
+    `- ${en.control.devicesNote}`,
+    `- ${en.control.packageTitle}: ${en.control.packageLead}`,
+    ...en.control.finePrint.map((line) => `- ${line}`),
     '',
     `## ${en.signage.title} (Panda Signage; self-hosted; indicative starting prices, quoted in writing before work starts)`,
     en.signage.lead,
@@ -259,8 +241,16 @@ ${['/showroom/', '/showroom/zh/']
     ...en.signage.prices.map((item) => `- ${item.title}: ${item.body} Indicative price from S$${item.priceSgd}.`),
     ...en.signage.finePrint.map((line) => `- ${line}`),
     '',
-    `## ${en.upcoming.eyebrow} (${en.upcoming.status}, not on sale yet)`,
-    ...en.upcoming.items.map((item) => `- ${item.title}: ${item.body}`),
+    `## ${en.software.eyebrow}: ${en.software.title} (monthly service; indicative starting prices, agreed in writing before you start)`,
+    en.software.lead,
+    ...en.software.packages.map(
+      (item) => `- ${item.title}: ${item.body} Indicative price from S$${item.priceSgd} a month. ${en.software.support}`,
+    ),
+    ...en.software.finePrint.map((line) => `- ${line}`),
+    '',
+    `### ${en.products.install.title} (smart home; no list prices; quoted as part of a plan)`,
+    en.products.install.lead,
+    ...en.products.install.groups.map((group) => `- ${group.title}: ${group.items.join('; ')}.`),
     '',
     '## Home types',
     ...en.homes.items.map((item) => `- ${item.title}: ${item.body}`),

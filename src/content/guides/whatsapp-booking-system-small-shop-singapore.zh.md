@@ -3,7 +3,7 @@ title: 新加坡小商家用 WhatsApp 接预约：App、机器人还是预约系
 heading: 用 WhatsApp 接预约：小店到底需要什么
 description: WhatsApp Business App、商业平台上的机器人、带 WhatsApp 提醒的预约系统：各能做什么，Meta 的发消息规则和起步价。
 published: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-22
 points: 一个人回得过来时，免费的 WhatsApp Business App 就够用 | 自动机器人走 WhatsApp 商业平台：24 小时窗口以外要用审核过的消息模板，客户要先同意接收 | 预约系统用一份日历作准，WhatsApp 是客户进来的入口
 ---
 新加坡很多小店本来就在 WhatsApp 上接预约：美发店、补习中心、清洁服务、维修柜台。直到两个人要同一个时段、消息被淹没，或老板正忙着招呼客人，问题才出现。要想的不是用不用 WhatsApp，而是它背后该接什么。
@@ -47,7 +47,7 @@ points: 一个人回得过来时，免费的 WhatsApp Business App 就够用 | �
 
 ## 找我们做的价格
 
-我们的[软件页](/zh/software/)列有 WhatsApp 或 Telegram 机器人 S$800 起，预约、排期和会员管理 S$1,200 起，都包含 3 个月基础支持。这是参考起步价，报价单会写明包含和不包含什么。
+我们的 [WhatsApp AI 客服](/zh/ai-booking/) 为一家店、一个 WhatsApp 号码处理预约或订单、提醒和常见问题回答，每月 S$99 起。Meta 对模板消息（例如提醒）另行收费。这是参考起价，实际费用在开始前书面确认。
 
 ## 常见问题
 

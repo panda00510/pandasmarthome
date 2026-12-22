@@ -1,7 +1,7 @@
 import { ArrowRight, Blinds, Gauge, History, LayoutDashboard, Lightbulb, Lock, Luggage, Moon, Sun, Thermometer, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { responsive } from '../../content/photos'
-import { pagesIn, type Guide, type Hub, SITUATION_PATHS, UPCOMING_PATH } from '../../content/guides'
+import { pagesIn, type Guide, type Hub, SITUATION_PATHS } from '../../content/guides'
 import '../../content/guideDescriptions'
 import { pageHref, useI18n, type Lang } from '../../i18n/context'
 import { PageCta } from '../PageCta'
@@ -74,7 +74,6 @@ export function HubPage({ hub }: { hub: Hub }) {
 }
 
 function SolutionsMenu({ items, lang, more, situations }: { items: Guide[]; lang: Lang; more: string; situations?: string }) {
-  const upcoming = items.find((page) => page.path === UPCOMING_PATH)
   const bySituation = SITUATION_PATHS.flatMap((path) => items.filter((page) => page.path === path))
   return (
     <>
@@ -84,21 +83,6 @@ function SolutionsMenu({ items, lang, more, situations }: { items: Guide[]; lang
           <h2 className="mt-12 title-group text-ink-950 lg:mt-16">{situations}</h2>
           <IconCards pages={bySituation} icons={SITUATIONS} lang={lang} more={more} heading="h3" cols="lg:grid-cols-4" />
         </>
-      ) : null}
-      {upcoming ? (
-        <a
-          href={pageHref(lang, upcoming.path)}
-          className="mt-4 flex flex-col gap-1 rounded-card border border-dashed border-ink-300 p-5 transition-colors hover:border-bamboo-300 hover:bg-white sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-        >
-          <span>
-            <span className="block text-[1rem] font-semibold text-ink-950">{upcoming.title}</span>
-            <span className="mt-1 block line-clamp-2 text-sm leading-relaxed text-ink-600">{upcoming.description}</span>
-          </span>
-          <span className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-bamboo-700">
-            {more}
-            <ArrowRight size={15} aria-hidden="true" />
-          </span>
-        </a>
       ) : null}
     </>
   )

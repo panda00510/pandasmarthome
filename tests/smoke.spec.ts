@@ -62,11 +62,9 @@ const SAMPLES = [
   '/how-it-works/',
   '/guides/',
   '/guides/what-is-matter/',
-  '/products/',
-  '/custom-hardware/',
+  '/room-control/',
   '/signage/',
-  '/software/',
-  '/compare/',
+  '/ai-booking/',
   '/faq/',
   '/glossary/',
   '/contact/',
@@ -86,12 +84,13 @@ for (const { prefix } of LANGS) {
 }
 
 test.describe('main menu', () => {
-  test('desktop menu puts smart home and business first', async ({ page }) => {
+  test('desktop menu puts business first, then WhatsApp booking and smart home', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
     const items = page.getByRole('navigation', { name: en.a11y.navPrimary }).locator(':scope > *')
-    await expect(items.nth(0)).toContainText(en.nav.groups.smartHome)
-    await expect(items.nth(1)).toContainText(en.nav.groups.business)
+    await expect(items.nth(0)).toContainText(en.nav.groups.business)
+    await expect(items.nth(1)).toContainText(en.nav.items.find((item) => item.id === 'software')!.label)
+    await expect(items.nth(2)).toContainText(en.nav.groups.smartHome)
   })
 
   test('phone menu opens with the enquiry button in view', async ({ page }) => {
@@ -119,10 +118,10 @@ test.describe('enquiry dialog', () => {
   })
 
   test('opens over another page without leaving it, and closes from the backdrop', async ({ page }) => {
-    await page.goto('/products/')
+    await page.goto('/signage/')
     await page.locator('header a[data-contact-dialog]').first().click()
     await expect(dialog(page)).toBeVisible()
-    expect(new URL(page.url()).pathname).toBe('/products/')
+    expect(new URL(page.url()).pathname).toBe('/signage/')
     await page.mouse.click(5, 5)
     await expect(dialog(page)).toHaveCount(0)
   })
@@ -151,20 +150,18 @@ test.describe('enquiry dialog', () => {
   })
 
   for (const { prefix, t } of LANGS) {
-    test(`sends a pre-order from the dialog (${prefix || '/en'})`, async ({ page }) => {
+    test(`sends a meeting room enquiry from the dialog (${prefix || '/en'})`, async ({ page }) => {
       const posted = await catchEnquiry(page)
       await page.goto(`${prefix}/`)
       await page.locator('#top a[data-contact-dialog]').first().click()
       const form = dialog(page)
-      const device = t.products.items[1].title
       await form.locator('[name=name]').fill('Smoke test')
       await form.locator('[name=contact]').fill('smoke@example.com')
-      await form.locator('[name=projectType]').selectOption({ label: t.homePage.contact.projectTypes.preorder })
-      await form.locator('[name=device]').selectOption({ label: device })
+      await form.locator('[name=projectType]').selectOption({ label: t.homePage.contact.projectTypes.control })
       await form.locator('button[type=submit]').click()
       await expect(form.getByText(t.contact.states.successTitle)).toBeVisible()
       expect(posted).toHaveLength(1)
-      expect(posted[0]).toMatchObject({ name: 'Smoke test', projectType: t.homePage.contact.projectTypes.preorder, device })
+      expect(posted[0]).toMatchObject({ name: 'Smoke test', projectType: t.homePage.contact.projectTypes.control })
       expect(posted[0]).not.toHaveProperty('homeType')
     })
   }
@@ -185,28 +182,21 @@ test.describe('enquiry form on /contact/', () => {
       await form.locator('summary').click()
       await form.locator('[name=startWith]').selectOption({ index: 1 })
       await form.locator('[name=message]').fill('Keep this message')
-      // Then a pre-order: the residential fields go, the message stays.
-      await form.locator('[name=projectType]').selectOption({ label: types.preorder })
+      // Then a business enquiry: the residential fields go, the message stays.
+      await form.locator('[name=projectType]').selectOption({ label: types.software })
       await expect(form.locator('[name=homeType]')).toHaveCount(0)
-      const device = t.products.items[3].title
-      await form.locator('[name=device]').selectOption({ label: device })
       await form.locator('button[type=submit]').click()
       await expect(page.getByText(t.contact.states.successTitle)).toBeVisible()
-      expect(posted[0]).toMatchObject({ projectType: types.preorder, device, message: 'Keep this message' })
+      expect(posted[0]).toMatchObject({ projectType: types.software, message: 'Keep this message' })
       expect(posted[0]).not.toHaveProperty('homeType')
       expect(posted[0]).not.toHaveProperty('startWith')
       // The form resets after a successful send.
       await expect(form.locator('[name=projectType]')).toHaveValue('')
-      await expect(form.locator('[name=device]')).toHaveCount(0)
     })
   }
 })
 
-test('compare table links each model to its specs', async ({ page }) => {
-  await page.goto('/compare/')
-  for (const item of en.products.items) {
-    await expect(page.locator(`thead a[href="/products/#${item.id}"]`)).toHaveCount(1)
-  }
-  await page.goto('/products/')
-  for (const item of en.products.items) await expect(page.locator(`#${item.id}`)).toHaveCount(1)
+test('the smart home page lists the devices we supply, under the ids old /products/ links use', async ({ page }) => {
+  await page.goto('/smart-home/')
+  for (const group of en.products.install.groups) await expect(page.locator(`#${group.id}`)).toHaveCount(1)
 })

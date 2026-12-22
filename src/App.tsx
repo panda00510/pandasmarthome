@@ -133,17 +133,13 @@ function Page({ path, guide }: { path: string; guide: Guide | undefined }) {
     const { HubPage } = v.hub!
     return <HubPage hub={hubOf(path)!} />
   }
-  if (view === 'products') {
-    const { ProductsPage } = v.products!
-    return <ProductsPage />
-  }
   if (view === 'software') {
     const { SoftwarePage } = v.software!
     return <SoftwarePage />
   }
-  if (view === 'hardware') {
-    const { HardwarePage } = v.hardware!
-    return <HardwarePage />
+  if (view === 'control') {
+    const { ControlPage } = v.control!
+    return <ControlPage />
   }
   if (view === 'signage') {
     const { SignagePage } = v.signage!
@@ -156,10 +152,6 @@ function Page({ path, guide }: { path: string; guide: Guide | undefined }) {
   if (view === 'contact') {
     const { ContactPage } = v.contact!
     return <ContactPage />
-  }
-  if (view === 'compare') {
-    const { ComparePage } = v.compare!
-    return <ComparePage />
   }
   if (view === 'faq') {
     const { FaqPage } = v.faq!

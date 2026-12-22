@@ -12,8 +12,9 @@ export function NotFound() {
   const { t, lang } = useI18n()
   const label = (id: string) => t.nav.items.find((item) => item.id === id)!.label
   const links = [
+    { label: t.control.navLabel, href: pageHref(lang, 'room-control/') },
+    { label: t.signage.navLabel, href: pageHref(lang, 'signage/') },
     { label: label('solutions'), href: pageHref(lang, 'solutions/') },
-    { label: label('products'), href: pageHref(lang, 'products/') },
     { label: t.nav.showroom, href: showroomHref(lang) },
     { label: t.notFound.contact, href: `${pageHref(lang)}#contact` },
   ]

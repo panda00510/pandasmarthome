@@ -16,8 +16,8 @@ export const brand = {
   shortNameZh: 'Panda',
   /** Two-letter/word mark fallback if the SVG mark fails to render. */
   initials: 'P',
-  taglineEn: 'Smart home installation and digital signage in Singapore',
-  taglineZh: '新加坡智能家居安装与数字信息屏',
+  taglineEn: 'Meeting room control, digital signage and smart homes in Singapore',
+  taglineZh: '新加坡会议室中控、数字信息屏与智能家居',
 } as const
 
 /**

@@ -13,7 +13,6 @@ export const whatsapp: Content['whatsapp'] = {
     'solutions/smart-door-locks/': '你好，我想咨询智能门锁。我的问题：',
     'solutions/home-control/': '你好，我想咨询控制面板和智能开关。我的问题：',
     'solutions/energy-monitoring/': '你好，我想咨询用电监测和安全传感器。我的问题：',
-    'solutions/upcoming-products/': '你好，我想咨询监控 AI 分析盒 / 跌倒检测。我的问题：',
     'homes/': '你好，我在规划智能家居。我的户型和情况：',
     'homes/bto-smart-home/': '你好，我在规划 BTO 新房的智能家居。我的情况：',
     'homes/hdb-resale-smart-home/': '你好，我在规划组屋转售房的智能家居。我的情况：',

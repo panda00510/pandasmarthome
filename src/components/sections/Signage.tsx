@@ -25,7 +25,7 @@ import { pageHref, useI18n } from '../../i18n/context'
 
 /**
  * Panda Signage: information screens and meeting room door panels. Same
- * shape as the custom-hardware page; no prices, no client list.
+ * shape as the Panda Control page; no client list.
  */
 
 const ICONS: Record<string, LucideIcon> = {
@@ -42,8 +42,8 @@ const ICONS: Record<string, LucideIcon> = {
 }
 
 const RELATED: Record<string, string> = {
-  hardware: 'custom-hardware/',
-  software: 'software/',
+  control: 'room-control/',
+  software: 'ai-booking/',
   home: 'solutions/',
 }
 

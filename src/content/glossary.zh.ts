@@ -40,7 +40,7 @@ export const glossary: Glossary = {
           id: 'bluetooth-le',
           term: '低功耗蓝牙（Bluetooth LE）',
           body: '手机和很多小设备（包括 ESP32 芯片）内置的短距离、低功耗无线方式。有些智能门锁用它通过手机 App 开锁，方便，但要看手机电量和 App 是否正常。',
-          links: [g('smart-door-lock-guide'), g('esp32-ai-voice-assistant-what-it-can-do')],
+          links: [g('smart-door-lock-guide')],
         },
         {
           id: 'infrared',
@@ -51,8 +51,8 @@ export const glossary: Glossary = {
         {
           id: 'mqtt',
           term: 'MQTT',
-          body: '一种轻量的消息协议：设备通过你自己网络上的消息服务器上报数据、接收指令。它和 Home Assistant、ESPHome、Matter 一样，是定制设备接入你现有系统、中间不经过厂商云端的方式之一。',
-          links: [g('custom-esp32-device-or-off-the-shelf'), 'custom-hardware/'],
+          body: '一种轻量的消息协议：设备通过你自己网络上的消息服务器上报数据、接收指令。它和 Home Assistant、ESPHome、Matter 一样，是设备接入你现有系统、中间不经过厂商云端的方式之一。',
+          links: [g('home-assistant-installation-singapore')],
         },
       ],
     },
@@ -82,13 +82,13 @@ export const glossary: Glossary = {
           id: 'home-assistant',
           term: 'Home Assistant',
           body: '一个使用广泛的开源智能家居平台，运行在你家里的硬件上。它能把很多品牌的设备接到一处，自动化和控制面板在本地网络上就能用，但比云端 App 需要更多设置和维护。',
-          links: [g('local-smart-home-vs-google-apple-smartthings'), g('custom-esp32-device-or-off-the-shelf')],
+          links: [g('local-smart-home-vs-google-apple-smartthings'), g('home-assistant-installation-singapore')],
         },
         {
           id: 'esphome',
           term: 'ESPHome',
-          body: '给 ESP32 等芯片用的开源固件，用配置文件设置，能让设备不经厂商云端直接接入 Home Assistant。我们的桌面触摸面板运行的就是 ESPHome。',
-          links: [g('custom-esp32-device-or-off-the-shelf'), 'products/'],
+          body: '给 ESP32 等芯片用的开源固件，用配置文件设置，能让设备不经厂商云端直接接入 Home Assistant。',
+          links: [g('home-assistant-touch-panel-buy-or-build')],
         },
         {
           id: 'scene',
@@ -256,25 +256,19 @@ export const glossary: Glossary = {
     },
     {
       id: 'business',
-      title: '我们的硬件与信息屏',
+      title: '信息屏与会议室控制',
       terms: [
-        {
-          id: 'esp32',
-          term: 'ESP32',
-          body: '一系列低成本的微控制器——只运行一个程序的小芯片，内置 Wi-Fi 和低功耗蓝牙。我们基于 ESP32 和 ESP32-S3 定制语音助手、触摸面板、传感器和继电器。因为带无线发射器，要商业销售的设备需要符合 IMDA 的要求。',
-          links: [g('custom-esp32-device-or-off-the-shelf'), g('esp32-ai-voice-assistant-what-it-can-do')],
-        },
-        {
-          id: 'lvgl',
-          term: 'LVGL',
-          body: '一个开源图形库，用来在微控制器驱动的小屏幕上做触摸界面。我们的触摸面板和桌面信息屏用 LVGL 开发，界面只为一个用途设计。',
-          links: ['custom-hardware/', 'products/'],
-        },
         {
           id: 'digital-signage',
           term: '信息屏（数字标牌）',
           body: '显示菜单、通知、欢迎语或当天会议的屏幕。一套信息屏由屏幕、播放器、内容管理方式和一个负责更新的人组成；缓存在播放器里的内容在断网时照样播放。Panda Signage 是自托管的。',
           links: [g('digital-signage-small-office-shop-singapore'), 'signage/'],
+        },
+        {
+          id: 'room-control',
+          term: '会议室中控（AV 中控）',
+          body: '用一块面板控制整间会议室：开显示、切到正确的信号源、调到合适音量、摄像机到预置位，会后一键全关。Panda Control 在浏览器里配置，通过各设备自己的网络协议控制它们。',
+          links: ['room-control/', g('av-control-meeting-rooms-hotels-singapore')],
         },
         {
           id: 'room-panel',

@@ -3,7 +3,7 @@ title: Android signage on RK3568 boards and tablets
 heading: Android signage on RK3568 boards and tablets
 description: Panda Signage installs as an Android app on RK3568 boards and tablets. When you do not reflash, and when a custom system image is a separate job.
 published: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-22
 points: Panda Signage is an APK on Android 11 or later, so a normal install does not replace the board's system image | An RK3568 board, a tablet and a commercial Android display can run the same app; check the Android version before you buy the box | Reflashing is its own scope, for boards that cannot install an app or return to a vendor launcher after reboot
 ---
 An RK3568 board, an Android tablet and a commercial display with Android built in can all run Panda Signage, because the player is an app installed on Android 11 or later. Installing that app does not mean reflashing the board. Reflashing replaces the Android system image, and that is a different job, done only when the image that shipped will not run the app.
@@ -30,7 +30,7 @@ Same app, different box. Pick the box for where it lives and how it is powered.
 - **Android tablet:** a touch screen with a battery. Fine when someone must tap the screen, and a poor choice when it stays plugged in on a wall all day: the battery wears, and a consumer tablet still wants system updates and a home screen. Our note on [using a tablet as a Home Assistant panel](/guides/home-assistant-touch-panel-buy-or-build/) is about that home-dashboard job, which is a different app.
 - **Commercial Android display:** the screen and the player in one chassis, Android built in. Same requirement: Android 11 or later, and a way to install and start the app. Other player platforms are assessed on request. We do not list them as supported until that check is done.
 
-A small counter screen, such as a queue number or a menu with a few lines, is often an ESP32 device rather than an RK3568 player. That is [custom hardware](/custom-hardware/), not this app.
+A small counter screen, such as a queue number or a menu with a few lines, is often a simpler device than an RK3568 player. We do not build those; this app is for Android screens.
 
 ## Can one console cover more than one site?
 

@@ -14,8 +14,7 @@ const LANGS: { code: Lang; label: string }[] = [
 
 const PAGE_ITEMS: Record<string, string> = {
   solutions: 'solutions/',
-  products: 'products/',
-  software: 'software/',
+  software: 'ai-booking/',
   homes: 'homes/',
   process: 'how-it-works/',
 }
@@ -68,20 +67,6 @@ export function Header() {
   }
   const dark = false
 
-  const deskDevicesLink: NavLink = {
-    key: 'devices',
-    label: t.nav.items.find((entry) => entry.id === 'products')!.label,
-    href: pageHref(lang, 'products/'),
-    current: path === 'products/' || inSection('compare/'),
-  }
-
-  const customHardwareLink: NavLink = {
-    key: 'hardware',
-    label: t.hardware.navLabel,
-    href: pageHref(lang, 'custom-hardware/'),
-    current: path === 'custom-hardware/',
-  }
-
   const smartHomeLinks: NavLink[] = [
     {
       key: 'smart-home',
@@ -95,11 +80,13 @@ export function Header() {
   const smartHomeActive =
     path === 'smart-home/' || inSection('solutions/') || inSection('homes/') || inSection('how-it-works/')
 
+  // Business first (2026-12-22): meeting room control and signage in the dropdown, WhatsApp AI booking on its own.
   const businessLinks: NavLink[] = [
+    { key: 'control', label: t.control.navLabel, href: pageHref(lang, 'room-control/'), current: path === 'room-control/' },
     { key: 'signage', label: t.signage.navLabel, href: pageHref(lang, 'signage/'), current: path === 'signage/' },
-    byId('software'),
   ]
-  const businessActive = path === 'signage/' || path === 'software/'
+  const businessActive = path === 'room-control/' || path === 'signage/'
+  const aiBookingLink = byId('software')
 
   const guidesLink: NavLink = {
     key: 'guides',
@@ -109,10 +96,9 @@ export function Header() {
   }
 
   const mobileGroups = [
-    // Same order as the desktop bar: installation first, then business, then AI hardware.
+    // Same order as the desktop bar: business first, then smart home.
+    { id: 'business-menu', label: t.nav.groups.business, items: [...businessLinks, aiBookingLink] },
     { id: 'smarthome-menu', label: t.nav.groups.smartHome, items: smartHomeLinks },
-    { id: 'business-menu', label: t.nav.groups.business, items: businessLinks },
-    { id: 'hardware-menu', label: t.nav.groups.hardware, items: [deskDevicesLink, customHardwareLink] },
     { id: 'resources-menu', label: t.nav.groups.resources, items: [guidesLink] },
   ]
 
@@ -150,13 +136,6 @@ export function Header() {
 
         <nav aria-label={t.a11y.navPrimary} className="hidden items-center gap-1 min-[1280px]:flex">
           <NavMenu
-            id="smarthome-menu"
-            label={t.nav.groups.smartHome}
-            items={smartHomeLinks}
-            active={smartHomeActive}
-            dark={dark}
-          />
-          <NavMenu
             id="business-menu"
             label={t.nav.groups.business}
             items={businessLinks}
@@ -164,19 +143,19 @@ export function Header() {
             dark={dark}
           />
           <a
-            href={deskDevicesLink.href}
-            aria-current={deskDevicesLink.current ? 'page' : undefined}
-            className={topLinkClass(deskDevicesLink.current)}
+            href={aiBookingLink.href}
+            aria-current={aiBookingLink.current ? 'page' : undefined}
+            className={topLinkClass(aiBookingLink.current)}
           >
-            {deskDevicesLink.label}
+            {aiBookingLink.label}
           </a>
-          <a
-            href={customHardwareLink.href}
-            aria-current={customHardwareLink.current ? 'page' : undefined}
-            className={topLinkClass(customHardwareLink.current)}
-          >
-            {customHardwareLink.label}
-          </a>
+          <NavMenu
+            id="smarthome-menu"
+            label={t.nav.groups.smartHome}
+            items={smartHomeLinks}
+            active={smartHomeActive}
+            dark={dark}
+          />
           <a
             href={guidesLink.href}
             aria-current={guidesLink.current ? 'page' : undefined}

@@ -4,7 +4,7 @@ import { businessProfile } from '../config/business'
 import { ogImageFor } from '../config/ogImages'
 import { site, socialLinks } from '../config/site'
 import { faqGroups, homeFaqItems } from '../content/faqGroups'
-import { guidePath, guidesIn, hubOf, pageMeta, pagesIn, UPCOMING_PATH } from '../content/guides'
+import { guidePath, guidesIn, hubOf, pageMeta, pagesIn } from '../content/guides'
 import { langPath, useI18n } from '../i18n/context'
 
 /** Upsert a `<meta>` tag by its name/property attribute. */
@@ -107,7 +107,7 @@ export function Seo() {
 
   const business: Record<string, unknown> = {
     // HomeAndConstructionBusiness is the specific type for installation.
-    // ProfessionalService covers signage, software and custom hardware work.
+    // ProfessionalService covers room control, signage and WhatsApp booking work as well as homes.
     '@type': ['HomeAndConstructionBusiness', 'ProfessionalService'],
     '@id': site.url ? `${site.url}#business` : undefined,
     name: lang === 'zh' ? site.companyNameZh : site.companyName,
@@ -118,7 +118,7 @@ export function Seo() {
     image: site.url ? site.url + brandAssets.ogImage : undefined,
     areaServed,
     knowsLanguage: ['en', 'zh-Hans'],
-    knowsAbout: ['Smart home installation', 'Home Assistant', 'Digital signage', 'Panda Signage', 'AV control', 'LED video wall', 'Model Context Protocol', 'ESP32', 'ESPHome', 'MQTT', 'Matter', 'Zigbee', 'Thread'],
+    knowsAbout: ['Meeting room control', 'AV control', 'Panda Control', 'Digital signage', 'Panda Signage', 'WhatsApp booking', 'LED video wall', 'Smart home installation', 'Home Assistant', 'Matter', 'Zigbee', 'Thread'],
     // Registered entity number (UEN), only when configured.
     identifier: site.registrationNumber
       ? { '@type': 'PropertyValue', propertyID: 'UEN', value: site.registrationNumber }
@@ -151,6 +151,17 @@ export function Seo() {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
+          name: t.control.homeTitle,
+          description: t.control.homeLead,
+          serviceType: t.control.eyebrow,
+          url: site.url ? site.url + langPath(lang, 'room-control/') : undefined,
+          areaServed,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
           name: t.signage.homeTitle,
           description: t.signage.homeLead,
           serviceType: t.signage.eyebrow,
@@ -162,32 +173,10 @@ export function Seo() {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: t.hardware.title,
-          description: t.hardware.lead,
-          serviceType: t.hardware.eyebrow,
-          url: site.url ? site.url + langPath(lang, 'custom-hardware/') : undefined,
-          areaServed,
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
           name: t.software.homeTitle,
           description: t.software.homeLead,
           serviceType: t.software.eyebrow,
-          url: site.url ? site.url + langPath(lang, 'software/') : undefined,
-          areaServed,
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: t.products.title,
-          description: t.products.lead,
-          serviceType: t.products.eyebrow,
-          url: site.url ? site.url + langPath(lang, 'products/') : undefined,
+          url: site.url ? site.url + langPath(lang, 'ai-booking/') : undefined,
           areaServed,
         },
       },
@@ -287,14 +276,9 @@ export function Seo() {
                 ...(guide.kind === 'guide'
                   ? [{ name: t.guides.eyebrow, item: site.url + langPath(lang, 'guides/') }]
                   : []),
-                // Smart home topic pages sit under the overview, then their hub (named as in the menu);
-                // the products-in-development page sits under /products/.
-                ...(guide.path === UPCOMING_PATH
-                  ? [{ name: navLabel('products'), item: site.url + langPath(lang, 'products/') }]
-                  : topicHub || guide.path === 'how-it-works/'
-                    ? [smartHomeCrumb]
-                    : []),
-                ...(topicHub && guide.path !== UPCOMING_PATH
+                // Smart home topic pages sit under the overview, then their hub (named as in the menu).
+                ...(topicHub || guide.path === 'how-it-works/' ? [smartHomeCrumb] : []),
+                ...(topicHub
                   ? [{ name: navLabel(topicHub), item: site.url + langPath(lang, `${topicHub}/`) }]
                   : []),
                 { name: guide.title, item: site.url + langPath(lang, guide.path) },
@@ -304,53 +288,9 @@ export function Seo() {
       ].filter(Boolean)
     : []
 
-  // The four desk devices state an indicative SGD price and pre-order status
-  // on this page. Product + Offer repeats those facts. No review, no rating,
-  // no shipping or returns policy — none of those are published. Installed
-  // smart-home gear further down the page has no list price, so it is not a
-  // Product. These stay anchors on /products/ rather than thin extra URLs.
-  const productList =
-    path === 'products/'
-      ? {
-          '@type': 'ItemList',
-          name: t.products.title,
-          itemListElement: t.products.items.map((item, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            item: {
-              '@type': 'Product',
-              name: item.title,
-              description: `${item.body} ${t.products.status}. ${t.products.finePrint[0]} ${t.products.finePrint[1]}`,
-              brand: { '@type': 'Brand', name: brand.name },
-              url: url ? `${url}#${item.id}` : undefined,
-              offers: {
-                '@type': 'Offer',
-                url: url ? `${url}#${item.id}` : undefined,
-                priceCurrency: 'SGD',
-                price: item.priceSgd,
-                availability: 'https://schema.org/PreOrder',
-                description: `${t.products.priceLabel}. ${t.products.finePrint[1]}`,
-              },
-            },
-          })),
-        }
-      : null
-
-  const productFaq =
-    path === 'products/'
-      ? {
-          '@type': 'FAQPage',
-          mainEntity: t.products.faq.map((item) => ({
-            '@type': 'Question',
-            name: item.q,
-            acceptedAnswer: { '@type': 'Answer', text: item.a },
-          })),
-        }
-      : null
-
-  // Starting prices for custom software. No client list and no ratings.
+  // WhatsApp AI booking: monthly starting prices. No client list and no ratings.
   const softwareList =
-    path === 'software/'
+    path === 'ai-booking/'
       ? {
           '@type': 'ItemList',
           name: t.software.title,
@@ -368,7 +308,7 @@ export function Seo() {
                 priceCurrency: 'SGD',
                 priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'SGD', minPrice: item.priceSgd },
                 url: url ? `${url}#${item.id}` : undefined,
-                description: t.software.priceLabel,
+                description: t.software.priceFrom.replaceAll('{amount}', `S$${item.priceSgd}`),
               },
             },
           })),
@@ -376,7 +316,7 @@ export function Seo() {
       : null
 
   const softwareFaq =
-    path === 'software/'
+    path === 'ai-booking/'
       ? {
           '@type': 'FAQPage',
           mainEntity: [...t.software.faq, ...t.software.requests.items].map((item) => ({
@@ -387,42 +327,33 @@ export function Seo() {
         }
       : null
 
-  // Custom ESP32 hardware: one Service with its capability groups as an
-  // OfferCatalog. No prices, no client list, no ratings.
-  const hardwareService =
-    path === 'custom-hardware/'
+  // Panda Control: one Service with its capabilities as an OfferCatalog. No prices (quoted per room).
+  const controlService =
+    path === 'room-control/'
       ? {
           '@type': 'Service',
-          name: t.hardware.title,
-          serviceType: t.hardware.eyebrow,
-          description: `${t.hardware.lead} ${t.hardware.tiersNote}`,
+          name: t.control.title,
+          serviceType: t.control.eyebrow,
+          description: `${t.control.lead} ${t.control.priceBody}`,
           provider: site.url ? { '@id': `${site.url}#business` } : undefined,
           areaServed: { '@type': 'Country', name: 'Singapore' },
           url: url ?? undefined,
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
-            name: t.hardware.groupsTitle,
-            itemListElement: t.hardware.groups.map((group) => ({
+            name: t.control.groupsTitle,
+            itemListElement: t.control.groups.map((group) => ({
               '@type': 'Offer',
               itemOffered: { '@type': 'Service', name: group.title, description: group.body },
             })),
           },
-          // Indicative starting prices per level of custom, as on the page.
-          offers: t.hardware.tiers.map((tier) => ({
-            '@type': 'Offer',
-            name: tier.title,
-            description: tier.body,
-            priceCurrency: 'SGD',
-            priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'SGD', minPrice: tier.priceSgd },
-          })),
         }
       : null
 
-  const hardwareFaq =
-    path === 'custom-hardware/'
+  const controlFaq =
+    path === 'room-control/'
       ? {
           '@type': 'FAQPage',
-          mainEntity: t.hardware.faq.map((item) => ({
+          mainEntity: t.control.faq.map((item) => ({
             '@type': 'Question',
             name: item.q,
             acceptedAnswer: { '@type': 'Answer', text: item.a },
@@ -472,8 +403,7 @@ export function Seo() {
         }
       : null
 
-  // /solutions/ and /homes/ list their topic pages; /guides/ lists every guide; /compare/ lists the services it
-  // compares. The four desk devices are Product nodes on /products/, not repeated here.
+  // /solutions/ and /homes/ list their topic pages; /guides/ lists every guide.
   const hubName = hubOf(path)
   const listed = hubName
     ? pagesIn(lang)
@@ -481,8 +411,6 @@ export function Seo() {
         .map((page) => ({ name: page.title, path: page.path }))
     : path === 'guides/'
       ? guidesIn(lang).map((item) => ({ name: item.title, path: guidePath(item.slug) }))
-      : path === 'compare/'
-      ? t.compare.services.map((item) => ({ name: item.title, path: item.path, description: item.fits }))
       : null
   const pageList =
     listed && site.url
@@ -538,12 +466,10 @@ export function Seo() {
         ? [homeFaq]
         : path === 'smart-home/'
           ? [faq]
-          : path === 'products/'
-          ? [productList, productFaq]
-          : path === 'software/'
+          : path === 'room-control/'
+          ? [controlService, controlFaq]
+          : path === 'ai-booking/'
             ? [softwareList, softwareFaq]
-            : path === 'custom-hardware/'
-              ? [hardwareService, hardwareFaq]
               : path === 'signage/'
                 ? [signageService, signageFaq]
                 : path === 'faq/'

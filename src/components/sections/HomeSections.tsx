@@ -1,230 +1,121 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Box,
-  Camera,
-  ChevronDown,
-  CodeXml,
-  Mic,
-  Monitor,
-  Zap,
-} from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Box, ChevronDown, MessageCircle, Monitor, SlidersHorizontal } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { ProductArt } from '../graphics/ProductFigures'
 import { findGuide } from '../../content/guides'
-import { Button, PhotoTag, SectionHeading } from '../ui'
+import { Button, SectionHeading } from '../ui'
 import { homeFaqItems } from '../../content/faqGroups'
 import { pageHref, useI18n } from '../../i18n/context'
 import { showroomHref } from '../../lib/showroom'
 import { HOME_TYPE_PAGES } from '../../lib/homes'
 
-function formatPrice(template: string, amount: number) {
-  return template.replaceAll('{amount}', `S$${amount}`)
-}
-
-const CAPABILITY_ICONS: Record<string, LucideIcon> = {
-  voice: Mic,
-  agent: Zap,
-  vision: Camera,
-}
-
-/** Three on the homepage; the full list of twelve is on /custom-hardware/. */
-const FEATURED_CAPABILITIES = ['voice', 'agent', 'vision'] as const
-
-/** One guide per line of work: smart home, signage, AI hardware. */
+/** One guide per line of work: meeting room control, WhatsApp booking, smart home. */
 const HOME_GUIDE_SLUGS = [
+  'av-control-meeting-rooms-hotels-singapore',
+  'whatsapp-booking-system-small-shop-singapore',
   'renovation-smart-home-prep',
-  'digital-signage-small-office-shop-singapore',
-  'esp32-ai-voice-assistant-what-it-can-do',
 ] as const
 
-/** The four pre-order desk devices, linking to their specs on /products/. */
-export function DeskDevicesSection() {
-  const { t, lang } = useI18n()
-  const h = t.homePage.devices
-  const p = t.products
-
-  return (
-    <section id="devices" className="band border-t border-ink-950/12 bg-surface">
-      <div className="shell">
-        <SectionHeading eyebrow={h.eyebrow} title={h.title} lead={h.lead} shortOnPhone split />
-
-        <ul className="reveal-group mt-9 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-12 lg:grid-cols-4">
-          {p.items.map((item, i) => (
-            <li key={item.id} data-reveal className="flex">
-              <a
-                href={`${pageHref(lang, 'products/')}#${item.id}`}
-                className="card group flex w-full flex-col overflow-hidden bg-paper!"
-              >
-                <span className="art-stage relative block aspect-[4/3] w-full overflow-hidden border-b border-ink-950/12">
-                  <span className="absolute inset-0 p-3 max-sm:pt-6 sm:p-4">
-                    <ProductArt id={item.id} lang={lang} />
-                  </span>
-                  <PhotoTag className="max-sm:top-1! max-sm:bottom-auto! max-sm:left-1! max-sm:px-1.5! max-sm:text-[0.5625rem]! max-sm:tracking-normal!">{p.illustration}</PhotoTag>
-                </span>
-
-                <span className="flex flex-1 flex-col p-3 sm:p-5">
-                  <span className="flex items-center justify-between">
-                    <span className="numeral text-[0.6875rem] font-semibold text-ember-500">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <ArrowUpRight
-                      size={15}
-                      aria-hidden="true"
-                      className="text-ink-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink-950"
-                    />
-                  </span>
-
-                  <span className="title-card mt-2 block text-ink-950 transition-colors group-hover:text-brand sm:mt-2.5 lg:min-h-[3rem]">
-                    {item.title}
-                  </span>
-                  <span className="mt-2 hidden text-sm leading-relaxed text-ink-600 sm:block lg:min-h-[4.25rem]">
-                    {item.summary}
-                  </span>
-
-                  <span className="mt-auto flex items-baseline justify-between border-t border-ink-950/10 pt-3 sm:pt-4">
-                    <span className="font-mono text-sm font-semibold text-brand tabular-nums">
-                      {formatPrice(p.priceFrom, item.priceSgd)}
-                    </span>
-                    <span className="hidden items-center gap-1 text-xs font-semibold text-ink-700 group-hover:text-brand sm:inline-flex">
-                      {t.guides.learnMore}
-                      <ArrowRight size={13} aria-hidden="true" />
-                    </span>
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-7 flex flex-col gap-3 border-y border-ink-950/12 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-            <a href={pageHref(lang, 'products/')} className="link-more hover:text-ink-950">
-              {h.viewAll}
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
-            <a href={pageHref(lang, 'compare/')} className="link-more text-ink-700! hover:text-ink-950!">
-              {h.compareCta}
-              <ArrowRight size={14} aria-hidden="true" />
-            </a>
-          </div>
-          <a
-            href={pageHref(lang, 'solutions/upcoming-products/')}
-            className="inline-flex min-h-11 items-center gap-2 text-sm text-ink-600 transition-colors hover:text-ink-950"
-          >
-            <span className="rounded-[2px] border border-ember-500/35 bg-paper px-2 py-0.5 font-mono text-[0.65rem] font-semibold tracking-[0.08em] text-ember-600 uppercase">
-              {t.upcoming.eyebrow}
-            </span>
-            <span className="underline decoration-ink-300 underline-offset-3">{t.upcoming.title}</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/** Custom ESP32 AI hardware: three capabilities and the three price levels. */
-export function CustomHardwareSection() {
-  const { t, lang } = useI18n()
-  const c = t.homePage.customBand
-  const hw = t.hardware
-  const featured = FEATURED_CAPABILITIES.map((id) => hw.groups.find((g) => g.id === id)!).filter(Boolean)
-
-  return (
-    <section id="custom-hardware" className="band relative isolate overflow-hidden bg-ink-950 text-paper">
-      <div aria-hidden="true" className="hairline-dark pointer-events-none absolute inset-x-0 top-0" />
-      <div aria-hidden="true" className="stage-grid pointer-events-none absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="stage-glow pointer-events-none absolute -inset-[10%] -z-10" />
-
-      <div className="shell">
-        <SectionHeading eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="dark" shortOnPhone split />
-
-        <ul className="reveal-group mt-10 grid overflow-hidden rounded-card border border-paper/14 bg-paper/[0.03] lg:mt-12 lg:grid-cols-3">
-          {featured.map((group, i) => {
-            const Icon = CAPABILITY_ICONS[group.id] ?? Mic
-            return (
-              <li
-                key={group.id}
-                data-reveal
-                className="flex flex-col border-b border-paper/12 p-5 last:border-b-0 sm:p-6 lg:border-r lg:border-b-0 lg:last:border-r-0"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="grid size-9 place-items-center rounded-[2px] border border-ember-300/35 bg-ember-300/12 text-ember-300">
-                    <Icon size={16} aria-hidden="true" />
-                  </span>
-                  <span className="numeral text-xs font-semibold text-ember-300">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <h3 className="title-card mt-4 text-paper lg:min-h-[3rem]">{group.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-300">{group.body}</p>
-                <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-[2px] border border-paper/14 bg-paper/[0.05] px-2 py-0.5 font-mono text-[0.6875rem] text-paper/85"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            )
-          })}
-        </ul>
-
-        {/* Three transparent custom levels + CTA */}
-        <div className="mt-8 rounded-card border border-paper/16 bg-[#192922] p-5 sm:p-7">
-          <div className="flex flex-col gap-4 border-b border-paper/12 pb-5 lg:flex-row lg:items-center lg:justify-between">
-            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-ember-300 uppercase">
-              {c.tiersLabel}
-            </p>
-            <Button as="a" href={pageHref(lang, 'custom-hardware/')} variant="glow" size="md" className="w-full sm:w-auto">
-              {c.cta}
-              <ArrowRight size={16} aria-hidden="true" />
-            </Button>
-          </div>
-          <ol className="mt-5 grid gap-5 lg:grid-cols-3 lg:divide-x lg:divide-paper/12">
-            {hw.tiers.map((tier, i) => (
-              <li
-                key={tier.title}
-                className={`${i > 0 ? 'lg:pl-6' : ''} ${i < hw.tiers.length - 1 ? 'lg:pr-6' : ''}`.trim()}
-              >
-                <span className="numeral text-xs font-semibold text-ember-300">
-                  {formatPrice(hw.tierPriceFrom, tier.priceSgd)}
-                </span>
-                <h3 className="mt-1.5 font-display text-[1.0625rem] leading-snug font-medium text-paper lg:min-h-[3.25rem]">
-                  {tier.title}
-                </h3>
-                <p className="mt-1.5 hidden text-sm leading-relaxed text-ink-300 sm:block">{tier.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  )
+type BusinessCard = {
+  key: string
+  href: string
+  icon: LucideIcon
+  badge: string
+  title: string
+  lead: string
+  chips: string[]
+  cta: string
 }
 
 /**
- * What we install: Panda Smart Home (home types, the five process steps),
- * then Panda Signage and custom software.
+ * What we set up: the three business lines first (Panda Control, Panda
+ * Signage, WhatsApp AI booking), then Panda Smart Home (home types and the
+ * five process steps).
  */
 export function SystemsSection() {
   const { t, lang } = useI18n()
   const s = t.homePage.systems
-  const sg = t.signage
-  const sw = t.software
+  const cards: BusinessCard[] = [
+    {
+      key: 'control',
+      href: pageHref(lang, 'room-control/'),
+      icon: SlidersHorizontal,
+      badge: s.controlBadge,
+      title: t.control.homeTitle,
+      lead: t.control.homeLead,
+      chips: t.control.groups.slice(0, 3).map((g) => g.title),
+      cta: t.control.homeCta,
+    },
+    {
+      key: 'signage',
+      href: pageHref(lang, 'signage/'),
+      icon: Monitor,
+      badge: s.signageBadge,
+      title: t.signage.homeTitle,
+      lead: t.signage.homeLead,
+      chips: t.signage.groups.slice(0, 3).map((g) => g.title),
+      cta: t.signage.homeCta,
+    },
+    {
+      key: 'ai-booking',
+      href: pageHref(lang, 'ai-booking/'),
+      icon: MessageCircle,
+      badge: s.softwareBadge,
+      title: t.software.homeTitle,
+      lead: t.software.homeLead,
+      chips: t.software.packages.map((pkg) => pkg.title),
+      cta: t.software.homeCta,
+    },
+  ]
 
   return (
     <section id="systems" className="band border-t border-ink-950/12 bg-paper-alt">
       <div className="shell">
         <SectionHeading eyebrow={s.eyebrow} title={s.title} />
 
-        {/* 01 · Featured Flagship System Product: Panda Smart Home */}
+        {/* 01–03 · Meeting rooms, screens and customer messaging */}
+        <ul className="reveal-group mt-10 grid gap-5 lg:mt-12 lg:grid-cols-3">
+          {cards.map((card) => {
+            const Icon = card.icon
+            return (
+              <li key={card.key} data-reveal className="flex">
+                <a href={card.href} className="card group flex w-full flex-col p-6 sm:p-7">
+                  <span className="flex items-center justify-between border-b border-ink-950/10 pb-4">
+                    <span className="inline-flex items-center gap-2.5">
+                      <span className="icon-tile h-9! w-9!">
+                        <Icon size={16} aria-hidden="true" />
+                      </span>
+                      <span className="eyebrow">{card.badge}</span>
+                    </span>
+                    <ArrowUpRight
+                      size={15}
+                      aria-hidden="true"
+                      className="text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink-950"
+                    />
+                  </span>
+                  <span className="title-group mt-5 block text-ink-950 transition-colors group-hover:text-brand">
+                    {card.title}
+                  </span>
+                  <span className="mt-2.5 block text-sm leading-relaxed text-ink-600">{card.lead}</span>
+                  <ul className="mt-4 hidden flex-wrap gap-1.5 sm:flex">
+                    {card.chips.map((chip) => (
+                      <li key={chip} className="rounded-[2px] border border-ink-950/12 bg-paper px-2.5 py-1 text-xs font-medium text-ink-700">
+                        {chip}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="link-more mt-auto min-h-0 pt-6 text-sm">
+                    {card.cta}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+
+        {/* 04 · Panda Smart Home */}
         <article
           data-reveal
-          className="card mt-10 grid overflow-hidden lg:mt-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
+          className="card mt-5 grid overflow-hidden lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
         >
           <div className="p-6 sm:p-8 lg:p-9">
             <p className="eyebrow">{s.smartHomeBadge}</p>
@@ -278,79 +169,6 @@ export function SystemsSection() {
             </a>
           </div>
         </article>
-
-        {/* 02 · Panda Signage & 03 · custom software */}
-        <ul className="reveal-group mt-5 grid gap-5 lg:grid-cols-2">
-          <li data-reveal className="flex">
-            <a href={pageHref(lang, 'signage/')} className="card group flex w-full flex-col p-6 sm:p-7">
-              <span className="flex items-center justify-between border-b border-ink-950/10 pb-4">
-                <span className="inline-flex items-center gap-2.5">
-                  <span className="icon-tile h-9! w-9!">
-                    <Monitor size={16} aria-hidden="true" />
-                  </span>
-                  <span className="eyebrow">{s.signageBadge}</span>
-                </span>
-                <ArrowUpRight
-                  size={15}
-                  aria-hidden="true"
-                  className="text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink-950"
-                />
-              </span>
-              <span className="title-group mt-5 block text-ink-950 transition-colors group-hover:text-brand">
-                {sg.homeTitle}
-              </span>
-              <span className="mt-2.5 block text-sm leading-relaxed text-ink-600">
-                {sg.homeLead}
-              </span>
-              <ul className="mt-4 hidden flex-wrap gap-1.5 sm:flex">
-                {sg.groups.slice(0, 3).map((g) => (
-                  <li key={g.id} className="rounded-[2px] border border-ink-950/12 bg-paper px-2.5 py-1 text-xs font-medium text-ink-700">
-                    {g.title}
-                  </li>
-                ))}
-              </ul>
-              <span className="link-more mt-auto min-h-0 pt-6 text-sm">
-                {sg.homeCta}
-                <ArrowRight size={14} aria-hidden="true" />
-              </span>
-            </a>
-          </li>
-
-          <li data-reveal className="flex">
-            <a href={pageHref(lang, 'software/')} className="card group flex w-full flex-col p-6 sm:p-7">
-              <span className="flex items-center justify-between border-b border-ink-950/10 pb-4">
-                <span className="inline-flex items-center gap-2.5">
-                  <span className="icon-tile h-9! w-9!">
-                    <CodeXml size={16} aria-hidden="true" />
-                  </span>
-                  <span className="eyebrow">{s.softwareBadge}</span>
-                </span>
-                <ArrowUpRight
-                  size={15}
-                  aria-hidden="true"
-                  className="text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink-950"
-                />
-              </span>
-              <span className="title-group mt-5 block text-ink-950 transition-colors group-hover:text-brand">
-                {sw.homeTitle}
-              </span>
-              <span className="mt-2.5 block text-sm leading-relaxed text-ink-600">
-                {sw.homeLead}
-              </span>
-              <ul className="mt-4 hidden flex-wrap gap-1.5 sm:flex">
-                {sw.packages.slice(0, 3).map((pkg) => (
-                  <li key={pkg.id} className="rounded-[2px] border border-ink-950/12 bg-paper px-2.5 py-1 text-xs font-medium text-ink-700">
-                    {pkg.title}
-                  </li>
-                ))}
-              </ul>
-              <span className="link-more mt-auto min-h-0 pt-6 text-sm">
-                {sw.homeCta}
-                <ArrowRight size={14} aria-hidden="true" />
-              </span>
-            </a>
-          </li>
-        </ul>
       </div>
     </section>
   )

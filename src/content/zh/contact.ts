@@ -39,7 +39,6 @@ export const contact: Content['contact'] = {
       '门与安防',
       '控制方式与面板',
       '用电监测',
-      'AI 硬件定制（ESP32）',
       '信息屏系统',
       '还没想好，请给建议',
     ],

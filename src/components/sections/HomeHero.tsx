@@ -10,14 +10,14 @@ const HOME_VISUAL = responsive('hero-morning')
 const HOLIDAY_VISUAL = responsive('hero-holiday')
 
 /**
- * Homepage hero. The headline is smart home installation and digital signage.
+ * Homepage hero. The headline is meeting room control, signage and WhatsApp
+ * booking for businesses (2026-12-22); smart homes follow in the next band.
  * One picture with the four trust points beside it; the services themselves
  * are the next band, so they are not repeated here.
  */
 export function HomeHero() {
   const { t, lang } = useI18n()
   const h = t.homePage
-  const p = t.products
   const [scene, setScene] = useState<'holiday' | 'daylight'>(CHRISTMAS_THEME ? 'holiday' : 'daylight')
   const isHoliday = CHRISTMAS_THEME && scene === 'holiday'
 
@@ -59,7 +59,7 @@ export function HomeHero() {
                 {h.primaryCta}
                 <ArrowRight size={16} aria-hidden="true" />
               </Button>
-              <Button as="a" href={pageHref(lang, 'signage/')} variant="secondary" size="md" className="w-full sm:w-auto">
+              <Button as="a" href={pageHref(lang, 'room-control/')} variant="secondary" size="md" className="w-full sm:w-auto">
                 {h.secondaryCta}
                 <ArrowRight size={15} aria-hidden="true" className="text-ember-500" />
               </Button>
@@ -169,9 +169,8 @@ export function HomeHero() {
                 <Box size={14} aria-hidden="true" className="text-ember-500" />
                 {t.hero.showroomCta}
               </a>
-              <a href={pageHref(lang, 'products/')} className="inline-flex min-h-11 items-center whitespace-nowrap hover:text-ink-950">
-                {p.nav.devices}
-                <span className="ml-1.5 font-mono text-[0.625rem] tracking-[0.05em] text-ink-500 uppercase">{p.status}</span>
+              <a href={`${pageHref(lang, 'room-control/')}#meeting-room`} className="inline-flex min-h-11 items-center whitespace-nowrap hover:text-ink-950">
+                {t.control.packageTitle}
               </a>
             </p>
           </div>

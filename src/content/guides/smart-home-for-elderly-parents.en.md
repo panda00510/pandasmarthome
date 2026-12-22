@@ -3,7 +3,7 @@ title: A smart home for elderly parents, without cameras
 heading: A smart home for elderly parents, without cameras
 description: Make a Singapore home safer for a parent living alone or with a helper, using night lights, door and motion sensors and simple controls, with their consent.
 published: 2026-11-06
-updated: 2026-11-08
+updated: 2026-12-22
 points: Start with what worries you and what your parent is comfortable with, and agree on it together. | Night lighting, door sensors and motion sensors reassure without any camera. | A sensor cannot replace a visit, a call or proper care, and it can raise false alarms.
 ---
 When a parent is getting older, most families want two things at once: to know they are safe, and to let them live in their own home without feeling watched. Technology can help with the first without ruining the second, if you pick the right tools and talk to the person first.
@@ -26,7 +26,7 @@ Before choosing anything, ask what actually worries you and what your parent is 
 
 ## Fall detection without a camera
 
-A radar sensor can notice a fall in a bathroom or bedroom without capturing images or sound, which is why it suits places where a camera would not be appropriate. It is a product we are preparing and it is not on sale yet. It is a safety aid, not a medical device and not a replacement for care. Read more in [fall detection without a camera](/guides/radar-fall-detection/) and see what we are working on in [products we are preparing](/solutions/upcoming-products/).
+A radar sensor can notice a fall in a bathroom or bedroom without capturing images or sound, which is why it suits places where a camera would not be appropriate. It is a product we are preparing and it is not on sale yet. It is a safety aid, not a medical device and not a replacement for care. Read more in [fall detection without a camera](/guides/radar-fall-detection/).
 
 ## Keep the controls simple
 

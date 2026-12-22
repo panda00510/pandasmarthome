@@ -19,8 +19,8 @@ export const hero: Content['hero'] = {
   also: {
     label: 'Also from Panda',
     signage: 'Panda Signage',
-    hardware: 'Custom AI hardware',
-    software: 'Custom software',
+    hardware: 'Panda Control room control',
+    software: 'WhatsApp AI booking',
   },
   protocols: 'Works with Zigbee · Thread · Matter',
   imageAlt:

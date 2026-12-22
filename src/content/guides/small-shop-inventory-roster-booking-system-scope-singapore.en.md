@@ -46,7 +46,7 @@ Keep each section to a few lines. Plain sentences are better than feature lists.
 
 ## What the quote should say
 
-Our [software page](/software/) lists indicative starting prices for each piece: booking, scheduling and membership from S$1,200; inventory and simple ordering from S$1,800; staff rostering, attendance and workflows from S$1,000. A simple website, dashboard or internal tool starts from S$600, and a WhatsApp or Telegram bot from S$800. Each package includes 3 months of basic support, and the final quote depends on scope.
+For bookings and orders, our [WhatsApp AI booking](/ai-booking/) service starts from S$99 a month for one shop, including daily limits on orders. Stock counts and staff rosters are not part of it, so write those down as separate jobs.
 
 Whoever builds it, check that the quote:
 
@@ -75,4 +75,4 @@ Sometimes. If a subscription tool covers most of the job and your process is ord
 
 ## A simple way to start
 
-Write the one page for the job that hurts most: what it is, who does it, how often and what goes wrong. [Send it to us](/#contact) or fill in the brief on the [software page](/software/). The requirement review is free, and the scope and price are written down before any build starts.
+Write the one page for the job that hurts most: what it is, who does it, how often and what goes wrong. If the job is bookings or orders, [send it to us](/contact/) or fill in the brief on the [WhatsApp AI booking page](/ai-booking/). The scope and price are written down before anything starts.

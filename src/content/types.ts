@@ -29,9 +29,9 @@ export type Content = {
     showroom: string
     cta: string
     /** Top-level header/footer group labels (dropdowns, not pages). */
-    groups: { hardware: string; smartHome: string; business: string; resources: string }
+    groups: { smartHome: string; business: string; resources: string }
   }
-  /** Smart AI Hardware homepage copy (replaces Smart Home as the root page focus). */
+  /** Homepage copy: business first (meeting room control, signage, WhatsApp booking), then smart homes. */
   homePage: {
     eyebrow: string
     seasonal: {
@@ -48,24 +48,7 @@ export type Content = {
     primaryCta: string
     secondaryCta: string
     ctaNote: string
-    showcaseEyebrow: string
-    showcaseCaption: string
-    viewDeviceCta: string
     trust: string[]
-    devices: {
-      eyebrow: string
-      title: string
-      lead: string
-      viewAll: string
-      compareCta: string
-    }
-    customBand: {
-      eyebrow: string
-      title: string
-      lead: string
-      cta: string
-      tiersLabel: string
-    }
     systems: {
       eyebrow: string
       title: string
@@ -74,6 +57,7 @@ export type Content = {
       smartHomeLead: string
       smartHomeCta: string
       showroomCta: string
+      controlBadge: string
       signageBadge: string
       softwareBadge: string
     }
@@ -88,8 +72,7 @@ export type Content = {
       title: string
       lead: string
       projectTypeLabel: string
-      projectTypes: Record<'preorder' | 'hardware' | 'home' | 'signage' | 'software' | 'other', string>
-      deviceLabel: string
+      projectTypes: Record<'control' | 'package' | 'signage' | 'software' | 'home' | 'other', string>
       messagePlaceholder: string
       mailSubject: string
     }
@@ -312,52 +295,6 @@ export type Content = {
     plans: { id: string; label: string }[]
   }
   /**
-   * Custom ESP32 AI / IoT hardware. Prototypes and small batches only; no
-   * client list, no lead times, no certification claims, no prices.
-   */
-  hardware: {
-    /** Header dropdown and footer label. */
-    navLabel: string
-    /** Small labels above each section heading on the page. */
-    sectionEyebrows: { capabilities: string; levels: string; process: string }
-    eyebrow: string
-    title: string
-    lead: string
-    metaTitle: string
-    metaDescription: string
-    whoTitle: string
-    audiences: string[]
-    groupsTitle: string
-    /** Under the capability heading: the list is open-ended, and what runs on the chip versus in the cloud. */
-    groupsLead: string
-    groups: { id: string; title: string; body: string; items: string[] }[]
-    tiersTitle: string
-    /** `priceSgd` is an indicative starting price, shown as "from S$X". */
-    tiers: { title: string; body: string; priceSgd: number }[]
-    tierPriceLabel: string
-    tierPriceFrom: string
-    /** Prototype / small-batch and IMDA note under the tiers. */
-    tiersNote: string
-    processTitle: string
-    steps: { title: string; body: string }[]
-    priceTitle: string
-    priceBody: string
-    /** Cross-link card shared by the hardware and software pages. */
-    pairTitle: string
-    pairBody: string
-    enquire: string
-    /** Page-level WhatsApp message. Complete. */
-    enquireAll: string
-    homeTitle: string
-    homeLead: string
-    homeCta: string
-    /** Project brief near the end of the page (components/ProjectBrief.tsx). */
-    brief: Brief
-    finePrint: string[]
-    faqTitle: string
-    faq: { q: string; a: string }[]
-  }
-  /**
    * Panda Signage: digital signage and meeting-room displays, self-hosted.
    * No prices, no client list, no screen-brand claims beyond Android 11+.
    */
@@ -386,7 +323,7 @@ export type Content = {
     priceFrom: string
     prices: { title: string; body: string; priceSgd: number }[]
     relatedTitle: string
-    /** `id` picks the link target: hardware, software or home. */
+    /** `id` picks the link target: control, software or home. */
     related: { id: string; title: string; body: string; cta: string }[]
     enquire: string
     /** Page-level WhatsApp message. Complete. */
@@ -410,12 +347,49 @@ export type Content = {
       items: { q: string; a: string }[]
     }
   }
-  /** Products still in development — shown as "coming next", never as on sale. */
-  upcoming: {
+  /**
+   * /room-control/: Panda Control, meeting room control (the site owner's
+   * av-control system). No prices: quoted on request. Brands are named only
+   * where a protocol driver exists; "official-spec" drivers are written from
+   * the published protocol and checked on site before handover.
+   */
+  control: {
+    navLabel: string
+    sectionEyebrows: { capabilities: string; devices: string; package: string; process: string }
     eyebrow: string
     title: string
-    status: string
-    items: { id: string; title: string; body: string; bullets: string[]; limits: string }[]
+    lead: string
+    metaTitle: string
+    metaDescription: string
+    whoTitle: string
+    audiences: string[]
+    groupsTitle: string
+    groups: { id: string; title: string; body: string; items: string[] }[]
+    devicesTitle: string
+    devicesLead: string
+    devices: { id: string; title: string; items: string[] }[]
+    devicesNote: string
+    packageTitle: string
+    packageLead: string
+    /** `id` picks the link: control (this page, #top), panels and signage (/signage/). */
+    packageItems: { id: string; title: string; body: string }[]
+    compareTitle: string
+    compare: { title: string; body: string }[]
+    processTitle: string
+    steps: { title: string; body: string }[]
+    priceTitle: string
+    priceBody: string
+    pilotTitle: string
+    pilotBody: string
+    enquire: string
+    /** Page-level WhatsApp message. Complete. */
+    enquireAll: string
+    homeTitle: string
+    homeLead: string
+    homeCta: string
+    finePrint: string[]
+    faqTitle: string
+    faq: { q: string; a: string }[]
   }
   /** "What you receive": the written records of a job, shown as illustrations. */
   deliver: {
@@ -674,31 +648,6 @@ export type Content = {
     notFound: string
     /** Complete messages keyed by page path ("homes/bto-smart-home/"). Unlisted pages use the general greeting. */
     pages: Record<string, string>
-  }
-  /** /glossary/ page copy. The terms themselves are in content/glossary.<lang>.ts (loaded only on that page). */
-  compare: {
-    navLabel: string
-    metaTitle: string
-    metaDescription: string
-    eyebrow: string
-    title: string
-    lead: string
-    devicesTitle: string
-    scrollHint: string
-    devicesLead: string
-    /** Row labels of the device table; each row is a field of `devices`. */
-    rows: { screen: string; does: string; homeAssistant: string; power: string; suits: string }
-    /** One per product in `products.items`, same ids and order. */
-    devices: { id: string; screen: string; does: string; homeAssistant: string; power: string; suits: string }[]
-    devicesNotes: string[]
-    devicesLink: string
-    /** Link from /products/ to this page. */
-    fromProducts: string
-    servicesTitle: string
-    servicesLead: string
-    labels: { fits: string; get: string; quote: string; more: string }
-    services: { id: string; path: string; title: string; fits: string; get: string; quote: string }[]
-    methodology: { title: string; body: string; updated: string }
   }
   contactPage: {
     navLabel: string

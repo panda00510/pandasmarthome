@@ -13,7 +13,6 @@ export const whatsapp: Content['whatsapp'] = {
     'solutions/smart-door-locks/': "Hi Panda Smart, I'd like to ask about smart door locks. My question: ",
     'solutions/home-control/': "Hi Panda Smart, I'd like to ask about wall panels and smart switches. My question: ",
     'solutions/energy-monitoring/': "Hi Panda Smart, I'd like to ask about energy monitoring and safety sensors. My question: ",
-    'solutions/upcoming-products/': "Hi Panda Smart, I'd like to ask about the AI box for CCTV / fall detection. My question: ",
     'homes/': "Hi Panda Smart, I'm planning a smart home. My home type and situation: ",
     'homes/bto-smart-home/': "Hi Panda Smart, I'm planning a smart home for a BTO flat. My situation: ",
     'homes/hdb-resale-smart-home/': "Hi Panda Smart, I'm planning a smart home for an HDB resale flat. My situation: ",

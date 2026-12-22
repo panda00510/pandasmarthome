@@ -2,7 +2,7 @@ import type { Content } from '../types'
 
 export const footer: Content['footer'] = {
   blurb:
-    'Smart home installation and Panda Signage screens, plus desk AI devices, custom ESP32 hardware and small-business software — built and supported in Singapore.',
+    'Panda Control meeting room control, Panda Signage screens and WhatsApp AI booking for businesses, plus smart home installation — built and supported in Singapore.',
   navTitle: 'Explore',
   groups: { home: 'Solutions', resources: 'Resources' },
   legalTitle: 'Legal',
@@ -12,7 +12,7 @@ export const footer: Content['footer'] = {
   about: 'About us',
   privacy: 'Privacy policy',
   rights: 'All rights reserved.',
-  builtWith: 'Smart AI hardware and local systems in Singapore.',
+  builtWith: 'Meeting rooms, screens and smart homes in Singapore.',
   disclaimer:
     'Panda Smart integrates compatible third-party products through supported connection methods. Product names and trademarks belong to their respective owners. Compatibility does not imply official partnership or endorsement.',
   imageTag: 'Illustrative',

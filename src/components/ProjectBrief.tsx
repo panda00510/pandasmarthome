@@ -8,7 +8,7 @@ import { Choice, Choices } from './Choices'
 import { Button, SectionHeading } from './ui'
 
 /**
- * Project brief on the custom hardware / software pages, modelled on the
+ * Project brief on the WhatsApp AI booking page, modelled on the
  * homepage plan starter. The message and the tracking event carry only the
  * visitor's choices. No WhatsApp number → email if one is set → otherwise the
  * summary is shown with no send button (never a placeholder contact).

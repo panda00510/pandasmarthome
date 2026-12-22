@@ -1,8 +1,8 @@
 import type { Content } from '../types'
 
 export const meta: Content['meta'] = {
-  title: 'Smart Home Installation Singapore | Digital Signage',
+  title: 'Meeting Room Control & Digital Signage Singapore | Panda',
   description:
-    'Smart home installation for HDB, BTO, condo and landed homes in Singapore that works offline, with no monthly fee, plus Panda Signage for offices and shops.',
-  ogImageAlt: 'Panda Smart — smart home installation and digital signage in Singapore',
+    'Panda Control meeting room control set up in a browser, Panda Signage door panels and screens, and WhatsApp AI booking for Singapore businesses. Smart homes too.',
+  ogImageAlt: 'Panda Smart — meeting room control, digital signage and smart homes in Singapore',
 }

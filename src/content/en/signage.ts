@@ -110,16 +110,16 @@ export const signage: Content['signage'] = {
   relatedTitle: 'Goes well with',
   related: [
     {
-      id: 'hardware',
-      title: 'Custom ESP32 screens',
-      body: 'Small dedicated screens, such as a queue number display or a counter menu screen, built on ESP32.',
-      cta: 'Custom hardware',
+      id: 'control',
+      title: 'Panda Control in the room',
+      body: 'One tablet for the display, sources, sound and cameras. With door panels, it makes the meeting room package.',
+      cta: 'Panda Control',
     },
     {
       id: 'software',
-      title: 'Custom software',
-      body: 'Booking pages, back offices and small tools for shops and teams, designed around how you work.',
-      cta: 'Custom software',
+      title: 'WhatsApp AI booking',
+      body: 'Bookings, orders and answers from your own FAQ on WhatsApp, for shops, salons and clinics.',
+      cta: 'WhatsApp AI booking',
     },
     {
       id: 'home',
@@ -198,7 +198,7 @@ export const signage: Content['signage'] = {
       },
       {
         q: 'What can the screens show?',
-        a: 'The images, video and text you upload, so a menu, a price list or opening hours can be a page in the layout. PDF and PowerPoint files are turned into pages. A layout can also include a clock, weather and an RSS ticker. A counter screen with only a few lines is often an ESP32 device, which is custom hardware, not this app. Mounting is arranged after the location has been seen, and it is written into the quote.',
+        a: 'The images, video and text you upload, so a menu, a price list or opening hours can be a page in the layout. PDF and PowerPoint files are turned into pages. A layout can also include a clock, weather and an RSS ticker. Mounting is arranged after the location has been seen, and it is written into the quote.',
       },
     ],
   },

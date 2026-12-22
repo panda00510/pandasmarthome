@@ -3,7 +3,7 @@ title: 新加坡智能家居安防与装修常见问题
 heading: 新加坡智能家居、安防与装修常见问题
 description: 组屋或公寓装修时，怎么一起规划智能开关、门锁、可视门铃和摄像头，以及强电由谁来做。
 published: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-22
 points: 封墙前加零线最省事，布线由持牌电工做 | 门锁、可视门铃和摄像头可以放在同一个本地面板上；本地录像只在型号支持时选用 | Home Assistant、网络和已有的摄像头，在天花封起来之前一起规划
 ---
 组屋或公寓装修时，很多人会在同一次谈话里问智能开关、门锁、可视门铃、摄像头和网络布线。有用的做法是在墙和天花封起来之前，定好设备和它们需要的新线路。固定线路由持牌电工来做。我们在这项工作周围规划设备，并协调时间。下面是大家常问的问题，不是我们做过的工程记录。
@@ -14,7 +14,7 @@ points: 封墙前加零线最省事，布线由持牌电工做 | 门锁、可视
 
 在新加坡，场所里的固定电气工程由持牌电工来做。[EMA](https://www.ema.gov.sg/consumer-information/electricity/electrical-safety)要求这类工程——新布线、重新布线、改动、维修或更换——由持牌电工施工，并由持牌电工检查、确认可以安全送电。新的电源点和零线都包括在内。同一条也写在[项目怎么进行](/zh/how-it-works/)。
 
-门锁、可视门铃和摄像头仍是分开的设备。Home Assistant 可以在每一项都接得上的前提下把它们放在一起看。一次安装包含什么，写在[新加坡 Home Assistant 安装](/zh/guides/home-assistant-installation-singapore/)。我们供货的设备——电子门锁、可视门铃，以及型号支持时可以本地录像的摄像头——在[产品页的窗帘、门锁与安防](/zh/products/#curtains-locks-security)。面板写在[智能门锁与家居安防](/zh/solutions/smart-door-locks/)。锁本身，包括电池没电，写在[智能门锁指南](/zh/guides/smart-door-lock-guide/)。公寓的对讲属于大楼。见[公寓的智能家居](/zh/homes/condo-smart-home/)。
+门锁、可视门铃和摄像头仍是分开的设备。Home Assistant 可以在每一项都接得上的前提下把它们放在一起看。一次安装包含什么，写在[新加坡 Home Assistant 安装](/zh/guides/home-assistant-installation-singapore/)。我们供货的设备——电子门锁、可视门铃，以及型号支持时可以本地录像的摄像头——在[智能家居页的窗帘、门锁与安防](/zh/smart-home/#curtains-locks-security)。面板写在[智能门锁与家居安防](/zh/solutions/smart-door-locks/)。锁本身，包括电池没电，写在[智能门锁指南](/zh/guides/smart-door-lock-guide/)。公寓的对讲属于大楼。见[公寓的智能家居](/zh/homes/condo-smart-home/)。
 
 Reolink、Tapo 和 Dahua 是大家会问的名字，不是合作品牌。Reolink 和 Dahua 也在我们常见的摄像头品牌清单上。我们核对摄像头是否还连得上、是否支持 ONVIF 或 RTSP。分析盒能加上什么，以及这个盒子还没有销售，写在[给现有监控加 AI](/zh/guides/ai-upgrade-existing-cctv/)。被锁死的录像机或已经坏掉的硬盘，我们不承诺把录像找回来。录像放在哪里，写在[智能家居隐私](/zh/guides/smart-home-privacy-local-vs-cloud/)。
 
@@ -40,7 +40,7 @@ Aqara 是大家会问的品牌。进清单之前我们核对型号。无线设�
 
 ### 智能门锁、可视门铃和摄像头能一起用吗？
 
-能。它们仍是分开的设备。Home Assistant 这类本地主机，可以在每一样都接得上的前提下，把它们放在同一个面板上。本地录像只在型号支持时选用。供电和走线一起规划。设备列在[窗帘、门锁与安防](/zh/products/#curtains-locks-security)，面板怎么安排写在[智能门锁与家居安防](/zh/solutions/smart-door-locks/)。
+能。它们仍是分开的设备。Home Assistant 这类本地主机，可以在每一样都接得上的前提下，把它们放在同一个面板上。本地录像只在型号支持时选用。供电和走线一起规划。设备列在[窗帘、门锁与安防](/zh/smart-home/#curtains-locks-security)，面板怎么安排写在[智能门锁与家居安防](/zh/solutions/smart-door-locks/)。
 
 ### 可视门铃和摄像头怎么配合？
 

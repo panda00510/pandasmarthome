@@ -41,7 +41,7 @@ export const glossary: Glossary = {
           id: 'bluetooth-le',
           term: 'Bluetooth LE',
           body: 'Bluetooth Low Energy: a short-range, low-power radio built into phones and many small devices, including ESP32 chips. Some smart locks use it to unlock from a phone app, which is convenient but depends on your phone’s battery and the app working.',
-          links: [g('smart-door-lock-guide'), g('esp32-ai-voice-assistant-what-it-can-do')],
+          links: [g('smart-door-lock-guide')],
         },
         {
           id: 'infrared',
@@ -52,8 +52,8 @@ export const glossary: Glossary = {
         {
           id: 'mqtt',
           term: 'MQTT',
-          body: 'A lightweight messaging protocol: devices publish readings and receive commands through a message broker on your own network. It is one of the ways a custom device can join the system you already run, alongside Home Assistant, ESPHome and Matter, without a vendor cloud in the middle.',
-          links: [g('custom-esp32-device-or-off-the-shelf'), 'custom-hardware/'],
+          body: 'A lightweight messaging protocol: devices publish readings and receive commands through a message broker on your own network. It is one of the ways a device can join the system you already run, alongside Home Assistant, ESPHome and Matter, without a vendor cloud in the middle.',
+          links: [g('home-assistant-installation-singapore')],
         },
       ],
     },
@@ -83,13 +83,13 @@ export const glossary: Glossary = {
           id: 'home-assistant',
           term: 'Home Assistant',
           body: 'A widely used open-source smart home platform that runs on hardware in your home. It connects devices from many makers in one place, with automations and dashboards that work on your local network, but it asks for more setup and care than a cloud app.',
-          links: [g('local-smart-home-vs-google-apple-smartthings'), g('custom-esp32-device-or-off-the-shelf')],
+          links: [g('local-smart-home-vs-google-apple-smartthings'), g('home-assistant-installation-singapore')],
         },
         {
           id: 'esphome',
           term: 'ESPHome',
-          body: 'Open-source firmware for ESP32 and similar chips, set up from a configuration file, that lets a device join Home Assistant directly without a vendor cloud. Our desk touch panel runs ESPHome.',
-          links: [g('custom-esp32-device-or-off-the-shelf'), 'products/'],
+          body: 'Open-source firmware for ESP32 and similar chips, set up from a configuration file, that lets a device join Home Assistant directly without a vendor cloud.',
+          links: [g('home-assistant-touch-panel-buy-or-build')],
         },
         {
           id: 'scene',
@@ -257,25 +257,19 @@ export const glossary: Glossary = {
     },
     {
       id: 'business',
-      title: 'Our hardware and signage',
+      title: 'Signage and room control',
       terms: [
-        {
-          id: 'esp32',
-          term: 'ESP32',
-          body: 'A family of low-cost microcontrollers, small chips that run one program, with Wi-Fi and Bluetooth LE built in. We build custom voice assistants, touch panels, sensors and relays on ESP32 and ESP32-S3. Because it has a radio transmitter, a device sold commercially has to meet IMDA requirements.',
-          links: [g('custom-esp32-device-or-off-the-shelf'), g('esp32-ai-voice-assistant-what-it-can-do')],
-        },
-        {
-          id: 'lvgl',
-          term: 'LVGL',
-          body: 'An open-source graphics library for touch interfaces on small screens driven by a microcontroller. Our touch panels and desk information screens are built with LVGL, with an interface designed for one purpose.',
-          links: ['custom-hardware/', 'products/'],
-        },
         {
           id: 'digital-signage',
           term: 'Digital signage',
           body: 'Screens that show a menu, notices, a welcome message or the day’s meetings. A setup is a screen, a player, a way to manage the content and a person who keeps it current; content cached on the player keeps playing when the network drops. Panda Signage is self-hosted.',
           links: [g('digital-signage-small-office-shop-singapore'), 'signage/'],
+        },
+        {
+          id: 'room-control',
+          term: 'Meeting room control (AV control)',
+          body: 'A system that runs a meeting room from one panel: display on, the right source, a safe volume, the camera preset, then everything off at the end. Panda Control is set up in a browser and talks to each device over its own network protocol.',
+          links: ['room-control/', g('av-control-meeting-rooms-hotels-singapore')],
         },
         {
           id: 'room-panel',

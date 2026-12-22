@@ -109,16 +109,16 @@ export const signage: Content['signage'] = {
   relatedTitle: '可以一起做',
   related: [
     {
-      id: 'hardware',
-      title: 'ESP32 定制小屏',
-      body: '专用的小屏设备，例如排队叫号屏、柜台菜单屏，基于 ESP32 定制。',
-      cta: 'AI 硬件定制',
+      id: 'control',
+      title: '会议室里的 Panda Control',
+      body: '一块平板控制显示、信号源、声音和摄像机。加上门牌，就是完整的会议室方案。',
+      cta: 'Panda Control',
     },
     {
       id: 'software',
-      title: '软件定制',
-      body: '为店铺和团队做的预约页面、后台和小工具，按你的工作方式设计。',
-      cta: '软件定制',
+      title: 'WhatsApp AI 客服',
+      body: '在 WhatsApp 上接预约、接订单，按你自己的常见问题回答顾客，适合店铺、美容院和诊所。',
+      cta: 'WhatsApp AI 客服',
     },
     {
       id: 'home',
@@ -196,7 +196,7 @@ export const signage: Content['signage'] = {
       },
       {
         q: '屏幕能显示什么？',
-        a: '你上传的图片、视频和文字，所以菜单、价目表或营业时间可以做成一页。PDF 和 PPT 会转成页面。版式里也可以有时钟、天气和 RSS。只有几行字的柜台小屏，常常是 ESP32 设备，那是硬件定制，不是这个应用。固定方式在看过位置之后安排，并写进报价。',
+        a: '你上传的图片、视频和文字，所以菜单、价目表或营业时间可以做成一页。PDF 和 PPT 会转成页面。版式里也可以有时钟、天气和 RSS。固定方式在看过位置之后安排，并写进报价。',
       },
     ],
   },

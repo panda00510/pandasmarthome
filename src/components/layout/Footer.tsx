@@ -29,6 +29,15 @@ export function Footer() {
 
   const columns = [
     {
+      title: t.nav.groups.business,
+      links: [
+        { href: page('room-control/'), label: t.control.navLabel },
+        { href: `${page('room-control/')}#meeting-room`, label: t.control.packageTitle },
+        { href: page('signage/'), label: t.signage.navLabel },
+        { href: page('ai-booking/'), label: navLabel('software') },
+      ],
+    },
+    {
       title: t.nav.groups.smartHome,
       links: [
         { href: page('smart-home/'), label: t.smartHomePage.navLabel },
@@ -37,22 +46,6 @@ export function Footer() {
         { href: page('how-it-works/'), label: navLabel('process') },
         { href: showroomHref(lang), label: t.nav.showroom },
         { href: `${page('smart-home/')}#plan`, label: t.planner.navLabel },
-      ],
-    },
-    {
-      title: t.nav.groups.business,
-      links: [
-        { href: page('signage/'), label: t.signage.navLabel },
-        { href: page('software/'), label: navLabel('software') },
-      ],
-    },
-    {
-      title: t.nav.groups.hardware,
-      links: [
-        { href: page('products/'), label: t.products.nav.devices },
-        { href: page('custom-hardware/'), label: t.hardware.navLabel },
-        { href: page('compare/'), label: t.compare.navLabel },
-        { href: page('solutions/upcoming-products/'), label: t.upcoming.eyebrow },
       ],
     },
     {

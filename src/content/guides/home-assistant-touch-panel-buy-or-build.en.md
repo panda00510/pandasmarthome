@@ -3,7 +3,7 @@ title: Home Assistant touch panels: buy one or build an ESP32 panel?
 heading: Home Assistant touch panels: a tablet, a ready-made panel or an ESP32 panel
 description: Three ways to put Home Assistant on the wall or the desk: an old tablet, a ready-made panel or a 4–7 inch ESP32-S3 panel. What each does well and what to check.
 published: 2026-11-22
-updated: 2026-11-29
+updated: 2026-12-22
 points: A tablet shows the full dashboard and cameras, but needs care with power, screen burn-in and its battery | A ready-made panel is quick, but check that it works with Home Assistant locally, not only through its own app | An ESP32-S3 panel with ESPHome and LVGL starts instantly and does a few jobs well; it is not a web browser
 ---
 A touch panel is the part of a smart home that guests and family actually touch. For Home Assistant there are three common choices: an old or cheap tablet running the dashboard, a ready-made panel from a smart home brand, or a small ESP32-S3 panel built for a few jobs. The right one depends on what the panel should show, where it goes and how it gets power.
@@ -47,7 +47,7 @@ What it does not do:
 - Live camera video is not what it is for.
 - The screen is small; for a big wall display, use a tablet.
 
-A panel like this can also show information that is not a control, such as the weather or the next bus. Our own [touch panel](/products/) is an ESP32-S3 panel of this kind, and we [build custom panels](/custom-hardware/) with a layout designed around a home or a shop.
+A panel like this can also show information that is not a control, such as the weather or the next bus.
 
 ## Which one to choose
 
@@ -77,7 +77,7 @@ For a few buttons by a door or on a desk, 4–7 inches is enough. For a full das
 
 ### Can I build an ESP32 panel myself?
 
-Yes. ESPHome and LVGL are open source and well documented. Building one takes time to design the screens and a case; that is what a custom build saves. Our guide on [a custom device or an off-the-shelf one](/guides/custom-esp32-device-or-off-the-shelf/) helps with the choice.
+Yes. ESPHome and LVGL are open source and well documented. Building one takes time to design the screens and a case; that is what a custom build saves.
 
 ## Start with what people press
 

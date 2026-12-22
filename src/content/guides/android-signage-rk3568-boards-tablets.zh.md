@@ -3,7 +3,7 @@ title: Android 信息屏：RK3568 开发板和平板
 heading: Android 信息屏：RK3568 开发板和平板
 description: Panda Signage 以 Android 应用装在 RK3568 开发板和平板上。什么时候不用刷机，什么时候定制系统镜像要单独写进范围。
 published: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-22
 points: Panda Signage 是装在 Android 11 及以上的 APK，正常安装不会替换开发板的系统镜像 | RK3568 开发板、平板和内置 Android 的商用屏可以跑同一个应用；买之前先看 Android 版本 | 刷机是另一项范围，只在装不上应用、或每次重启又回到厂商启动器时才做
 ---
 RK3568 开发板、Android 平板，以及内置 Android 的商用屏，都可以跑 Panda Signage，因为播放器是装在 Android 11 及以上系统里的一个应用。安装这个应用，不等于给开发板刷机。刷机是把整套 Android 系统镜像换掉，只有出厂镜像跑不了这个应用时，才单独做这件事。
@@ -30,7 +30,7 @@ Panda Signage 需要 Android 11 或更高。我们在 RK3568 开发板上做过�
 - **Android 平板:** 带电池的触摸屏。有人要点屏幕时合适；整天插在墙上则不合适：电池会老化，消费级平板还会要系统更新和主屏幕。把平板当作 [Home Assistant 面板](/zh/guides/home-assistant-touch-panel-buy-or-build/) 是家里仪表盘那件事，跑的是另一个应用。
 - **内置 Android 的商用屏:** 屏幕和播放器在同一个机身里。要求一样：Android 11 或更高，并且有办法安装并启动应用。其他播放平台按需评估，评估完成之前不写成已支持。
 
-柜台用的小屏，比如排队叫号或只有几行字的菜单，常常是 ESP32，而不是 RK3568 播放器。那是[硬件定制](/zh/custom-hardware/)，不是这个应用。
+柜台用的小屏，比如排队叫号或只有几行字的菜单，常常是比 RK3568 播放器更简单的设备。这类设备我们不做；这个应用面向的是安卓屏。
 
 ## 一个后台能不能管多个地点？
 

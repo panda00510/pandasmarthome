@@ -11,9 +11,8 @@ import { hubs } from './en/hubs'
 import { products } from './en/products'
 import { software } from './en/software'
 import { showroom } from './en/showroom'
-import { hardware } from './en/hardware'
+import { control } from './en/control'
 import { signage } from './en/signage'
-import { upcoming } from './en/upcoming'
 import { deliver } from './en/deliver'
 import { platform } from './en/platform'
 import { homes } from './en/homes'
@@ -28,7 +27,6 @@ import { notFound } from './en/notFound'
 import { footer } from './en/footer'
 import { planner } from './en/planner'
 import { whatsapp } from './en/whatsapp'
-import { compare } from './en/compare'
 import { contactPage } from './en/contactPage'
 import { glossary } from './en/glossary'
 
@@ -52,9 +50,8 @@ export const en: Content = {
   products,
   software,
   showroom,
-  hardware,
+  control,
   signage,
-  upcoming,
   deliver,
   platform,
   homes,
@@ -69,7 +66,6 @@ export const en: Content = {
   footer,
   planner,
   whatsapp,
-  compare,
   contactPage,
   glossary,
 }

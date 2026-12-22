@@ -14,7 +14,7 @@ export function whatsappHref(message: string): string | null {
 }
 
 /**
- * The enquiry pages (products, software, custom hardware, signage) always show
+ * The enquiry pages (Panda Control, WhatsApp AI booking, signage) always show
  * their button: a configured number wins, otherwise the published business line.
  */
 export function enquiryHref(message: string): string {
@@ -35,9 +35,8 @@ export function pageWhatsappMessage(t: Content, lang: Lang, path: string): strin
     return w.guide.replace('{title}', title.length > room ? title.slice(0, room - 1).join('').trimEnd() + '…' : guide.heading)
   }
   const enquiry: Record<string, string> = {
-    'products/': t.products.enquireAll,
-    'software/': t.software.enquireAll,
-    'custom-hardware/': t.hardware.enquireAll,
+    'room-control/': t.control.enquireAll,
+    'ai-booking/': t.software.enquireAll,
     'signage/': t.signage.enquireAll,
   }
   return w.pages[path] ?? enquiry[path] ?? w.general

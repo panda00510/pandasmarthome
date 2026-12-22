@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock, ChevronDown, LayoutDashboard, MessageCircle, Package, Users } from 'lucide-react'
+import { ArrowRight, CalendarClock, ChevronDown, LayoutDashboard, MessageCircle, ShoppingBag } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { ProjectBrief } from '../ProjectBrief'
 import { Button } from '../ui'
@@ -6,16 +6,16 @@ import { enquiryHref } from '../../lib/whatsapp'
 import { pageHref, useI18n } from '../../i18n/context'
 
 /**
- * Custom software for small businesses. Prices are indicative starting prices.
- * The only action is a WhatsApp message. No client list and no reviews.
+ * /ai-booking/: WhatsApp AI booking and ordering for Singapore shops, sold as
+ * a monthly service (until 2026-12-22 this view was /software/, custom
+ * builds). Prices are indicative starting prices; the site owner set the
+ * monthly fee at about half of comparable platforms. The only action is a
+ * WhatsApp message. No client list and no reviews.
  */
 
 const ICONS: Record<string, LucideIcon> = {
   booking: CalendarClock,
-  inventory: Package,
-  bot: MessageCircle,
-  tool: LayoutDashboard,
-  roster: Users,
+  orders: ShoppingBag,
 }
 
 function formatPrice(template: string, amount: number) {
@@ -167,28 +167,13 @@ export function SoftwarePage() {
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">{s.hardwareBody}</p>
             </div>
             <a
-              href={pageHref(lang, 'products/')}
+              href={pageHref(lang, 'signage/')}
               className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-bamboo-700 hover:text-bamboo-600"
             >
               {s.hardwareCta}
               <ArrowRight size={15} aria-hidden="true" />
             </a>
           </div>
-          <a
-            href={pageHref(lang, 'custom-hardware/')}
-            className="card group mt-4 flex flex-col gap-4 border-white/10 bg-ink-950 p-5 text-paper sm:flex-row sm:items-center sm:justify-between sm:p-7"
-          >
-            <span className="max-w-2xl">
-              <span className="block title-group">
-                {t.hardware.pairTitle}
-              </span>
-              <span className="mt-2 block text-[0.9375rem] leading-relaxed text-ink-300">{t.hardware.pairBody}</span>
-            </span>
-            <span className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-bamboo-300 group-hover:text-bamboo-200">
-              {t.hardware.homeCta}
-              <ArrowRight size={15} aria-hidden="true" />
-            </span>
-          </a>
         </div>
       </section>
 

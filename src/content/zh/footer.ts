@@ -2,7 +2,7 @@ import type { Content } from '../types'
 
 export const footer: Content['footer'] = {
   blurb:
-    '智能家居安装与 Panda Signage 信息屏，以及桌面 AI 设备、ESP32 定制硬件和小生意软件。新加坡本地设计与支持。',
+    '为企业提供 Panda Control 会议室中控、Panda Signage 信息屏和 WhatsApp AI 客服，也做智能家居安装。新加坡本地设计与支持。',
   navTitle: '浏览',
   groups: { home: '方案', resources: '资料' },
   legalTitle: '法律信息',
@@ -12,7 +12,7 @@ export const footer: Content['footer'] = {
   about: '关于我们',
   privacy: '隐私政策',
   rights: '保留所有权利。',
-  builtWith: '新加坡 Smart AI 硬件与本地化智能系统。',
+  builtWith: '新加坡的会议室、信息屏与智能家居。',
   disclaimer:
     'Panda 智能通过支持的连接方式集成兼容的第三方产品。相关产品名称及商标归各自所有，设备兼容不代表与相关品牌存在官方合作或认可关系。',
   imageTag: '示意图',

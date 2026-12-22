@@ -3,7 +3,7 @@ title: Presence sensors: mmWave radar or a motion sensor?
 heading: Presence sensors — mmWave radar or a motion sensor, and where each one fits
 description: A motion sensor misses someone sitting still; a radar presence sensor does not, but fans and curtains can fool it. How each works and where to put it.
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 points: A motion (PIR) sensor reacts to movement, so lights can switch off on someone reading or working at a desk | An mmWave radar sensor notices small movements such as breathing, so it can tell that a still person is in the room | Many rooms work best with both: motion to react fast, radar to keep the light or aircon on while someone is there
 ---
 "Turn the light off when nobody is in the room" sounds simple, until the light goes off while you are reading on the sofa. That is the difference between a motion sensor and a presence sensor. A motion sensor sees movement; a presence sensor tries to tell whether someone is still there. Choosing the right one, and putting it in the right place, decides whether an automation feels helpful or annoying.
@@ -72,6 +72,6 @@ Often, yes. Some radar sensors can ignore small targets or chosen zones, but non
 
 ## Plan sensors room by room
 
-Write down, for each room, what should happen when someone comes in and when it is empty. That decides which sensor goes where. See [smart lighting](/solutions/smart-lighting/) for how we set this up, and [sensors in the products list](/products/#smart-home-devices).
+Write down, for each room, what should happen when someone comes in and when it is empty. That decides which sensor goes where. See [smart lighting](/solutions/smart-lighting/) for how we set this up, and [water, smoke and humidity sensors](/guides/water-smoke-humidity-sensors-singapore/).
 
 Want lights that know you are still there? [Tell us about your rooms](/#contact) and we will suggest where sensors should go.

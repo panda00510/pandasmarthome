@@ -128,7 +128,6 @@ export function Contact({
     const contact = ((data.get('contact') as string) ?? '').trim()
     const message = ((data.get('message') as string) ?? '').trim()
     const selectedProject = ((data.get('projectType') as string) ?? '').trim()
-    const device = ((data.get('device') as string) ?? '').trim()
     const homeType = ((data.get('homeType') as string) ?? '').trim()
     const startWith = ((data.get('startWith') as string) ?? '').trim()
 
@@ -151,7 +150,6 @@ export function Contact({
         `${c.form.name}: ${name}`,
         `${c.form.contact}: ${contact}`,
         ...(selectedProject ? [`${project.projectTypeLabel}: ${selectedProject}`] : []),
-        ...(device ? [`${project.deviceLabel}: ${device}`] : []),
         ...(homeType ? [`${c.form.homeType}: ${homeType}`] : []),
         ...(startWith ? [`${c.form.startWith}: ${startWith}`] : []),
         ...(message ? ['', c.form.message, message] : []),
@@ -188,7 +186,6 @@ export function Contact({
           // Omitted rather than sent as null, so it does not show up as an
           // empty row in the notification email.
           ...(selectedProject ? { projectType: selectedProject } : {}),
-          ...(device ? { device } : {}),
           ...(homeType ? { homeType } : {}),
           ...(startWith ? { startWith } : {}),
           page: window.location.pathname,
@@ -349,14 +346,6 @@ export function Contact({
           )}
           {residential && (
             <SelectField id={`${ids}-home`} name="homeType" label={c.form.homeType} options={c.form.homeTypeOptions} />
-          )}
-          {projectType === project.projectTypes.preorder && (
-            <SelectField
-              id={`${ids}-device`}
-              name="device"
-              label={project.deviceLabel}
-              options={[c.form.homeTypeOptions[0], ...t.products.items.map((item) => item.title)]}
-            />
           )}
 
           <details

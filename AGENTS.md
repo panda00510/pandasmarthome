@@ -10,11 +10,12 @@ Panda Smart（Panda 智能）的双语静态营销站，线上 <https://smartpan
 **品牌名（2026-12-12 站长确认）**：对外公司名是 **Panda Smart**，中文 **Panda 智能**（`src/config/brand.ts`）。凡是指公司本身的地方（WhatsApp 开场白、隐私政策里的运营方、关于页、兼容声明、网页标题后缀、网站图标名称）都用它。**Panda Smart Home / Panda 智能家居**和 **Panda Signage** 是业务线名，只在专指那条业务时用（系统区块标题、导航里的业务名、咨询表单的项目类型），不要再拿来当公司名。
 英文在 `/`，中文在 `/zh/`，无后端。Vite + React 19 + TypeScript + Tailwind CSS v4。
 
-业务线：
-- **智能家居**：新加坡住宅（HDB / BTO / 公寓 / 有地）的设计与安装 —— `/solutions/…`、`/homes/…`、`/how-it-works/`、`/guides/…`
-- **产品**：桌面屏幕设备（预购中）+ 随方案供货安装的设备 —— `/products/`；Panda Signage 信息屏与会议室门牌 —— `/signage/`
-- **硬件定制**：ESP32 AI / IoT 设备 —— `/custom-hardware/`
-- **软件定制**：小店与小生意的预约、库存、机器人、内部工具 —— `/software/`
+业务线（2026-12-22 站长定下的方向：商用在前，智能家居在后）：
+- **Panda Control 会议室中控** —— `/room-control/`（站长自己的 av-control 系统；不公开价格，按房间报价；页内 `#meeting-room` 是会议室方案：中控 + 门牌 + 信息屏）。可控设备清单只写有驱动的协议和产品系列，多数驱动按厂商公开协议编写，交付前现场逐台测试，页面上照实写。
+- **Panda Signage 信息屏与会议室门牌** —— `/signage/`
+- **WhatsApp AI 客服** —— `/ai-booking/`（原 `/software/`；站长的 wa-booking 系统；月费 S$99 起，是站长按同行约五折定的：2026-12-22 SleekFlow Pro 新加坡价 S$209/月按年付）。只按商家自己的常见问题回答，不是通用聊天机器人。
+- **智能家居**：新加坡住宅（HDB / BTO / 公寓 / 有地）的设计与安装 —— `/smart-home/`（含随方案供货安装的设备，锚点沿用旧 `/products/`）、`/solutions/…`、`/homes/…`、`/how-it-works/`、`/guides/…`
+- 已撤下（2026-12-22）：桌面 AI 设备 `/products/`、硬件定制 `/custom-hardware/`、对比页 `/compare/`、`/solutions/upcoming-products/`、8 篇 ESP32 指南。旧地址由 `worker/index.js` 的 `MOVED` 301 到最接近的页面。雷达跌倒检测和 CCTV AI 两篇指南按站长要求保留，只留在指南列表里，不进导航。`content/en|zh/products.ts` 里桌面设备的文案暂时还在（`install` 部分仍在用），以后可以清理。
 - 另有 **3D 样板间** `/showroom/`（独立构建）；**关于我们** `/about/`、**隐私政策** `/privacy/`（`src/content/pages/` 下的 md）
 
 ## 权威文档
@@ -60,7 +61,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 
 - 用户可见文案在 `src/content/en/` 与 `src/content/zh/`，每个文案区块一个文件、以区块命名（如产品页是 `en/products.ts` 和 `zh/products.ts`），类型在 `types.ts`；`en.ts` / `zh.ts` 只负责组装。**两种语言同一批改**（类型检查会拦住只改一边）。下文说的“content 的 `xxx` 块”就是 `en/xxx.ts` 和 `zh/xxx.ts`。新增区块要同时加类型、两个文件和两个组装文件里的一行。
 - 指南 / 专题页是 `src/content/guides/`、`src/content/pages/` 下的 `<slug>.en.md` + `.zh.md`，两种语言都必须有。
-- 常见问题页 `/faq/` 自动汇总首页、产品、软件、硬件定制、信息屏各页的 FAQ（`src/content/faqGroups.ts`），不单独写问题；改问题去各页的 content 块。
+- 常见问题页 `/faq/` 自动汇总首页、Panda Control、信息屏、WhatsApp AI 客服各页的 FAQ（`src/content/faqGroups.ts`），不单独写问题；改问题去各页的 content 块。
 - 询价页 `/contact/` 复用首页的 `Contact` 表单（同一端点、同一 CSP），文案在 content 的 `contactPage` 块；不承诺档期、不写回复时限。独立询价页先放表单，再放后续流程。预购选型号，住宅选户型和需求；切换项目时只提交当前类型的字段。**首页没有联系区块**：咨询按钮（页眉“咨询项目”、首屏、问题区、各页收尾块）都是指向 `/contact/` 的真链接，带 `data-contact-dialog`，点击时由 `ContactDialog`（`src/components/ContactDialog.tsx`，原生 `<dialog>`，表单只在打开时才渲染）拦截并弹出；无 JS 时直接打开 `/contact/`。`/smart-home/` 和 `/contact/` 自带表单，按钮滚到 `#contact`（名单在 `src/lib/contact.ts` 的 `hasInlineContact`）。旧的 `/#contact` 链接（指南正文里还有）到首页后自动弹出。新加咨询按钮时记得加 `data-contact-dialog`。
 - 场景方案页（`src/content/pages/scenario-*.md`，路径 `/solutions/away-from-home/`、`nights-and-sleep/`、`family-home/`、`heat-and-humidity/`）按使用情境把已有方案页和指南串起来：只复述那些页面已写明的能力。新增时在 `src/content/guides.ts` 的 `SITUATION_PATHS` 登记（决定顺序，也让各方案页底部的“按情境看”列出它），并在 `Hub.tsx` 的 `SITUATIONS` 配图标。住宅类型（有地 / 公寓等）归 `/homes/`，不在这里重复。
 - `/products/` 各现有分类里放 12 张 ESP32 硬件示例卡（开关与照明、传感器、窗帘门锁与安防、主机与网关、桌面屏幕设备）。文案在 `src/content/hardwareCases.en.ts` 与 `hardwareCases.zh.ts`，只在产品页加载；名称和摘要只复述数据里的原句，不另加事实、价格或客户。卡片只显示图片、名称、厂商、芯片和摘要。页面上不放来源说明、不放「第三方示例」标签、不链到原页面、不写「我们的项目」。来源 URL 只记在代码注释和 `ASSET_SOURCES.md`。
@@ -89,12 +90,12 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 
 - 当前视觉方向是 **Tropical Monograph**（暖色石灰石纸面 `#f4efe6`、植物绿墨 `#14221c` / 品牌绿 `#18523c`、黄铜 `ember`）。衬线标题（`--font-display` / `--font-display-zh`）配 Inter 正文与等宽规格标注。`ember` 用于眉标、编号和结构强调，不只用于灯光场景；`ember-500` 是文字色，已调到 `#855720`，在 `paper` / `paper-alt` / `surface` 上都 ≥ 4.5:1，别再调浅。设计令牌全在 `src/index.css`。详见 `docs/reports/2026-11-22-gemini-tropical-monograph.md`。
 - 标题用这几档类：`.title-display`（页 / 区块标题）、`.title-article`（指南和主题页的 h1）、`.title-section`（页内小节）、`.title-group`（FAQ / 术语表等长列表的分组标题）、`.title-card`（卡片标题），标题下的导语用 `.text-lead`，内页顶部留白用 `.page-head`，别再写一次性的字号。卡片图标用 `.icon-tile`，“了解更多 →”用 `.link-more`。区块眉标写成 `<p className="eyebrow">`（自带短横线），卡片里的眉标用 `<span>`。
-- 导航按“安装优先”排（2026-12-12 起，与首页定位一致）：桌面页眉依次是智能家居 ▾（总览、功能与场景、3D 样板间）、商业方案 ▾（信息屏与会议室门牌、软件定制）、桌面 AI 设备、AI 硬件定制、指南。手机菜单和页脚分组同序：智能家居、商业方案、AI 硬件、资料（`Footer.tsx` 的 `columns`）；手机菜单保留八个页面入口和咨询按钮。面包屑用菜单里的名称：智能家居专题页是“首页 › 智能家居 › 按功能与场景 / 按住宅类型 › 页面”，`/solutions/upcoming-products/` 归到“桌面 AI 设备”下（`UPCOMING_PATH`）。冒烟测试会检查页眉前两项。
+- 导航按“商用优先”排（2026-12-22 起，与首页定位一致）：桌面页眉依次是会议室与办公 ▾（Panda Control、信息屏与会议室门牌）、WhatsApp AI 客服、智能家居 ▾（总览、功能与场景、3D 样板间）、指南。手机菜单和页脚分组同序：会议室与办公、智能家居、资料（`Footer.tsx` 的 `columns`）。面包屑用菜单里的名称：智能家居专题页是“首页 › 智能家居 › 按功能与场景 / 按住宅类型 › 页面”。冒烟测试会检查页眉前三项。
 - 熊猫标识几何**只在** `src/components/brand/pandaPath.ts`；favicon、og-image.svg、分享卡都由 `npm run og` 从它生成，别手抄 path、别手改 `public/favicon.svg`。熊猫只用于 logo / favicon / 分享卡。
 - 图库照片必须标明 illustrative（`PhotoTag` + alt 以 "Illustrative photo" 开头），不能冒充本公司案例。
 - 首页用的样板间截图（`showroom-*.webp`，`scripts/capture-showroom-stills.mjs` 生成）是渲染图，每处都要带 `footer.renderTag`（“3D 样板间渲染”）标签，alt 以 “3D render” / “3D … 渲染图”开头。没有渲染图可用的卡片用 `CardArt.tsx` 的线稿，线稿里不放读数和数字。
 - 全站一级页面（首页、产品、硬件定制、信息屏、软件定制、智能家居、指南、FAQ 等）统一使用浅色纸面首屏（`bg-paper`）配 `.title-display` 衬线大标题与浅色页眉，深色植物绿只作对比色带与页脚。大图卡用 `FeatureCard.tsx` / `media-card`。页眉当前页用品牌绿文字与下划线（下拉菜单内用绿字加浅底色）。
-- 首页以浅色纸面为主，深色植物绿只作对比色带，顺序（`Home.tsx`）：hero（纸面：标题 + 一张图 + 四条要点）→ 系统（智能家居 / 信息屏 / 软件，浅灰；智能家居卡片带四个住宅类型链接和五步服务流程的步骤名，步骤详情只在 `/how-it-works/`）→ 桌面设备（浅）→ 定制硬件（深）→ 常见问题（浅）→ 页脚（深）；咨询表单是弹窗，不占首页版面。首页同一个说法只出现一次（住宅类型、本地运行、交付清单、信息屏部署方式）：首屏导语和四条要点、系统区块各讲各的，改其中一处先对照另一处，别又重复。首页常见问题按“安装优先”取题：智能家居 FAQ（content 的 `faq` 块）里的五条（Panda 智能做什么、地区、装修规定、布线、工期，按位置取，见 `faqGroups.ts` 的 `homeFaqItems`）加 `homePage.faq` 的两条全站问题（价格、图片），首页的 FAQPage 标记读同一份；下面的三篇指南智能家居、信息屏、AI 硬件各一篇。手机底栏是 WhatsApp + 咨询项目（智能家居各页换成 3D 样板间）。加区块时保持浅色节奏，不要再把首屏做成通屏深色 3D 舞台；首页要瘦：手机上设备卡两列，定制硬件只列三项，完整清单留给各自的页面。
+- 首页以浅色纸面为主，深色植物绿只作对比色带，顺序（`Home.tsx`）：hero（纸面：标题 + 一张图 + 四条要点）→ 系统（浅灰：Panda Control / 信息屏 / WhatsApp AI 客服三张卡，然后智能家居卡片，带四个住宅类型链接和五步服务流程的步骤名，步骤详情只在 `/how-it-works/`）→ 常见问题（浅）→ 页脚（深）；咨询表单是弹窗，不占首页版面。首页同一个说法只出现一次（住宅类型、本地运行、交付清单、信息屏部署方式）：首屏导语和四条要点、系统区块各讲各的，改其中一处先对照另一处，别又重复。首页常见问题按“安装优先”取题：智能家居 FAQ（content 的 `faq` 块）里的五条（Panda 智能做什么、地区、装修规定、布线、工期，按位置取，见 `faqGroups.ts` 的 `homeFaqItems`）加 `homePage.faq` 的两条全站问题（价格、图片），首页的 FAQPage 标记读同一份；下面的三篇指南智能家居、信息屏、AI 硬件各一篇。手机底栏是 WhatsApp + 咨询项目（智能家居各页换成 3D 样板间）。加区块时保持浅色节奏，不要再把首屏做成通屏深色 3D 舞台；首页要瘦：手机上设备卡两列，定制硬件只列三项，完整清单留给各自的页面。
 - 联系方式（邮箱 / 电话 / WhatsApp / 地址 / 服务范围）只在页脚完整列出，`Contact` 表单和弹窗里都不再重复这份清单。
 - 分享卡（`public/og/*.png`）在 macOS 本机生成并**提交入库**，CI 不生成（Ubuntu 无苹方，中文会缺字）。改后逐张看图，每张 ≤ 60 KB。每篇指南另有一张 `public/og/guides/<slug>-<lang>.jpg`，由 `npm run og` 从 front matter 的标题生成；新增指南或改标题后要重跑并提交。
 
@@ -117,6 +118,12 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 正文说明做了什么和为什么，具体数字与取舍写清楚。只在被要求时提交 / 推送。
 
 ## 待站长处理（2026-11-13 记；办完一项删一项）
+
+**2026-12-22 改版后留下的**
+- 分享卡：首页中文卡（`ogImages.ts` 的 `home`）和英文 `public/og-image.svg` 还写着智能家居；`/room-control/`、`/ai-booking/` 还没有自己的卡，暂用全站默认图。在 macOS 上改 `ogImages.ts` 后跑 `npm run og` 再提交。
+- 首页大图仍是住宅示意图，等有会议室实拍再换。
+- Panda Control 的起价（现在写“按房间报价”）、会议室方案的打包价、WhatsApp AI 客服 S$99 月费是否就定这个数，等站长确认。
+- `/projects/` 案例页：有真实试点项目和照片后再建。
 
 站长说这些下次再做。开工前先问站长要处理哪几项，不要自己编内容去填。
 本仓库是公开的，这里只记可以公开的事项。

@@ -3,7 +3,7 @@ title: Web app, mobile app or SaaS for a Singapore small business
 heading: Web app, mobile app or ready-made software: how to choose
 description: For Singapore shops and one-person businesses: when a subscription tool is enough, when a small web app is worth building, and when a phone app is.
 published: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-22
 points: Try a ready-made tool first if your work looks like everyone else's in your trade | A web app opens from a link on any phone or computer with nothing to install | A native phone app is for when you need the phone itself, or customers use it often enough to keep it
 ---
 A small business usually asks for "an app" when the real problem is narrower: bookings live in chat, stock is counted by hand, or the same report is typed every Friday. There are three ways to fix it, and the cheapest one that does the job is the right one.
@@ -36,7 +36,7 @@ Choose it when the job depends on the phone's hardware, or when the same people 
 
 ## Starting prices on our site
 
-Our [software page](/software/) lists indicative starting prices: a simple website, dashboard or internal tool from S$600; a WhatsApp or Telegram bot from S$800; staff rostering and attendance from S$1,000; booking and membership from S$1,200; inventory and simple ordering from S$1,800. Each includes 3 months of basic support. The final quote depends on scope, and hosting or third-party fees are separate running costs to ask about.
+If the job is bookings or orders on WhatsApp, our [WhatsApp AI booking](/ai-booking/) service is a monthly fee from S$99 rather than a custom build. For anything else, ask about hosting and third-party fees as well as the build price, because they are running costs.
 
 ## Common questions
 

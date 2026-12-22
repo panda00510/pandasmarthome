@@ -3,7 +3,7 @@ title: Adding AI to existing CCTV: what an edge box can do
 heading: Adding AI to your existing CCTV — what an edge analytics box can and cannot do
 description: You often do not need new cameras for people counting and smarter alerts. How an AI edge box works with existing CCTV, what to check, and the privacy duties.
 published: 2026-11-05
-updated: 2026-11-30
+updated: 2026-12-22
 points: An AI edge box can add people counting and smarter alerts to cameras you already have | Check first that your cameras are IP cameras supporting ONVIF or RTSP, with a usable picture | Organisations using CCTV in Singapore have PDPA duties, including telling people why footage is collected
 ---
 If your shop, office or home already has CCTV, you may be told you need to replace it to get features like people counting or smarter alerts. Often you do not. A small AI edge box can read the video from cameras you already have and add the analytics on top. Here is what that means, and what to check before you commit.
@@ -38,7 +38,6 @@ This is the first thing to check, and it is where the answer is "it depends".
 
 Counting people and watching spaces involves personal data. In Singapore, organisations that use CCTV have duties under the PDPA, including telling people why footage is collected. If you run a business, check the guidance from the Personal Data Protection Commission and put clear notices in place. Keeping the processing on site, with access limited to the people who need it, helps, but it does not replace the obligation to tell people.
 
-For a small camera built for one job rather than recording, see [what an ESP32-S3 camera device can do](/guides/esp32-camera-vision-what-it-can-do/).
 
 ## Common questions
 

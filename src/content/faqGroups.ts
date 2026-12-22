@@ -17,8 +17,7 @@ export const homeFaqItems = (t: Content) => [
 
 export const faqGroups = (t: Content) => [
   { id: 'smart-home', path: '', title: t.faq.page.homeGroup, items: t.faq.items },
-  { id: 'products', path: 'products/', title: t.products.eyebrow, items: t.products.faq },
-  { id: 'software', path: 'software/', title: t.software.eyebrow, items: [...t.software.faq, ...t.software.requests.items] },
-  { id: 'custom-hardware', path: 'custom-hardware/', title: t.hardware.navLabel, items: t.hardware.faq },
+  { id: 'room-control', path: 'room-control/', title: t.control.navLabel, items: t.control.faq },
   { id: 'signage', path: 'signage/', title: t.signage.navLabel, items: [...t.signage.faq, ...t.signage.menus.items] },
+  { id: 'ai-booking', path: 'ai-booking/', title: t.software.eyebrow, items: [...t.software.faq, ...t.software.requests.items] },
 ]

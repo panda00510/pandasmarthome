@@ -3,7 +3,7 @@ title: Digital signage for a small office or shop in Singapore
 heading: Digital signage for a small office or shop: what you need
 description: A screen, a player, content and someone to update it. How to choose each, what happens when the network drops, and self-hosted versus subscription.
 published: 2026-11-13
-updated: 2026-11-30
+updated: 2026-12-22
 points: A signage setup is a screen, a player, a way to manage content and a person who keeps it current | Ask what the screen shows when the network drops; cached content keeps playing, streamed content does not | Self-hosted keeps your content on your own server; a subscription moves the server and its upkeep to the vendor
 ---
 Digital signage sounds bigger than it is. For a small office, clinic or shop it usually means one to a handful of screens showing a menu, notices, a welcome message or the day's meetings. What you need is a screen, something to play the content, a way to change that content, and a person who will actually change it. The last part decides whether the screens stay useful.
@@ -75,6 +75,6 @@ Yes. A rollout can start with one screen and grow later.
 
 ## A simple way to start
 
-Count your screens and sites, write down what each screen should show, and name the person who will keep it current. Then see what [Panda Signage](/signage/) covers. For a small dedicated screen, such as a queue number display or a counter menu screen, see [custom ESP32 hardware](/custom-hardware/).
+Count your screens and sites, write down what each screen should show, and name the person who will keep it current. Then see what [Panda Signage](/signage/) covers. If the screens sit in meeting rooms, see [Panda Control](/room-control/) for running the room's display, sound and lights from one panel.
 
 Planning screens for an office or shop? [Tell us how many screens and what they should show](/#contact) and we will tell you what fits.

@@ -93,19 +93,11 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'android-signage-rk3568-boards-tablets': 'business',
   'av-control-meeting-rooms-hotels-singapore': 'business',
   'led-video-wall-installation-singapore': 'business',
-  'custom-esp32-device-or-off-the-shelf': 'business',
   'home-assistant-mcp-ai-assistant': 'business',
-  'esp32-ai-voice-assistant-what-it-can-do': 'business',
   'ai-upgrade-existing-cctv': 'business',
-  'esp32-camera-vision-what-it-can-do': 'business',
   'home-assistant-touch-panel-buy-or-build': 'business',
-  'esp32-s3-vs-esp32-p4-custom-hardware': 'business',
-  'esp32-prototype-to-small-batch-hardware-handover': 'business',
-  'singapore-desk-display-nea-weather-lta-bus-esp32': 'business',
-  'esp32-voice-local-wake-word-vs-cloud-llm': 'business',
   'whatsapp-booking-system-small-shop-singapore': 'business',
   'small-business-custom-web-app-vs-mobile-app-vs-saas-singapore': 'business',
-  'esp32-ai-companion-language-practice-device': 'business',
   'small-shop-inventory-roster-booking-system-scope-singapore': 'business',
   'smart-home-with-pets': 'devices',
   'solar-ev-charger-energy-monitoring': 'devices',
@@ -246,13 +238,6 @@ export const SITUATION_PATHS = [
   'solutions/heat-and-humidity/',
 ]
 
-/**
- * The preview of products in development. Its address sits under /solutions/
- * for history, but it belongs to AI hardware: breadcrumbs and the back link
- * point to /products/, and it gets no "by situation" links.
- */
-export const UPCOMING_PATH = 'solutions/upcoming-products/'
-
 export const HUBS = ['solutions', 'homes'] as const
 export type Hub = (typeof HUBS)[number]
 
@@ -297,14 +282,11 @@ export function pageMeta(lang: Lang, path: string) {
   if (path === 'guides/') {
     return { title: t.guides.metaTitle, description: t.guides.metaDescription, guide: null }
   }
-  if (path === 'products/') {
-    return { title: t.products.metaTitle, description: t.products.metaDescription, guide: null }
+  if (path === 'room-control/') {
+    return { title: t.control.metaTitle, description: t.control.metaDescription, guide: null }
   }
-  if (path === 'software/') {
+  if (path === 'ai-booking/') {
     return { title: t.software.metaTitle, description: t.software.metaDescription, guide: null }
-  }
-  if (path === 'custom-hardware/') {
-    return { title: t.hardware.metaTitle, description: t.hardware.metaDescription, guide: null }
   }
   if (path === 'signage/') {
     return { title: t.signage.metaTitle, description: t.signage.metaDescription, guide: null }
@@ -314,9 +296,6 @@ export function pageMeta(lang: Lang, path: string) {
   }
   if (path === 'contact/') {
     return { title: t.contactPage.metaTitle, description: t.contactPage.metaDescription, guide: null }
-  }
-  if (path === 'compare/') {
-    return { title: t.compare.metaTitle, description: t.compare.metaDescription, guide: null }
   }
   if (path === 'faq/') {
     return { title: t.faq.page.metaTitle, description: t.faq.page.metaDescription, guide: null }

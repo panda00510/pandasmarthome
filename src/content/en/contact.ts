@@ -40,7 +40,6 @@ export const contact: Content['contact'] = {
       'Doors & security',
       'Controls & dashboards',
       'Energy & monitoring',
-      'Custom AI hardware (ESP32)',
       'Digital signage',
       'Not sure yet, advise me',
     ],

@@ -3,7 +3,7 @@ title: Home Assistant MCP：AI 助手能控制什么
 heading: Home Assistant MCP：AI 助手能控制什么
 description: AI 助手如何通过 MCP 控制 Home Assistant 里的设备、该开放哪些工具，以及模型在云端时什么会离开你家。
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-22
 points: MCP 是 AI 应用调用工具的一种方式；Home Assistant 可以把设备控制作为这些工具开放出来 | 云端模型能看到你开放的设备名和状态，所以这份清单就是隐私上的决定 | 开关和本地自动化断网仍可用；模型若在别处，对话本身会停
 ---
 AI 助手可以调用工具来控制 Home Assistant 里的设备，而不必由你打开 App。这些工具用的协议是 MCP，也就是 Model Context Protocol：一种开放的方式，让 AI 应用去使用另一套系统上的工具和数据（[协议规范](https://modelcontextprotocol.io/specification/2025-11-25)）。模型不在开关里。它是在问一套已经能控制这盏灯的系统。
@@ -35,9 +35,9 @@ Home Assistant 把工具分组。文档里写了两组内置的：
 
 ## 这和一台语音设备有什么不同？
 
-小的语音设备负责听唤醒词、录下问题、把回答播出来。思考通常在服务器上。它能做什么、不能做什么，写在 [ESP32-S3 AI 语音助手能做什么、不能做什么](/zh/guides/esp32-ai-voice-assistant-what-it-can-do/)。MCP 是话已经变成文字之后的那一步：助手调用工具，工具再去叫 Home Assistant。
+小的语音设备负责听唤醒词、录下问题、把回答播出来。思考通常在服务器上。MCP 是话已经变成文字之后的那一步：助手调用工具，工具再去叫 Home Assistant。
 
-两者可以接在一起。它们不是同一次购买。没有工具调用的语音设备可以聊天，不能开灯。没有麦克风的工具调用，就是一个聊天窗口。设备本身也在范围内时，语音这一侧我们按[硬件定制](/zh/custom-hardware/)来做。
+两者可以接在一起。它们不是同一次购买。没有工具调用的语音设备可以聊天，不能开灯。没有麦克风的工具调用，就是一个聊天窗口。
 
 Google Home、Apple Home 和 Alexa 是那家公司的语音服务。MCP 是你选定的模型，去调用你自己运行的 Home Assistant 上的工具。平台比较在[本地控制和 Google、Apple、SmartThings 怎么选](/zh/guides/local-smart-home-vs-google-apple-smartthings/)。
 
@@ -73,4 +73,4 @@ Home Assistant 有自己的对话工具，也有上面说的 MCP 服务器。我
 
 ## 可以从这里开始
 
-写下助手被允许做的那几件事，以及你希望模型跑在哪里。然后[告诉我们它该控制什么](/zh/contact/)。如果你要的是那台负责听的设备，从[硬件定制](/zh/custom-hardware/)开始，并说明它要能调用 Home Assistant。
+写下助手被允许做的那几件事，以及你希望模型跑在哪里。然后[告诉我们它该控制什么](/zh/contact/)。

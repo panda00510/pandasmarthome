@@ -6,6 +6,23 @@
 const MOVED = {
   '/guides/home-assistant-vs-google-apple-smartthings/':
     '/guides/local-smart-home-vs-google-apple-smartthings/',
+  // 2026-12-22: the site now leads with meeting room control, signage and
+  // WhatsApp AI booking. The desk devices, custom ESP32 hardware and the
+  // hardware in preparation were withdrawn; each old address goes to the
+  // closest page that is still published.
+  '/software/': '/ai-booking/',
+  '/products/': '/smart-home/',
+  '/custom-hardware/': '/',
+  '/compare/': '/',
+  '/solutions/upcoming-products/': '/solutions/',
+  '/guides/esp32-ai-companion-language-practice-device/': '/guides/',
+  '/guides/singapore-desk-display-nea-weather-lta-bus-esp32/': '/guides/',
+  '/guides/esp32-prototype-to-small-batch-hardware-handover/': '/guides/',
+  '/guides/esp32-s3-vs-esp32-p4-custom-hardware/': '/guides/',
+  '/guides/esp32-voice-local-wake-word-vs-cloud-llm/': '/guides/',
+  '/guides/esp32-camera-vision-what-it-can-do/': '/guides/',
+  '/guides/custom-esp32-device-or-off-the-shelf/': '/guides/',
+  '/guides/esp32-ai-voice-assistant-what-it-can-do/': '/guides/',
 }
 
 // Security headers on every served file. Set here rather than in

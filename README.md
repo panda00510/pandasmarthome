@@ -127,8 +127,7 @@ and `lang`; nothing from the form and nothing about the visitor is ever sent.
 | `contact_form_submit` | the form was accepted by the endpoint, or handed to the mail app | `method`: `endpoint` / `mailto` |
 | `contact_form_error` | the endpoint rejected or failed | — |
 | `plan_starter_complete` | the homepage plan starter ("Show my starting list") | `home`: `hdb` / `condo` / `landed`; `rooms`: `1-2` / `3` / `4+`; `priorities`: comma-separated ids (`lighting`, `aircon`, `curtains`, `security`, `safety`, `care`, `voice`, `energy`) |
-| `hardware_brief_complete` | the project brief on /custom-hardware/ | `device`, `connect`, `quantity` (`one` / `batch`), `timing` (`none` / `months` / `date`); option ids, comma-separated where multi-select |
-| `software_brief_complete` | the project brief on /software/ | `need`, `users`, `connect`, `timing`; option ids only |
+| `software_brief_complete` | the quick brief on /ai-booking/ | `need`, `business`, `today`, `timing`; option ids only, comma-separated where multi-select |
 
 The Worker sends a Content-Security-Policy (see "Deployment") that already
 allows Plausible (`plausible.io`), GA4, Cloudflare Web Analytics and the
@@ -328,7 +327,6 @@ src/
     pages/           topic pages (solutions, home types, how-it-works, about, privacy), same format
     guides.ts        loads the articles; page list and per-page title/description
     glossary.en.ts  glossary.zh.ts   /glossary/ terms, one file per language (loaded only on that page)
-    hardwareCases.ts  hardwareCases.en.ts  hardwareCases.zh.ts   example cards on /products/ only
   i18n/              language context and path helpers (/ vs /zh/)
   lib/track.ts       optional conversion events (see "Conversion events")
   lib/whatsapp.ts    every wa.me link, and each page's pre-filled opening line (copy in content `whatsapp`)
@@ -336,29 +334,30 @@ src/
   hooks/motion.ts    scroll reveal (never hides what is on screen at load)
   components/
     brand/           PandaMark (glyph) and Wordmark (lockup)
-    layout/          Header (with the "Custom" dropdown), Footer
+    layout/          Header (Meeting rooms and Smart Home dropdowns), Footer
     graphics/
       HomePanel.tsx        the hero control-panel illustration
-      ProductFigures.tsx   desk-device drawings (products + custom hardware)
+      ProductFigures.tsx   desk-device drawings (no longer shown since 2026-12-22)
       SignageFigures.tsx   signage hero drawing (screen + door panel + console)
       GuideFigures.tsx     article figures
     sections/        one file per page section, including:
       HomeHero.tsx     the homepage first screen: headline, two actions, one picture with the four trust points beside it
-      HomeSections.tsx  the homepage bands after it: systems (smart home with home type links and the five process step names, signage, software), desk devices, custom hardware, FAQ
+      HomeSections.tsx  the homepage bands after it: systems (Panda Control, Panda Signage, WhatsApp AI booking, then smart home with home type links and the five process step names), FAQ
       Hero.tsx       first screen of /smart-home/: headline, actions, showroom render + live panel, trust strip
       Showroom.tsx   /smart-home/ 3D showroom band: lazy looping clip + links to /showroom/, ?plan=
-      Hardware.tsx   the /custom-hardware/ page
+      Control.tsx    the /room-control/ page (Panda Control, with the meeting room package at #meeting-room)
+      Software.tsx   the /ai-booking/ page (WhatsApp AI booking, monthly)
+      SmartHomeDevices.tsx  the devices we supply and install, on /smart-home/ (ids kept from the old /products/ page)
       Signage.tsx    the /signage/ page (Panda Signage)
-      Home.tsx       the homepage: HomeHero, then the HomeSections bands (systems, desk devices, custom hardware, FAQ); the enquiry form is the dialog, not a band
+      Home.tsx       the homepage: HomeHero, then the HomeSections bands (systems, FAQ); the enquiry form is the dialog, not a band
     ContactDialog.tsx  the enquiry form as a modal, opened by any link marked data-contact-dialog
       NotFound.tsx   the 404 page
       Glossary.tsx   the /glossary/ page (+ its DefinedTermSet JSON-LD)
       FaqPage.tsx    the /faq/ page (all FAQs, grouped; JSON-LD in Seo.tsx)
       ContactPage.tsx the /contact/ page: shared enquiry form, then next steps and service briefs
-      ComparePage.tsx the /compare/ page: four devices side by side, linked to their product sections, followed by service comparisons. On phones the table scrolls horizontally with fixed row headings
       Planner.tsx    smart home "plan starter": three questions → device groups from products.install (copy in content `planner`); its form button pre-fills the enquiry form
     Choices.tsx      pill radio / checkbox groups shared by the plan starter and the briefs
-    ProjectBrief.tsx the project brief on /custom-hardware/ and /software/ (copy in content `hardware.brief` / `software.brief`)
+    ProjectBrief.tsx the quick brief on /ai-booking/ (copy in content `software.brief`)
     ui.tsx           Button, SectionHeading, Chip, PhotoTag
     Seo.tsx          head sync + JSON-LD structured data
   entry-server.tsx   prerender entry: routes, sitemap, robots, llms.txt
@@ -368,10 +367,10 @@ src/
 Pages (each also under `/zh/`): `/`, `/solutions/…` (by device, plus three
 by situation: `away-from-home/`, `nights-and-sleep/`, `family-home/`, from
 `src/content/pages/scenario-*.md`), `/homes/…`,
-`/how-it-works/`, `/guides/…`, `/products/`, `/software/`,
-`/custom-hardware/`, `/signage/`, `/renovation-checklist/`, `/glossary/`, `/faq/`, `/compare/`, `/contact/`, `/about/`, `/privacy/`. The residential overview is at `/smart-home/`. The 3D showroom is a separate build at `/showroom/`.
+`/how-it-works/`, `/guides/…`, `/room-control/`, `/signage/`, `/ai-booking/`,
+`/renovation-checklist/`, `/glossary/`, `/faq/`, `/contact/`, `/about/`, `/privacy/`. The residential overview is at `/smart-home/`. The 3D showroom is a separate build at `/showroom/`.
 
-`/products/` shows twelve ESP32 hardware examples inside the matching device groups (switches and lighting, sensors, curtains / locks / security, hubs and gateways, and the desk screen devices). Names and summaries are in `src/content/hardwareCases.en.ts` and `hardwareCases.zh.ts`, loaded only with that page. Each card shows a photo, the name, the maker, the chip and a short summary. Source pages are not linked on the site; the URLs are in [`ASSET_SOURCES.md`](ASSET_SOURCES.md).
+Withdrawn on 2026-12-22 (the site now leads with meeting room control, signage and WhatsApp booking): `/products/` (desk devices), `/custom-hardware/`, `/compare/`, `/solutions/upcoming-products/` and eight ESP32 guides. `/software/` became `/ai-booking/`. `worker/index.js` (`MOVED`) sends each old address, and its `/zh/` copy, to the closest page with a 301. The smart home devices we supply moved from `/products/` to `/smart-home/`, keeping their anchor ids.
 
 ---
 
@@ -435,7 +434,7 @@ as Tailwind v4 `@theme` utilities (`bg-paper`, `text-ink-950`, `bg-brand`,
   is added by JS and only below the fold.
 
 Breakpoints are Tailwind defaults. The layout was checked at 375, 390, 768
-and 1440 px. The desktop header puts the installation business first: Smart Home (overview, solutions by function and scenario, 3D showroom), then Business (signage and room panels, custom software), then direct links to Desk AI devices and Custom AI hardware, then Guides. The mobile menu and the footer groups follow the same order (Smart Home, Business, AI Hardware, Resources), and the mobile menu keeps eight page links and the project enquiry button. Breadcrumbs follow the menu names: smart home topic pages read Home › Smart Home › By function and scenario (or By home type) › page; the upcoming-products page sits under Desk AI devices. General WhatsApp links use a neutral opener; product pre-order links retain the selected model and indicative price.
+and 1440 px. The desktop header puts the business lines first (since 2026-12-22): Meeting rooms (Panda Control, Panda Signage), then a direct link to WhatsApp AI booking, then Smart Home (overview, solutions by function and scenario, 3D showroom), then Guides. The mobile menu and the footer groups follow the same order (Meeting rooms, Smart Home, Resources), and the mobile menu keeps the project enquiry button. Breadcrumbs follow the menu names: smart home topic pages read Home › Smart Home › By function and scenario (or By home type) › page. General WhatsApp links use a neutral opener.
 
 ---
 

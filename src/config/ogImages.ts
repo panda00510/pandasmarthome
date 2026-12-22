@@ -35,9 +35,6 @@ type Key =
   | 'smart-home'
   | 'solutions'
   | 'homes'
-  | 'products'
-  | 'software'
-  | 'custom-hardware'
   | 'signage'
   | 'showroom'
   | 'guides'
@@ -93,48 +90,6 @@ export const OG_CARDS: Record<Key, { en?: OgCard; zh?: OgCard }> = {
       lines: ['按住宅类型', '规划智能家居'],
       sub: ['BTO 组屋、转售和老房子、公寓与有地住宅。'],
       alt: 'Panda智能家居 — 按住宅类型规划智能家居',
-    },
-  },
-  products: {
-    en: {
-      eyebrow: 'PRODUCTS',
-      lines: ['Desk screen devices', '& smart home devices'],
-      sub: ['Screen devices on pre-order, plus the devices', 'we supply and install as part of a plan.'],
-      alt: 'Panda Smart — desk screen devices and smart home devices',
-    },
-    zh: {
-      eyebrow: '产品',
-      lines: ['桌面屏幕设备', '与智能家居设备'],
-      sub: ['成品屏幕设备开放预订，', '以及我们随方案供货并安装的设备。'],
-      alt: 'Panda 智能 — 桌面屏幕设备与智能家居设备',
-    },
-  },
-  software: {
-    en: {
-      eyebrow: 'SOFTWARE',
-      lines: ['Custom software for', 'small businesses'],
-      sub: ['Booking, inventory, WhatsApp bots and simple', 'internal tools for Singapore shops.'],
-      alt: 'Panda Smart — custom software for small businesses in Singapore',
-    },
-    zh: {
-      eyebrow: '软件',
-      lines: ['软件系统定制'],
-      sub: ['为新加坡小店和小生意做预约、库存、', 'WhatsApp 机器人和内部工具。'],
-      alt: 'Panda 智能 — 新加坡小生意软件系统定制',
-    },
-  },
-  'custom-hardware': {
-    en: {
-      eyebrow: 'CUSTOM AI HARDWARE',
-      lines: ['Custom ESP32 AI', '& IoT devices'],
-      sub: ['Voice assistants, touch panels and sensors,', 'from idea to a working unit.'],
-      alt: 'Panda Smart — custom ESP32 AI and IoT hardware in Singapore',
-    },
-    zh: {
-      eyebrow: 'AI 硬件定制',
-      lines: ['ESP32 AI', '硬件定制'],
-      sub: ['AI 语音助手、触摸屏、传感器与继电器，', '从想法到能用的成品。'],
-      alt: 'Panda 智能 — 新加坡 ESP32 AI 硬件定制',
     },
   },
   signage: {

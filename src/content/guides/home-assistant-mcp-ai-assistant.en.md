@@ -3,7 +3,7 @@ title: Home Assistant MCP: what an AI assistant controls
 heading: Home Assistant MCP: what an AI assistant controls
 description: How an AI assistant controls Home Assistant devices through MCP, which tools to expose, and what leaves the house if the model is in the cloud.
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-22
 points: MCP is a way for an AI app to call tools; Home Assistant can expose device control as those tools | A cloud model sees the device names and states you expose, so that list is the privacy decision | Wall switches and local automations keep working with no internet; the chat does not, if the model is elsewhere
 ---
 An AI assistant can control Home Assistant devices by calling tools, instead of you opening the app. The protocol those tools use is MCP, the Model Context Protocol: an open way for an AI application to reach tools and data on another system ([the specification](https://modelcontextprotocol.io/specification/2025-11-25)). The model does not live in the light switch. It asks a system that already controls the light.
@@ -35,9 +35,9 @@ This is also why a cloud assistant is a poor place to dump every entity in the h
 
 ## How is this different from a voice device?
 
-A small voice device listens for a wake word, records the question and plays the answer. The thinking usually happens on a server. What that device can and cannot do is in [what an ESP32-S3 AI voice assistant can and cannot do](/guides/esp32-ai-voice-assistant-what-it-can-do/). MCP is the step after the words exist: the assistant calls a tool, and the tool calls Home Assistant.
+A small voice device listens for a wake word, records the question and plays the answer. The thinking usually happens on a server. MCP is the step after the words exist: the assistant calls a tool, and the tool calls Home Assistant.
 
-The two fit together. They are not the same purchase. A voice device with no tool call can chat and cannot switch a light. A tool call with no microphone is a chat window. We build the voice side as [custom hardware](/custom-hardware/) when the device itself is part of the job.
+The two fit together. They are not the same purchase. A voice device with no tool call can chat and cannot switch a light. A tool call with no microphone is a chat window.
 
 Google Home, Apple Home and Alexa are that company's voice service. MCP is how a model you choose calls tools on a Home Assistant you run. The platform comparison is in [local control versus Google, Apple and SmartThings](/guides/local-smart-home-vs-google-apple-smartthings/).
 
@@ -73,4 +73,4 @@ No. An assistant is an extra way in. Switches keep working when the model, the n
 
 ## A simple way to start
 
-Write down the few actions the assistant should be allowed to take, and where you want the model to run. Then [tell us what it should control](/contact/). If the thing you need is the device that listens, start from [custom hardware](/custom-hardware/) and say that it has to call Home Assistant.
+Write down the few actions the assistant should be allowed to take, and where you want the model to run. Then [tell us what it should control](/contact/).

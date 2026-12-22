@@ -2,11 +2,11 @@ import type { Content } from '../types'
 
 export const contactPage: Content['contactPage'] = {
   navLabel: 'Contact & quotes',
-  metaTitle: 'Contact Smart Home Installation Singapore | Panda',
+  metaTitle: 'Contact Panda Smart | Meeting Rooms, Signage, Smart Home',
   metaDescription:
-    'Ask about smart home installation, Panda Signage, a pre-order desk device, or custom hardware and software.',
+    'Ask about Panda Control meeting room control, Panda Signage, WhatsApp AI booking or smart home installation.',
   eyebrow: 'Contact',
-  title: 'Contact us about smart home installation',
+  title: 'Contact us about your rooms, screens or shop',
   lead: 'Choose a project or tell us what you have in mind. We can reply in English or Chinese.',
   nextTitle: 'What happens after you send it',
   next: [
@@ -16,25 +16,25 @@ export const contactPage: Content['contactPage'] = {
     },
     {
       title: 'We confirm the details',
-      body: 'For a pre-order, we confirm the model and availability. For custom work, we discuss the intended use and requirements.',
+      body: 'For meeting rooms, we ask for the equipment list. For WhatsApp booking, we show you a demo. For a home, we discuss what you want to control.',
     },
     {
       title: 'You review the next step',
-      body: 'We confirm the price before a pre-order. For installation or custom work, we agree the scope and quote in writing before work starts.',
+      body: 'We agree the scope and the price in writing before any work starts.',
     },
   ],
   note: 'Sending this form does not book a date or commit you to anything. Timing is agreed with the written scope.',
   otherTitle: 'Asking about something specific?',
   other: [
     {
-      path: 'custom-hardware/',
-      label: 'Custom AI hardware',
-      body: 'A short project brief for the device you have in mind.',
+      path: 'room-control/',
+      label: 'Panda Control',
+      body: 'Meeting room control, and the meeting room package with door panels.',
     },
     {
-      path: 'software/',
-      label: 'Custom software',
-      body: 'A short brief for booking, inventory, bots or internal tools.',
+      path: 'ai-booking/',
+      label: 'WhatsApp AI booking',
+      body: 'A quick brief about your shop, for a demo of bookings or orders on WhatsApp.',
     },
     {
       path: 'signage/',
@@ -42,9 +42,9 @@ export const contactPage: Content['contactPage'] = {
       body: 'Information screens and meeting room door panels.',
     },
     {
-      path: 'products/',
-      label: 'Desk screen devices',
-      body: 'Pre-order a device, or ask for custom features.',
+      path: 'smart-home/',
+      label: 'Panda Smart Home',
+      body: 'Smart home installation for HDB, BTO, condo and landed homes.',
     },
   ],
 }

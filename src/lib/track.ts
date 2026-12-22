@@ -68,10 +68,9 @@ function whatsappSource(link: Element) {
   if (link.closest('footer')) return 'footer'
   const { path } = parsePath(window.location.pathname)
   const pages: Record<string, string> = {
-    'products/': 'products',
-    'custom-hardware/': 'hardware',
+    'room-control/': 'control',
     'signage/': 'signage',
-    'software/': 'software',
+    'ai-booking/': 'ai-booking',
   }
   const sections: Record<string, string> = { guides: 'guide', solutions: 'solution', homes: 'home' }
   return pages[path] ?? sections[path.split('/')[0]] ?? 'page'
