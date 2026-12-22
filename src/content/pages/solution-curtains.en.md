@@ -2,7 +2,7 @@
 title: Motorised curtains and blinds for Singapore homes
 description: Morning light, afternoon heat and privacy handled without a remote. The motorised curtains and blinds we work with, and what to settle before you choose.
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-22
 path: solutions/motorised-curtains/
 related: motorised-curtains-guide, renovation-smart-home-prep, smart-home-for-renters
 ---
@@ -24,6 +24,15 @@ In Singapore, curtains are as much about heat and glare as privacy. Motorised cu
 4. **Space for the motor.** A curtain box or pelmet needs enough depth. Tell your carpenter before it is built.
 
 Our [motorised curtains guide](/guides/motorised-curtains-guide/) goes through the choices in detail.
+
+## Motor and track details worth checking
+
+- **Slim fit and load:** check whether the motor body tucks cleanly inside the curtain box, and make sure its load rating matches heavy full-height or double-layer drapes.
+- **Noise level:** for bedrooms, quiet motor operation matters more than headline speed.
+- **Track shape:** straight, L-shape, U-shape and curved tracks all need to be measured before fabrication.
+- **Manual pull during outages:** useful so curtains still open by hand if the power is off.
+
+For comparing curtain specs alongside lights, switches and wall panels before renovation, see [smart lights, switches and curtain motors — which specs actually matter](/guides/smart-lighting-switches-curtains-specs-singapore/).
 
 ## Common questions
 

@@ -3,7 +3,7 @@ title: Smart home controls: dashboards, keypads and switches
 heading: Control surfaces for the whole household — dashboards, keypads and switches
 description: A system is only as good as the way people reach it, including guests and helpers who never installed an app. How we design phone, tablet and wall controls.
 published: 2026-11-06
-updated: 2026-11-29
+updated: 2026-12-22
 path: solutions/home-control/
 related: home-assistant-touch-panel-buy-or-build, home-assistant-controller-backups-updates, smart-home-without-internet
 ---
@@ -24,6 +24,14 @@ A smart home that only works from one person's phone is a smart home that annoys
 3. **Guests and helpers** get access that needs no app and no account, such as keypads and wall switches.
 
 For a home shared by several generations, see [a smart home for the whole family](/solutions/family-home/).
+
+## Sizing a wall control panel
+
+- **4″ square panel (standard 86 box):** suits bedrooms, studies or corridors for controlling one room's lights, aircon and scenes.
+- **7″ landscape panel:** suits living rooms or entryways where you want whole-home status and everyday scenes at a glance.
+- **10″–12″ panoramic panel:** suits larger apartments or landed homes as a shared wall hub for multiple circuits and dashboards.
+
+In Singapore's climate, wall thermostat panels are typically planned for aircon, ceiling fans and fresh-air or dehumidifying control rather than floor heating.
 
 ## Common questions
 

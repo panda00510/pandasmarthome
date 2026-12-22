@@ -2,7 +2,7 @@
 title: Smart lighting and scenes for Singapore homes
 description: Warm and dim in the evening, bright for cleaning, and no hunting for the right app at midnight. How we choose switches, dimmers and bulbs circuit by circuit.
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-22
 path: solutions/smart-lighting/
 related: smart-switch-or-smart-bulb, no-neutral-smart-switches, presence-sensor-mmwave-radar-vs-motion
 ---
@@ -14,6 +14,15 @@ Good smart lighting is mostly about what happens when nobody is thinking about i
 - **Dimmers** for living and dining areas where mood matters. Not every light or driver dims well, so we check the fitting first.
 - **Smart bulbs** where a switch cannot be changed, or for colour and tunable white in a lamp. A bulb only works while its switch stays on, which needs care.
 - **No-neutral options** for older HDB wiring where a switch box has no neutral wire. See our guide to [smart switches without a neutral](/guides/no-neutral-smart-switches/).
+
+## Fitting and switch details to check
+
+- **Anti-glare and colour quality:** look for low-glare optics (lower UGR values reduce eye strain from spotlights), Ra90+ colour rendering and flicker-free dimming — especially in living rooms and bedrooms.
+- **Ceiling depth and cut-out size:** many HDB and condo false ceilings are shallow, so confirm slim fitting depth and cut-out diameter before ordering recessed downlights or spotlights.
+- **Tunable white (e.g. 2700K–6000K):** lets daytime cleaning light and warm evening light come from the same fixtures.
+- **Standard 86-box switches:** smart switch faces can map each key to one light, a group or a whole scene, and can be paired with matching wall sockets for a consistent finish.
+
+For a deeper look at glare, colour rendering, cut-outs and switch wiring, see [smart lights, switches and curtain motors — which specs actually matter](/guides/smart-lighting-switches-curtains-specs-singapore/).
 
 ## Scenes that get used
 

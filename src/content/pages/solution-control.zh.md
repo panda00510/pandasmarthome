@@ -2,7 +2,7 @@
 title: 全家人都能用的控制方式：面板、墙面按键和开关
 description: 一套系统好不好，要看人怎么去用它，包括从没装过 App 的客人和帮佣。我们怎么设计手机、平板和墙面上的控制。
 published: 2026-11-06
-updated: 2026-11-29
+updated: 2026-12-22
 path: solutions/home-control/
 related: home-assistant-touch-panel-buy-or-build, home-assistant-controller-backups-updates, smart-home-without-internet
 ---
@@ -23,6 +23,14 @@ related: home-assistant-touch-panel-buy-or-build, home-assistant-controller-back
 3. **客人和帮佣**使用不需要 App 和账号的方式，比如按键和墙上的开关。
 
 几代人同住的家，可以看 [一家几代同住的智能家居](/zh/solutions/family-home/)。
+
+## 墙面中控屏按空间选尺寸
+
+- **4″ 方屏（标准 86 盒）：**适合卧室、书房或走廊，集中控制单个房间的灯光、空调和场景。
+- **7″ 横屏：**适合客厅或入户玄关，一屏看清全屋状态和常用场景。
+- **10″–12″ 宽屏：**适合大平层或有地住宅公共空间，兼顾多路控制与状态看板。
+
+在新加坡，墙面温控面板通常围绕空调、风扇与新风 / 除湿来规划，一般不需要考虑地暖。
 
 ## 常见问题
 

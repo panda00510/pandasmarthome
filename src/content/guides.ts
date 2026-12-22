@@ -68,6 +68,7 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'condo-smart-home-upgrade-cost-factors': 'renovation',
   'upgrade-existing-home-smart': 'renovation',
   'smart-switch-or-smart-bulb': 'devices',
+  'smart-lighting-switches-curtains-specs-singapore': 'devices',
   'no-neutral-smart-switches': 'devices',
   'motorised-curtains-guide': 'devices',
   'smart-aircon-control': 'devices',

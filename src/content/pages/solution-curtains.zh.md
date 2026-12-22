@@ -2,7 +2,7 @@
 title: 新加坡家庭的电动窗帘和卷帘
 description: 早晨的光线、下午的热量和隐私，不用遥控器就能搞定。我们做的电动窗帘和卷帘有哪些类型，以及选之前要先想清楚什么。
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-22
 path: solutions/motorised-curtains/
 related: motorised-curtains-guide, renovation-smart-home-prep, smart-home-for-renters
 ---
@@ -24,6 +24,15 @@ related: motorised-curtains-guide, renovation-smart-home-prep, smart-home-for-re
 4. **给电机留空间。**窗帘盒需要足够的深度。做窗帘盒之前，先跟木工说一声。
 
 我们的[电动窗帘指南](/zh/guides/motorised-curtains-guide/)把这些选择讲得更细。
+
+## 电机与轨道怎么看
+
+- **隐藏尺寸与承重：**先确认电机厚度能不能藏进窗帘盒，同时按落地双层厚帘的实际重量核对承重与扭矩。
+- **运行静音：**卧室优先关注噪音表现，早晚自动开合才不会吵到人。
+- **轨道形状：**直轨、L 型、U 型和弧形弯轨都要提前量好尺寸再定制。
+- **停电手拉：**断电时照样能用手轻轻拉开，用着更安心。
+
+如果想在装修前把窗帘电机、灯具、开关和墙面屏参数一次核对清楚，可以看[智能灯、开关与窗帘电机：装修时真正要看的参数](/zh/guides/smart-lighting-switches-curtains-specs-singapore/)。
 
 ## 常见问题
 

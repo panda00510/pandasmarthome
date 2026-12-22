@@ -2,7 +2,7 @@
 title: Smart door locks and home security for Singapore homes
 description: Digital locks, door sensors and cameras on one dashboard, with local recording where supported. What we set up, and what to check before you buy a lock.
 published: 2026-11-06
-updated: 2026-11-30
+updated: 2026-12-22
 path: solutions/smart-door-locks/
 related: smart-door-lock-guide, ai-upgrade-existing-cctv, smart-home-without-internet
 ---
@@ -20,6 +20,12 @@ Security is where a smart home should be most dependable. We bring digital locks
 Retrofit or full replacement, fingerprint or PIN, and what happens when the battery dies are the questions that matter most. Our [smart door lock guide](/guides/smart-door-lock-guide/) covers the choices and backup plans.
 
 Two things to settle early: how you get in if the battery is flat or the system fails, and who else needs access, including family and helpers.
+
+## Lock and camera features worth checking
+
+- **Door locks:** compare the unlock mix you actually want (fingerprint, PIN, NFC / IC card, 3D face recognition, built-in viewer or intercom, mechanical backup key), latch noise and battery life or emergency power.
+- **Indoor cameras:** look for human detection (fewer false alerts), night vision and a physical privacy shutter when you are home.
+- **Outdoor cameras:** weatherproof rating (e.g. IP66), single-cable PoE power where wiring allows, human detection and local recording support.
 
 ## Common questions
 

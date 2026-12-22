@@ -2,7 +2,7 @@
 title: 新加坡家庭的智能门锁与家居安防
 description: 数字门锁、门窗传感器和摄像头放在同一个面板上，支持的话还可以本地录像。我们做哪些设置，以及买锁之前要先看什么。
 published: 2026-11-06
-updated: 2026-11-30
+updated: 2026-12-22
 path: solutions/smart-door-locks/
 related: smart-door-lock-guide, ai-upgrade-existing-cctv, smart-home-without-internet
 ---
@@ -20,6 +20,12 @@ related: smart-door-lock-guide, ai-upgrade-existing-cctv, smart-home-without-int
 加装还是整套更换，指纹还是密码，电池没电了怎么办，这几个问题最关键。我们的[智能门锁指南](/zh/guides/smart-door-lock-guide/)讲了各种选择和备用办法。
 
 有两件事要早点定：电池耗尽或系统故障时怎么进门，以及还有谁需要进出，包括家人和帮佣。
+
+## 门锁与摄像头值得看的功能
+
+- **电子门锁：**按家里需求挑开锁方式组合（指纹、密码、NFC / IC 卡、3D 人脸、可视猫眼或对讲、应急机械钥匙），并留意全自动锁体静音表现、续航和应急供电方式。
+- **室内摄像头：**重点看人形侦测（减少误报）、红外夜视，以及在家时的物理隐私遮挡。
+- **室外摄像头：**重点看防水防尘等级（如 IP66）、有条件布线时优先考虑单根网线供电（PoE）、人形侦测与本地录像支持。
 
 ## 常见问题
 

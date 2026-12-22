@@ -2,7 +2,7 @@
 title: 新加坡家庭的智能灯光与场景
 description: 晚上柔和调暗，打扫时全亮，半夜不用到处找对的 App。我们怎么逐个回路选择开关、调光器和灯泡。
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-22
 path: solutions/smart-lighting/
 related: smart-switch-or-smart-bulb, no-neutral-smart-switches, presence-sensor-mmwave-radar-vs-motion
 ---
@@ -14,6 +14,15 @@ related: smart-switch-or-smart-bulb, no-neutral-smart-switches, presence-sensor-
 - **调光器：**用于客厅和饭厅这类讲究氛围的地方。不是每盏灯或每个驱动器都能调光，所以我们先检查灯具。
 - **智能灯泡：**开关没法换的地方，或者台灯需要彩色、可调色温时用。灯泡只有在开关保持打开时才能用，这一点要留意。
 - **免零线方案：**用在老房子开关盒里没有零线的情况。可以看我们的[开关盒没有零线，智能开关怎么选？](/zh/guides/no-neutral-smart-switches/)
+
+## 灯具与开关看哪些参数
+
+- **防眩与显色：**客厅射灯和床头优先看防眩设计（UGR 数值越低越不刺眼）、Ra90 及以上高显色和无频闪调光，食物、木纹和肤色会更自然。
+- **吊顶深度与开孔尺寸：**新加坡 HDB 和公寓的吊顶通常比较薄，订筒灯或射灯前先核对灯体深度（超薄款更容易塞进去）与开孔尺寸。
+- **可调色温（如 2700K–6000K）：**同一组灯就能覆盖白天明亮打扫与晚上柔和暖光。
+- **标准 86 底盒与按键定义：**直接替换常见 86 盒开关，按键可按需绑定单灯、灯组或场景，也能和同系列插座面板保持统一质感。
+
+更多关于防眩、显色、吊顶开孔和开关接线的细节，可以看[智能灯、开关与窗帘电机：装修时真正要看的参数](/zh/guides/smart-lighting-switches-curtains-specs-singapore/)。
 
 ## 真正会被用到的场景
 
