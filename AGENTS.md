@@ -97,7 +97,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 - 全站一级页面（首页、产品、硬件定制、信息屏、软件定制、智能家居、指南、FAQ 等）统一使用浅色纸面首屏（`bg-paper`）配 `.title-display` 衬线大标题与浅色页眉，深色植物绿只作对比色带与页脚。大图卡用 `FeatureCard.tsx` / `media-card`。页眉当前页用品牌绿文字与下划线（下拉菜单内用绿字加浅底色）。
 - 首页以浅色纸面为主，深色植物绿只作对比色带，顺序（`Home.tsx`）：hero（纸面：标题 + 一张会议室线稿 + 四条要点）→ 系统（浅灰：Panda Control / 信息屏 / WhatsApp AI 客服三张卡，然后智能家居卡片，带四个住宅类型链接和五步服务流程的步骤名，步骤详情只在 `/how-it-works/`）→ 常见问题（浅）→ 页脚（深）；咨询表单是弹窗，不占首页版面。首页同一个说法只出现一次（住宅类型、本地运行、交付清单、信息屏部署方式）：首屏导语和四条要点、系统区块各讲各的，改其中一处先对照另一处，别又重复。首页常见问题按“安装优先”取题：智能家居 FAQ（content 的 `faq` 块）里的五条（Panda 智能做什么、地区、装修规定、布线、工期，按位置取，见 `faqGroups.ts` 的 `homeFaqItems`）加 `homePage.faq` 的两条全站问题（价格、图片），首页的 FAQPage 标记读同一份；下面的三篇指南智能家居、信息屏、AI 硬件各一篇。手机底栏是 WhatsApp + 咨询项目（智能家居各页换成 3D 样板间）。加区块时保持浅色节奏，不要再把首屏做成通屏深色 3D 舞台；首页要瘦：手机上设备卡两列，定制硬件只列三项，完整清单留给各自的页面。
 - 联系方式（邮箱 / 电话 / WhatsApp / 地址 / 服务范围）只在页脚完整列出，`Contact` 表单和弹窗里都不再重复这份清单。
-- 分享卡（`public/og/*.png`）在 macOS 本机生成并**提交入库**，CI 不生成（Ubuntu 无苹方，中文会缺字）。改后逐张看图，每张 ≤ 60 KB。每篇指南另有一张 `public/og/guides/<slug>-<lang>.jpg`，由 `npm run og` 从 front matter 的标题生成；新增指南或改标题后要重跑并提交。
+- 分享卡（`public/og/*.png`）在 macOS 本机生成并**提交入库**，CI 不生成（Ubuntu 无苹方，中文会缺字）。改后逐张看图，每张 ≤ 60 KB。每篇指南另有一张 `public/og/guides/<slug>-<lang>.jpg`，由 `npm run og` 从 front matter 的标题生成；新增指南或改标题后要重跑并提交。2026-12-22 新增的 `room-control`、`ai-booking` 卡、新的中文首页卡和小店系统那篇指南的卡是在 Linux 上用 Noto Sans SC 生成的（脚本里中文字体在苹方之后回退到 Noto Sans SC）；下次在 Mac 上跑 `npm run og` 会统一换回苹方。
 
 ## 样板间约定（详见 showroom/README.md）
 
@@ -120,7 +120,6 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 ## 待站长处理（2026-11-13 记；办完一项删一项）
 
 **2026-12-22 改版后留下的**
-- 分享卡：首页中文卡（`ogImages.ts` 的 `home`）和英文 `public/og-image.svg` 还写着智能家居；`/room-control/`、`/ai-booking/` 还没有自己的卡，暂用全站默认图。在 macOS 上改 `ogImages.ts` 后跑 `npm run og` 再提交。
 - 首页大图是会议室线稿（`MeetingRoomFigures.tsx`），以后有真实现场照片可以换。
 - `/projects/` 案例页：有真实试点项目和照片后再建。
 

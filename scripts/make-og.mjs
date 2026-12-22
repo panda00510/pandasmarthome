@@ -106,18 +106,15 @@ if (process.platform !== 'darwin') {
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
   const FONT = {
     en: 'Helvetica Neue, Arial, sans-serif',
-    zh: 'PingFang SC, Hiragino Sans GB, Helvetica Neue, sans-serif',
+    zh: 'PingFang SC, Hiragino Sans GB, Noto Sans SC, Helvetica Neue, sans-serif',
   }
   // Line art on the right, drawn in a 360x360 box. Ink lines, one bamboo accent.
   const L = 'fill="none" stroke="#4a5463" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"'
   const G = 'fill="none" stroke="#6fc79f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"'
   const P = 'fill="#171b21" stroke="#4a5463" stroke-width="3"'
   const ART = {
-    home: `<rect x="50" y="70" width="260" height="220" rx="14" ${P}/>
-      <rect x="130" y="130" width="100" height="100" rx="8" ${G}/><path d="M154 156 H206 V204 H154 Z" ${L}/>
-      ${[0, 1, 2, 3, 4].map((i) => `<path d="M${146 + i * 17} 130 V112 M${146 + i * 17} 230 V248 M130 ${146 + i * 17} H112 M230 ${146 + i * 17} H248" ${L}/>`).join('')}
-      <circle cx="80" cy="100" r="8" ${L}/><circle cx="280" cy="100" r="8" ${L}/><circle cx="80" cy="260" r="8" ${L}/><circle cx="280" cy="260" r="8" ${L}/>
-      <path d="M250 180 H290 M70 180 H110" ${G}/>`,
+    // The Chinese home card leads with the meeting room, same drawing as Panda Control.
+    home: '',
     'smart-home': `<path d="M40 180 L180 70 L320 180" ${L}/><path d="M70 160 V310 H290 V160" ${P}/>
       <rect x="150" y="220" width="60" height="90" rx="6" ${L}/>
       <path d="M130 150 a70 70 0 0 1 100 0 M150 172 a42 42 0 0 1 60 0" ${G}/><circle cx="180" cy="194" r="7" fill="#6fc79f"/>`,
@@ -132,7 +129,7 @@ if (process.platform !== 'darwin') {
     products: `<rect x="60" y="70" width="240" height="170" rx="22" ${P}/><rect x="82" y="92" width="196" height="126" rx="10" ${L}/>
       <rect x="104" y="118" width="96" height="14" rx="7" fill="#6fc79f"/><rect x="104" y="146" width="140" height="8" rx="4" fill="#4a5463"/><rect x="104" y="166" width="110" height="8" rx="4" fill="#4a5463"/>
       <circle cx="246" cy="190" r="14" ${G}/><path d="M150 240 L130 300 H230 L210 240" ${L}/><path d="M100 300 H260" ${L}/>`,
-    software: `<rect x="30" y="70" width="300" height="220" rx="16" ${P}/><path d="M30 110 H330" ${L}/>
+    'ai-booking': `<rect x="30" y="70" width="300" height="220" rx="16" ${P}/><path d="M30 110 H330" ${L}/>
       <circle cx="56" cy="90" r="6" fill="#4a5463"/><circle cx="78" cy="90" r="6" fill="#4a5463"/><circle cx="100" cy="90" r="6" fill="#4a5463"/>
       ${[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => `<rect x="${56 + c * 40}" y="${132 + r * 44}" width="28" height="30" rx="4" ${r === 1 && c === 2 ? G : L}/>`).join('')).join('')}
       <path d="M232 140 H306 a10 10 0 0 1 10 10 V196 a10 10 0 0 1 -10 10 H262 L244 224 V206 H232 a10 10 0 0 1 -10 -10 V150 a10 10 0 0 1 10 -10 Z" ${G}/>
@@ -156,12 +153,22 @@ if (process.platform !== 'darwin') {
       <path d="M180 100 C220 80 280 78 320 92 V290 C280 276 220 278 180 298 Z" ${P}/>
       <path d="M70 130 H150 M70 160 H150 M70 190 H130 M210 130 H290 M210 160 H270" ${L}/>
       <path d="M210 196 L232 218 L280 170" ${G}/>`,
+    'room-control': `<rect x="110" y="20" width="80" height="12" rx="6" ${L}/><circle cx="150" cy="26" r="3" fill="#6fc79f"/>
+      <rect x="20" y="44" width="260" height="150" rx="12" ${P}/><rect x="36" y="60" width="228" height="118" rx="6" ${L}/>
+      <path d="M60 150 L110 106 L150 138 L180 118 L240 150" ${L}/>
+      <path d="M100 194 V262 H170" ${G} stroke-dasharray="2 10"/>
+      <rect x="170" y="200" width="170" height="130" rx="14" ${P}/>
+      <rect x="186" y="218" width="64" height="34" rx="6" ${L}/><rect x="260" y="218" width="64" height="34" rx="6" fill="#1f8a5f"/>
+      <rect x="186" y="262" width="64" height="34" rx="6" ${L}/><rect x="260" y="262" width="64" height="34" rx="6" ${L}/>
+      <path d="M186 314 H324" ${L}/><circle cx="244" cy="314" r="7" fill="#6fc79f"/>`,
     'how-it-works': `<path d="M60 180 H300" ${L}/>
       ${[0, 1, 2, 3, 4].map((i) => `<circle cx="${60 + i * 60}" cy="180" r="${i === 4 ? 26 : 20}" ${i === 4 ? 'fill="#171b21" stroke="#6fc79f" stroke-width="3"' : P}/>`).join('')}
       <path d="M288 180 L298 190 L314 170" ${G}/>
       <rect x="80" y="240" width="200" height="70" rx="10" ${P}/><path d="M100 262 H220 M100 286 H180" ${L}/>
       <path d="M90 120 H270" ${L} stroke-dasharray="2 12"/>`,
   }
+
+  ART.home = ART['room-control']
 
   const card = (lang, key, c) => {
     const f = FONT[lang]

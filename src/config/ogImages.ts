@@ -36,6 +36,8 @@ type Key =
   | 'solutions'
   | 'homes'
   | 'signage'
+  | 'room-control'
+  | 'ai-booking'
   | 'showroom'
   | 'guides'
   | 'how-it-works'
@@ -44,10 +46,10 @@ export const OG_CARDS: Record<Key, { en?: OgCard; zh?: OgCard }> = {
   // English home keeps the hand-authored public/og-image.svg.
   home: {
     zh: {
-      eyebrow: '智能家居安装 · 新加坡',
-      lines: ['新加坡智能家居安装', '与数字信息屏。'],
-      sub: ['组屋、BTO、公寓与有地住宅的本地安装，', '以及办公室和店铺的信息屏。'],
-      alt: 'Panda 智能 — 新加坡智能家居安装与数字信息屏',
+      eyebrow: '会议室中控 · 信息屏 · AI 客服',
+      lines: ['新加坡会议室中控、', '信息屏与 AI 客服。'],
+      sub: ['为中小企业而做，不用请编程师。', '也为组屋、BTO 和公寓做本地智能家居。'],
+      alt: 'Panda 智能 — 新加坡会议室中控、信息屏与 WhatsApp AI 客服',
     },
   },
   'smart-home': {
@@ -104,6 +106,34 @@ export const OG_CARDS: Record<Key, { en?: OgCard; zh?: OgCard }> = {
       lines: ['信息屏系统与', '会议室门牌'],
       sub: ['适合办公室、学校、诊所和零售餐饮。', '部署在你自己的服务器，断网可播。'],
       alt: 'Panda Signage — 新加坡信息屏系统与会议室门牌',
+    },
+  },
+  'room-control': {
+    en: {
+      eyebrow: 'PANDA CONTROL',
+      lines: ['Meeting room control', 'without a programmer'],
+      sub: ['One tablet per room, set up in a browser.', 'From S$1,200 per room in Singapore.'],
+      alt: 'Panda Control — meeting room AV control in Singapore',
+    },
+    zh: {
+      eyebrow: 'PANDA CONTROL 会议室中控',
+      lines: ['会议室中控，', '不用请编程师'],
+      sub: ['一块平板管好整间会议室，在浏览器里配置。', '每间 S$1,200 起，系统跑在现场。'],
+      alt: 'Panda Control — 新加坡会议室中控',
+    },
+  },
+  'ai-booking': {
+    en: {
+      eyebrow: 'WHATSAPP AI BOOKING',
+      lines: ['Bookings on WhatsApp,', 'answered for you'],
+      sub: ['Answers from your own FAQ and sends reminders.', 'Set up for you, from S$99 a month.'],
+      alt: 'Panda Smart — WhatsApp AI booking and replies for Singapore shops',
+    },
+    zh: {
+      eyebrow: 'WHATSAPP AI 客服',
+      lines: ['在 WhatsApp 上', '接预约、回顾客'],
+      sub: ['只按你自己的常见问题回答，还会发提醒。', '我们帮你设置好，每月 S$99 起。'],
+      alt: 'Panda 智能 — 新加坡店铺的 WhatsApp AI 客服与预约',
     },
   },
   showroom: {
