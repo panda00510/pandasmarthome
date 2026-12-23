@@ -138,13 +138,15 @@ export function ControlPage() {
             {c.groups.filter((group) => !(group.id in FEATURED)).map((group) => {
               const Icon = ICONS[group.id] ?? Tablet
               return (
-                <li key={group.id} className="card flex flex-col p-6">
-                  <span className="icon-tile">
-                    <Icon size={20} aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-5 text-[1.0625rem] leading-snug font-semibold tracking-[-0.015em] text-ink-950">
-                    {group.title}
-                  </h3>
+                <li key={group.id} className="card flex flex-col p-5 sm:p-6">
+                  <div className="flex items-center gap-3 sm:block">
+                    <span className="icon-tile shrink-0">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <h3 className="text-[1.0625rem] leading-snug font-semibold tracking-[-0.015em] text-ink-950 sm:mt-5">
+                      {group.title}
+                    </h3>
+                  </div>
                   <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">{group.body}</p>
                   <Chips items={group.items} />
                 </li>
@@ -253,7 +255,7 @@ export function ControlPage() {
                     <span className={`block text-xs font-semibold tracking-wide uppercase ${featured ? 'text-ember-300' : 'text-ink-500'}`}>
                       {c.priceLabel}
                     </span>
-                    <span className={`font-display mt-1.5 block text-[2rem] leading-none tracking-[-0.02em] ${featured ? 'text-paper' : 'text-ink-950'}`}>
+                    <span className={`price-figure mt-1.5 block ${featured ? 'text-paper' : 'text-ink-950'}`}>
                       {c.priceFrom.replaceAll('{amount}', `S$${item.priceSgd.toLocaleString('en-SG')}`)}
                     </span>
                   </p>

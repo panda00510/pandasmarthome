@@ -115,7 +115,7 @@ export function SoftwarePage() {
                     </ul>
                     <div className="mt-auto pt-6">
                       <p className="text-xs font-semibold tracking-wide text-ink-500 uppercase">{s.priceLabel}</p>
-                      <p className="mt-1 text-2xl font-semibold tracking-tight text-ink-950">{price}</p>
+                      <p className="price-figure mt-1.5 text-ink-950">{price}</p>
                       <p className="mt-1 text-sm leading-relaxed text-ink-600">{s.support}</p>
                       <Button
                         as="a"

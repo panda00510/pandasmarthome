@@ -435,6 +435,25 @@
     }
   }
 
+  /* Chinese headings: keep phrases whole and break after punctuation, so a
+     line never ends on half a word (门 / 牌). anywhere: a phrase too long for
+     its line still wraps instead of overflowing. */
+  html:lang(zh) :is(.title-display, .title-section, .title-group, .title-card, .title-article) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  /* Starting prices on the product pages: the display face, not the mono indices. */
+  .price-figure {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  html:lang(zh) .price-figure {
+    font-family: var(--font-display-zh);
+  }
+
   /* ---- Editorial Serif Type Scale ----------------------------------------
      Display and section headings switch to refined serif with airy authority,
      creating unmistakable contrast against the Inter body & monospace specs. */

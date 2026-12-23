@@ -115,7 +115,7 @@ export function SignagePage() {
                 </Button>
               </div>
             </div>
-            <div aria-hidden="true" className="art-stage relative mx-auto hidden aspect-[13/10] w-full max-w-xl overflow-hidden rounded-panel border border-ink-950/14 p-4 shadow-soft sm:block sm:p-5">
+            <div aria-hidden="true" className="art-stage relative mx-auto aspect-[13/10] w-full max-w-xl overflow-hidden rounded-panel border border-ink-950/14 p-4 shadow-soft sm:p-5">
               <div className="relative h-full w-full">
                 <SignageArt labels={s.art} />
               </div>
@@ -155,13 +155,15 @@ export function SignagePage() {
             {s.groups.filter((group) => !FEATURED.includes(group.id)).map((group) => {
               const Icon = ICONS[group.id] ?? Monitor
               return (
-                <li key={group.id} className="card flex flex-col p-6">
-                  <span className="icon-tile">
-                    <Icon size={20} aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-5 text-[1.0625rem] leading-snug font-semibold tracking-[-0.015em] text-ink-950">
-                    {group.title}
-                  </h3>
+                <li key={group.id} className="card flex flex-col p-5 sm:p-6">
+                  <div className="flex items-center gap-3 sm:block">
+                    <span className="icon-tile shrink-0">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <h3 className="text-[1.0625rem] leading-snug font-semibold tracking-[-0.015em] text-ink-950 sm:mt-5">
+                      {group.title}
+                    </h3>
+                  </div>
                   <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">{group.body}</p>
                   <Chips items={group.items} />
                 </li>
@@ -250,12 +252,12 @@ export function SignagePage() {
           </h2>
           <ul className="mt-8 grid gap-4 lg:grid-cols-3">
             {s.prices.map((item) => (
-              <li key={item.title} className="card flex flex-col p-6">
+              <li key={item.title} className="card flex flex-col p-6 sm:p-7">
                 <h3 className="text-[1.125rem] leading-snug font-semibold tracking-[-0.015em] text-ink-950">{item.title}</h3>
                 <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">{item.body}</p>
-                <p className="mt-auto pt-5">
+                <p className="mt-auto border-t border-ink-950/10 pt-5">
                   <span className="block text-xs font-semibold tracking-wide text-ink-500 uppercase">{s.priceLabel}</span>
-                  <span className="numeral mt-1 block text-[1.375rem] font-semibold tracking-[-0.02em] text-ink-950">
+                  <span className="price-figure mt-1.5 block text-ink-950">
                     {s.priceFrom.replaceAll('{amount}', `S$${item.priceSgd.toLocaleString('en-SG')}`)}
                   </span>
                 </p>
