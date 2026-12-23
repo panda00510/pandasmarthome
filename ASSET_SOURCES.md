@@ -141,7 +141,8 @@ observe, and they can be replaced freely.
 | `src/components/brand/Wordmark.tsx` | Brand lockup (glyph + live text) |
 | `src/components/graphics/HomePanel.tsx` | The illustrative control panel in the hero — built from live DOM, not a screenshot of any real product |
 | `src/components/graphics/CardArt.tsx` | Drawings on the homepage aircon, controls and energy cards (no readings or numbers) |
-| `src/components/graphics/MeetingRoomFigures.tsx` | The homepage hero drawing (since 2026-12-22): a meeting room with a wall display, a door panel and a Panda Control tablet. Drawn for this site in its colour tokens; labelled "Illustration" on the page, not a photograph of an installation |
+| `src/components/graphics/MeetingRoomFigures.tsx` | The homepage and Panda Control hero drawing (since 2026-12-22): a meeting room with a wall display, a door panel and a Panda Control tablet. Drawn for this site in its colour tokens; labelled "Illustration" on the page, not a photograph of an installation |
+| `src/components/graphics/ChatArt.tsx` | The /ai-booking/ hero drawing (since 2026-12-23): a text-free WhatsApp-style booking chat. Drawn for this site in its colour tokens; labelled "Illustration" on the page, not a screenshot of a client's chat |
 | `src/assets/photos/showroom-{home,living,movie,sleep,away}-*.webp`, `showroom-door-*.webp` | Stills of our own 3D showroom (`showroom/`), taken by `scripts/capture-showroom-stills.mjs`. Renders, not photographs of an installation: every use carries the "3D showroom render" label (`footer.renderTag`) |
 
 Icons throughout the interface come from **[Lucide](https://lucide.dev)**
