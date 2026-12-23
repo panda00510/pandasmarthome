@@ -1,8 +1,28 @@
-import { ArrowLeft, ArrowRight, Blinds, DoorOpen, Droplets, Lightbulb, Lock, Monitor, Plug, Snowflake, Sun, Thermometer } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Blinds,
+  DoorOpen,
+  Droplets,
+  Lightbulb,
+  Lock,
+  Monitor,
+  MonitorUp,
+  MousePointer2,
+  Play,
+  Plug,
+  Power,
+  Snowflake,
+  Sun,
+  Thermometer,
+  Video,
+  Volume2,
+} from 'lucide-react'
 
 /**
  * Architectural drawings for cards without a showroom render: aircon, controls
- * and energy on the homepage, screens and meeting rooms on the signage page.
+ * and energy on the homepage, screens and meeting rooms on the signage page,
+ * the meeting room tablet and the browser designer on the Panda Control page.
  * Decoration only (aria-hidden): no readings, no numbers.
  * Supports `tone="light"` (drafting-paper architectural blueprint) and
  * `tone="dark"` (deep forest stage for inner dark cards).
@@ -11,6 +31,8 @@ export function CardArt({ id, tone = 'dark' }: { id: string; tone?: 'light' | 'd
   if (id === 'climate') return <ClimateArt light={tone === 'light'} />
   if (id === 'control') return <ControlArt light={tone === 'light'} />
   if (id === 'screens') return <ScreensArt />
+  if (id === 'room-tablet') return <RoomTabletArt />
+  if (id === 'designer') return <DesignerArt />
   if (id === 'rooms') return <RoomArt />
   return <EnergyArt light={tone === 'light'} />
 }
@@ -178,6 +200,74 @@ function RoomArt() {
       <span className={`${tileDark} grid size-10 place-items-center`}>
         <ArrowRight size={18} className="text-ember-300" />
       </span>
+    </div>
+  )
+}
+
+/** A meeting room tablet: four big actions (one lit) and a volume slider. */
+function RoomTabletArt() {
+  const buttons = [Play, MonitorUp, Video, Power]
+  return (
+    <div aria-hidden="true" className={`${tileDark} mx-auto w-56 p-3 sm:w-64 sm:p-3.5`}>
+      <div className="mb-3 flex items-center justify-between">
+        <span className="h-1.5 w-16 bg-paper/40" />
+        <span className="h-1.5 w-8 bg-bamboo-300/70" />
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        {buttons.map((Icon, i) => (
+          <span
+            key={i}
+            className={`flex h-12 items-center gap-2 rounded-[3px] border px-3 sm:h-14 ${
+              i === 1 ? 'border-ember-300/60 bg-paper text-ink-950' : 'border-paper/12 bg-paper/[0.07] text-paper/80'
+            }`}
+          >
+            <Icon size={17} />
+            <span className={`h-1.5 flex-1 ${i === 1 ? 'bg-ink-950/35' : 'bg-paper/20'}`} />
+          </span>
+        ))}
+      </div>
+      <div className="mt-3 flex items-center gap-2.5 text-paper/70">
+        <Volume2 size={15} />
+        <span className="relative h-1 flex-1 bg-paper/15">
+          <span className="absolute inset-y-0 left-0 w-3/5 bg-bamboo-300" />
+          <span className="absolute top-1/2 left-3/5 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-paper" />
+        </span>
+      </div>
+    </div>
+  )
+}
+
+/** The browser designer: a list of rooms, a tablet layout, one button being placed. */
+function DesignerArt() {
+  return (
+    <div aria-hidden="true" className={`${tileDark} mx-auto w-64 overflow-hidden sm:w-80`}>
+      <div className="flex items-center gap-1.5 border-b border-paper/12 px-3 py-2">
+        <span className="size-1.5 rounded-full bg-paper/30" />
+        <span className="size-1.5 rounded-full bg-paper/30" />
+        <span className="size-1.5 rounded-full bg-paper/30" />
+        <span className="ml-3 h-1.5 w-24 bg-paper/15" />
+      </div>
+      <div className="flex gap-3 p-3">
+        <div className="flex w-14 flex-col gap-2 sm:w-16">
+          <span className="h-1.5 w-full bg-bamboo-300/70" />
+          <span className="h-1.5 w-4/5 bg-paper/20" />
+          <span className="h-1.5 w-full bg-paper/20" />
+          <span className="h-1.5 w-3/5 bg-paper/20" />
+        </div>
+        <div className="relative flex-1 rounded-[3px] border border-dashed border-paper/20 p-2.5">
+          <div className="grid grid-cols-2 gap-1.5">
+            <span className="h-7 rounded-[2px] border border-paper/14 bg-paper/[0.07]" />
+            <span className="h-7 rounded-[2px] border border-paper/14 bg-paper/[0.07]" />
+            <span className="h-7 rounded-[2px] border border-paper/14 bg-paper/[0.07]" />
+            <span className="h-7 rounded-[2px] border border-dashed border-ember-300/70" />
+          </div>
+          <span className="absolute right-1 bottom-2 h-7 w-[42%] translate-x-2 -translate-y-1 rounded-[2px] bg-paper shadow-lg" />
+          <MousePointer2 size={16} className="absolute -right-1 bottom-0 fill-ember-300 text-ember-300" />
+        </div>
+      </div>
+      <div className="flex justify-end border-t border-paper/12 px-3 py-2">
+        <span className="h-4 w-14 rounded-[2px] bg-bamboo-300/80" />
+      </div>
     </div>
   )
 }

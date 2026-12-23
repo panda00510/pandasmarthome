@@ -36,7 +36,7 @@ export function HomeHero() {
             <h1
               className={`font-display text-ink-950 ${
                 lang === 'zh'
-                  ? 'text-[2.375rem] leading-[1.12] font-medium tracking-[-0.015em] sm:text-[3.375rem] lg:text-[3.75rem] xl:text-[4.25rem]'
+                  ? 'text-[2.25rem] leading-[1.14] font-medium tracking-[-0.015em] sm:text-[3.125rem] lg:text-[3.25rem] xl:text-[3.75rem]'
                   : 'text-[2.5rem] leading-[1.04] font-normal tracking-[-0.025em] sm:text-[3.35rem] lg:text-[3.65rem] xl:text-[4rem]'
               }`}
             >

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { CardArt } from '../graphics/CardArt'
+import { MeetingRoomArt } from '../graphics/MeetingRoomFigures'
 import { FeatureCard } from '../FeatureCard'
 import { Button, PhotoTag, SectionHeading } from '../ui'
 import { findGuide } from '../../content/guides'
@@ -34,7 +35,7 @@ const ICONS: Record<string, LucideIcon> = {
 }
 
 /** The two capabilities shown as large picture cards (drawings in CardArt). */
-const FEATURED: Record<string, string> = { tablet: 'control', designer: 'screens' }
+const FEATURED: Record<string, string> = { tablet: 'room-tablet', designer: 'designer' }
 
 const PACKAGE_LINKS: Record<string, string> = { control: '', panels: 'signage/', signage: 'signage/' }
 
@@ -97,12 +98,12 @@ export function ControlPage() {
                 </Button>
               </div>
             </div>
-            <div aria-hidden="true" className="art-stage relative mx-auto hidden aspect-[13/10] w-full max-w-xl overflow-hidden rounded-panel border border-ink-950/14 p-4 shadow-soft sm:block sm:p-5">
-              <div className="relative grid h-full w-full place-items-center">
-                <CardArt id="control" tone="light" />
+            <figure className="plate-frame mx-auto w-full max-w-xl lg:max-w-none">
+              <div className="art-stage relative aspect-[16/10] w-full overflow-hidden rounded-[2px]">
+                <MeetingRoomArt labels={t.homePage.heroArt} />
+                <PhotoTag className="top-3! bottom-auto! left-3! z-10">{t.products.illustration}</PhotoTag>
               </div>
-              <PhotoTag className="top-3! right-3! bottom-auto! left-auto!">{t.products.illustration}</PhotoTag>
-            </div>
+            </figure>
           </div>
 
           <div className="mt-10 border-t border-ink-950/12 pt-6 lg:mt-12">
@@ -157,22 +158,24 @@ export function ControlPage() {
         <div className="shell">
           <SectionHeading eyebrow={c.sectionEyebrows.devices} title={c.devicesTitle} />
           <p className="text-lead mt-5 max-w-3xl text-ink-600">{c.devicesLead}</p>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 gap-4 sm:columns-2 lg:columns-3">
             {c.devices.map((group) => (
-              <li key={group.id} className="card flex flex-col p-6">
+              <li key={group.id} className="card mb-4 break-inside-avoid p-6">
                 <h3 className="title-card text-ink-950">{group.title}</h3>
-                <ul className="mt-4 space-y-2 border-t border-ink-950/10 pt-4 text-[0.9375rem] leading-relaxed text-ink-800">
+                <ul className="mt-4 flex flex-wrap gap-2 border-t border-ink-950/10 pt-4">
                   {group.items.map((item) => (
-                    <li key={item} className="flex gap-2.5">
-                      <span className="mt-[0.65em] h-1 w-2 shrink-0 bg-brand" aria-hidden="true" />
-                      <span>{item}</span>
+                    <li
+                      key={item}
+                      className="rounded-[2px] border border-ink-950/12 bg-paper px-2.5 py-1.5 text-[0.875rem] leading-snug text-ink-800"
+                    >
+                      {item}
                     </li>
                   ))}
                 </ul>
               </li>
             ))}
           </ul>
-          <p className="mt-6 flex max-w-3xl items-start gap-2.5 text-sm leading-relaxed text-ink-600">
+          <p className="mt-2 flex max-w-3xl items-start gap-2.5 text-sm leading-relaxed text-ink-600">
             <Info size={16} className="mt-0.5 shrink-0 text-ink-500" aria-hidden="true" />
             {c.devicesNote}
           </p>
@@ -233,41 +236,51 @@ export function ControlPage() {
         <div className="shell py-12 lg:py-20">
           <h2 className="title-section text-ink-950">{c.priceTitle}</h2>
           <ul className="mt-8 grid gap-4 lg:grid-cols-3">
-            {c.prices.map((item) => (
-              <li key={item.title} className="card flex flex-col p-6">
-                <h3 className="text-[1.125rem] leading-snug font-semibold tracking-[-0.015em] text-ink-950">{item.title}</h3>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">{item.body}</p>
-                <p className="mt-auto pt-5">
-                  <span className="block text-xs font-semibold tracking-wide text-ink-500 uppercase">{c.priceLabel}</span>
-                  <span className="numeral mt-1 block text-[1.375rem] font-semibold tracking-[-0.02em] text-ink-950">
-                    {c.priceFrom.replaceAll('{amount}', `S$${item.priceSgd.toLocaleString('en-SG')}`)}
-                  </span>
-                </p>
-              </li>
-            ))}
+            {c.prices.map((item, i) => {
+              const featured = i === c.prices.length - 1
+              return (
+                <li
+                  key={item.title}
+                  className={`flex flex-col rounded-panel p-6 sm:p-7 ${
+                    featured ? 'art-card text-paper shadow-soft' : 'card'
+                  }`}
+                >
+                  <h3 className={`text-[1.125rem] leading-snug font-semibold tracking-[-0.015em] ${featured ? 'text-paper' : 'text-ink-950'}`}>
+                    {item.title}
+                  </h3>
+                  <p className={`mt-2 text-[0.9375rem] leading-relaxed ${featured ? 'text-ink-200' : 'text-ink-600'}`}>{item.body}</p>
+                  <p className={`mt-auto border-t pt-5 ${featured ? 'border-paper/15' : 'border-ink-950/10'}`}>
+                    <span className={`block text-xs font-semibold tracking-wide uppercase ${featured ? 'text-ember-300' : 'text-ink-500'}`}>
+                      {c.priceLabel}
+                    </span>
+                    <span className={`font-display mt-1.5 block text-[2rem] leading-none tracking-[-0.02em] ${featured ? 'text-paper' : 'text-ink-950'}`}>
+                      {c.priceFrom.replaceAll('{amount}', `S$${item.priceSgd.toLocaleString('en-SG')}`)}
+                    </span>
+                  </p>
+                </li>
+              )
+            })}
           </ul>
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <div className="card flex flex-col p-6 sm:p-8">
-              <p className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-ink-600">
-                <Info size={16} className="mt-1 shrink-0 text-ink-500" aria-hidden="true" />
-                {c.priceBody}
-              </p>
-            </div>
-            <div className="card flex flex-col p-6 sm:p-8">
+          <p className="mt-5 flex max-w-3xl items-start gap-2.5 text-sm leading-relaxed text-ink-600">
+            <Info size={16} className="mt-0.5 shrink-0 text-ink-500" aria-hidden="true" />
+            {c.priceBody}
+          </p>
+          <div className="mt-10 flex flex-col gap-6 rounded-panel border border-ink-950/12 bg-surface p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
               <h2 className="title-section text-ink-950">{c.pilotTitle}</h2>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-600">{c.pilotBody}</p>
-              <Button
-                as="a"
-                href={enquireHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                size="lg"
-                className="mt-6 w-full self-start sm:w-auto"
-              >
-                <MessageCircle size={18} aria-hidden="true" />
-                {c.enquire}
-              </Button>
             </div>
+            <Button
+              as="a"
+              href={enquireHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="lg"
+              className="w-full shrink-0 sm:w-auto"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              {c.enquire}
+            </Button>
           </div>
 
           {guides.length ? (

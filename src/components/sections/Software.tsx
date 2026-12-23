@@ -1,7 +1,8 @@
 import { ArrowRight, CalendarClock, ChevronDown, LayoutDashboard, MessageCircle, ShoppingBag } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { ChatArt } from '../graphics/ChatArt'
 import { ProjectBrief } from '../ProjectBrief'
-import { Button } from '../ui'
+import { Button, PhotoTag } from '../ui'
 import { enquiryHref } from '../../lib/whatsapp'
 import { pageHref, useI18n } from '../../i18n/context'
 
@@ -30,29 +31,39 @@ export function SoftwarePage() {
     <>
       <section className="border-b border-ink-200/70">
         <div className="shell page-head pb-10 lg:pb-14">
-          <p className="eyebrow">
-            {s.eyebrow}
-          </p>
-          <h1 className="mt-5 max-w-4xl title-display text-ink-950">
-            {s.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-lead text-ink-600">{s.lead}</p>
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
+            <div>
+              <p className="eyebrow">
+                {s.eyebrow}
+              </p>
+              <h1 className="mt-5 max-w-4xl title-display text-ink-950">
+                {s.title}
+              </h1>
+              <p className="mt-4 max-w-2xl text-lead text-ink-600">{s.lead}</p>
 
-          <div className="mt-6">
-            <Button
-              as="a"
-              href={enquiryHref(s.enquireAll)}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="lg"
-              className="w-full sm:w-auto"
-            >
-              <MessageCircle size={18} aria-hidden="true" />
-              {s.enquire}
-            </Button>
+              <div className="mt-6">
+                <Button
+                  as="a"
+                  href={enquiryHref(s.enquireAll)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
+                  <MessageCircle size={18} aria-hidden="true" />
+                  {s.enquire}
+                </Button>
+              </div>
+            </div>
+            <figure className="plate-frame mx-auto w-full max-w-md lg:max-w-none">
+              <div className="art-stage relative grid w-full place-items-center overflow-hidden rounded-[2px] px-4 py-8 sm:py-10">
+                <ChatArt />
+                <PhotoTag className="top-3! bottom-auto! left-3! z-10">{t.products.illustration}</PhotoTag>
+              </div>
+            </figure>
           </div>
 
-          <h2 className="mt-10 text-sm font-semibold tracking-wide text-ink-500 uppercase">{s.whoTitle}</h2>
+          <h2 className="mt-10 font-mono text-xs font-semibold tracking-[0.14em] text-ember-500 uppercase lg:mt-12">{s.whoTitle}</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {s.audiences.map((name) => (
               <li
