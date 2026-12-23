@@ -12,7 +12,7 @@ export const signage: Content['signage'] = {
   whoTitle: '适合谁',
   audiences: ['零售与餐饮', '学校与培训中心', '诊所', '酒店与活动场地', '办公室与共享办公', '连锁门店'],
   useCasesTitle: '一套系统，用在不同的地方',
-  useCasesLead: '同一个后台，按场地换模板和权限。下面每种用法都只用到这一页列出的功能。',
+  useCasesLead: '同一个后台，按场地换模板和权限。',
   useCases: [
     {
       id: 'retail',

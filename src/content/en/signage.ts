@@ -12,7 +12,7 @@ export const signage: Content['signage'] = {
   whoTitle: 'Who this is for',
   audiences: ['Retail and F&B', 'Schools and training centres', 'Clinics', 'Hotels and event venues', 'Offices and coworking', 'Multi-site chains'],
   useCasesTitle: 'One system, many kinds of place',
-  useCasesLead: 'One console, with templates and roles set per site. Each use below only relies on features listed on this page.',
+  useCasesLead: 'One console, with templates and roles set per site.',
   useCases: [
     {
       id: 'retail',
