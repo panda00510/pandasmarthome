@@ -25,7 +25,7 @@ export const software: Content['software'] = {
   ],
   priceLabel: '参考价',
   priceFrom: '每月 {amount} 起',
-  support: '一家店、一个 WhatsApp 号码。Meta 对模板消息（例如提醒）另行收费，不含在月费里。',
+  support: '一家店、一个 WhatsApp 号码。Meta 的消息费另计，由店家支付。',
   packages: [
     {
       id: 'booking',
@@ -126,7 +126,7 @@ export const software: Content['software'] = {
   },
   finePrint: [
     '“每月 S$X 起”是以新加坡元计的参考起价，实际费用在开始前书面确认。',
-    'Meta 对部分 WhatsApp 消息另行收费，例如以模板发送的提醒；这部分不含在月费里。',
+    'Meta 对以模板发送的提醒收费；从 2026 年 10 月 1 日起，每个号码每月超过 1,000 条的普通回复也收费。这些费用由店家支付，不含在月费里。',
     '机器人只按你提供的信息回答，不提供医疗、法律或理财建议。',
   ],
   faqTitle: '开始之前',
@@ -137,7 +137,7 @@ export const software: Content['software'] = {
     },
     {
       q: '多少钱？',
-      a: '一家店、一个 WhatsApp 号码，每月 S$99 起。Meta 对模板消息（例如提醒）另行收费。你店里的价格在开始前书面确认。',
+      a: '一家店、一个 WhatsApp 号码，每月 S$99 起。Meta 的消息费另计，由店家支付：包括提醒这类模板消息，以及每个号码每月 1,000 条免费额度之外的普通回复。你店里的价格在开始前书面确认。',
     },
     {
       q: '顾客要装 App 吗？',

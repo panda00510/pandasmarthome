@@ -31,7 +31,7 @@ export const software: Content['software'] = {
   ],
   priceLabel: 'Indicative price',
   priceFrom: 'from {amount} a month',
-  support: 'One shop, one WhatsApp number. Meta’s own fees for template messages, such as reminders, are separate.',
+  support: 'One shop, one WhatsApp number. Meta’s own message fees are separate and paid by the shop.',
   packages: [
     {
       id: 'booking',
@@ -134,7 +134,7 @@ export const software: Content['software'] = {
   },
   finePrint: [
     '“From S$X a month” is an indicative starting price in Singapore dollars. What you pay is agreed in writing before you start.',
-    'Meta charges its own fees for some WhatsApp messages, such as reminders sent as templates. Those are separate from the monthly fee.',
+    'Meta charges its own fees for reminders sent as templates and, since 1 October 2026, for ordinary replies beyond 1,000 a month per number. The shop pays these on top of the monthly fee.',
     'The bot answers only from the information you provide. It does not give medical, legal or financial advice.',
   ],
   faqTitle: 'Before you start',
@@ -145,7 +145,7 @@ export const software: Content['software'] = {
     },
     {
       q: 'What does it cost?',
-      a: 'From S$99 a month for one shop and one WhatsApp number. Meta’s own fees for template messages, such as reminders, are separate. The price for your shop is agreed in writing before you start.',
+      a: 'From S$99 a month for one shop and one WhatsApp number. Meta’s own message fees are separate and paid by the shop: template messages such as reminders, and ordinary replies beyond the 1,000 a month that Meta gives each number free. The price for your shop is agreed in writing before you start.',
     },
     {
       q: 'Do my customers need an app?',
