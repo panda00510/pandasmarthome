@@ -202,7 +202,7 @@ export function Header() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-950/12 bg-paper min-[1280px]:hidden"
+        className="h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-ink-950/12 bg-paper min-[1280px]:hidden"
       >
         <nav aria-label={t.a11y.navMobile} className="shell flex flex-col py-4">
           {mobileGroups.map((group) => (

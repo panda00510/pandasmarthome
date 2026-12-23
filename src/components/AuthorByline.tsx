@@ -15,7 +15,7 @@ export function AuthorByline({ linked }: { linked: boolean }) {
   const text = linked ? (
     <a
       href={pageHref(lang, 'about/')}
-      className="font-medium text-ink-800 underline decoration-ink-300 underline-offset-2 hover:decoration-bamboo-600"
+      className="-my-3 py-3 font-medium text-ink-800 underline decoration-ink-300 underline-offset-2 hover:decoration-bamboo-600"
     >
       {label}
     </a>

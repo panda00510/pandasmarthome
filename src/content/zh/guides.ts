@@ -2,8 +2,8 @@ import type { Content } from '../types'
 
 export const guides: Content['guides'] = {
   eyebrow: '指南',
-  title: '新加坡智能家居指南',
-  lead: '把新加坡业主最常问我们的问题，用大白话讲明白。',
+  title: '会议室、信息屏与智能家居指南',
+  lead: '把新加坡企业和业主最常问我们的问题，用大白话讲明白。',
   metaTitle: '新加坡智能家居、信息屏与 AV 指南｜Panda 智能',
   metaDescription:
     '面向新加坡组屋、公寓和有地住宅的智能家居实用指南：装修前怎么准备、设备怎么选、协议和平台怎么取舍，以及信息屏、会议室中控和 WhatsApp 预约。',
@@ -17,6 +17,8 @@ export const guides: Content['guides'] = {
   pagesTitle: '解决方案与住宅类型',
   ctaTitle: '想按你的情况来规划？',
   ctaBody: '说说你的房子、店铺或项目，我们用中文或英文回复适合怎么做、先做哪一步。',
+  ctaBusinessTitle: '想按你的会议室或店铺来规划？',
+  ctaBusinessBody: '说说你的会议室、屏幕或店铺，我们用中文或英文回复适合怎么做、先做哪一步。',
   ctaButton: '预约咨询',
   topics: {
     renovation: '装修前',

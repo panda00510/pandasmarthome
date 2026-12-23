@@ -526,6 +526,10 @@ export type Content = {
     lead: string
     primary: string
     secondary: string
+    /** The closing block on pages for every reader (guides, FAQ, glossary): business first, Panda Control as the second link. */
+    generalTitle: string
+    generalLead: string
+    generalSecondary: string
   }
   /** Articles section: homepage strip, /guides/ index and article pages. */
   guides: {
@@ -546,6 +550,9 @@ export type Content = {
     pagesTitle: string
     ctaTitle: string
     ctaBody: string
+    /** The closing box under guides about meeting rooms, signage and booking. */
+    ctaBusinessTitle: string
+    ctaBusinessBody: string
     ctaButton: string
     /** Topic filter labels, keyed by topic id (see TOPICS in content/guides.ts). */
     topics: Record<string, string>

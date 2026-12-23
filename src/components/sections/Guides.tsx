@@ -173,7 +173,7 @@ export function GuidesIndex() {
         </button>
       ) : null}
 
-      <PageCta className="mt-14 lg:mt-20" />
+      <PageCta variant="general" className="mt-14 lg:mt-20" />
     </section>
   )
 }
@@ -318,8 +318,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
             {/* The privacy policy carries no sales pitch. */}
             {guide.path === 'privacy/' ? null : (
             <aside className="mt-12 rounded-panel bg-ink-950 p-6 text-paper sm:p-9">
-              <h2 className="text-xl font-semibold sm:text-2xl">{t.guides.ctaTitle}</h2>
-              <p className="mt-2 max-w-2xl leading-relaxed text-[#c7cdd2]">{t.guides.ctaBody}</p>
+              <h2 className="text-xl font-semibold sm:text-2xl">{guide.topic === 'business' ? t.guides.ctaBusinessTitle : t.guides.ctaTitle}</h2>
+              <p className="mt-2 max-w-2xl leading-relaxed text-[#c7cdd2]">{guide.topic === 'business' ? t.guides.ctaBusinessBody : t.guides.ctaBody}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Button as="a" href={pageHref(lang, 'contact/')} data-contact-dialog variant="glow">
                   {t.guides.ctaButton}

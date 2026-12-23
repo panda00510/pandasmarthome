@@ -2,8 +2,8 @@ import type { Content } from '../types'
 
 export const guides: Content['guides'] = {
   eyebrow: 'Guides',
-  title: 'Smart home guides for Singapore homes',
-  lead: 'Plain-language notes on the questions Singapore homeowners ask us most.',
+  title: 'Guides to meeting rooms, signage and smart homes',
+  lead: 'Plain-language notes on the questions Singapore businesses and homeowners ask us most.',
   metaTitle: 'Smart Home, Signage & AV Guides Singapore | Panda Smart',
   metaDescription:
     'Practical guides for Singapore homes and businesses: smart home wiring, local control and devices, plus signage, meeting room control and WhatsApp booking.',
@@ -17,6 +17,8 @@ export const guides: Content['guides'] = {
   pagesTitle: 'Solutions and home types',
   ctaTitle: 'Want this worked out for your home?',
   ctaBody: 'Tell us about your home, shop or project. We reply in English or Chinese with what fits and what to do first.',
+  ctaBusinessTitle: 'Want this worked out for your rooms or shop?',
+  ctaBusinessBody: 'Tell us about your meeting rooms, screens or shop. We reply in English or Chinese with what fits and what to do first.',
   ctaButton: 'Book a consultation',
   topics: {
     renovation: 'Before renovation',

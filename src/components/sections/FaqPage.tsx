@@ -89,7 +89,7 @@ export function FaqPage() {
           ))}
         </div>
       </div>
-      <PageCta className="mt-14 lg:mt-20" />
+      <PageCta variant="general" className="mt-14 lg:mt-20" />
     </article>
   )
 }

@@ -443,6 +443,26 @@
     overflow-wrap: anywhere;
   }
 
+  /* Phones: form fields at 16px, or iOS Safari zooms the page when a field is
+     tapped; the 11px mono labels (footer, menus, indices) and the 10px
+     "Illustration" tag up a step so they stay readable on a small screen. */
+  @media (width < 640px) {
+    .field {
+      font-size: 1rem;
+    }
+    .text-\[0\.6875rem\] {
+      font-size: 0.75rem !important;
+    }
+    .text-\[0\.625rem\] {
+      font-size: 0.6875rem !important;
+    }
+    /* Chinese page titles one step smaller, so a ten-character phrase fits a 360px line. */
+    html:lang(zh) .title-display {
+      font-size: 2rem;
+      line-height: 1.12;
+    }
+  }
+
   /* Starting prices on the product pages: the display face, not the mono indices. */
   .price-figure {
     font-family: var(--font-display);
