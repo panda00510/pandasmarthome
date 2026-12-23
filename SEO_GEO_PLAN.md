@@ -2,7 +2,7 @@
 
 > 正式域名：**https://smartpanda.sg/**（canonical）。`www.smartpanda.sg`、`pandasmarthome.xunleix8.workers.dev` 301 到它；GitHub Pages 副本的 canonical 也指向它。
 > GEO = 面向 ChatGPT / Perplexity / Google AI Overviews / Copilot 等生成式引擎的优化。
-> 本文最后更新：2026-12-22。
+> 本文最后更新：2026-12-23。
 > 站点定位（2026-12-12 起）：对外公司名 **Panda Smart（Panda 智能）**；四大业务线分为**安装线**（新加坡住宅智能家居安装 `/smart-home/`、Panda Signage 信息屏 `/signage/`）和**定制与软件线**（小生意软件定制 `/software/`、桌面 AI 设备与 ESP32 硬件定制 `/products/`、`/custom-hardware/`）。2026-12-21 起站长确认每周内容按 **50% / 50%** 双主线推进（见 §6 与 §7A）。
 
 ## 0. 2026-12-13 规划：安装优先之后的 SEO / GEO
@@ -224,11 +224,11 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2026-12-15（旧草稿任务产出，核对后发布） | Smart home with pets（`smart-home-with-pets`） | smart home pets Singapore、养宠物 智能家居 | 智能家居 | 养宠物家庭的实际经验 | **已发布（PR #29）** |
 | 2026-12-21（每周轮换 · 小型系统/App） | Custom web app, mobile app, or SaaS for a small Singapore business（`small-business-custom-web-app-vs-mobile-app-vs-saas-singapore`） | custom web app small business Singapore、custom app development SME Singapore、新加坡 小型系统 App 定制 | 软件定制 | 无（紧扣 `/software/` 既有预约、库存、内部工具与 S$600–S$1,800 起参考价，对比 Web App/PWA、原生 App 与现成 SaaS） | **已发布（PR #27）** |
 | 2026-12-28（每周轮换 · AI 硬件） | ESP32-S3 AI companion and language-practice desk devices（`esp32-ai-companion-language-practice-device`） | AI companion device ESP32、ESP32 language practice gadget Singapore、AI 陪伴 桌面机器人 定制 | 硬件定制 | 无（紧扣 `/custom-hardware/` 既有的 AI 陪伴桌面机器人与中英翻译/口语练习能力） | **已发布（PR #32）** |
-| 2027-01-04（每周轮换 · 小型系统/App） | Scoping a small shop system: bookings, inventory, and staff rosters（`small-shop-inventory-roster-booking-system-scope-singapore`） | small shop booking inventory system Singapore、staff roster app SME Singapore、新加坡 小店 预约 库存 排班 系统 | 软件定制 | 无（复述 `/software/` 既有五大模块与起步价，讲清小店如何写清一页需求范围避免超支） | **PR 待合并（2026-12-22 提前起草）** |
-| 2027-01-11（每周轮换 · AI 硬件） | Battery-powered and wearable ESP32 AI devices: power and sleep trade-offs（`battery-wearable-esp32-ai-device-power-design`） | battery ESP32 AI device、wearable ESP32 deep sleep Singapore、电池 便携 ESP32 AI 硬件 | 硬件定制 | 无（紧扣 `/custom-hardware/` 既有的电池供电与可穿戴/工牌设备能力） | 计划 |
+| 2027-01-04（每周轮换 · 小型系统/App） | Scoping a small shop system: bookings, inventory, and staff rosters（`small-shop-inventory-roster-booking-system-scope-singapore`） | small shop booking inventory system Singapore、staff roster app SME Singapore、新加坡 小店 预约 库存 排班 系统 | 软件定制 | 无（复述 `/software/` 既有五大模块与起步价，讲清小店如何写清一页需求范围避免超支） | **已发布（PR #33）** |
+| 2027-01-11（每周轮换 · AI 硬件） | Battery-powered and wearable ESP32 AI devices: power and sleep trade-offs（`battery-wearable-esp32-ai-device-power-design`） | battery ESP32 AI device、wearable ESP32 deep sleep Singapore、电池 便携 ESP32 AI 硬件 | 硬件定制 | 无（紧扣 `/custom-hardware/` 既有的电池供电与可穿戴/工牌设备能力） | **搁置**：硬件定制业务 2026-12-22 已从网站撤下，没有落地页可链 |
 | 2027-01-25（每周轮换 · 智能家居，2026-12-13 新增） | Smart water heater control in Singapore: timers, safety and what not to automate（`smart-water-heater-control-singapore`） | smart water heater Singapore、storage heater timer HDB、热水器 定时 智能 新加坡 | 智能家居安装 | 无（通用知识；强电部分只写“由持牌电工做”，与已有安防装修问答口径一致，不写价格） | 计划 |
 | 2027-02-01（每周轮换 · 智能家居，2026-12-13 新增） | Zigbee, Wi-Fi or Thread: choosing smart devices for an HDB flat（`zigbee-wifi-thread-devices-hdb-flat`） | Zigbee vs Wi-Fi Singapore、Thread devices HDB、Zigbee 还是 Wi-Fi 智能设备 | 智能家居安装 | 无（与 `what-is-matter`、`wifi-for-smart-home` 区分：这篇讲按房型和设备数怎么选协议，不重写 Matter 原理和路由器选型） | 计划 |
-| 2027-01-18（每周轮换 · 硬件+小系统） | Pairing a shop screen with a small custom backend system（`shop-display-screen-with-custom-small-system-singapore`） | shop queue display custom software Singapore、menu screen backend system、门店 屏幕 配套 小系统 定制 | 软件定制 / 信息屏 | 无（紧扣 `/software/`「也可以搭配屏幕」与 `/signage/`、`/products/` 既有能力，不编造案例） | 计划 |
+| 2026-12-23（原计划 2027-01-18，提前；按 2026-12-22 改版后的业务调整） | WhatsApp orders and a menu screen for a small food shop（`whatsapp-orders-menu-screen-food-shop-singapore`，取代原 `shop-display-screen-with-custom-small-system-singapore`） | WhatsApp ordering system bakery Singapore、menu screen food shop Singapore、新加坡 烘焙店 WhatsApp 下单、菜单屏 | WhatsApp AI 客服 / 信息屏 | 可选：下单流程和菜单屏的真实截图；按订单量估算的 Meta 消息费 | **PR 待合并** |
 
 > **每周定时选题轮换比例（`SmartPanda Weekly Content Update` 自动执行依据；2026-12-21 站长确认 50% / 50% 双主线）**：按 **安装线 50%（Panda 智能家居安装 + Panda Signage 信息屏）** 与 **定制与软件线 50%（小生意软件 / 轻量 Web App 与内部工具 + 桌面 AI 设备与 ESP32 硬件定制）** 交替排期；每篇紧扣站内对应落地页（`/smart-home/`、`/signage/`、`/software/`、`/products/`、`/custom-hardware/`）自然导流，只引用站内已写明的能力与参考起步价，绝不编造案例或未确认的交付周期。
 

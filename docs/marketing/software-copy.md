@@ -49,3 +49,15 @@ Still taking bookings by scrolling through WhatsApp? Two customers, one slot, on
 **EN** How I scope a shop system: pick the one job that costs you the most time, write down who does it and how often, and build that first. Bookings from S$1,200, stock and simple ordering from S$1,800, rosters and attendance from S$1,000, each with 3 months of basic support. The requirement review is free, and the scope and price are written down before I start: https://smartpanda.sg/software/
 
 **中文** 我做小店系统的方法：先挑最花时间的那一件事，写清谁在做、多久一次，先把它做好。预约 S$1,200 起，库存与简易点单 S$1,800 起，排班与考勤 S$1,000 起，每项含 3 个月基础支持。需求梳理免费，动工前先把范围和价格写下来：https://smartpanda.sg/zh/software/
+
+## 9. 星期六接多了单（2026-12-23，痛点；指南合并上线后再发）
+
+**EN** Saturday's orders are spread over a dozen WhatsApp chats, and on Friday night you find out you said yes to more than you can bake. A daily limit for each item fixes that, as long as you leave some for the counter. What WhatsApp ordering does for a small food shop, and what it does not: https://smartpanda.sg/guides/whatsapp-orders-menu-screen-food-shop-singapore/
+
+**中文** 星期六的订单散在十几个 WhatsApp 聊天里，星期五晚上才发现答应的量根本做不完。给每样商品设每日限量就能避免，但记得给柜台留一些。WhatsApp 下单能帮食品小店做什么、不能做什么：https://smartpanda.sg/zh/guides/whatsapp-orders-menu-screen-food-shop-singapore/
+
+## 10. 顾客怎么在聊天里下单（2026-12-23，做法）
+
+**EN** How ordering works in the WhatsApp service I set up for food shops: the customer picks items, picks a collection day, and gets an order number with your PayNow details. You see how many of each item to prepare for that day. You check the payment yourself; the system does not do it for you. From S$99 a month for one shop and one number, Meta's message fees separate: https://smartpanda.sg/ai-booking/
+
+**中文** 我给食品小店设置的 WhatsApp 下单是这样的：顾客选商品、选取货日，然后收到订单号和你的 PayNow 信息；你在后台看到当天每样要备多少。收款由你自己核对，系统不会代劳。一家店、一个号码，每月 S$99 起，Meta 消息费另计：https://smartpanda.sg/zh/ai-booking/
