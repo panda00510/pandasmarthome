@@ -11,7 +11,6 @@
       icon: '🏮',
       title: '第一篇章：欢聚迎新',
       range: '节目 1 — 7',
-      roles: '王悦诚 逗哏 · 冯墨箖 捧哏',
       theme: 'theme-ch1',
       motif: 'firework',
       programs: [
@@ -29,7 +28,6 @@
       icon: '🌈',
       title: '第二篇章：童心筑梦',
       range: '节目 8 — 13',
-      roles: '冯墨箖 逗哏 · 王悦诚 捧哏',
       theme: 'theme-ch2',
       motif: 'rainbow',
       programs: [
@@ -46,7 +44,6 @@
       icon: '🌱',
       title: '第三篇章：快乐成长',
       range: '节目 14 — 18',
-      roles: '王悦诚 逗哏 · 冯墨箖 捧哏',
       theme: 'theme-ch3',
       motif: 'sun',
       programs: [
@@ -62,7 +59,6 @@
       icon: '🚀',
       title: '第四篇章：携手向未来',
       range: '节目 19 — 24',
-      roles: '冯墨箖 逗哏 · 王悦诚 捧哏',
       theme: 'theme-ch4',
       motif: 'rocket',
       programs: [
@@ -384,7 +380,6 @@
             <div class="chapter-kicker">${escHtml(slide.chapterNo)}</div>
             <h2 class="chapter-title">${escHtml(slide.chapter.title)}</h2>
             <div class="chapter-range">${escHtml(slide.chapter.range)}</div>
-            ${slide.chapter.roles ? `<div class="chapter-roles">🎤 ${escHtml(slide.chapter.roles)}</div>` : ''}
           </div>
           <div class="ppt-footer">
             <span>3.5班“辞旧迎新 展望未来”新年汇演</span>

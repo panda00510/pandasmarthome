@@ -598,16 +598,13 @@
   }
 
   function syncControls() {
-    document.body.classList.toggle('view-script', state.view === 'script');
-    document.body.classList.toggle('view-slides', state.view === 'slides');
+    document.body.classList.add('view-script');
+    document.body.classList.remove('view-slides');
     document.body.classList.toggle('hide-tones', !state.showTones);
 
-    document.getElementById('scriptView').hidden = state.view !== 'script';
-    document.getElementById('slidesView').hidden = state.view !== 'slides';
+    document.getElementById('scriptView').hidden = false;
+    document.getElementById('slidesView').hidden = true;
 
-    document.querySelectorAll('.view-tabs .seg-btn').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.view === state.view);
-    });
     document.querySelectorAll('.role-tabs .seg-btn').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.mode === state.mode);
     });
@@ -645,21 +642,20 @@
       });
     });
 
-    const exportBtn = document.getElementById('exportPptxBtn');
+    const exportBtn = document.getElementById('exportDocxBtn');
     if (exportBtn) {
       exportBtn.addEventListener('click', async () => {
-        if (exportBtn.disabled || typeof window.exportScriptPptx !== 'function') return;
+        if (exportBtn.disabled || typeof window.exportScriptDocx !== 'function') return;
         const origText = exportBtn.textContent;
         exportBtn.disabled = true;
         exportBtn.textContent = '⏳ 生成中...';
         try {
-          await window.exportScriptPptx({
+          await window.exportScriptDocx({
             mode: state.mode,
-            scriptData: SCRIPT_DATA,
-            songName: state.songName
+            scriptData: SCRIPT_DATA
           });
         } catch (err) {
-          console.error('Script PPTX export failed:', err);
+          console.error('Word export failed:', err);
           alert('导出失败，请刷新页面重试。');
         } finally {
           exportBtn.disabled = false;

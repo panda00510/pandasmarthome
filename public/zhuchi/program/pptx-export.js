@@ -965,13 +965,8 @@
 
         shapes.push(spText(nextId++, 'ChapterTitle', 100, 382, 1000, 92, [{ text: slide.chapter.title, size: 46, color: t.titleColor }], { align: 'ctr', anchor: 'ctr' }));
 
-        shapes.push(spRect(nextId++, 'ChapterRangeBg', 474, 480, 252, 48, { round: true, fill: 'FFFFFF', line: t.frame, lineW: 3, shadow: true }));
-        shapes.push(spText(nextId++, 'ChapterRange', 474, 480, 252, 48, [{ text: slide.chapter.range, size: 19, color: '5B3F30' }], { align: 'ctr', anchor: 'ctr' }));
-
-        if (slide.chapter.roles) {
-          shapes.push(spRect(nextId++, 'ChapterRolesBg', 392, 540, 416, 36, { round: true, fill: 'FFFFFF', alpha: 92000, line: t.frame, lineW: 1.8 }));
-          shapes.push(spText(nextId++, 'ChapterRoles', 392, 540, 416, 36, [{ text: slide.chapter.roles, size: 14, color: t.accent }], { align: 'ctr', anchor: 'ctr' }));
-        }
+        shapes.push(spRect(nextId++, 'ChapterRangeBg', 474, 490, 252, 50, { round: true, fill: 'FFFFFF', line: t.frame, lineW: 3, shadow: true }));
+        shapes.push(spText(nextId++, 'ChapterRange', 474, 490, 252, 50, [{ text: slide.chapter.range, size: 19, color: '5B3F30' }], { align: 'ctr', anchor: 'ctr' }));
 
         pushFooter(null, '3.5班“辞旧迎新 展望未来”新年汇演');
       } else if (slide.kind === 'program') {
