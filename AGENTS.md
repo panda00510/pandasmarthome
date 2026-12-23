@@ -122,6 +122,9 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 **2026-12-22 改版后留下的**
 - 首页大图是会议室线稿（`MeetingRoomFigures.tsx`），以后有真实现场照片可以换。
 - `/projects/` 案例页：有真实试点项目和照片后再建。
+- `/ai-booking/` 的 Meta 收费说法要更新：页面只写模板消息另收费，但 Meta 从 2026-10-01 起，每个商家号码每月超过 1,000 条的服务消息（24 小时内的普通回复）也收费（2026-12-23 查阅 Meta 定价页）。先定这笔费用由谁付，再改 `content/en|zh/software.ts` 和预约那篇指南。
+- 每周指南的选题比例要重定：硬件定制已撤下，见 `SEO_GEO_PLAN.md` §6；每日任务的提示词也要由站长同步改。
+- 在 Mac 上跑 `npm run og`，补 `whatsapp-orders-menu-screen-food-shop-singapore` 的分享图。
 
 站长说这些下次再做。开工前先问站长要处理哪几项，不要自己编内容去填。
 本仓库是公开的，这里只记可以公开的事项。
@@ -146,7 +149,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
   WhatsApp Business API 方案等。缺材料的那篇顺延，不编。
 
 **需要站长确认或决定**
-- 确认或调整参考起步价：硬件定制 S$150 / S$350 / S$800；Panda Signage 部署 S$800、
+- 确认或调整参考起步价：Panda Signage 部署 S$800、
   每加一块屏 S$60、会议室门牌 S$400。
 - Panda Signage：是否提供代为托管（页面写"按项目评估"）；除 Android 11+ 外还能宣称支持哪些平台、
   有无实测过的播放盒型号；交付时是否给源码。

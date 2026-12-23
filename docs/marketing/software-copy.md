@@ -1,14 +1,14 @@
 # 软件定制站外文案（站长本人发布）
 
-计划见 `SEO_GEO_PLAN.md` 的 7A 节。链接在对应指南合并上线后才能用。价格以 `/software/` 页为准。不写未经确认的客户、数量或效果。
+计划见 `SEO_GEO_PLAN.md` 的 7A 节。链接在对应指南合并上线后才能用。价格以 `/ai-booking/` 页（原 `/software/`）为准。标“已停用”的条目不要再发。不写未经确认的客户、数量或效果。
 
 ## 1. WhatsApp 预约（痛点）
 
 **EN** (Facebook group / LinkedIn)
-Still taking bookings by scrolling through WhatsApp? Two customers, one slot, one awkward reply. I build small booking systems for Singapore shops: one calendar, reminders on WhatsApp, from S$1,200 with 3 months of basic support. Not sure you need one? This says when you don't: https://smartpanda.sg/guides/whatsapp-booking-system-small-shop-singapore/
+Still taking bookings by scrolling through WhatsApp? Two customers, one slot, one awkward reply. I build small booking systems for Singapore shops: one calendar, reminders on WhatsApp, from S$99 a month for one shop and one number, Meta's message fees separate. Not sure you need one? This says when you don't: https://smartpanda.sg/guides/whatsapp-booking-system-small-shop-singapore/
 
 **中文**（小红书 / 朋友圈）
-还在翻 WhatsApp 记预约？两个客人撞了同一个时间，最尴尬。我给新加坡小店做预约系统：一份日历、WhatsApp 提醒，S$1,200 起，含 3 个月基础支持。先看看你到底需不需要：https://smartpanda.sg/zh/guides/whatsapp-booking-system-small-shop-singapore/
+还在翻 WhatsApp 记预约？两个客人撞了同一个时间，最尴尬。我给新加坡小店做预约系统：一份日历、WhatsApp 提醒，一家店、一个号码，每月 S$99 起，Meta 消息费另计。先看看你到底需不需要：https://smartpanda.sg/zh/guides/whatsapp-booking-system-small-shop-singapore/
 
 ## 2. WhatsApp 状态（短）
 
@@ -26,31 +26,31 @@ Still taking bookings by scrolling through WhatsApp? Two customers, one slot, on
 **EN** One-person business or small shop in Singapore? Tell me the one job you still do by hand. I will write a short plan for free, in English or Chinese.
 **中文** 新加坡个体户或小店：说一件你现在还在手动做的事，我免费帮你写一页方案，中英文都行。
 
-## 5. AI 陪伴设备（2026-12-21 一周，痛点；指南合并上线后再发）
+## 5. AI 陪伴设备（已停用，不要再发：硬件定制 2026-12-22 撤下，指南链接已失效）
 
 **EN** Bought a talking gadget and it only repeats canned lines? A desk companion is a screen, a voice, a personality you write, and a model behind it. The part people skip is deciding what it should and should not say. What to settle first: https://smartpanda.sg/guides/esp32-ai-companion-language-practice-device/
 
 **中文** 买了个会说话的小玩意，结果只会背固定台词？桌面 AI 陪伴设备其实是：屏幕 + 声音 + 你写的角色设定 + 背后的大模型。大家最常跳过的是想清楚它该说什么、不该说什么。动工前先定什么：https://smartpanda.sg/zh/guides/esp32-ai-companion-language-practice-device/
 
-## 6. 中英口语练习设备（2026-12-21 一周，做法）
+## 6. 中英口语练习设备（已停用，不要再发：硬件定制 2026-12-22 撤下）
 
 **EN** One build I do: a push-to-talk device for Chinese–English translation or speaking practice. Hold the button, speak, hear the answer. Firmware and source are handed over, and you pay the AI provider directly. Custom builds start from S$150 (new firmware for a device you already have), S$350 (off-the-shelf board with custom firmware) or S$800 (prototype from scratch). Have an idea? Tell me and I will say plainly whether an ESP32 can do it: https://smartpanda.sg/custom-hardware/
 
 **中文** 我接的一类定制：按键说话的中英互译 / 口语练习小设备。按住说话，听到回答；固件和源码交给你，AI 费用由你直接付给服务商。定制 S$150 起（已有设备换固件）、S$350 起（现成开发板加定制固件）、S$800 起（从零做原型）。有想法就告诉我，我直说 ESP32 能不能做：https://smartpanda.sg/zh/custom-hardware/
 
-## 7. 小店系统越做越贵（2026-12-22 一周，痛点；指南合并上线后再发）
+## 7. 小店系统越做越贵（2026-12-22 一周，痛点；指南已上线，可以发）
 
 **EN** "We just need a simple system." Then bookings, stock, rosters and five reports get added halfway through, and the price grows with them. Most small shop systems go over budget because the scope is written during the build, not before. A one-page way to avoid that: https://smartpanda.sg/guides/small-shop-inventory-roster-booking-system-scope-singapore/
 
 **中文**“就要一个简单的系统。”做到一半，预约、库存、排班、五份报表都加进来了，价格也跟着涨。小店系统超预算，多半是范围边做边补。动工前写一页纸，就能避开：https://smartpanda.sg/zh/guides/small-shop-inventory-roster-booking-system-scope-singapore/
 
-## 8. 一次只做一块（2026-12-22 一周，做法）
+## 8. 一次只做一块（已停用，不要再发：价格是旧的，库存和排班已不在服务内）
 
 **EN** How I scope a shop system: pick the one job that costs you the most time, write down who does it and how often, and build that first. Bookings from S$1,200, stock and simple ordering from S$1,800, rosters and attendance from S$1,000, each with 3 months of basic support. The requirement review is free, and the scope and price are written down before I start: https://smartpanda.sg/software/
 
 **中文** 我做小店系统的方法：先挑最花时间的那一件事，写清谁在做、多久一次，先把它做好。预约 S$1,200 起，库存与简易点单 S$1,800 起，排班与考勤 S$1,000 起，每项含 3 个月基础支持。需求梳理免费，动工前先把范围和价格写下来：https://smartpanda.sg/zh/software/
 
-## 9. 星期六接多了单（2026-12-23，痛点；指南合并上线后再发）
+## 9. 星期六接多了单（2026-12-23，痛点；指南已上线，可以发）
 
 **EN** Saturday's orders are spread over a dozen WhatsApp chats, and on Friday night you find out you said yes to more than you can bake. A daily limit for each item fixes that, as long as you leave some for the counter. What WhatsApp ordering does for a small food shop, and what it does not: https://smartpanda.sg/guides/whatsapp-orders-menu-screen-food-shop-singapore/
 

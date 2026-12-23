@@ -5,6 +5,8 @@
 > 本文最后更新：2026-12-23。
 > 站点定位（2026-12-12 起）：对外公司名 **Panda Smart（Panda 智能）**；四大业务线分为**安装线**（新加坡住宅智能家居安装 `/smart-home/`、Panda Signage 信息屏 `/signage/`）和**定制与软件线**（小生意软件定制 `/software/`、桌面 AI 设备与 ESP32 硬件定制 `/products/`、`/custom-hardware/`）。2026-12-21 起站长确认每周内容按 **50% / 50%** 双主线推进（见 §6 与 §7A）。
 
+> **2026-12-22 改版后更正**：商用在前、智能家居在后，现有业务和页面以 `AGENTS.md`「业务线」为准。`/software/` 已改为 `/ai-booking/`；`/products/`、`/custom-hardware/`、`/compare/` 和 8 篇 ESP32 指南已撤下并 301。下文提到这些页面的地方是当时的记录，不再作为选题或链接依据。
+
 ## 0. 2026-12-13 规划：安装优先之后的 SEO / GEO
 
 依据：
@@ -228,7 +230,9 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2027-01-11（每周轮换 · AI 硬件） | Battery-powered and wearable ESP32 AI devices: power and sleep trade-offs（`battery-wearable-esp32-ai-device-power-design`） | battery ESP32 AI device、wearable ESP32 deep sleep Singapore、电池 便携 ESP32 AI 硬件 | 硬件定制 | 无（紧扣 `/custom-hardware/` 既有的电池供电与可穿戴/工牌设备能力） | **搁置**：硬件定制业务 2026-12-22 已从网站撤下，没有落地页可链 |
 | 2027-01-25（每周轮换 · 智能家居，2026-12-13 新增） | Smart water heater control in Singapore: timers, safety and what not to automate（`smart-water-heater-control-singapore`） | smart water heater Singapore、storage heater timer HDB、热水器 定时 智能 新加坡 | 智能家居安装 | 无（通用知识；强电部分只写“由持牌电工做”，与已有安防装修问答口径一致，不写价格） | 计划 |
 | 2027-02-01（每周轮换 · 智能家居，2026-12-13 新增） | Zigbee, Wi-Fi or Thread: choosing smart devices for an HDB flat（`zigbee-wifi-thread-devices-hdb-flat`） | Zigbee vs Wi-Fi Singapore、Thread devices HDB、Zigbee 还是 Wi-Fi 智能设备 | 智能家居安装 | 无（与 `what-is-matter`、`wifi-for-smart-home` 区分：这篇讲按房型和设备数怎么选协议，不重写 Matter 原理和路由器选型） | 计划 |
-| 2026-12-23（原计划 2027-01-18，提前；按 2026-12-22 改版后的业务调整） | WhatsApp orders and a menu screen for a small food shop（`whatsapp-orders-menu-screen-food-shop-singapore`，取代原 `shop-display-screen-with-custom-small-system-singapore`） | WhatsApp ordering system bakery Singapore、menu screen food shop Singapore、新加坡 烘焙店 WhatsApp 下单、菜单屏 | WhatsApp AI 客服 / 信息屏 | 可选：下单流程和菜单屏的真实截图；按订单量估算的 Meta 消息费 | **PR 待合并** |
+| 2026-12-23（原计划 2027-01-18，提前；按 2026-12-22 改版后的业务调整） | WhatsApp orders and a menu screen for a small food shop（`whatsapp-orders-menu-screen-food-shop-singapore`，取代原 `shop-display-screen-with-custom-small-system-singapore`） | WhatsApp ordering system bakery Singapore、menu screen food shop Singapore、新加坡 烘焙店 WhatsApp 下单、菜单屏 | WhatsApp AI 客服 / 信息屏 | 可选：下单流程和菜单屏的真实截图；按订单量估算的 Meta 消息费 | **已发布（PR #34）** |
+
+> **2026-12-22 改版后更正**：下面的 50% / 50% 含已撤下的硬件定制，每日任务里写的又是“软件定制约 50%、AI 硬件约 35%、其余约 15%”，两者都已不适用。新比例待站长确定；确定前不写硬件定制选题。
 
 > **每周定时选题轮换比例（`SmartPanda Weekly Content Update` 自动执行依据；2026-12-21 站长确认 50% / 50% 双主线）**：按 **安装线 50%（Panda 智能家居安装 + Panda Signage 信息屏）** 与 **定制与软件线 50%（小生意软件 / 轻量 Web App 与内部工具 + 桌面 AI 设备与 ESP32 硬件定制）** 交替排期；每篇紧扣站内对应落地页（`/smart-home/`、`/signage/`、`/software/`、`/products/`、`/custom-hardware/`）自然导流，只引用站内已写明的能力与参考起步价，绝不编造案例或未确认的交付周期。
 
@@ -285,8 +289,8 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 
 目标客户：新加坡个体经营者和小店（美发、补习、清洁、维修、Carousell / Shopee 卖家）。主推：WhatsApp 预约。转化动作：WhatsApp 咨询或表单。
 
-- **选题比例（2026-12-21 站长确认）**：按 **安装线 50%（智能家居 + Panda Signage 信息屏） / 定制与软件线 50%（小生意软件定制 + 桌面 AI / ESP32 硬件定制）** 双主线交替发布，与 §6 保持一致。
-- 站内：指南链到 `/software/`，只引用该页已有的套餐和起步价。
+- **选题比例（2026-12-21 站长确认；2026-12-22 硬件撤下后待重定，见 §6）**：按 **安装线 50%（智能家居 + Panda Signage 信息屏） / 定制与软件线 50%（小生意软件定制 + 桌面 AI / ESP32 硬件定制）** 双主线交替发布，与 §6 保持一致。
+- 站内：指南链到 `/ai-booking/`（原 `/software/`），只引用该页已有的功能和起步价（每月 S$99 起）。
 - 站外：文案见 `docs/marketing/software-copy.md`，由站长本人发布；代理不代发、不群发、不冒充客户。WhatsApp 只发给同意接收的人。
 - 节奏：每周站外 2 条（一条讲痛点，一条讲做法），每两周至少 1 篇软件类指南。
 - 只有站长能做：Google 商家资料添加软件服务和帖子；提供预约平台演示和截图；征得商家同意后写案例。
