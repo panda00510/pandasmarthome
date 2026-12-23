@@ -2,74 +2,76 @@
   'use strict';
 
   /**
-   * 3.5班“辞旧迎新 展望未来”新年文艺汇演 · 现场大屏动态 PPT（共 30 页）
-   * 严格保持全部 22 个节目、表演者姓名与篇章顺序。
+   * 3.5班“辞旧迎新 展望未来”新年文艺汇演 · 现场大屏动态 PPT（共 32 页）
+   * 严格保持最新 24 个节目、表演者姓名与篇章顺序。
    */
   const CHAPTERS = [
     {
       id: 'ch1',
       icon: '🏮',
       title: '第一篇章：欢聚迎新',
-      range: '节目 1 — 5',
+      range: '节目 1 — 7',
       roles: '王悦诚 逗哏 · 冯墨箖 捧哏',
       theme: 'theme-ch1',
       motif: 'firework',
       programs: [
-        { num: 1, icon: '🎋', type: '竹笛独奏', title: '《祝福祖国》', performers: '蔡羚熙' },
-        { num: 2, icon: '🕺', type: '酷炫街舞', title: '《Radio》', performers: '王墨丹' },
-        { num: 3, icon: '🌼', type: '歌曲', title: '《萱草花》', performers: '胡伈怡' },
-        { num: 4, icon: '🔥', type: '古筝演奏', title: '《就是哪吒》', performers: '赖沛曦' },
-        { num: 5, icon: '🖌️', type: '书法展示', title: '书法展示', performers: '秦玥卿、秦玥乔' }
+        { num: 1, icon: '🎋', type: '竹笛', title: '《祝福祖国》', performers: '蔡羚熙' },
+        { num: 2, icon: '🌅', type: '诗歌朗诵', title: '《新年 你好》', performers: '颜子诚' },
+        { num: 3, icon: '🖌️', type: '书法', title: '书法展示', performers: '秦玥卿、秦玥乔' },
+        { num: 4, icon: '🔥', type: '古筝', title: '《就是哪吒》', performers: '赖沛曦' },
+        { num: 5, icon: '🕺', type: '街舞', title: '《Radio》', performers: '王墨丹' },
+        { num: 6, icon: '🌼', type: '歌曲', title: '《萱草花》', performers: '胡伈怡、李宛霖' },
+        { num: 7, icon: '🎩', type: '魔术', title: '魔术表演', performers: '王语琛' }
       ]
     },
     {
       id: 'ch2',
       icon: '🌈',
       title: '第二篇章：童心筑梦',
-      range: '节目 6 — 11',
+      range: '节目 8 — 13',
       roles: '冯墨箖 逗哏 · 王悦诚 捧哏',
       theme: 'theme-ch2',
       motif: 'rainbow',
       programs: [
-        { num: 6, icon: '🌟', type: '歌曲', title: '《我的未来不是梦》', performers: '徐滋远' },
-        { num: 7, icon: '☀️', type: '歌曲', title: '《小城夏天》', performers: '文若汐' },
-        { num: 8, icon: '🌸', type: '歌曲', title: '《最美的花》', performers: '涂锦怡、蒋雨欣' },
-        { num: 9, icon: '🌅', type: '诗歌朗诵', title: '《新年，你好》', performers: '颜子诚' },
-        { num: 10, icon: '❄️', type: '舞蹈', title: '《半生雪》', performers: '张欣瑜、秦艺桐' },
-        { num: 11, icon: '🎶', type: '长笛演奏', title: '《就是哪吒》', performers: '谢子萱、吴宛霏' }
+        { num: 8, icon: '🎤', type: '歌曲', title: '《恭喜恭喜》', performers: '谢子萱、吴宛霏' },
+        { num: 9, icon: '🌲', type: '古诗', title: '《松树》', performers: '吴承航' },
+        { num: 10, icon: '🌟', type: '歌曲', title: '《我的未来不是梦》', performers: '徐滋远' },
+        { num: 11, icon: '🎹', type: '口风琴演奏', title: '《玛丽有只小羊》', performers: '张靖哲' },
+        { num: 12, icon: '🌸', type: '歌曲', title: '《最美的花季》', performers: '涂锦怡、蒋雨欣' },
+        { num: 13, icon: '❄️', type: '舞蹈', title: '《半生雪》', performers: '张欣瑜、秦艺桐' }
       ]
     },
     {
       id: 'ch3',
       icon: '🌱',
       title: '第三篇章：快乐成长',
-      range: '节目 12 — 17',
+      range: '节目 14 — 18',
       roles: '王悦诚 逗哏 · 冯墨箖 捧哏',
       theme: 'theme-ch3',
       motif: 'sun',
       programs: [
-        { num: 12, icon: '📖', type: '讲故事', title: '《难忘的关心》', performers: '邓乔恩' },
-        { num: 13, icon: '🎵', type: '歌曲', title: '《如愿》', performers: '汪梓辰' },
-        { num: 14, icon: '⚡', type: '爵士舞', title: '《NEON》', performers: '蔺千贻' },
-        { num: 15, icon: '🎹', type: '口风琴演奏', title: '《玛丽有只小羊》', performers: '张靖哲' },
-        { num: 16, icon: '🎷', type: '萨克斯演奏', title: '《自豪与勇气》', performers: '罗文浩' },
-        { num: 17, icon: '📜', type: '背诵古诗', title: '《将进酒》', performers: '杜雨桐' }
+        { num: 14, icon: '📖', type: '讲故事', title: '《难忘的关心》', performers: '邓乔恩' },
+        { num: 15, icon: '🎶', type: '长笛', title: '《就是哪吒》', performers: '谢子萱、吴宛霏' },
+        { num: 16, icon: '⚡', type: '爵士舞', title: '《NEON》', performers: '蔺千贻' },
+        { num: 17, icon: '🎩', type: '魔术', title: '魔术表演', performers: '刘博昊' },
+        { num: 18, icon: '☀️', type: '歌曲', title: '《小城夏天》', performers: '文若汐' }
       ]
     },
     {
       id: 'ch4',
       icon: '🚀',
       title: '第四篇章：携手向未来',
-      range: '节目 18 — 22',
+      range: '节目 19 — 24',
       roles: '冯墨箖 逗哏 · 王悦诚 捧哏',
       theme: 'theme-ch4',
       motif: 'rocket',
       programs: [
-        { num: 18, icon: '🌲', type: '古诗朗诵', title: '《松树》', performers: '吴承航' },
-        { num: 19, icon: '✈️', type: '讲故事', title: '《全美1549》', performers: '魏源骏' },
-        { num: 20, icon: '🎤', type: '歌曲', title: '{{SONG_PLACEHOLDER}}', performers: '谢子萱、吴宛霏' },
-        { num: 21, icon: '🎩', type: '魔术表演', title: '神秘魔术', performers: '王语琛' },
-        { num: 22, icon: '🎉', type: '歌曲', title: '《新年好》', performers: '冯墨箖、王悦诚' }
+        { num: 19, icon: '🎷', type: '萨克斯', title: '《自豪与勇气》', performers: '罗文浩' },
+        { num: 20, icon: '📜', type: '诗歌朗诵', title: '《将进酒》', performers: '杜雨桐' },
+        { num: 21, icon: '🎵', type: '歌曲', title: '《如愿》', performers: '汪梓辰' },
+        { num: 22, icon: '✈️', type: '讲故事', title: '《全美 1549》', performers: '魏源骏' },
+        { num: 23, icon: '🥁', type: '非洲鼓', title: '《中华少年》', performers: '孙唯馨、熊宣贻' },
+        { num: 24, icon: '🎉', type: '歌曲', title: '《新年好》', performers: '冯墨箖、王悦诚' }
       ]
     }
   ];
@@ -265,8 +267,8 @@
     const flat = CHAPTERS.flatMap((ch) => ch.programs);
     const list = [
       { kind: 'cover', label: '封面 · 新年文艺汇演', theme: 'theme-opening' },
-      { kind: 'overview', label: '节目总览（上）', partLabel: '节目 1 — 11', cols: [CHAPTERS[0], CHAPTERS[1]], theme: 'theme-opening' },
-      { kind: 'overview', label: '节目总览（下）', partLabel: '节目 12 — 22', cols: [CHAPTERS[2], CHAPTERS[3]], theme: 'theme-opening' }
+      { kind: 'overview', label: '节目总览（上）', partLabel: '节目 1 — 13', cols: [CHAPTERS[0], CHAPTERS[1]], theme: 'theme-opening' },
+      { kind: 'overview', label: '节目总览（下）', partLabel: '节目 14 — 24', cols: [CHAPTERS[2], CHAPTERS[3]], theme: 'theme-opening' }
     ];
 
     CHAPTERS.forEach((chapter, cIdx) => {
@@ -338,7 +340,7 @@
                 (p) => `
                 <div class="overview-item">
                   <span class="overview-num">${String(p.num).padStart(2, '0')}</span>
-                  <span class="overview-name">${p.icon} ${p.type === p.title ? formatProgramTitle(p.title, false) : `${escHtml(p.type)} · ${formatProgramTitle(p.title, false)}`}</span>
+                  <span class="overview-name">${p.icon} ${p.type === p.title || (p.type === '书法' && p.title === '书法展示') || (p.type === '魔术' && p.title === '魔术表演') ? formatProgramTitle(p.title, false) : `${escHtml(p.type)} · ${formatProgramTitle(p.title, false)}`}</span>
                   <span class="overview-who">${escHtml(p.performers)}</span>
                 </div>`
               )

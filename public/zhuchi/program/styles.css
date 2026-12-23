@@ -729,10 +729,10 @@ button {
   border: 3px solid #ffffff;
   outline: 2.5px solid var(--frame-color);
   border-radius: 22px;
-  padding: 14px 16px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   box-shadow: 0 8px 20px rgba(130, 82, 32, 0.08);
   animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -742,10 +742,10 @@ button {
 }
 
 .overview-col-head {
-  font-size: clamp(15px, 1.55vw, 20px);
+  font-size: clamp(14.5px, 1.5vw, 19px);
   font-weight: 900;
   color: #7c2d12;
-  padding: 7px 12px;
+  padding: 6px 12px;
   border-radius: 14px;
   background: #fff3d6;
   display: flex;
@@ -755,14 +755,14 @@ button {
 
 .overview-item {
   display: grid;
-  grid-template-columns: 30px 1fr auto;
+  grid-template-columns: 28px 1fr auto;
   align-items: center;
   gap: 8px;
-  padding: 5.5px 9px;
-  border-radius: 12px;
+  padding: 4.5px 9px;
+  border-radius: 11px;
   background: #fffbf2;
   border: 1.5px solid #f6e1bb;
-  font-size: clamp(12.5px, 1.25vw, 15.5px);
+  font-size: clamp(12px, 1.18vw, 14.8px);
 }
 
 .overview-num {

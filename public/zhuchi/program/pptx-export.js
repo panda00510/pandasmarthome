@@ -933,17 +933,17 @@
           shapes.push(spPic(nextId++, `ColIcon${cIdx}`, addImgRel(chBadge), cardX + 32, cardY + 26, 36, 36));
           shapes.push(spText(nextId++, `ColTitle${cIdx}`, cardX + 76, cardY + 20, cardW - 108, 48, [{ text: ch.title, size: 16.5, color: '7C2D12' }], { align: 'l', anchor: 'ctr' }));
 
-          // 节目列表行
+          // 节目列表行（兼容每栏最多 7 个节目）
           ch.programs.forEach((p, rIdx) => {
-            const ry = cardY + 84 + rIdx * 65;
-            shapes.push(spRect(nextId++, `RowBg${p.num}`, cardX + 20, ry, cardW - 40, 54, { round: true, radius: 18000, fill: 'FFFBF2', line: 'F6E1BB', lineW: 1.5 }));
-            shapes.push(spRect(nextId++, `NumC${p.num}`, cardX + 30, ry + 11, 32, 32, { circle: true, grad: [t.bar[0].slice(1), t.bar[2].slice(1)] }));
-            shapes.push(spText(nextId++, `NumT${p.num}`, cardX + 30, ry + 11, 32, 32, [{ text: String(p.num).padStart(2, '0'), size: 11, color: 'FFFFFF' }], { align: 'ctr', anchor: 'ctr' }));
+            const ry = cardY + 76 + rIdx * 57;
+            shapes.push(spRect(nextId++, `RowBg${p.num}`, cardX + 20, ry, cardW - 40, 48, { round: true, radius: 18000, fill: 'FFFBF2', line: 'F6E1BB', lineW: 1.5 }));
+            shapes.push(spRect(nextId++, `NumC${p.num}`, cardX + 28, ry + 9, 30, 30, { circle: true, grad: [t.bar[0].slice(1), t.bar[2].slice(1)] }));
+            shapes.push(spText(nextId++, `NumT${p.num}`, cardX + 28, ry + 9, 30, 30, [{ text: String(p.num).padStart(2, '0'), size: 10.5, color: 'FFFFFF' }], { align: 'ctr', anchor: 'ctr' }));
 
             const resolved = resolveTitleText(p.title);
-            const label = p.type === p.title ? resolved : `${p.type} · ${resolved}`;
-            shapes.push(spText(nextId++, `ProgN${p.num}`, cardX + 72, ry, 304, 54, [{ text: label, size: 13.2, color: '2F2119' }], { align: 'l', anchor: 'ctr' }));
-            shapes.push(spText(nextId++, `ProgW${p.num}`, cardX + 378, ry, 142, 54, [{ text: p.performers, size: 12.2, color: '1E6096' }], { align: 'r', anchor: 'ctr' }));
+            const label = p.type === p.title || (p.type === '书法' && p.title === '书法展示') || (p.type === '魔术' && p.title === '魔术表演') ? resolved : `${p.type} · ${resolved}`;
+            shapes.push(spText(nextId++, `ProgN${p.num}`, cardX + 68, ry, 306, 48, [{ text: label, size: 12.8, color: '2F2119' }], { align: 'l', anchor: 'ctr' }));
+            shapes.push(spText(nextId++, `ProgW${p.num}`, cardX + 374, ry, 146, 48, [{ text: p.performers, size: 11.8, color: '1E6096' }], { align: 'r', anchor: 'ctr' }));
           });
         });
 
