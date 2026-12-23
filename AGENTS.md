@@ -13,7 +13,7 @@ Panda Smart（Panda 智能）的双语静态营销站，线上 <https://smartpan
 业务线（2026-12-22 站长定下的方向：商用在前，智能家居在后）：
 - **Panda Control 会议室中控** —— `/room-control/`（站长自己的 av-control 系统；参考起价 2026-12-22 由站长要求定下：第一间 S$1,200、每多一间 S$800、会议室方案 S$1,500，平板和现场电脑另按成本报；页内 `#meeting-room` 是会议室方案：中控 + 门牌 + 信息屏）。可控设备清单只写有驱动的协议和产品系列，多数驱动按厂商公开协议编写，交付前现场逐台测试，页面上照实写。
 - **Panda Signage 信息屏与会议室门牌** —— `/signage/`
-- **WhatsApp AI 客服** —— `/ai-booking/`（原 `/software/`；站长的 wa-booking 系统；月费 S$99 起，是站长按同行约五折定的：2026-12-22 SleekFlow Pro 新加坡价 S$209/月按年付）。只按商家自己的常见问题回答，不是通用聊天机器人。
+- **WhatsApp AI 客服** —— `/ai-booking/`（原 `/software/`；站长的 wa-booking 系统；月费 S$99 起，Meta 消息费另计、由店家支付；是站长按同行约五折定的：2026-12-22 SleekFlow Pro 新加坡价 S$209/月按年付）。只按商家自己的常见问题回答，不是通用聊天机器人。
 - **智能家居**：新加坡住宅（HDB / BTO / 公寓 / 有地）的设计与安装 —— `/smart-home/`（含随方案供货安装的设备，锚点沿用旧 `/products/`）、`/solutions/…`、`/homes/…`、`/how-it-works/`、`/guides/…`
 - 已撤下（2026-12-22）：桌面 AI 设备 `/products/`、硬件定制 `/custom-hardware/`、对比页 `/compare/`、`/solutions/upcoming-products/`、8 篇 ESP32 指南。旧地址由 `worker/index.js` 的 `MOVED` 301 到最接近的页面。雷达跌倒检测和 CCTV AI 两篇指南按站长要求保留，只留在指南列表里，不进导航。`content/en|zh/products.ts` 里桌面设备的文案暂时还在（`install` 部分仍在用），以后可以清理。
 - 另有 **3D 样板间** `/showroom/`（独立构建）；**关于我们** `/about/`、**隐私政策** `/privacy/`（`src/content/pages/` 下的 md）
@@ -122,8 +122,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 **2026-12-22 改版后留下的**
 - 首页大图是会议室线稿（`MeetingRoomFigures.tsx`），以后有真实现场照片可以换。
 - `/projects/` 案例页：有真实试点项目和照片后再建。
-- `/ai-booking/` 的 Meta 收费说法要更新：页面只写模板消息另收费，但 Meta 从 2026-10-01 起，每个商家号码每月超过 1,000 条的服务消息（24 小时内的普通回复）也收费（2026-12-23 查阅 Meta 定价页）。先定这笔费用由谁付，再改 `content/en|zh/software.ts` 和预约那篇指南。
-- 每周指南的选题比例要重定：硬件定制已撤下，见 `SEO_GEO_PLAN.md` §6；每日任务的提示词也要由站长同步改。
+- 每日内容任务的提示词还写着旧的选题比例（含 AI 硬件 35%），由站长改成 `SEO_GEO_PLAN.md` §6 的现行比例。
 - 在 Mac 上跑 `npm run og`，补 `whatsapp-orders-menu-screen-food-shop-singapore` 的分享图。
 
 站长说这些下次再做。开工前先问站长要处理哪几项，不要自己编内容去填。

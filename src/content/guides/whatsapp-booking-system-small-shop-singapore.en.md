@@ -3,7 +3,7 @@ title: WhatsApp booking for Singapore shops: app, bot or system
 heading: Taking bookings on WhatsApp: what a small shop actually needs
 description: WhatsApp Business app, a bot on the Business Platform, or a booking system with WhatsApp reminders: what each does, Meta's messaging rules and starting prices.
 published: 2026-12-14
-updated: 2026-12-22
+updated: 2026-12-23
 points: The free WhatsApp Business app is enough while one person can answer every message | Automated bots use the Business Platform, where messages outside a 24-hour window need approved templates and customers must opt in | A booking system keeps one calendar as the record, and WhatsApp is how customers reach it
 ---
 Many small shops in Singapore already take bookings on WhatsApp: a salon, a tuition centre, a cleaner, a repair counter. It works until two people ask for the same slot, or a message gets buried, or the owner is busy with a customer. The question is not whether to use WhatsApp but what should sit behind it.
@@ -36,7 +36,7 @@ As read on Meta's developer and policy pages on 14 December 2026:
 - **Opt-in.** You may contact someone only if they gave you their number and agreed to receive messages from you.
 - **The 24-hour window.** After a customer messages you, you can reply freely for 24 hours. Outside that window, and whenever you start the conversation, you need a message template that Meta has approved. A reminder the day before a booking is normally one of these.
 - **A way to reach a person.** Automated replies need a clear route to a human, such as a staff member or a phone number.
-- **Charges.** On the Platform, Meta charges per delivered message from the business, with rates that depend on the message type and the customer's country. These fees are separate from the cost of building the system, and rates change, so check Meta's pricing page.
+- **Charges.** Meta charges per delivered message from the business, with rates that depend on the message type and the customer's country. Since 1 October 2026 this includes ordinary replies inside the 24-hour window, after the first 1,000 a month for each business number. Rates change, so check [Meta's pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) (read again on 23 December 2026).
 
 ## What to decide before building
 
@@ -47,7 +47,7 @@ As read on Meta's developer and policy pages on 14 December 2026:
 
 ## What it costs with us
 
-Our [WhatsApp AI booking](/ai-booking/) service runs bookings or orders, reminders and answers from your own FAQ for one shop and one WhatsApp number from S$99 a month. Meta’s own fees for template messages, such as reminders, are separate. It is an indicative starting price; what you pay is agreed in writing before you start.
+Our [WhatsApp AI booking](/ai-booking/) service runs bookings or orders, reminders and answers from your own FAQ for one shop and one WhatsApp number from S$99 a month. Meta’s own message fees are separate and paid by the shop. It is an indicative starting price; what you pay is agreed in writing before you start.
 
 ## Common questions
 
@@ -61,7 +61,7 @@ Yes, if the customer has opted in. A reminder sent outside the 24-hour window ne
 
 ### Is there a monthly fee?
 
-Meta's message charges and any hosting for the system are running costs, separate from the build price. Ask for both to be written in the quote.
+Yes. Our service is from S$99 a month for one shop and one number. Meta's message fees come on top and depend on how many messages your shop sends, so ask for an estimate in the quote.
 
 ## A simple way to start
 

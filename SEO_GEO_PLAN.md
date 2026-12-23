@@ -232,7 +232,7 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2027-02-01（每周轮换 · 智能家居，2026-12-13 新增） | Zigbee, Wi-Fi or Thread: choosing smart devices for an HDB flat（`zigbee-wifi-thread-devices-hdb-flat`） | Zigbee vs Wi-Fi Singapore、Thread devices HDB、Zigbee 还是 Wi-Fi 智能设备 | 智能家居安装 | 无（与 `what-is-matter`、`wifi-for-smart-home` 区分：这篇讲按房型和设备数怎么选协议，不重写 Matter 原理和路由器选型） | 计划 |
 | 2026-12-23（原计划 2027-01-18，提前；按 2026-12-22 改版后的业务调整） | WhatsApp orders and a menu screen for a small food shop（`whatsapp-orders-menu-screen-food-shop-singapore`，取代原 `shop-display-screen-with-custom-small-system-singapore`） | WhatsApp ordering system bakery Singapore、menu screen food shop Singapore、新加坡 烘焙店 WhatsApp 下单、菜单屏 | WhatsApp AI 客服 / 信息屏 | 可选：下单流程和菜单屏的真实截图；按订单量估算的 Meta 消息费 | **已发布（PR #34）** |
 
-> **2026-12-22 改版后更正**：下面的 50% / 50% 含已撤下的硬件定制，每日任务里写的又是“软件定制约 50%、AI 硬件约 35%、其余约 15%”，两者都已不适用。新比例待站长确定；确定前不写硬件定制选题。
+> **现行选题比例（2026-12-23 起，站长授权 Claude 决定）**：**会议室中控 + 信息屏 40%（`/room-control/`、`/signage/`）／WhatsApp AI 客服 40%（`/ai-booking/`）／智能家居 20%（`/smart-home/`）**。约每 5 篇：2 篇会议室或信息屏、2 篇 WhatsApp、1 篇智能家居。不写已撤下的硬件定制和通用软件定制。下面一段的 50% / 50% 已作废，只留作记录。
 
 > **每周定时选题轮换比例（`SmartPanda Weekly Content Update` 自动执行依据；2026-12-21 站长确认 50% / 50% 双主线）**：按 **安装线 50%（Panda 智能家居安装 + Panda Signage 信息屏）** 与 **定制与软件线 50%（小生意软件 / 轻量 Web App 与内部工具 + 桌面 AI 设备与 ESP32 硬件定制）** 交替排期；每篇紧扣站内对应落地页（`/smart-home/`、`/signage/`、`/software/`、`/products/`、`/custom-hardware/`）自然导流，只引用站内已写明的能力与参考起步价，绝不编造案例或未确认的交付周期。
 
@@ -289,7 +289,7 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 
 目标客户：新加坡个体经营者和小店（美发、补习、清洁、维修、Carousell / Shopee 卖家）。主推：WhatsApp 预约。转化动作：WhatsApp 咨询或表单。
 
-- **选题比例（2026-12-21 站长确认；2026-12-22 硬件撤下后待重定，见 §6）**：按 **安装线 50%（智能家居 + Panda Signage 信息屏） / 定制与软件线 50%（小生意软件定制 + 桌面 AI / ESP32 硬件定制）** 双主线交替发布，与 §6 保持一致。
+- **选题比例（2026-12-23 起）**：**会议室中控 + 信息屏 40%（`/room-control/`、`/signage/`）／WhatsApp AI 客服 40%（`/ai-booking/`）／智能家居 20%（`/smart-home/`）**，说明见 §6。
 - 站内：指南链到 `/ai-booking/`（原 `/software/`），只引用该页已有的功能和起步价（每月 S$99 起）。
 - 站外：文案见 `docs/marketing/software-copy.md`，由站长本人发布；代理不代发、不群发、不冒充客户。WhatsApp 只发给同意接收的人。
 - 节奏：每周站外 2 条（一条讲痛点，一条讲做法），每两周至少 1 篇软件类指南。

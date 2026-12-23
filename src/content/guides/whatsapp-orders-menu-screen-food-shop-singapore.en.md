@@ -53,7 +53,7 @@ If you want people in the shop to order ahead next time, put your WhatsApp numbe
 
 ## What it costs
 
-- **WhatsApp ordering:** from S$99 a month for one shop and one WhatsApp number. Meta's message fees are separate.
+- **WhatsApp ordering:** from S$99 a month for one shop and one WhatsApp number. Meta's message fees are separate and paid by the shop.
 - **Panda Signage:** from S$800 to set up one site on your server, with up to 5 screens connected. Screens and player boxes are not included, and hosting by us is quoted separately.
 
 These are indicative starting prices. The price for your shop is agreed in writing before work starts.
