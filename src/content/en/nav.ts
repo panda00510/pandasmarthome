@@ -11,7 +11,7 @@ export const nav: Content['nav'] = {
   cta: 'Start a project',
   groups: {
     smartHome: 'Smart Home',
-    business: 'Meeting rooms',
+    business: 'For business',
     resources: 'Resources',
   },
 }

@@ -1,16 +1,56 @@
 import type { Content } from '../types'
 
 export const signage: Content['signage'] = {
-  navLabel: 'Signage & room panels',
-  sectionEyebrows: { capabilities: 'Capabilities', setup: 'Screens and hosting', process: 'Process', related: 'Works with' },
+  navLabel: 'Digital signage',
+  sectionEyebrows: { capabilities: 'Capabilities', setup: 'Screens and hosting', process: 'Process', related: 'Works with', useCases: 'Where it is used' },
   eyebrow: 'Panda Signage',
-  title: 'Digital signage and meeting room displays, run from one place',
-  lead: 'Panda Signage is our own system for information screens and meeting room door panels. Manage every screen across your sites from one browser, keep content playing when the network drops, and run it on your own server.',
-  metaTitle: 'Digital Signage Singapore | Meeting Room Displays',
+  title: 'Digital signage for shops, schools, lobbies and meeting rooms, run from one place',
+  lead: 'Panda Signage is our own digital signage system: menu boards, notice screens, lobby welcome screens and meeting room door panels. Manage every screen across your sites from one browser, keep content playing when the network drops, and run it on your own server.',
+  metaTitle: 'Digital Signage Singapore | Shops, Schools, Lobbies, Meeting Rooms',
   metaDescription:
-    'Digital signage and meeting room booking panels for Singapore offices, schools, clinics and shops. Self-hosted, plays offline, quoted in writing.',
+    'Digital signage for Singapore shops, F&B, schools, clinics, lobbies and offices, plus meeting room door panels. Self-hosted, plays offline, quoted in writing.',
   whoTitle: 'Who this is for',
-  audiences: ['Offices', 'Coworking spaces', 'Schools and training centres', 'Clinics', 'Retail and F&B'],
+  audiences: ['Retail and F&B', 'Schools and training centres', 'Clinics', 'Hotels and event venues', 'Offices and coworking', 'Multi-site chains'],
+  useCasesTitle: 'One system, many kinds of place',
+  useCasesLead: 'One console, with templates and roles set per site. Each use below only relies on features listed on this page.',
+  useCases: [
+    {
+      id: 'retail',
+      title: 'Retail and F&B',
+      body: 'Menus, prices and promotions as templates: change one and it reaches every screen. Upload the PDFs, slides and videos you already have.',
+      uses: ['Menu boards', 'Promotions', 'PDF / PPT'],
+    },
+    {
+      id: 'school',
+      title: 'Schools and training centres',
+      body: "Classroom door panels show today's classes and booked times, corridor screens rotate notices and posters, and an alert can go to every screen on a campus at once.",
+      uses: ['Classroom panels', 'Notices', 'Alerts'],
+    },
+    {
+      id: 'clinic',
+      title: 'Clinics and service counters',
+      body: 'The waiting area plays service videos and shows opening hours and the time. The front desk changes on-screen notices without touching the layout.',
+      uses: ['Images and video', 'Clock', 'Front-desk text'],
+    },
+    {
+      id: 'lobby',
+      title: 'Hotels, lobbies and event venues',
+      body: "The entrance shows a welcome, the weather and the day's events, with arrows pointing guests to the right room.",
+      uses: ['Welcome screens', 'Event list', 'Wayfinding arrows'],
+    },
+    {
+      id: 'office',
+      title: 'Offices and coworking',
+      body: "Door panels show whether a room is free and what is next, the lobby screen lists the day's meetings, and reception edits the welcome line.",
+      uses: ['Room panels', 'Meeting list', 'Front-desk text'],
+    },
+    {
+      id: 'chain',
+      title: 'Chains and multiple sites',
+      body: 'Every site is in one console: head office owns the templates, each site edits only its own content. Players update remotely in batches and keep playing offline.',
+      uses: ['Multi-site', 'Roles', 'Offline play'],
+    },
+  ],
   groupsTitle: 'What it does',
   groups: [
     {
@@ -73,8 +113,8 @@ export const signage: Content['signage'] = {
     {
       id: 'hosting',
       title: 'Your server, your data',
-      body: 'Panda Signage is a self-hosted system. It is installed on your own server or office network, so your content and bookings stay with you. If you would rather not run a server, we can look at hosting it for you, assessed per project.',
-      items: ['Your own server', 'Office network', 'Hosting by us: assessed per project'],
+      body: 'Panda Signage is a self-hosted system. It is installed on your own server or network, so your content and bookings stay with you. If you would rather not run a server, we can look at hosting it for you, assessed per project.',
+      items: ['Your own server', 'Your own network', 'Hosting by us: assessed per project'],
     },
   ],
   processTitle: 'How a rollout runs',
@@ -132,7 +172,7 @@ export const signage: Content['signage'] = {
   enquireAll: "Hi Panda Smart, I'd like to discuss Panda Signage. Number of screens / sites: ",
   homeTitle: 'Panda Signage',
   homeLead:
-    'Information screens and meeting room door panels for offices, schools, clinics and shops, managed from one console and hosted on your own server.',
+    'Menu boards, school and clinic notices, lobby welcome screens and meeting room door panels, managed from one console and hosted on your own server.',
   homeCta: 'Explore Panda Signage',
   art: {
     headline: 'Welcome',
@@ -163,7 +203,7 @@ export const signage: Content['signage'] = {
     },
     {
       q: 'Where is our data kept?',
-      a: 'On the server where the system is installed, which is normally your own server or office network. If we host it for you, where it runs is written into the quote.',
+      a: 'On the server where the system is installed, which is normally your own server or network. If we host it for you, where it runs is written into the quote.',
     },
     {
       q: 'Can it show meeting room bookings?',
@@ -194,7 +234,7 @@ export const signage: Content['signage'] = {
       },
       {
         q: 'How do I update the menu or a schedule?',
-        a: 'From the browser console, on the server where Panda Signage is installed — normally your own server or office network. Your team uploads images, text or video, and a screen picks up the change when it can reach that server. A player can also be updated from a USB drive with an exported offline pack. If you would rather not run a server, hosting by us is assessed per project. A timetable that has to stay in sync with another system is something to discuss, and the written scope names who updates what.',
+        a: 'From the browser console, on the server where Panda Signage is installed — normally your own server or network. Your team uploads images, text or video, and a screen picks up the change when it can reach that server. A player can also be updated from a USB drive with an exported offline pack. If you would rather not run a server, hosting by us is assessed per project. A timetable that has to stay in sync with another system is something to discuss, and the written scope names who updates what.',
       },
       {
         q: 'What can the screens show?',

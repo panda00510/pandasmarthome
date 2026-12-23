@@ -441,6 +441,7 @@
   html:lang(zh) :is(.title-display, .title-section, .title-group, .title-card, .title-article) {
     word-break: keep-all;
     overflow-wrap: anywhere;
+    line-break: strict;
   }
 
   /* Phones: form fields at 16px, or iOS Safari zooms the page when a field is

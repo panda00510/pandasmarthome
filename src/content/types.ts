@@ -310,7 +310,7 @@ export type Content = {
   signage: {
     /** Header dropdown and footer label. */
     navLabel: string
-    sectionEyebrows: { capabilities: string; setup: string; process: string; related: string }
+    sectionEyebrows: { capabilities: string; setup: string; process: string; related: string; useCases: string }
     eyebrow: string
     title: string
     lead: string
@@ -318,6 +318,14 @@ export type Content = {
     metaDescription: string
     whoTitle: string
     audiences: string[]
+    /**
+     * Where it is used, one card per kind of place. Each card only names features in `groups`
+     * (door panels, meeting lists, arrows, front-desk text, alerts, templates, uploads,
+     * clock and weather, multi-site roles, offline play); no clients, no new features.
+     */
+    useCasesTitle: string
+    useCasesLead: string
+    useCases: { id: string; title: string; body: string; uses: string[] }[]
     groupsTitle: string
     groups: { id: string; title: string; body: string; items: string[] }[]
     setupTitle: string

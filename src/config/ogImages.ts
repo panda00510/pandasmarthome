@@ -97,15 +97,15 @@ export const OG_CARDS: Record<Key, { en?: OgCard; zh?: OgCard }> = {
   signage: {
     en: {
       eyebrow: 'PANDA SIGNAGE',
-      lines: ['Digital signage &', 'meeting room displays'],
-      sub: ['For offices, schools, clinics and shops.', 'Self-hosted, plays offline.'],
-      alt: 'Panda Signage — digital signage and meeting room displays in Singapore',
+      lines: ['Screens for shops,', 'schools and lobbies'],
+      sub: ['Menu boards, notices, welcome screens', 'and meeting room panels. Self-hosted.'],
+      alt: 'Panda Signage — digital signage for shops, schools, lobbies and meeting rooms in Singapore',
     },
     zh: {
       eyebrow: 'PANDA SIGNAGE 信息屏系统',
-      lines: ['信息屏系统与', '会议室门牌'],
-      sub: ['适合办公室、学校、诊所和零售餐饮。', '部署在你自己的服务器，断网可播。'],
-      alt: 'Panda Signage — 新加坡信息屏系统与会议室门牌',
+      lines: ['门店、学校、大堂的', '信息屏系统'],
+      sub: ['菜单屏、通知屏、欢迎屏和会议室门牌，', '部署在你自己的服务器，断网可播。'],
+      alt: 'Panda Signage — 新加坡门店、学校、大堂和会议室的信息屏系统',
     },
   },
   'room-control': {

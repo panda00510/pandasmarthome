@@ -1,6 +1,11 @@
 import {
   ArrowRight,
   Building2,
+  GraduationCap,
+  Hotel,
+  Network,
+  Stethoscope,
+  Store,
   ChevronDown,
   FileStack,
   HardDriveDownload,
@@ -22,6 +27,15 @@ import { Button, PhotoTag, SectionHeading } from '../ui'
 import { findGuide } from '../../content/guides'
 import { enquiryHref } from '../../lib/whatsapp'
 import { pageHref, useI18n } from '../../i18n/context'
+
+const USE_ICONS: Record<string, LucideIcon> = {
+  retail: Store,
+  school: GraduationCap,
+  clinic: Stethoscope,
+  lobby: Hotel,
+  office: Building2,
+  chain: Network,
+}
 
 /**
  * Panda Signage: information screens and meeting room door panels. Same
@@ -133,6 +147,36 @@ export function SignagePage() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section id="uses" className="band scroll-mt-20 border-b border-ink-200/70">
+        <div className="shell">
+          <SectionHeading eyebrow={s.sectionEyebrows.useCases} title={s.useCasesTitle} />
+          <p className="text-lead mt-5 max-w-3xl text-ink-600">{s.useCasesLead}</p>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+            {s.useCases.map((use) => {
+              const Icon = USE_ICONS[use.id] ?? Monitor
+              return (
+                <li key={use.id} className="card flex flex-col p-5 sm:p-6">
+                  <div className="flex items-center gap-3">
+                    <span className="icon-tile shrink-0">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <h3 className="title-card text-ink-950">{use.title}</h3>
+                  </div>
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-600">{use.body}</p>
+                  <ul className="mt-auto flex flex-wrap gap-2 pt-4">
+                    {use.uses.map((item) => (
+                      <li key={item} className="rounded-[2px] border border-ink-950/12 bg-paper px-2.5 py-1 text-[0.8125rem] text-ink-800">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </section>
 

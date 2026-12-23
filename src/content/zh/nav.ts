@@ -11,7 +11,7 @@ export const nav: Content['nav'] = {
   cta: '咨询项目',
   groups: {
     smartHome: '智能家居',
-    business: '会议室与办公',
+    business: '企业与门店',
     resources: '资料',
   },
 }
