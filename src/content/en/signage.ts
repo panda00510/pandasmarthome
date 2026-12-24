@@ -183,7 +183,7 @@ export const signage: Content['signage'] = {
     screens: 'Screens',
   },
   finePrint: [
-    'The drawings on this page are illustrations, not screenshots of a live system.',
+    'The main picture shows real screens from the Panda Signage web player. The menu and meetings are sample data, not a client site.',
     'Features are delivered as set out in the written scope at the time of delivery.',
     'Screens and players must run Android 11 or later; other platforms are assessed on request.',
   ],

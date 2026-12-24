@@ -11,9 +11,9 @@ import {
   Workflow,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import meetingRoom480 from '../../assets/photos/hero-meeting-room-480.webp'
-import meetingRoom800 from '../../assets/photos/hero-meeting-room-800.webp'
-import meetingRoom1200 from '../../assets/photos/hero-meeting-room-1200.webp'
+import controlShot480 from '../../assets/photos/hero-panda-control-480.webp'
+import controlShot800 from '../../assets/photos/hero-panda-control-800.webp'
+import controlShot1200 from '../../assets/photos/hero-panda-control-1200.webp'
 import { FeatureCard } from '../FeatureCard'
 import { Button, SectionHeading } from '../ui'
 import { findGuide } from '../../content/guides'
@@ -104,8 +104,8 @@ export function ControlPage() {
             </div>
             <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-card border border-ink-950/12 bg-paper-alt lg:max-w-none">
               <img
-                src={meetingRoom800}
-                srcSet={`${meetingRoom480} 480w, ${meetingRoom800} 800w, ${meetingRoom1200} 1200w`}
+                src={controlShot800}
+                srcSet={`${controlShot480} 480w, ${controlShot800} 800w, ${controlShot1200} 1200w`}
                 sizes="(min-width: 1024px) 44vw, 100vw"
                 width={1200}
                 height={675}
@@ -113,13 +113,13 @@ export function ControlPage() {
                 decoding="async"
                 alt={
                   lang === 'zh'
-                    ? '示意图：自然光下的新加坡现代中小会议室，桌面配有中控平板，墙面配有显示屏幕与视频会议条'
-                    : 'Illustrative photo of a modern Singapore meeting room with a control tablet on the oak table, wall display and video camera bar'
+                    ? 'Panda Control 平板界面截图（示例数据）：开始会议、结束会议、显示屏信号源、摄像机预置位、音量和静音'
+                    : 'Screenshot of the Panda Control tablet with sample data: start and end meeting, display source, camera presets, volume and mute'
                 }
                 className="aspect-[16/9] w-full object-cover"
               />
               <figcaption className="border-t border-ink-950/10 bg-surface px-4 py-2 text-[0.75rem] font-medium text-ink-500">
-                {t.products.illustration}
+                {t.products.sampleScreen}
               </figcaption>
             </figure>
           </div>

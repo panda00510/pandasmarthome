@@ -136,21 +136,21 @@ export function SignagePage() {
             <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-card border border-ink-950/12 bg-paper-alt lg:max-w-none">
               <img
                 src={signage800}
-                srcSet={`${signage480} 480w, ${signage800} 800w, ${signage1200} 1152w`}
+                srcSet={`${signage480} 480w, ${signage800} 800w, ${signage1200} 1200w`}
                 sizes="(min-width: 1024px) 44vw, 100vw"
-                width={1152}
-                height={864}
+                width={1200}
+                height={900}
                 fetchPriority="high"
                 decoding="async"
                 alt={
                   lang === 'zh'
-                    ? '示意图：现代新加坡办公大堂墙面商用信息屏与玻璃会议室门口的电子门牌'
-                    : 'Illustrative photo of a modern Singapore office lobby with a wall-mounted digital signage screen and a meeting room door panel beside the glass entrance'
+                    ? 'Panda Signage 网页播放器的真实画面（示例数据）：咖啡店菜单屏，右下是会议室门牌'
+                    : 'Real screens from the Panda Signage web player with sample data: a coffee shop menu board, with a meeting room door sign at the lower right'
                 }
                 className="aspect-[4/3] w-full object-cover"
               />
               <figcaption className="border-t border-ink-950/10 bg-surface px-4 py-2 text-[0.75rem] font-medium text-ink-500">
-                {t.products.illustration}
+                {t.products.sampleScreen}
               </figcaption>
             </figure>
           </div>

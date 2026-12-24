@@ -11,6 +11,7 @@ export const products: Content['products'] = {
   priceLabel: 'Indicative price',
   priceFrom: 'from {amount}',
   illustration: 'Illustration',
+  sampleScreen: 'Real product screen · sample data',
   enquire: 'Pre-order on WhatsApp',
   enquireTemplate: "Hi Panda Smart, I'd like to pre-order the {product} (indicative price {price}).",
   enquireAll:

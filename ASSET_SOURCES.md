@@ -26,6 +26,23 @@ Created specifically for the site's Tropical Monograph design system and served 
 | `home-landed-*.webp` | Home types: landed & larger homes | Illustrative tropical-modernist landed living atrium; 16:9 |
 | `bedroom-lighting-{640,960}.webp` | "Get in touch" contact section | Illustrative Singapore master bedroom evening lighting; 16:9 |
 
+### 1a-2. Product screenshots with sample data (in use, since 2026-12-24)
+
+Real screens of our own software, captured on our own machines from the product code with **sample data only** (no client names, sites, bookings or network details), then placed in a plain device frame. Every use carries the caption `Real product screen · sample data` / `产品真实界面 · 示例数据` and a fine-print line on the page.
+
+| Files | Where used | How it was made |
+| --- | --- | --- |
+| `hero-panda-control-{480,800,1200}.webp` | /room-control/ hero | Panda Control (`av-control` repo) `/tablet` page, running a sample two-room site with every device in simulated (mock) mode; tablet frame drawn for this site; 16:9 |
+| `hero-signage-{480,800,1200}.webp` | /signage/ hero | Panda Signage (`pandasignage` repo) web player paired to a local test server: a sample coffee shop menu task on a 1920×1080 screen and the built-in "Meeting Room Door Sign" preset with sample meetings; frames drawn for this site; 4:3 |
+| `hero-ai-booking-{480,800,1200}.webp` | /ai-booking/ hero | Shop inbox page of the WhatsApp booking dashboard (`wa-booking` repo), fed a sample conversation; the bot messages use the product's own reply wording; phone frame drawn for this site; 3:4 |
+
+### 1a-3. Generated photographs (record kept)
+
+| Files | Where used | Notes |
+| --- | --- | --- |
+| `hero-meeting-room-{480,800,1200}.webp` | Home page hero (since 2026-12-24 morning) | AI-generated illustrative photograph of a meeting room, added by the 2026-12-24 redesign; not a client installation; labelled `Illustration` / `示意图` |
+| earlier `hero-signage-*`, `hero-ai-booking-*` | /signage/ and /ai-booking/ heroes on 2026-12-24 morning only | AI-generated illustrative photographs (office lobby, phone on a counter). Replaced the same day by the product screenshots above under the same file names |
+
 ### 1b. Retired third-party stock photographs (record kept)
 
 Previously used Pexels stock photographs (`hero-living`, prior `home-{bto,hdb,condo,landed}`) and Wikimedia Commons `bedroom-lighting.jpg` (SPL Interiors1, CC BY 4.0) were replaced on 2026-11-23 by the unified illustrative architectural visualizations above. Earlier retired Wikimedia provenance also stays in [`src/assets/photos/_credits.json`](src/assets/photos/_credits.json).
@@ -141,8 +158,8 @@ observe, and they can be replaced freely.
 | `src/components/brand/Wordmark.tsx` | Brand lockup (glyph + live text) |
 | `src/components/graphics/HomePanel.tsx` | The illustrative control panel in the hero — built from live DOM, not a screenshot of any real product |
 | `src/components/graphics/CardArt.tsx` | Drawings on the homepage aircon, controls and energy cards (no readings or numbers) |
-| `src/components/graphics/MeetingRoomFigures.tsx` | The homepage and Panda Control hero drawing (since 2026-12-22): a meeting room with a wall display, a door panel and a Panda Control tablet. Drawn for this site in its colour tokens; labelled "Illustration" on the page, not a photograph of an installation |
-| `src/components/graphics/ChatArt.tsx` | The /ai-booking/ hero drawing (since 2026-12-23): a text-free WhatsApp-style booking chat. Drawn for this site in its colour tokens; labelled "Illustration" on the page, not a screenshot of a client's chat |
+| `src/components/graphics/MeetingRoomFigures.tsx` | Not used on any page since 2026-12-24. Was the homepage and Panda Control hero drawing (2026-12-22 to 2026-12-24): a meeting room with a wall display, a door panel and a Panda Control tablet. Drawn for this site in its colour tokens; labelled "Illustration" on the page, not a photograph of an installation |
+| `src/components/graphics/ChatArt.tsx` | Not used on any page since 2026-12-24. Was the /ai-booking/ hero drawing (2026-12-23 to 2026-12-24): a text-free WhatsApp-style booking chat. Drawn for this site in its colour tokens; labelled "Illustration" on the page, not a screenshot of a client's chat |
 | `src/assets/photos/showroom-{home,living,movie,sleep,away}-*.webp`, `showroom-door-*.webp` | Stills of our own 3D showroom (`showroom/`), taken by `scripts/capture-showroom-stills.mjs`. Renders, not photographs of an installation: every use carries the "3D showroom render" label (`footer.renderTag`) |
 
 Icons throughout the interface come from **[Lucide](https://lucide.dev)**

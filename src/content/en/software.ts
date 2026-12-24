@@ -136,6 +136,7 @@ export const software: Content['software'] = {
     '“From S$X a month” is an indicative starting price in Singapore dollars. What you pay is agreed in writing before you start.',
     'Meta charges its own fees for reminders sent as templates and, since 1 October 2026, for ordinary replies beyond 1,000 a month per number. The shop pays these on top of the monthly fee.',
     'The bot answers only from the information you provide. It does not give medical, legal or financial advice.',
+    'The main picture is a real screenshot of the shop inbox. The shop, customer and booking are sample data.',
   ],
   faqTitle: 'Before you start',
   faq: [

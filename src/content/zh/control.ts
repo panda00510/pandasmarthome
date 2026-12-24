@@ -151,7 +151,7 @@ export const control: Content['control'] = {
   homeLead: '用平板控制会议室：显示、信号源、声音、摄像机和灯光。在浏览器里配置，不用请编程师。',
   homeCta: '了解 Panda Control',
   finePrint: [
-    '本页的图都是示意图，不是客户现场的截图。',
+    '本页大图是 Panda Control 平板界面的真实截图，房间和设备是示例数据，不是客户现场。',
     '设备支持哪些操作取决于型号和固件。每台设备都会在交付前到现场测试。',
     'Panda Control 跑在局域网里。标准安装不包含远程访问。',
   ],

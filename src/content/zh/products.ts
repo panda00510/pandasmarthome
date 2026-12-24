@@ -11,6 +11,7 @@ export const products: Content['products'] = {
   priceLabel: '参考价',
   priceFrom: '{amount} 起',
   illustration: '示意图',
+  sampleScreen: '产品真实界面 · 示例数据',
   enquire: 'WhatsApp 预订',
   enquireTemplate: '你好，我想预订「{product}」（参考价 {price}）。',
   enquireAll:

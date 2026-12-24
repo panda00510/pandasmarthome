@@ -181,7 +181,7 @@ export const signage: Content['signage'] = {
     screens: '屏幕',
   },
   finePrint: [
-    '本页图片为示意图，不是实际系统截图。',
+    '本页大图是 Panda Signage 网页播放器的真实画面，菜单和会议都是示例数据，不是客户现场。',
     '功能以交付时的书面范围为准。',
     '屏幕和播放器需运行 Android 11 及以上；其他平台按需评估。',
   ],

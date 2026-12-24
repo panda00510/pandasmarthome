@@ -163,6 +163,8 @@ export type Content = {
     priceFrom: string
     /** Corner label on every drawing. */
     illustration: string
+    /** Caption under a real product screenshot that uses sample data. */
+    sampleScreen: string
     enquire: string
     /** "{product}" and "{price}" are replaced. Names that product. */
     enquireTemplate: string

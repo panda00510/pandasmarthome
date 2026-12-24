@@ -164,7 +164,7 @@ export const control: Content['control'] = {
     'Meeting room control on a tablet: display, sources, sound, cameras and lights. Set up in a browser, no programmer needed.',
   homeCta: 'Explore Panda Control',
   finePrint: [
-    'The drawings on this page are illustrations, not screenshots of a client installation.',
+    'The main picture is a real screenshot of the Panda Control tablet. The rooms and devices are sample data, not a client installation.',
     'Which actions a device supports depends on its model and firmware. Each device is tested on site before handover.',
     'Panda Control runs on the local network. Remote access is not part of the standard setup.',
   ],
