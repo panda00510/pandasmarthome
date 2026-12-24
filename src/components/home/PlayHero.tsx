@@ -27,10 +27,21 @@ const ICONS: Record<Page, string> = {
   audio: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
 }
 
-const hasWebGL = () => {
+/**
+ * True only for a GPU that can draw the hall smoothly. Software rendering
+ * (SwiftShader, llvmpipe and the like, as on many old laptops, VMs and test
+ * machines) would block the page for seconds, so those keep the still picture.
+ */
+const hasFastWebGL = () => {
   try {
     const c = document.createElement('canvas')
-    return Boolean(c.getContext('webgl2') || c.getContext('webgl'))
+    const opts = { failIfMajorPerformanceCaveat: true }
+    const gl = (c.getContext('webgl2', opts) || c.getContext('webgl', opts)) as WebGLRenderingContext | null
+    if (!gl) return false
+    const info = gl.getExtension('WEBGL_debug_renderer_info')
+    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : ''
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)
   } catch {
     return false
   }
@@ -80,9 +91,9 @@ export function PlayHero() {
     let cancelled = false
     const start = () => {
       if (cancelled) return
-      // Keep the still picture when there is no WebGL or the visitor asked to save data.
+      // Keep the still picture without a fast GPU, or when the visitor asked to save data.
       const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-      if (!hasWebGL() || saveData) {
+      if (!hasFastWebGL() || saveData) {
         setView('failed')
         return
       }
