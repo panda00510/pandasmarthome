@@ -16,6 +16,15 @@ function entitiesFor(planId) {
 
 const initialPlan = planFromURL()
 
+// ?embed=1：嵌在官网首页里：只有一个户型，不显示户型切换、品牌和预约按钮（官网自己有）
+export const EMBED = (() => {
+  try {
+    return new URLSearchParams(window.location.search).get('embed') === '1'
+  } catch {
+    return false
+  }
+})()
+
 // ?clean=1：录屏用的干净画面 —— 以专注模式打开，并且不画热点、不显示退出按钮（scripts/record-showroom.mjs 用）
 export const CLEAN = (() => {
   try {

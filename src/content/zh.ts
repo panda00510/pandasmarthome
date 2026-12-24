@@ -3,6 +3,7 @@ import { meta } from './zh/meta'
 import { a11y } from './zh/a11y'
 import { nav } from './zh/nav'
 import { homePage } from './zh/homePage'
+import { play } from './zh/play'
 import { smartHomePage } from './zh/smartHomePage'
 import { hero } from './zh/hero'
 import { solutions } from './zh/solutions'
@@ -42,6 +43,7 @@ export const zh: Content = {
   a11y,
   nav,
   homePage,
+  play,
   smartHomePage,
   hero,
   solutions,

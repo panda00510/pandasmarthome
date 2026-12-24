@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { useHA, usePlan, CLEAN } from './ha/store'
+import { useHA, usePlan, CLEAN, EMBED } from './ha/store'
 import { loadScene } from './sceneChunk'
 import hdriUrl from './assets/hdri/studio_small_09_256.hdr?url'
 import Brand from './ui/Brand'
@@ -86,18 +86,18 @@ export default function App() {
   // Tab 顺序 = DOM 顺序：户型 → 视角 → 工具 → 演示 / 时间轴 → 设备面板 → 预约 → 事件流。
   // 3D 热点标签是鼠标用的快捷方式，不进 Tab 顺序；同样的操作全在设备面板里。
   return (
-    <div className={`app${focusMode ? ' is-focus' : ''}${collapsed ? ' is-narrow' : ''}`}>
+    <div className={`app${focusMode ? ' is-focus' : ''}${collapsed ? ' is-narrow' : ''}${EMBED ? ' is-embed' : ''}`}>
       <div className="canvas-layer" role="img" aria-label={t('canvas_alt', t.pick(plan.layout))}>
         <DeferredScene />
       </div>
 
-      <PlanSwitch />
+      {!EMBED && <PlanSwitch />}
       <ViewRail />
-      <Brand />
+      {!EMBED && <Brand />}
       <Console />
       <Demo />
       <ControlPanel />
-      <Assess />
+      {!EMBED && <Assess />}
       <EventLog />
       <CalibrationBar />
       <Loader />

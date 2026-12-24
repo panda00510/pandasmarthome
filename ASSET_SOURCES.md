@@ -36,11 +36,20 @@ Real screens of our own software, captured on our own machines from the product 
 | `hero-signage-{480,800,1200}.webp` | /signage/ hero | Panda Signage (`pandasignage` repo) web player paired to a local test server: a sample coffee shop menu task on a 1920×1080 screen and the built-in "Meeting Room Door Sign" preset with sample meetings; frames drawn for this site; 4:3 |
 | `hero-ai-booking-{480,800,1200}.webp` | /ai-booking/ hero | Shop inbox page of the WhatsApp booking dashboard (`wa-booking` repo), fed a sample conversation; the bot messages use the product's own reply wording; phone frame drawn for this site; 3:4 |
 
+### 1a-2b. Playable home page (since 2026-12-24)
+
+The home page's first screen is a 3D function hall drawn in the browser with three.js (MIT licence, bundled from npm) by `src/demo/hall.js`, written for this site. The LED slides, sponsor names, programme and room are made up; the tablet beside it copies the layout and wording of Panda Control's venue theme and shows sample data. The signage, booking chat and HDB flat sections below it are drawn in HTML or come from our own 3D showroom.
+
+| Files | Where used | How it was made |
+| --- | --- | --- |
+| `play-hall-{960,1600}.webp`, `play-hall-phone-780.webp` | Home page hero, shown until the 3D view is ready | Still frames of the same 3D hall (`src/demo/hall.js`) rendered in a headless browser at 1600×900 and 780×480 |
+| `src/demo/tex/oak.webp`, `plaster_n.webp`, `fabric_n.webp`, `fabric_r.webp` | Stage floor, walls and fabric panels of the 3D hall | Copies of the showroom's CC0 `oak`, `plaster` and `fabric` texture sets (section 6) |
+
 ### 1a-3. Generated photographs (record kept)
 
 | Files | Where used | Notes |
 | --- | --- | --- |
-| `hero-meeting-room-{480,800,1200}.webp` | Home page hero (since 2026-12-24 morning) | AI-generated illustrative photograph of a meeting room, added by the 2026-12-24 redesign; not a client installation; labelled `Illustration` / `示意图` |
+| `hero-meeting-room-{480,800,1200}.webp` | Home page hero on 2026-12-24 only; unused since the playable home page | AI-generated illustrative photograph of a meeting room, added by the 2026-12-24 redesign; not a client installation; labelled `Illustration` / `示意图` |
 | earlier `hero-signage-*`, `hero-ai-booking-*` | /signage/ and /ai-booking/ heroes on 2026-12-24 morning only | AI-generated illustrative photographs (office lobby, phone on a counter). Replaced the same day by the product screenshots above under the same file names |
 
 ### 1b. Retired third-party stock photographs (record kept)

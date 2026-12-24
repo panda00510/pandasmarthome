@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './components/home/play.css';
 
 /* ==========================================================================
    Panda Smart — Clean Engineering Design System

@@ -31,6 +31,8 @@ export type Content = {
     /** Top-level header/footer group labels (dropdowns, not pages). */
     groups: { smartHome: string; business: string; resources: string }
   }
+  /** Playable home page (2026-12-24): 3D function hall with a working Panda Control tablet, a signage screen that switches by venue, a WhatsApp booking chat and one HDB flat. All sample data. */
+  play: Play
   /** Homepage copy: business first (meeting room control, signage, WhatsApp booking), then smart homes. */
   homePage: {
     eyebrow: string
@@ -736,4 +738,118 @@ export type Brief = {
   message: string
   sep: string
   join: string
+}
+
+type Option = { id: string; label: string; sub: string }
+
+export type Play = {
+  hero: {
+    lead: string
+    tryHint: string
+    /** Tag over the 3D view: says what is a mock-up and what copies the real product. */
+    tag: string
+    loading: string
+    failed: string
+    canvasLabel: string
+  }
+  /** Panda Control tablet, venue theme. Wording follows the product's own tablet text. */
+  tablet: {
+    name: string
+    devicesOk: string
+    pages: string
+    tabs: { home: string; video: string; light: string; audio: string }
+    scenes: { start: Option; end: Option; break: Option }
+    /** "{scene} · done" */
+    done: string
+    running: string
+    routing: {
+      title: string
+      help: string
+      step1: string
+      step2: string
+      inputs: string[]
+      inputNames: string[]
+      led: string
+      tv: string
+      /** "Output {n}" */
+      output: string
+      notSet: string
+      /** "Now: {input}" */
+      current: string
+      pickHint: string
+      confirm: string
+    }
+    lighting: { title: string; help: string; scene: string; on: string; off: string }
+    audio: { title: string; help: string; mute: string; unmute: string }
+  }
+  signage: {
+    eyebrow: string
+    title: string
+    lead: string
+    venues: Option[]
+    venuesLabel: string
+    alertButton: string
+    alertStop: string
+    alertNote: string
+    alertTitle: string
+    alertBody: string
+    /** "{amount}" is the first price on the signage page. */
+    priceFact: string
+    facts: string[]
+    cta: string
+    caption: string
+    food: { shop: string; breakfast: string; allDay: string; items: { name: string; price: string; out?: boolean }[]; breakfastItems: { name: string; price: string }[]; footer: string }
+    school: { title: string; weather: string; rows: { time: string; what: string; where: string; now?: boolean }[]; ticker: string }
+    clinic: { callTo: string; number: string; callSub: string; waiting: string; queue: { no: string; where: string }[]; hoursTitle: string; hours: string[] }
+    lobby: { welcomeSmall: string; welcome: string; visitors: string; today: string; events: { name: string; when: string }[] }
+  }
+  chat: {
+    eyebrow: string
+    title: string
+    lead: string
+    shop: string
+    botNote: string
+    services: { id: string; name: string; min: number; price: string }[]
+    days: { id: string; label: string }[]
+    staffName: string
+    /** Bot lines, from the product's own copy. {shop} {service} {date} {time} {staff} {price} {min} */
+    bot: {
+      welcome: string
+      pickService: string
+      pickDate: string
+      pickSlot: string
+      confirm: string
+      booked: string
+      upcoming: string
+      none: string
+      handoff: string
+      reset: string
+      svcDesc: string
+      btnBook: string
+      btnMine: string
+      btnHuman: string
+      btnConfirm: string
+      btnChange: string
+      btnCancel: string
+    }
+    calTitle: string
+    calDay: string
+    calAdded: string
+    newBooking: string
+    taken: { time: string; staff: string; text: string }[]
+    priceFact: string
+    facts: string[]
+    reset: string
+    cta: string
+    caption: string
+  }
+  home: {
+    eyebrow: string
+    title: string
+    lead: string
+    frameTitle: string
+    load: string
+    caption: string
+    cta: string
+  }
 }

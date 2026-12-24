@@ -3,6 +3,7 @@ import { meta } from './en/meta'
 import { a11y } from './en/a11y'
 import { nav } from './en/nav'
 import { homePage } from './en/homePage'
+import { play } from './en/play'
 import { smartHomePage } from './en/smartHomePage'
 import { hero } from './en/hero'
 import { solutions } from './en/solutions'
@@ -42,6 +43,7 @@ export const en: Content = {
   a11y,
   nav,
   homePage,
+  play,
   smartHomePage,
   hero,
   solutions,
