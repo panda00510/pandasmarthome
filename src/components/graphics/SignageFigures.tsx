@@ -1,91 +1,97 @@
+import { ArrowRight, Clock, CloudSun, DoorOpen, Monitor } from 'lucide-react'
+
 /**
- * Panda Signage hero drawing: a landscape information screen, a meeting room
- * door panel and a small console window. Flat shapes in the site's ink and
- * bamboo line. An illustration of the kind of system, not a screenshot; the
- * page labels it.
+ * Clean Engineering preview for /signage/: a crisp non-overlapping grid with
+ * the landscape welcome display on top, paired with a meeting room door panel
+ * and the multi-screen console status list below.
  */
-
-const INK = 'var(--color-ink-300)'
-const GREEN = 'var(--color-bamboo-500)'
-const SCREEN = 'var(--color-ink-950)'
-const PANE = '#171b21'
-const PAPER = 'var(--color-paper)'
-const MUTED = 'var(--color-ink-400)'
-
 type Labels = { headline: string; room: string; status: string; next: string; admin: string; screens: string }
 
 export function SignageArt({ labels }: { labels: Labels }) {
+  const screenStates = [
+    { name: labels.headline, online: true },
+    { name: labels.room, online: true },
+    { name: 'Lobby 02', online: true },
+  ]
+
   return (
-    <svg viewBox="0 0 520 400" className="h-full w-full" aria-hidden="true">
-      {/* Landscape information screen */}
-      <path d="M200 262 L188 292 H272 L260 262" fill={PAPER} stroke={INK} strokeWidth="1.5" />
-      <rect x="20" y="16" width="420" height="250" rx="16" fill={PAPER} stroke={INK} strokeWidth="1.5" />
-      <rect x="32" y="28" width="396" height="226" rx="8" fill={SCREEN} />
-      <text x="50" y="62" fill={PAPER} fontSize="20" fontFamily="inherit" fontWeight="650">
-        {labels.headline}
-      </text>
-      <text x="410" y="60" textAnchor="end" fill={GREEN} fontSize="16" fontFamily="inherit" fontWeight="650">
-        09:30
-      </text>
-      <rect x="50" y="78" width="220" height="132" rx="6" fill={PANE} />
-      <path d="M62 196 L118 132 L156 172 L182 148 L258 196 Z" fill="var(--color-ink-700)" />
-      <circle cx="226" cy="108" r="12" fill="var(--color-ember-400)" />
-      <rect x="284" y="78" width="126" height="60" rx="6" fill={PANE} />
-      <circle cx="306" cy="108" r="9" fill="var(--color-ember-400)" />
-      <text x="324" y="114" fill={PAPER} fontSize="16" fontFamily="inherit" fontWeight="650">
-        31°
-      </text>
-      <rect x="284" y="150" width="126" height="60" rx="6" fill={PANE} />
-      <rect x="296" y="164" width="80" height="6" rx="3" fill={PAPER} opacity="0.85" />
-      <rect x="296" y="178" width="100" height="5" rx="2.5" fill={MUTED} />
-      <rect x="296" y="190" width="64" height="5" rx="2.5" fill={MUTED} />
-      {/* RSS ticker */}
-      <rect x="32" y="222" width="396" height="32" fill={PANE} />
-      <rect x="50" y="234" width="8" height="8" rx="2" fill={GREEN} />
-      <rect x="68" y="235" width="150" height="6" rx="3" fill={MUTED} />
-      <rect x="230" y="235" width="110" height="6" rx="3" fill={MUTED} opacity="0.6" />
+    <div aria-hidden="true" className="flex h-full w-full flex-col gap-3">
+      {/* Main landscape lobby screen */}
+      <div className="flex flex-1 flex-col overflow-hidden rounded-[8px] border border-ink-950/20 bg-ink-950 text-paper">
+        <div className="flex items-center justify-between border-b border-paper/10 px-4 py-2.5">
+          <span className="text-[0.9375rem] font-semibold tracking-tight">{labels.headline}</span>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[0.8125rem] font-semibold text-[#6ee7b7] tabular-nums">
+            <Clock size={13} />
+            09:30
+          </span>
+        </div>
 
-      {/* Meeting room door panel */}
-      <ellipse cx="118" cy="384" rx="86" ry="6" fill="var(--color-ink-950)" opacity="0.18" />
-      <rect x="30" y="236" width="176" height="140" rx="14" fill={PAPER} stroke={INK} strokeWidth="1.5" />
-      <rect x="40" y="246" width="156" height="120" rx="6" fill={SCREEN} />
-      <text x="52" y="272" fill={PAPER} fontSize="14" fontFamily="inherit" fontWeight="650">
-        {labels.room}
-      </text>
-      <rect x="52" y="284" width="132" height="34" rx="6" fill={GREEN} />
-      <text x="64" y="306" fill={SCREEN} fontSize="13" fontFamily="inherit" fontWeight="700">
-        {labels.status}
-      </text>
-      <text x="52" y="342" fill={MUTED} fontSize="11" fontFamily="inherit">
-        {labels.next}
-      </text>
-      <path d="M168 338 h14 m-5 -5 l5 5 l-5 5" stroke={GREEN} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <div className="grid flex-1 grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-3 p-4">
+          <div className="flex flex-col justify-between rounded-[6px] border border-paper/10 bg-paper/[0.04] p-3">
+            <div className="flex items-center gap-2 text-[0.75rem] text-paper/65">
+              <Monitor size={13} className="text-[#6ee7b7]" />
+              <span className="font-mono">1920 × 1080 · Offline cache</span>
+            </div>
+            <div className="space-y-1.5">
+              <div className="text-[1.125rem] font-semibold leading-snug text-paper">{labels.room}</div>
+              <div className="text-[0.75rem] text-paper/65">{labels.next}</div>
+            </div>
+          </div>
 
-      {/* Console window */}
-      <ellipse cx="400" cy="384" rx="100" ry="6" fill="var(--color-ink-950)" opacity="0.18" />
-      <rect x="296" y="196" width="208" height="180" rx="12" fill={PAPER} stroke={INK} strokeWidth="1.5" />
-      <path d="M296 220 H504" stroke="var(--color-ink-200)" />
-      <circle cx="312" cy="208" r="3.5" fill="var(--color-ink-300)" />
-      <circle cx="324" cy="208" r="3.5" fill="var(--color-ink-300)" />
-      <circle cx="336" cy="208" r="3.5" fill="var(--color-ink-300)" />
-      <text x="490" y="212" textAnchor="end" fill="var(--color-ink-600)" fontSize="10" fontFamily="inherit" fontWeight="600">
-        {labels.admin}
-      </text>
-      <rect x="306" y="230" width="52" height="136" rx="6" fill="var(--color-ink-100)" />
-      <rect x="314" y="242" width="36" height="6" rx="3" fill={GREEN} />
-      <rect x="314" y="258" width="30" height="5" rx="2.5" fill="var(--color-ink-300)" />
-      <rect x="314" y="272" width="34" height="5" rx="2.5" fill="var(--color-ink-300)" />
-      <rect x="314" y="286" width="26" height="5" rx="2.5" fill="var(--color-ink-300)" />
-      <text x="368" y="244" fill="var(--color-ink-900)" fontSize="11" fontFamily="inherit" fontWeight="650">
-        {labels.screens}
-      </text>
-      {[258, 286, 314, 342].map((y, i) => (
-        <g key={y}>
-          <rect x="368" y={y - 4} width="126" height="22" rx="5" fill="#fff" stroke="var(--color-ink-200)" />
-          <circle cx="380" cy={y + 7} r="3.5" fill={i === 2 ? 'var(--color-ink-300)' : GREEN} />
-          <rect x="390" y={y + 4} width={[64, 52, 70, 46][i]} height="6" rx="3" fill="var(--color-ink-300)" />
-        </g>
-      ))}
-    </svg>
+          <div className="flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between rounded-[6px] border border-paper/10 bg-paper/[0.04] px-3 py-2.5">
+              <CloudSun size={16} className="text-paper/80" />
+              <span className="font-mono text-[1rem] font-semibold tabular-nums">31°C</span>
+            </div>
+            <div className="rounded-[6px] border border-paper/10 bg-paper/[0.04] px-3 py-2 text-[0.75rem] text-paper/75">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-[#6ee7b7]" />
+                {labels.status}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom 2-column grid: door panel + browser console list */}
+      <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-3">
+        <div className="flex flex-col justify-between rounded-[8px] border border-ink-950/16 bg-ink-950 p-3.5 text-paper">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold">
+              <DoorOpen size={14} className="text-[#6ee7b7]" />
+              {labels.room}
+            </span>
+          </div>
+          <div className="mt-2.5 rounded-[5px] bg-brand px-2.5 py-1.5 text-[0.75rem] font-semibold text-white">
+            {labels.status}
+          </div>
+          <div className="mt-2 flex items-center justify-between text-[0.6875rem] text-paper/65">
+            <span>{labels.next}</span>
+            <ArrowRight size={12} className="text-[#6ee7b7]" />
+          </div>
+        </div>
+
+        <div className="flex flex-col rounded-[8px] border border-ink-950/14 bg-surface p-3.5">
+          <div className="flex items-center justify-between border-b border-ink-950/8 pb-2">
+            <span className="text-[0.75rem] font-semibold text-ink-950">{labels.screens}</span>
+            <span className="font-mono text-[0.6875rem] text-ink-500">{labels.admin}</span>
+          </div>
+          <ul className="mt-2 space-y-1.5">
+            {screenStates.map((row) => (
+              <li
+                key={row.name}
+                className="flex items-center justify-between rounded-[4px] border border-ink-950/8 bg-paper-alt px-2.5 py-1 text-[0.75rem] text-ink-800"
+              >
+                <span className="flex items-center gap-2 truncate">
+                  <span className="size-1.5 shrink-0 rounded-full bg-brand" />
+                  <span className="truncate">{row.name}</span>
+                </span>
+                <span className="font-mono text-[0.625rem] text-ink-500">LAN</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   )
 }

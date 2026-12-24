@@ -14,7 +14,7 @@ import type { LucideIcon } from 'lucide-react'
 import { CardArt } from '../graphics/CardArt'
 import { MeetingRoomArt } from '../graphics/MeetingRoomFigures'
 import { FeatureCard } from '../FeatureCard'
-import { Button, PhotoTag, SectionHeading } from '../ui'
+import { Button, SectionHeading } from '../ui'
 import { findGuide } from '../../content/guides'
 import { enquiryHref } from '../../lib/whatsapp'
 import { pageHref, useI18n } from '../../i18n/context'
@@ -101,11 +101,11 @@ export function ControlPage() {
                 </Button>
               </div>
             </div>
-            <figure className="plate-frame mx-auto w-full max-w-xl lg:max-w-none">
-              <div className="art-stage relative aspect-[16/10] w-full overflow-hidden rounded-[6px]">
-                <MeetingRoomArt labels={t.homePage.heroArt} />
-                <PhotoTag className="top-3! bottom-auto! left-3! z-10">{t.products.illustration}</PhotoTag>
-              </div>
+            <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-card border border-ink-950/12 bg-paper-alt lg:max-w-none">
+              <MeetingRoomArt labels={t.homePage.heroArt} />
+              <figcaption className="border-t border-ink-950/10 bg-surface px-4 py-2 text-[0.75rem] font-medium text-ink-500">
+                {t.products.illustration}
+              </figcaption>
             </figure>
           </div>
 

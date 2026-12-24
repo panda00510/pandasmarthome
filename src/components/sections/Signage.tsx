@@ -23,7 +23,7 @@ import type { LucideIcon } from 'lucide-react'
 import { CardArt } from '../graphics/CardArt'
 import { SignageArt } from '../graphics/SignageFigures'
 import { FeatureCard } from '../FeatureCard'
-import { Button, PhotoTag, SectionHeading } from '../ui'
+import { Button, SectionHeading } from '../ui'
 import { findGuide } from '../../content/guides'
 import { enquiryHref } from '../../lib/whatsapp'
 import { pageHref, useI18n } from '../../i18n/context'
@@ -132,12 +132,14 @@ export function SignagePage() {
                 </Button>
               </div>
             </div>
-            <div aria-hidden="true" className="art-stage relative mx-auto aspect-[13/10] w-full max-w-xl overflow-hidden rounded-panel border border-ink-950/14 p-4 shadow-soft sm:p-5">
-              <div className="relative h-full w-full">
+            <figure aria-hidden="true" className="mx-auto w-full max-w-xl overflow-hidden rounded-card border border-ink-950/12 bg-paper-alt lg:max-w-none">
+              <div className="p-4 sm:p-5">
                 <SignageArt labels={s.art} />
               </div>
-              <PhotoTag className="top-3! right-3! bottom-auto! left-auto!">{t.products.illustration}</PhotoTag>
-            </div>
+              <figcaption className="border-t border-ink-950/10 bg-surface px-4 py-2 text-[0.75rem] font-medium text-ink-500">
+                {t.products.illustration}
+              </figcaption>
+            </figure>
           </div>
 
           <div className="mt-10 border-t border-ink-950/10 pt-6 lg:mt-12">

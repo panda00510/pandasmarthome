@@ -1,6 +1,6 @@
 import { ArrowRight, Box, Check } from 'lucide-react'
 import { MeetingRoomArt } from '../graphics/MeetingRoomFigures'
-import { Button, PhotoTag } from '../ui'
+import { Button } from '../ui'
 import { pageHref, useI18n } from '../../i18n/context'
 import { showroomHref } from '../../lib/showroom'
 
@@ -49,11 +49,11 @@ export function HomeHero() {
           </div>
 
           <figure className="overflow-hidden rounded-[8px] border border-ink-950/12 bg-paper-alt">
-            {/* A drawing of a meeting room run by Panda Control: labelled as an illustration, not a client installation. */}
-            <div className="art-stage relative aspect-[16/10] w-full overflow-hidden">
-              <MeetingRoomArt labels={h.heroArt} />
-              <PhotoTag className="top-3! bottom-auto! left-3! z-10">{t.products.illustration}</PhotoTag>
-            </div>
+            {/* A preview of a meeting room run by Panda Control: labelled as an illustration, not a client installation. */}
+            <MeetingRoomArt labels={h.heroArt} />
+            <figcaption className="border-t border-ink-950/10 bg-surface px-4 py-2 text-[0.75rem] font-medium text-ink-500">
+              {t.products.illustration}
+            </figcaption>
           </figure>
         </div>
 
