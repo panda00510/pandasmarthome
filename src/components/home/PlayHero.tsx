@@ -237,7 +237,7 @@ export function PlayHero() {
 
             {page === 'video' && (
               <div className="pl-pane" role="tabpanel">
-                <div className="pl-box">
+                <div className="pl-box is-video">
                   <h3>{tb.routing.title}</h3>
                   <p className="h">{tb.routing.help}</p>
                   <div className="pl-lab">{tb.routing.step1}</div>
@@ -302,7 +302,7 @@ export function PlayHero() {
 
             {page === 'audio' && (
               <div className="pl-pane" role="tabpanel">
-                <div className="pl-box">
+                <div className="pl-box is-audio">
                   <div className="pl-vol">
                     <h3>{tb.audio.title}</h3>
                     <b>

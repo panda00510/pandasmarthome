@@ -167,7 +167,8 @@ export function boot(canvas, { reduce = false, mobile = false, copyEl = null, on
       add(new THREE.SphereGeometry(0.12 + (i % 3) * 0.03, 10, 8), i % 4 ? M.leaf : M.bloom, x + Math.cos(a) * r * s, SY + (0.75 + (i % 7) * 0.1) * s, z + Math.sin(a) * r * s * 0.7)
     }
   }
-  plant(-3.4, SZ + 0.2); plant(3.4, SZ - 0.5, 0.9)
+  // in front of the side legs, so the drapes don't cut them
+  plant(-3.75, SZ + SD / 2 - 0.35); plant(3.8, SZ + SD / 2 - 0.4, 0.9)
 
   // truss above the stage front with par cans
   const TY = H - 0.75, TZ = SZ + 1.5
@@ -195,7 +196,7 @@ export function boot(canvas, { reduce = false, mobile = false, copyEl = null, on
     const len = sp.position.distanceTo(tgt)
     const cone = new THREE.Mesh(new THREE.ConeGeometry(Math.tan(0.32) * len, len, 24, 1, true), beamM('#fff2dc'))
     cone.geometry.translate(0, -len / 2, 0)
-    cone.position.copy(sp.position); cone.lookAt(tgt); cone.rotateX(Math.PI / 2)
+    cone.position.copy(sp.position); cone.lookAt(tgt); cone.rotateX(-Math.PI / 2) // narrow at the can, wide on the stage
     scene.add(cone); beams.push(cone)
   })
 
