@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useHA } from '../ha/store'
+import { useHA, EMBED } from '../ha/store'
 import { useT } from '../i18n'
 import { STEPS, startDemo, stopDemo, interruptDemo, demoParam, demoDone, reducedMotion } from '../demo'
 import { useAssessHref } from '../contact'
@@ -97,7 +97,7 @@ export default function Demo() {
             <a
               className="demo-act is-primary"
               href={href || siteContact}
-              {...(href ? { target: '_blank', rel: 'noopener noreferrer' } : null)}
+              {...(href ? { target: '_blank', rel: 'noopener noreferrer' } : EMBED ? { target: '_top' } : null)}
               onClick={stopDemo}
             >
               {href && <Icon name="whatsapp" size={15} />}

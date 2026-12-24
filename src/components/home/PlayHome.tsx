@@ -36,7 +36,7 @@ export function PlayHome() {
       <div className="shell">
         <SectionHeading eyebrow={p.eyebrow} title={p.title} lead={p.lead} />
         <div ref={frameRef} className="pl-frame mt-8 lg:mt-10">
-          <img src={`${import.meta.env.BASE_URL}showroom/poster.webp`} alt="" loading="lazy" decoding="async" />
+          {!loaded && <img src={`${import.meta.env.BASE_URL}showroom/poster.webp`} alt="" loading="lazy" decoding="async" />}
           {loaded ? (
             <iframe src={`${showroomHref(lang, '4room')}&embed=1`} title={p.frameTitle} allow="fullscreen" />
           ) : (

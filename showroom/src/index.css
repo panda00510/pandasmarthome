@@ -1023,3 +1023,14 @@ input[type="range"].is-cool::-webkit-slider-thumb {
   .demo-card { max-width: none; }
   .demo-text { font-size: 12.5px; }
 }
+
+/* 嵌在官网首页（?embed=1）：没有品牌栏和户型切换，手机上房间栏贴顶、演示字幕放在它下面，
+   中间留给户型模型（官网首页的组屋这一段）。 */
+@media (max-width: 900px) {
+  .app.is-embed .views { top: 10px; }
+  .app.is-embed .demo-cap { top: 64px; bottom: auto; }
+}
+/* 嵌入时画布铺满整个框，不留一条空白（窄屏原本只占 62% 高） */
+@media (max-width: 420px) {
+  .app.is-embed .canvas-layer { inset: 0; height: auto; }
+}

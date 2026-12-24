@@ -143,7 +143,7 @@ export function PlayHero() {
               sizes="100vw"
               alt=""
               width={1600}
-              height={900}
+              height={888}
               fetchPriority="high"
               decoding="async"
             />
@@ -166,7 +166,7 @@ export function PlayHero() {
           {lang === 'zh' ? <br /> : ' '}
           <span className="text-brand">{h.titleAccent}</span>
         </h1>
-        <p className="mt-5 max-w-[28em] text-[0.9375rem] leading-[1.7] text-ink-600 sm:text-base">{p.hero.lead}</p>
+        <p className="mt-5 text-[0.9375rem] leading-[1.7] text-ink-600 sm:text-base">{p.hero.lead}</p>
         <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
           <Button as="a" href={pageHref(lang, 'contact/')} data-contact-dialog variant="primary" size="md" className="w-full sm:w-auto">
             {h.primaryCta}

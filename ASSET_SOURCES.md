@@ -42,7 +42,7 @@ The home page's first screen is a 3D function hall drawn in the browser with thr
 
 | Files | Where used | How it was made |
 | --- | --- | --- |
-| `play-hall-{960,1600}.webp`, `play-hall-phone-780.webp` | Home page hero, shown until the 3D view is ready | Still frames of the same 3D hall (`src/demo/hall.js`) rendered in a headless browser at 1600×900 and 780×480 |
+| `play-hall-{960,1600}.webp`, `play-hall-phone-780.webp` | Home page hero, shown until the 3D view is ready | Still frames of the same 3D hall (`src/demo/hall.js`) rendered in a headless browser at 1600×888 and 780×480 |
 | `src/demo/tex/oak.webp`, `plaster_n.webp`, `fabric_n.webp`, `fabric_r.webp` | Stage floor, walls and fabric panels of the 3D hall | Copies of the showroom's CC0 `oak`, `plaster` and `fabric` texture sets (section 6) |
 
 ### 1a-3. Generated photographs (record kept)

@@ -35,10 +35,12 @@
   position: absolute;
   z-index: 5;
   left: 0; top: 0; bottom: 0;
-  width: min(640px, 46%);
-  padding: 52px 40px 40px max(1.25rem, calc((100vw - 80rem) / 2 + 2rem));
-  background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.97) 70%, rgba(255, 255, 255, 0) 100%);
+  /* Width follows the text: the white stays solid behind every line and only
+     fades in the last 140px, so no chandelier shows through the headline. */
+  padding: 52px 140px 40px max(1.25rem, calc((100vw - 80rem) / 2 + 2rem));
+  background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.97) calc(100% - 140px), rgba(255, 255, 255, 0) 100%);
 }
+.pl-copy > * { max-width: 28rem; }
 .pl-try { margin-top: 24px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--color-ink-600, #4a5463); }
 .pl-try i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #1fb37a; box-shadow: 0 0 0 4px rgba(31, 179, 122, 0.18); }
 .pl-tag {
@@ -264,7 +266,7 @@
 .pl-bk.new { background: #e6f4ec; border-left-color: #0f5c3e; animation: pl-pop 0.35s ease; box-shadow: 0 0 0 2px rgba(15, 92, 62, 0.25); }
 
 /* ---------------- HDB flat ---------------- */
-.pl-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #1a1c20; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5); }
+.pl-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #100d0a; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5); }
 .pl-frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pl-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .pl-load {
@@ -277,7 +279,8 @@
   .pl-sig-grid, .pl-chat-grid { grid-template-columns: 1fr; gap: 24px; }
   .pl-wall { padding: 16px; }
   .pl-phone { height: 560px; max-width: 380px; width: 100%; margin: 0 auto; }
-  .pl-frame { aspect-ratio: auto; height: min(78vh, 640px); }
+  /* Whole flat in view on a phone: below the header, above the enquiry bar. */
+  .pl-frame { aspect-ratio: auto; height: min(calc(100svh - 4rem - 4.75rem - env(safe-area-inset-bottom, 0px) - 1rem), 700px); min-height: 480px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pl-mq span, .pl-alert, .pl-lay, .pl-msg, .pl-bk.new { animation: none; }
