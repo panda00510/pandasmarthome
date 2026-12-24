@@ -113,8 +113,8 @@ export function ControlPage() {
                 decoding="async"
                 alt={
                   lang === 'zh'
-                    ? 'Panda Control 平板界面截图（示例数据）：开始会议、结束会议、显示屏信号源、摄像机预置位、音量和静音'
-                    : 'Screenshot of the Panda Control tablet with sample data: start and end meeting, display source, camera presets, volume and mute'
+                    ? 'Panda Control 平板界面截图（示例数据）：活动厅首页有开场、结束、茶歇三个一键场景，左侧可切到画面、LED、灯光、声音和摄像机'
+                    : 'Screenshot of the Panda Control tablet with sample data: a function hall home page with one-tap Start event, End event and Break, and tabs for video, LED, lighting, audio and camera'
                 }
                 className="aspect-[16/9] w-full object-cover"
               />

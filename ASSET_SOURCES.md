@@ -32,7 +32,7 @@ Real screens of our own software, captured on our own machines from the product 
 
 | Files | Where used | How it was made |
 | --- | --- | --- |
-| `hero-panda-control-{480,800,1200}.webp` | /room-control/ hero | Panda Control (`av-control` repo) `/tablet` page, running a sample two-room site with every device in simulated (mock) mode; tablet frame drawn for this site; 16:9 |
+| `hero-panda-control-{480,800,1200}.webp` | /room-control/ hero | Panda Control (`av-control` repo) `/tablet` page in its venue theme, using the layout of a delivered function-hall site with the client's name, logo and network details removed and every device in simulated (mock) mode; tablet frame drawn for this site; 16:9 |
 | `hero-signage-{480,800,1200}.webp` | /signage/ hero | Panda Signage (`pandasignage` repo) web player paired to a local test server: a sample coffee shop menu task on a 1920×1080 screen and the built-in "Meeting Room Door Sign" preset with sample meetings; frames drawn for this site; 4:3 |
 | `hero-ai-booking-{480,800,1200}.webp` | /ai-booking/ hero | Shop inbox page of the WhatsApp booking dashboard (`wa-booking` repo), fed a sample conversation; the bot messages use the product's own reply wording; phone frame drawn for this site; 3:4 |
 
