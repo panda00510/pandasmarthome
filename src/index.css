@@ -358,6 +358,12 @@
       opacity 0.65s var(--ease-out-soft),
       transform 0.65s var(--ease-out-soft);
   }
+  @media print {
+    .reveal-pending {
+      opacity: 1;
+      transform: none;
+    }
+  }
   .reveal-group > *:nth-child(2) {
     transition-delay: 60ms;
   }

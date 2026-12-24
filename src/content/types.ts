@@ -68,6 +68,8 @@ export type Content = {
       smartHomeLead: string
       smartHomeCta: string
       showroomCta: string
+      /** Small link beside a row's main link that opens the product page at its demo. */
+      tryCta: string
       controlBadge: string
       signageBadge: string
       softwareBadge: string

@@ -38,7 +38,8 @@ export const homePage: Content['homePage'] = {
     smartHomeLead:
       '面向新加坡 HDB、BTO、公寓与有地住宅的本地化全屋智能系统——灯光、空调、窗帘、门锁与传感器统一跑在本地主机上，无月费，还可先在 3D 样板间里亲手试效果。',
     smartHomeCta: '了解 Panda 智能家居',
-    showroomCta: '体验 3D 样板间',
+    showroomCta: '试玩 3D 组屋',
+    tryCta: '试玩',
     controlBadge: '01 · 会议室中控',
     signageBadge: '02 · 数字信息屏',
     softwareBadge: '03 · WhatsApp AI 客服',

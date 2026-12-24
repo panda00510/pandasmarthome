@@ -1,3 +1,4 @@
+import { PlayChat } from '../home/PlayChat'
 import { ArrowRight, CalendarClock, ChevronDown, LayoutDashboard, MessageCircle, ShoppingBag } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import aiBooking480 from '../../assets/photos/hero-ai-booking-480.webp'
@@ -110,6 +111,8 @@ export function SoftwarePage() {
           </ul>
         </div>
       </section>
+
+      <PlayChat onProductPage />
 
       <section className="band" aria-label={s.eyebrow}>
         <div className="shell">

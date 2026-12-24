@@ -1,3 +1,4 @@
+import { PlayHome } from '../home/PlayHome'
 import { Contact } from './Contact'
 import { Faq } from './Faq'
 import { Hero } from './Hero'
@@ -19,6 +20,7 @@ export function SmartHomePage() {
   return (
     <>
       <Hero />
+      <PlayHome />
       <Solutions />
       <Showroom />
       <Homes />

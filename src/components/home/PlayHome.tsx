@@ -16,7 +16,7 @@ export function PlayHome() {
   const [loaded, setLoaded] = useState(false)
 
   return (
-    <section id="smart-home-demo" className="band border-t border-ink-950/10 bg-paper-alt">
+    <section id="smart-home-demo" className="band scroll-mt-16 border-t border-ink-950/10 bg-paper-alt">
       <div className="shell">
         <SectionHeading eyebrow={p.eyebrow} title={p.title} lead={p.lead} />
         <div className="pl-frame mt-8 lg:mt-10">

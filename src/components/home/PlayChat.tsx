@@ -18,7 +18,8 @@ const ROWS = [...SLOTS, '17:30']
  * booking view beside it where the new booking lands. Sample shop and data;
  * nothing is sent anywhere. The chat starts when it scrolls into view.
  */
-export function PlayChat() {
+/** `onProductPage` drops the link to /ai-booking/ when the demo already sits there. */
+export function PlayChat({ onProductPage = false }: { onProductPage?: boolean }) {
   const { t, lang } = useI18n()
   const c = t.play.chat
   const b = c.bot
@@ -159,7 +160,7 @@ export function PlayChat() {
   const onSat = booked?.day.id === c.days[1].id
 
   return (
-    <section id="ai-booking-demo" className="band border-t border-ink-950/10">
+    <section id="ai-booking-demo" className="band scroll-mt-16 border-t border-ink-950/10">
       <div className="shell">
         <SectionHeading eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
         <div className="pl-chat-grid mt-8 lg:mt-10">
@@ -226,10 +227,12 @@ export function PlayChat() {
               <button type="button" className="pl-line" onClick={reset}>
                 {c.reset}
               </button>
-              <a href={pageHref(lang, 'ai-booking/')} className="link-more">
-                {c.cta}
-                <ArrowRight size={14} aria-hidden="true" />
-              </a>
+              {onProductPage ? null : (
+                <a href={pageHref(lang, 'ai-booking/')} className="link-more">
+                  {c.cta}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </a>
+              )}
             </div>
             <span className="pl-mini">{c.caption}</span>
           </div>

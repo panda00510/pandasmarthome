@@ -38,7 +38,8 @@ export const homePage: Content['homePage'] = {
     smartHomeLead:
       'Whole-home local automation for Singapore HDB, BTO, condo and landed homes — lighting, aircon, curtains, locks and sensors on one local controller, with no monthly fee and an interactive 3D showroom to try before you renovate.',
     smartHomeCta: 'Explore Panda Smart Home',
-    showroomCta: 'Try the 3D showroom',
+    showroomCta: 'Try the 3D flat',
+    tryCta: 'Try it',
     controlBadge: '01 · Meeting room control',
     signageBadge: '02 · Digital signage',
     softwareBadge: '03 · WhatsApp AI booking',

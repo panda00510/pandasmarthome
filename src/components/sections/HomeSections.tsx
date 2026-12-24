@@ -1,10 +1,9 @@
-import { ArrowRight, Box, ChevronDown, MessageCircle, Monitor, SlidersHorizontal } from 'lucide-react'
+import { ArrowRight, ChevronDown, MessageCircle, Monitor, Play, SlidersHorizontal } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { findGuide } from '../../content/guides'
 import { Button, SectionHeading } from '../ui'
 import { homeFaqItems } from '../../content/faqGroups'
 import { pageHref, useI18n } from '../../i18n/context'
-import { showroomHref } from '../../lib/showroom'
 import { HOME_TYPE_PAGES } from '../../lib/homes'
 
 /** One guide per line of work: meeting room control, WhatsApp booking, smart home. */
@@ -25,6 +24,8 @@ type ServiceRow = {
   price: string
   priceNote: string
   cta: string
+  /** The product page's own demo, for systems whose demo is not on the home page. */
+  tryHref?: string
 }
 
 function formatFromPrice(template: string, amountSgd: number) {
@@ -75,11 +76,12 @@ export function SystemsSection() {
       price: formatFromPrice(t.software.priceFrom, t.software.packages[0].priceSgd),
       priceNote: t.software.priceLabel,
       cta: t.software.homeCta,
+      tryHref: `${pageHref(lang, 'ai-booking/')}#ai-booking-demo`,
     },
   ]
 
   return (
-    <section id="systems" className="band border-t border-ink-950/10 bg-paper-alt">
+    <section id="systems" className="band border-t border-ink-950/10">
       <div className="shell">
         <SectionHeading eyebrow={s.eyebrow} title={s.title} />
 
@@ -89,11 +91,10 @@ export function SystemsSection() {
             {rows.map((row) => {
               const Icon = row.icon
               return (
-                <li key={row.key}>
-                  <a
-                    href={row.href}
-                    className="group grid gap-4 p-5 transition-colors hover:bg-paper-alt/65 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_14rem] lg:items-center lg:gap-8 lg:px-7 lg:py-6"
-                  >
+                <li
+                  key={row.key}
+                  className="group relative grid gap-4 p-5 transition-colors hover:bg-paper-alt/65 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_14rem] lg:items-center lg:gap-8 lg:px-7 lg:py-6"
+                >
                     <div className="flex items-start gap-3.5">
                       <span className="icon-tile mt-0.5 h-9! w-9! shrink-0">
                         <Icon size={16} aria-hidden="true" />
@@ -101,7 +102,10 @@ export function SystemsSection() {
                       <div className="min-w-0">
                         <span className="text-[0.75rem] font-medium text-ink-500">{row.badge}</span>
                         <h3 className="title-group mt-0.5 text-ink-950 transition-colors group-hover:text-brand">
-                          {row.title}
+                          {/* The whole row opens the page; only the try link sits above it. */}
+                          <a href={row.href} className="after:absolute after:inset-0 after:content-['']">
+                            {row.title}
+                          </a>
                         </h3>
                       </div>
                     </div>
@@ -125,12 +129,23 @@ export function SystemsSection() {
                         <p className="text-[0.6875rem] font-medium text-ink-500">{row.priceNote}</p>
                         <p className="price-figure mt-0.5 text-[1.125rem] leading-tight whitespace-nowrap text-ink-950">{row.price}</p>
                       </div>
-                      <span className="link-more min-h-0 shrink-0 text-[0.8125rem] whitespace-nowrap">
-                        {row.cta}
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </span>
+                      <div className="flex shrink-0 items-center gap-2 lg:flex-col lg:items-end lg:gap-1.5">
+                        {row.tryHref ? (
+                          <a
+                            href={row.tryHref}
+                            className="relative z-10 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand/30 bg-brand/5 px-3 text-[0.8125rem] font-semibold whitespace-nowrap text-brand transition-colors hover:border-brand hover:bg-brand/10"
+                          >
+                            <Play size={12} aria-hidden="true" />
+                            {s.tryCta}
+                            <span className="sr-only">: {row.title}</span>
+                          </a>
+                        ) : null}
+                        <span className="link-more min-h-0 shrink-0 text-[0.8125rem] whitespace-nowrap" aria-hidden="true">
+                          {row.cta}
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </span>
+                      </div>
                     </div>
-                  </a>
                 </li>
               )
             })}
@@ -165,8 +180,8 @@ export function SystemsSection() {
               {s.smartHomeCta}
               <ArrowRight size={16} aria-hidden="true" />
             </Button>
-            <Button as="a" href={showroomHref(lang)} variant="secondary" size="md" className="w-full">
-              <Box size={15} aria-hidden="true" className="text-brand" />
+            <Button as="a" href={`${pageHref(lang, 'smart-home/')}#smart-home-demo`} variant="secondary" size="md" className="w-full">
+              <Play size={14} aria-hidden="true" className="text-brand" />
               {s.showroomCta}
             </Button>
           </div>

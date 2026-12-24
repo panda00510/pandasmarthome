@@ -39,12 +39,12 @@ Real screens of our own software, captured on our own machines from the product 
 
 ### 1a-2b. Playable home page (since 2026-12-24)
 
-The home page's first screen is a 3D function hall drawn in the browser with three.js (MIT licence, bundled from npm) by `src/demo/hall.js`, written for this site. The LED slides, sponsor names, programme and room are made up; the tablet beside it copies the layout and wording of Panda Control's venue theme and shows sample data. The signage, booking chat and HDB flat sections below it are drawn in HTML or come from our own 3D showroom.
+The home page's first screen is a 3D function hall drawn in the browser with three.js (MIT licence, bundled from npm) by `src/demo/hall.js`, written for this site. The LED slides, sponsor names, programme and room are made up; the tablet beside it copies the layout and wording of Panda Control's venue theme and shows sample data. The signage section below it is drawn in HTML. The booking chat demo now sits on the AI booking page and the HDB flat demo (our own 3D showroom) on the smart home page.
 
 | Files | Where used | How it was made |
 | --- | --- | --- |
 | `play-hall-{960,1600}.webp`, `play-hall-phone-780.webp` | Home page hero, shown until the 3D view is ready | Still frames of the same 3D hall (`src/demo/hall.js`) rendered in a headless browser at 1600×888 and 780×480 |
-| `src/demo/tex/oak.webp`, `plaster_n.webp`, `fabric_n.webp`, `fabric_r.webp` | Stage floor, walls and fabric panels of the 3D hall | Copies of the showroom's CC0 `oak`, `plaster` and `fabric` texture sets (section 6) |
+| `src/demo/tex/oak.webp`, `plaster_n.webp`, `fabric_n.webp`, `fabric_r.webp` | Stage floor, walls and fabric panels of the 3D hall | Copies of the showroom's CC0 `oak`, `plaster` and `fabric` texture sets (section 6); `plaster_n` re-encoded as WebP quality 80 on 2026-12-24 |
 
 ### 1a-3. Generated photographs (record kept)
 
