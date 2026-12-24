@@ -124,11 +124,13 @@ export const play: Content['play'] = {
       { id: 'wash', name: 'Wash & blow-dry', min: 30, price: '$22' },
     ],
     days: [
-      { id: 'fri', label: 'Fri 26' },
-      { id: 'sat', label: 'Sat 27' },
-      { id: 'mon', label: 'Mon 29' },
+      { id: 'fri', label: 'Fri 26 Dec' },
+      { id: 'sat', label: 'Sat 27 Dec' },
+      { id: 'mon', label: 'Mon 29 Dec' },
     ],
     staffName: 'Amy',
+    /** Slot buttons as the bot shows them, for 14:00, 15:00 and 16:30. */
+    slotLabels: ['2:00 PM', '3:00 PM', '4:30 PM'],
     bot: {
       welcome: 'Hi! 👋 Welcome to {shop}. What would you like to do?\n(中文: 回复 中文)',
       pickService: 'Which service would you like?\n\n💡 Faster: just type it in one go, e.g. “haircut tomorrow 3pm”.',
@@ -149,7 +151,7 @@ export const play: Content['play'] = {
       btnCancel: 'Cancel',
     },
     calTitle: 'Shop view · bookings',
-    calDay: 'Sat 27',
+    calDay: 'Sat 27 Dec',
     calAdded: '{date} (added)',
     newBooking: 'New · you',
     taken: [

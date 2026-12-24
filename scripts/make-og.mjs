@@ -172,17 +172,18 @@ if (process.platform !== 'darwin') {
 
   // Product pages show a real screen of the product (sample data), the same
   // picture as the page hero, in the right-hand panel instead of line art.
-  const photo = (name) => fileURLToPath(new URL(`../src/assets/photos/${name}-800.webp`, import.meta.url))
+  // Chinese cards use the Chinese screen of the same product (`<name>-zh-800.webp`).
+  const photo = (name, lang) => fileURLToPath(new URL(`../src/assets/photos/${name}${lang === 'zh' ? '-zh' : ''}-800.webp`, import.meta.url))
   const SHOTS = {
-    home: photo('hero-panda-control'),
-    'room-control': photo('hero-panda-control'),
-    signage: photo('hero-signage'),
-    'ai-booking': photo('hero-ai-booking'),
+    home: 'hero-panda-control',
+    'room-control': 'hero-panda-control',
+    signage: 'hero-signage',
+    'ai-booking': 'hero-ai-booking',
   }
-  const withShot = async (png, key) => {
+  const withShot = async (png, key, lang) => {
     if (!SHOTS[key]) return png
     // 2x canvas: the panel is x 740..1200 at 1x.
-    const shot = await sharp(await sharp(SHOTS[key]).trim({ threshold: 18 }).toBuffer()).resize(2 * 440, 2 * 590, { fit: 'contain', background: '#f1f3f1' }).png().toBuffer()
+    const shot = await sharp(await sharp(photo(SHOTS[key], lang)).trim({ threshold: 18 }).toBuffer()).resize(2 * 440, 2 * 590, { fit: 'contain', background: '#f1f3f1' }).png().toBuffer()
     return sharp(png).composite([{ input: shot, left: 2 * 750, top: 2 * 20 }]).png().toBuffer()
   }
 
@@ -222,7 +223,7 @@ if (process.platform !== 'darwin') {
       const name = ogImagePath(key, lang).slice(1)
       await write(
         name,
-        await sharp(await withShot(await sharp(Buffer.from(card(lang, key, c)), { density: 144 }).png().toBuffer(), key))
+        await sharp(await withShot(await sharp(Buffer.from(card(lang, key, c)), { density: 144 }).png().toBuffer(), key, lang))
           .resize(1200, 630, { fit: 'fill' })
           .png({ compressionLevel: 9, palette: true })
           .toBuffer(),

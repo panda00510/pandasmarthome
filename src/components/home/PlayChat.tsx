@@ -7,7 +7,7 @@ import { fill, nowHHMM } from './usePlay'
 
 type Msg = { id: number; who: 'in' | 'out'; text: string; time: string }
 type Act = { label: string; sub?: string; go: () => void }
-type Pick = { svc?: { name: string; price: string }; day?: { id: string; label: string }; time?: string }
+type Pick = { svc?: { name: string; price: string }; day?: { id: string; label: string }; time?: string; timeLabel?: string }
 
 const SLOTS = ['14:00', '15:00', '16:30']
 const ROWS = [...SLOTS, '17:30']
@@ -65,7 +65,7 @@ export function PlayChat() {
 
   const vals = () => {
     const p = pick.current
-    return { service: p.svc?.name ?? '', date: p.day?.label ?? '', time: p.time ?? '', staff: c.staffName, price: p.svc?.price ?? '' }
+    return { service: p.svc?.name ?? '', date: p.day?.label ?? '', time: p.timeLabel ?? p.time ?? '', staff: c.staffName, price: p.svc?.price ?? '' }
   }
   const welcome = () => {
     push('in', fill(b.welcome, { shop: c.shop }))
@@ -96,7 +96,8 @@ export function PlayChat() {
     const sat = pick.current.day?.id === 'sat'
     const free = SLOTS.filter((tm) => !(sat && c.taken.some((x) => x.time === tm && x.staff === c.staffName)))
     push('in', fill(b.pickSlot, vals()))
-    offer(free.map((tm) => ({ label: tm, next: () => ((pick.current.time = tm), confirm()) })))
+    const label = (tm: string) => c.slotLabels[SLOTS.indexOf(tm)] ?? tm
+    offer(free.map((tm) => ({ label: label(tm), next: () => ((pick.current.time = tm), (pick.current.timeLabel = label(tm)), confirm()) })))
   }
   const confirm = () => {
     push('in', fill(b.confirm, vals()))

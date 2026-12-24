@@ -23,6 +23,9 @@ import type { LucideIcon } from 'lucide-react'
 import signage480 from '../../assets/photos/hero-signage-480.webp'
 import signage800 from '../../assets/photos/hero-signage-800.webp'
 import signage1200 from '../../assets/photos/hero-signage-1200.webp'
+import signageZh480 from '../../assets/photos/hero-signage-zh-480.webp'
+import signageZh800 from '../../assets/photos/hero-signage-zh-800.webp'
+import signageZh1200 from '../../assets/photos/hero-signage-zh-1200.webp'
 import { FeatureCard } from '../FeatureCard'
 import { Button, SectionHeading } from '../ui'
 import { findGuide } from '../../content/guides'
@@ -135,8 +138,12 @@ export function SignagePage() {
             </div>
             <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-card border border-ink-950/12 bg-paper-alt lg:max-w-none">
               <img
-                src={signage800}
-                srcSet={`${signage480} 480w, ${signage800} 800w, ${signage1200} 1200w`}
+                src={lang === 'zh' ? signageZh800 : signage800}
+                srcSet={
+                  lang === 'zh'
+                    ? `${signageZh480} 480w, ${signageZh800} 800w, ${signageZh1200} 1200w`
+                    : `${signage480} 480w, ${signage800} 800w, ${signage1200} 1200w`
+                }
                 sizes="(min-width: 1024px) 44vw, 100vw"
                 width={1200}
                 height={900}

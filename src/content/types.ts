@@ -812,6 +812,7 @@ export type Play = {
     services: { id: string; name: string; min: number; price: string }[]
     days: { id: string; label: string }[]
     staffName: string
+    slotLabels: string[]
     /** Bot lines, from the product's own copy. {shop} {service} {date} {time} {staff} {price} {min} */
     bot: {
       welcome: string

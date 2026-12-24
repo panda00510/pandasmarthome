@@ -3,6 +3,9 @@ import type { LucideIcon } from 'lucide-react'
 import aiBooking480 from '../../assets/photos/hero-ai-booking-480.webp'
 import aiBooking800 from '../../assets/photos/hero-ai-booking-800.webp'
 import aiBooking1200 from '../../assets/photos/hero-ai-booking-1200.webp'
+import aiBookingZh480 from '../../assets/photos/hero-ai-booking-zh-480.webp'
+import aiBookingZh800 from '../../assets/photos/hero-ai-booking-zh-800.webp'
+import aiBookingZh1200 from '../../assets/photos/hero-ai-booking-zh-1200.webp'
 import { ProjectBrief } from '../ProjectBrief'
 import { Button } from '../ui'
 import { enquiryHref } from '../../lib/whatsapp'
@@ -59,8 +62,12 @@ export function SoftwarePage() {
             </div>
             <figure className="mx-auto w-full max-w-sm overflow-hidden rounded-card border border-ink-950/12 bg-paper-alt lg:max-w-md">
               <img
-                src={aiBooking800}
-                srcSet={`${aiBooking480} 480w, ${aiBooking800} 800w, ${aiBooking1200} 1200w`}
+                src={lang === 'zh' ? aiBookingZh800 : aiBooking800}
+                srcSet={
+                  lang === 'zh'
+                    ? `${aiBookingZh480} 480w, ${aiBookingZh800} 800w, ${aiBookingZh1200} 1200w`
+                    : `${aiBooking480} 480w, ${aiBooking800} 800w, ${aiBooking1200} 1200w`
+                }
                 sizes="(min-width: 1024px) 36vw, 90vw"
                 width={1200}
                 height={1600}

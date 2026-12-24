@@ -14,6 +14,9 @@ import type { LucideIcon } from 'lucide-react'
 import controlShot480 from '../../assets/photos/hero-panda-control-480.webp'
 import controlShot800 from '../../assets/photos/hero-panda-control-800.webp'
 import controlShot1200 from '../../assets/photos/hero-panda-control-1200.webp'
+import controlShotZh480 from '../../assets/photos/hero-panda-control-zh-480.webp'
+import controlShotZh800 from '../../assets/photos/hero-panda-control-zh-800.webp'
+import controlShotZh1200 from '../../assets/photos/hero-panda-control-zh-1200.webp'
 import { FeatureCard } from '../FeatureCard'
 import { Button, SectionHeading } from '../ui'
 import { findGuide } from '../../content/guides'
@@ -104,8 +107,12 @@ export function ControlPage() {
             </div>
             <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-card border border-ink-950/12 bg-paper-alt lg:max-w-none">
               <img
-                src={controlShot800}
-                srcSet={`${controlShot480} 480w, ${controlShot800} 800w, ${controlShot1200} 1200w`}
+                src={lang === 'zh' ? controlShotZh800 : controlShot800}
+                srcSet={
+                  lang === 'zh'
+                    ? `${controlShotZh480} 480w, ${controlShotZh800} 800w, ${controlShotZh1200} 1200w`
+                    : `${controlShot480} 480w, ${controlShot800} 800w, ${controlShot1200} 1200w`
+                }
                 sizes="(min-width: 1024px) 44vw, 100vw"
                 width={1200}
                 height={675}
