@@ -1,9 +1,10 @@
 @import 'tailwindcss';
 
 /* ==========================================================================
-   Panda Smart — "Tropical Monograph" Design System
-   Sunlit travertine limestone, deep botanical forest, and burnished brass.
-   Editorial serif display paired with Inter body and monospace spec indices.
+   Panda Smart — Clean Engineering Design System
+   Crisp white & cool light grey surfaces, graphite ink, and calm jade green.
+   Modern sans-serif hierarchy with tabular monospace used strictly for specs
+   and prices — zero decorative brass, italics or template numbering.
    ========================================================================== */
 
 /* --- Webfont: Inter (SIL Open Font License 1.1), self-hosted, no hotlinking --- */
@@ -29,59 +30,59 @@
 }
 
 @theme {
-  /* ---- Brand palette: Tropical Monograph ---------------------------------
-     Warm travertine and sandstone carry the architectural daylight surfaces;
-     deep botanical forest anchors the dark bands and primary ink; heritage
-     jade and burnished architectural brass provide quiet structural accents. */
+  /* ---- Brand palette: Clean Engineering ----------------------------------
+     Crisp daylight white and cool neutral grey carry all main surfaces;
+     graphite ink anchors headings and body text; calm jade green marks
+     primary actions and active states without visual noise. */
 
-  --color-ink-50: #f7f3ec;
-  --color-ink-100: #ece5d8;
-  --color-ink-200: #d8cfc0;
-  --color-ink-300: #c2cbc4;
-  --color-ink-400: #96a39b;
-  --color-ink-500: #5a645d;
-  --color-ink-600: #465049;
-  --color-ink-700: #323c36;
-  --color-ink-800: #212c26;
-  --color-ink-900: #18231e;
-  --color-ink-950: #14221c;
+  --color-ink-50: #f7f8f7;
+  --color-ink-100: #eef1ef;
+  --color-ink-200: #dde2df;
+  --color-ink-300: #c5ccc8;
+  --color-ink-400: #8d9791;
+  --color-ink-500: #636e68;
+  --color-ink-600: #4d5752;
+  --color-ink-700: #39423d;
+  --color-ink-800: #262e2a;
+  --color-ink-900: #1a201d;
+  --color-ink-950: #101512;
 
-  /* Heritage botanical jade — rich architectural green, never neon. */
-  --color-bamboo-50: #edf4ef;
-  --color-bamboo-100: #d5e5da;
-  --color-bamboo-200: #accbb8;
-  --color-bamboo-300: #87be9f;
-  --color-bamboo-400: #4d9472;
-  --color-bamboo-500: #256e51;
-  --color-bamboo-600: #1b5941;
-  --color-bamboo-700: #164835;
-  --color-bamboo-800: #11392a;
-  --color-bamboo-900: #0c291e;
+  /* Calm engineering jade — grounded, trustworthy, never neon. */
+  --color-bamboo-50: #eef5f1;
+  --color-bamboo-100: #d8e8df;
+  --color-bamboo-200: #b2d1c1;
+  --color-bamboo-300: #7eb097;
+  --color-bamboo-400: #44886a;
+  --color-bamboo-500: #186a49;
+  --color-bamboo-600: #0f5c3e;
+  --color-bamboo-700: #0c4b33;
+  --color-bamboo-800: #0a3c29;
+  --color-bamboo-900: #072c1e;
 
-  /* Burnished architectural brass — warm hardware & lighting accent. */
-  --color-ember-300: #e5c48c;
-  --color-ember-400: #c8964e;
-  --color-ember-500: #855720;
-  --color-ember-600: #784d1a;
+  /* Secondary neutral/slate-jade tokens (retires decorative brass/gold). */
+  --color-ember-300: #b8d3c5;
+  --color-ember-400: #5d7e6e;
+  --color-ember-500: #4e5d56;
+  --color-ember-600: #3b4741;
 
   /* Primary brand green. */
-  --color-brand: #18523c;
+  --color-brand: #0f5c3e;
 
-  /* Warm architectural limestone & sandstone surfaces. */
-  --color-paper: #f4efe6;
-  --color-paper-alt: #eae2d4;
-  --color-surface: #fcfaf6;
+  /* Clean daylight white & cool light grey surfaces. */
+  --color-paper: #ffffff;
+  --color-paper-alt: #f5f6f5;
+  --color-surface: #ffffff;
 
   /* ---- Typography --------------------------------------------------------
-     Display: refined architectural editorial serif (zero external CDN).
-     Body: Inter (self-hosted variable) + native CJK sans.
-     Mono: technical architectural indices, protocols, spec labels.          */
+     Display & body: crisp Inter variable + native CJK sans.
+     Mono: strictly for prices, protocols, dimensions and spec values.       */
   --font-display:
-    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
-    'Times New Roman', 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+    'InterVariable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
   --font-display-zh:
-    'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC',
-    'Iowan Old Style', Georgia, serif;
+    'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB', 'Source Han Sans SC',
+    'Noto Sans SC', 'Microsoft YaHei', 'InterVariable', ui-sans-serif, sans-serif;
   --font-sans:
     'InterVariable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB',
@@ -101,16 +102,14 @@
   --text-hero--line-height: 1.05;
   --text-hero--letter-spacing: -0.02em;
 
-  /* ---- Architectural radii & crisp elevation ----------------------------- */
-  --radius-card: 0.25rem;
-  --radius-panel: 0.375rem;
+  /* ---- Crisp industrial radii & subtle elevation ------------------------- */
+  --radius-card: 0.375rem;
+  --radius-panel: 0.5rem;
 
-  --shadow-soft:
-    0 1px 0 rgb(20 34 28 / 0.05),
-    0 8px 24px -18px rgb(20 34 28 / 0.16);
+  --shadow-soft: 0 1px 2px rgb(16 21 18 / 0.04);
   --shadow-lift:
-    0 2px 4px rgb(20 34 28 / 0.06),
-    0 20px 40px -24px rgb(20 34 28 / 0.24);
+    0 1px 3px rgb(16 21 18 / 0.06),
+    0 12px 28px -16px rgb(16 21 18 / 0.16);
   --shadow-stage:
     0 28px 72px -32px rgb(9 16 13 / 0.55),
     0 0 0 1px rgb(244 239 230 / 0.12);
@@ -464,78 +463,79 @@
     }
   }
 
-  /* Starting prices on the product pages: the display face, not the mono indices. */
+  /* Starting prices on product pages: crisp tabular sans. */
   .price-figure {
     font-family: var(--font-display);
-    font-size: 2rem;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
   }
   html:lang(zh) .price-figure {
     font-family: var(--font-display-zh);
   }
 
-  /* ---- Editorial Serif Type Scale ----------------------------------------
-     Display and section headings switch to refined serif with airy authority,
-     creating unmistakable contrast against the Inter body & monospace specs. */
+  /* ---- Modern Sans Type Scale --------------------------------------------
+     Tight tracking and clear weight contrast instead of ornamental serifs. */
   .title-display {
     font-family: var(--font-display);
-    font-size: 2.25rem;
-    line-height: 1.07;
-    font-weight: 400;
-    letter-spacing: -0.022em;
+    font-size: 2rem;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   .title-section {
     font-family: var(--font-display);
-    font-size: 1.75rem;
-    line-height: 1.13;
-    font-weight: 400;
-    letter-spacing: -0.018em;
+    font-size: 1.625rem;
+    line-height: 1.16;
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
   .title-article {
     font-family: var(--font-display);
-    font-size: 1.95rem;
-    line-height: 1.12;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-size: 1.85rem;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   .text-lead {
     font-size: 1rem;
-    line-height: 1.68;
+    line-height: 1.65;
   }
   .title-group {
     font-family: var(--font-display);
-    font-size: 1.375rem;
-    line-height: 1.24;
-    font-weight: 500;
-    letter-spacing: -0.012em;
+    font-size: 1.25rem;
+    line-height: 1.28;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   .title-card {
     font-family: var(--font-display);
-    font-size: 1.1875rem;
-    line-height: 1.26;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
   @media (width >= 640px) {
     .title-group {
-      font-size: 1.5rem;
+      font-size: 1.375rem;
     }
     .title-display {
-      font-size: 3rem;
-      line-height: 1.05;
+      font-size: 2.625rem;
+      line-height: 1.08;
     }
     .title-section {
-      font-size: 2.25rem;
-      line-height: 1.1;
+      font-size: 2rem;
+      line-height: 1.14;
     }
     .title-article {
-      font-size: 2.5rem;
-      line-height: 1.1;
+      font-size: 2.25rem;
+      line-height: 1.14;
     }
     .text-lead {
       font-size: 1.0625rem;
@@ -543,13 +543,13 @@
   }
   @media (width >= 1024px) {
     .title-display {
-      font-size: 3.5rem;
+      font-size: 3rem;
     }
     .title-article {
-      font-size: 2.75rem;
+      font-size: 2.5rem;
     }
     .text-lead {
-      font-size: 1.125rem;
+      font-size: 1.0625rem;
     }
   }
   html:lang(zh) .title-display,
@@ -558,32 +558,27 @@
   html:lang(zh) .title-group,
   html:lang(zh) .title-card {
     font-family: var(--font-display-zh);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
-  /* Icon tile on light surfaces: sharp architectural brass-tinted square. */
+  /* Subtle icon tile on light surfaces. */
   .icon-tile {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.25rem;
-    background: var(--color-paper);
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.375rem;
+    background: var(--color-bamboo-50);
     color: var(--color-brand);
-    box-shadow: inset 0 0 0 1px rgb(20 34 28 / 0.14);
-    transition:
-      background-color 0.25s var(--ease-out-soft),
-      color 0.25s var(--ease-out-soft),
-      box-shadow 0.25s var(--ease-out-soft);
+    box-shadow: inset 0 0 0 1px rgb(15 92 62 / 0.12);
+    transition: background-color 0.2s var(--ease-out-soft);
   }
   a:hover .icon-tile,
   a:focus-visible .icon-tile {
-    background: var(--color-ink-950);
-    color: var(--color-paper);
-    box-shadow: inset 0 0 0 1px var(--color-ink-950);
+    background: var(--color-bamboo-100);
   }
 
   /* Editorial arrow link. */
@@ -668,13 +663,12 @@
       linear-gradient(165deg, #1a2c24 0%, var(--color-ink-950) 100%);
   }
 
-  /* Warm architectural drafting-paper stage behind product & blueprint drawings. */
+  /* Clean neutral drafting stage behind product & blueprint drawings. */
   .art-stage {
     background:
-      radial-gradient(80% 70% at 50% 45%, rgb(252 250 246 / 0.96), transparent 76%),
-      linear-gradient(to right, rgb(20 34 28 / 0.045) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(to bottom, rgb(20 34 28 / 0.045) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(160deg, #f7f3eb 0%, #ede6d8 100%);
+      linear-gradient(to right, rgb(16 21 18 / 0.04) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(to bottom, rgb(16 21 18 / 0.04) 1px, transparent 1px) 0 0 / 24px 24px,
+      #f6f7f6;
   }
 
   /* Crisp top bevel on deep forest panels. */
@@ -684,42 +678,27 @@
       0 0 0 1px rgb(244 239 230 / 0.11);
   }
 
-  /* Architectural brass-tinted hairline separator on dark sections. */
+  /* Clean subtle divider on dark sections. */
   .hairline-dark {
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgb(244 239 230 / 0.12) 16%,
-      rgb(200 150 78 / 0.55) 50%,
-      rgb(244 239 230 / 0.12) 84%,
-      transparent 100%
-    );
+    background: rgb(255 255 255 / 0.12);
   }
 
-  /* Monospace architectural eyebrow label. */
+  /* Quiet section eyebrow label — no leading dash or loud ALL-CAPS mono. */
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.625rem;
-    font-family: var(--font-mono);
-    font-size: 0.71875rem;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--color-ember-500);
-  }
-  p.eyebrow::before {
-    content: '';
-    width: 1.5rem;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.85;
+    letter-spacing: 0.01em;
+    color: var(--color-brand);
   }
   html:lang(zh) .eyebrow {
     font-family: var(--font-zh);
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
   }
 
   /* ---- Deep forest architectural drafting background ---------------------- */

@@ -49,9 +49,12 @@ const numeral = (i: number) => String(i + 1).padStart(2, '0')
 
 function Chips({ items }: { items: string[] }) {
   return (
-    <ul className="mt-auto flex flex-wrap gap-2 pt-5">
+    <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
       {items.map((item) => (
-        <li key={item} className="rounded-full bg-ink-50 px-3 py-1.5 text-[0.8125rem] font-medium text-ink-700 ring-1 ring-ink-200">
+        <li
+          key={item}
+          className="rounded-[6px] border border-ink-950/10 bg-paper-alt px-2.5 py-1 text-[0.8125rem] font-medium text-ink-700"
+        >
           {item}
         </li>
       ))}
@@ -99,18 +102,21 @@ export function ControlPage() {
               </div>
             </div>
             <figure className="plate-frame mx-auto w-full max-w-xl lg:max-w-none">
-              <div className="art-stage relative aspect-[16/10] w-full overflow-hidden rounded-[2px]">
+              <div className="art-stage relative aspect-[16/10] w-full overflow-hidden rounded-[6px]">
                 <MeetingRoomArt labels={t.homePage.heroArt} />
                 <PhotoTag className="top-3! bottom-auto! left-3! z-10">{t.products.illustration}</PhotoTag>
               </div>
             </figure>
           </div>
 
-          <div className="mt-10 border-t border-ink-950/12 pt-6 lg:mt-12">
-            <h2 className="font-mono text-xs font-semibold tracking-[0.14em] text-ember-500 uppercase">{c.whoTitle}</h2>
+          <div className="mt-10 border-t border-ink-950/10 pt-6 lg:mt-12">
+            <h2 className="text-[0.8125rem] font-semibold text-ink-600">{c.whoTitle}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {c.audiences.map((name) => (
-                <li key={name} className="rounded-[2px] border border-ink-950/14 bg-surface px-3 py-1.5 text-[0.8125rem] font-medium text-ink-800">
+                <li
+                  key={name}
+                  className="rounded-[6px] border border-ink-950/12 bg-surface px-3 py-1.5 text-[0.8125rem] font-medium text-ink-800"
+                >
                   {name}
                 </li>
               ))}
@@ -168,7 +174,7 @@ export function ControlPage() {
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-[2px] border border-ink-950/12 bg-paper px-2.5 py-1.5 text-[0.875rem] leading-snug text-ink-800"
+                      className="rounded-[6px] border border-ink-950/10 bg-paper-alt px-2.5 py-1.5 text-[0.8125rem] leading-snug text-ink-800"
                     >
                       {item}
                     </li>
@@ -252,7 +258,7 @@ export function ControlPage() {
                   </h3>
                   <p className={`mt-2 text-[0.9375rem] leading-relaxed ${featured ? 'text-ink-200' : 'text-ink-600'}`}>{item.body}</p>
                   <p className={`mt-auto border-t pt-5 ${featured ? 'border-paper/15' : 'border-ink-950/10'}`}>
-                    <span className={`block text-xs font-semibold tracking-wide uppercase ${featured ? 'text-ember-300' : 'text-ink-500'}`}>
+                    <span className={`block text-[0.75rem] font-medium ${featured ? 'text-paper/75' : 'text-ink-500'}`}>
                       {c.priceLabel}
                     </span>
                     <span className={`price-figure mt-1.5 block ${featured ? 'text-paper' : 'text-ink-950'}`}>

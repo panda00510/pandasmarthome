@@ -11,18 +11,16 @@ type ButtonSize = 'sm' | 'md' | 'lg'
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    'bg-ink-950 text-paper border border-ink-950 hover:bg-brand hover:border-brand',
+    'bg-ink-950 text-white border border-ink-950 hover:bg-brand hover:border-brand',
   accent:
-    'bg-brand text-surface border border-brand hover:bg-ink-950 hover:border-ink-950',
+    'bg-brand text-white border border-brand hover:bg-bamboo-700 hover:border-bamboo-700',
   secondary:
-    'bg-surface text-ink-950 border border-ink-950/24 hover:border-ink-950 hover:bg-white',
-  ghost: 'text-ink-700 hover:text-ink-950 hover:bg-ink-950/[0.06]',
-  inverse: 'bg-paper text-ink-950 border border-paper hover:bg-surface',
-  /** Primary action on deep botanical forest bands: warm travertine cream with deep forest ink. */
-  glow: 'bg-paper text-ink-950 border border-paper shadow-glow hover:bg-ember-300 hover:border-ember-300',
-  /** Secondary action on deep forest bands: crisp warm hairline outline. */
+    'bg-white text-ink-950 border border-ink-950/18 hover:border-ink-950/45 hover:bg-paper-alt',
+  ghost: 'text-ink-700 hover:text-ink-950 hover:bg-ink-950/[0.05]',
+  inverse: 'bg-white text-ink-950 border border-white hover:bg-ink-50',
+  glow: 'bg-white text-ink-950 border border-white hover:bg-ink-100',
   outlineDark:
-    'border border-paper/30 bg-transparent text-paper hover:border-ember-300 hover:bg-paper/[0.08]',
+    'border border-white/28 bg-transparent text-white hover:border-white/60 hover:bg-white/10',
 }
 
 const SIZES: Record<ButtonSize, string> = {
@@ -61,7 +59,7 @@ export function Button<T extends ElementType = 'button'>({
 export function PhotoTag({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <span
-      className={`pointer-events-none absolute bottom-2.5 left-2.5 z-10 rounded-[2px] border border-paper/20 bg-ink-950/84 px-2 py-0.5 font-mono text-[0.625rem] leading-5 font-medium tracking-[0.08em] text-paper uppercase backdrop-blur-sm ${className}`}
+      className={`pointer-events-none absolute bottom-2.5 left-2.5 z-10 rounded-[4px] border border-white/15 bg-ink-950/78 px-2 py-0.5 text-[0.6875rem] leading-5 font-medium text-white backdrop-blur-sm ${className}`}
     >
       {children}
     </span>

@@ -76,9 +76,12 @@ const numeral = (i: number) => String(i + 1).padStart(2, '0')
 
 function Chips({ items }: { items: string[] }) {
   return (
-    <ul className="mt-auto flex flex-wrap gap-2 pt-5">
+    <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
       {items.map((item) => (
-        <li key={item} className="rounded-full bg-ink-50 px-3 py-1.5 text-[0.8125rem] font-medium text-ink-700 ring-1 ring-ink-200">
+        <li
+          key={item}
+          className="rounded-[6px] border border-ink-950/10 bg-paper-alt px-2.5 py-1 text-[0.8125rem] font-medium text-ink-700"
+        >
           {item}
         </li>
       ))}
@@ -137,11 +140,14 @@ export function SignagePage() {
             </div>
           </div>
 
-          <div className="mt-10 border-t border-ink-950/12 pt-6 lg:mt-12">
-            <h2 className="font-mono text-xs font-semibold tracking-[0.14em] text-ember-500 uppercase">{s.whoTitle}</h2>
+          <div className="mt-10 border-t border-ink-950/10 pt-6 lg:mt-12">
+            <h2 className="text-[0.8125rem] font-semibold text-ink-600">{s.whoTitle}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {s.audiences.map((name) => (
-                <li key={name} className="rounded-[2px] border border-ink-950/14 bg-surface px-3 py-1.5 text-[0.8125rem] font-medium text-ink-800">
+                <li
+                  key={name}
+                  className="rounded-[6px] border border-ink-950/12 bg-surface px-3 py-1.5 text-[0.8125rem] font-medium text-ink-800"
+                >
                   {name}
                 </li>
               ))}
@@ -166,9 +172,12 @@ export function SignagePage() {
                     <h3 className="title-card text-ink-950">{use.title}</h3>
                   </div>
                   <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-600">{use.body}</p>
-                  <ul className="mt-auto flex flex-wrap gap-2 pt-4">
+                  <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
                     {use.uses.map((item) => (
-                      <li key={item} className="rounded-[2px] border border-ink-950/12 bg-paper px-2.5 py-1 text-[0.8125rem] text-ink-800">
+                      <li
+                        key={item}
+                        className="rounded-[6px] border border-ink-950/10 bg-paper-alt px-2.5 py-1 text-[0.8125rem] text-ink-700"
+                      >
                         {item}
                       </li>
                     ))}
@@ -300,7 +309,7 @@ export function SignagePage() {
                 <h3 className="text-[1.125rem] leading-snug font-semibold tracking-[-0.015em] text-ink-950">{item.title}</h3>
                 <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">{item.body}</p>
                 <p className="mt-auto border-t border-ink-950/10 pt-5">
-                  <span className="block text-xs font-semibold tracking-wide text-ink-500 uppercase">{s.priceLabel}</span>
+                  <span className="block text-[0.75rem] font-medium text-ink-500">{s.priceLabel}</span>
                   <span className="price-figure mt-1.5 block text-ink-950">
                     {s.priceFrom.replaceAll('{amount}', `S$${item.priceSgd.toLocaleString('en-SG')}`)}
                   </span>

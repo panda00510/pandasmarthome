@@ -56,24 +56,26 @@ export function SoftwarePage() {
               </div>
             </div>
             <figure className="plate-frame mx-auto w-full max-w-md lg:max-w-none">
-              <div className="art-stage relative grid w-full place-items-center overflow-hidden rounded-[2px] px-4 py-8 sm:py-10">
+              <div className="art-stage relative grid w-full place-items-center overflow-hidden rounded-[6px] px-4 py-8 sm:py-10">
                 <ChatArt />
                 <PhotoTag className="top-3! bottom-auto! left-3! z-10">{t.products.illustration}</PhotoTag>
               </div>
             </figure>
           </div>
 
-          <h2 className="mt-10 font-mono text-xs font-semibold tracking-[0.14em] text-ember-500 uppercase lg:mt-12">{s.whoTitle}</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {s.audiences.map((name) => (
-              <li
-                key={name}
-                className="rounded-full bg-ink-50 px-3 py-1.5 text-[0.8125rem] font-medium text-ink-800 ring-1 ring-ink-200"
-              >
-                {name}
-              </li>
-            ))}
-          </ul>
+          <div className="mt-10 border-t border-ink-950/10 pt-6 lg:mt-12">
+            <h2 className="text-[0.8125rem] font-semibold text-ink-600">{s.whoTitle}</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {s.audiences.map((name) => (
+                <li
+                  key={name}
+                  className="rounded-[6px] border border-ink-950/12 bg-surface px-3 py-1.5 text-[0.8125rem] font-medium text-ink-800"
+                >
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <ul className="mt-8 grid gap-3 sm:grid-cols-3">
             {s.points.map((point) => (
@@ -103,18 +105,18 @@ export function SoftwarePage() {
                       {item.title}
                     </h2>
                     <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">{item.body}</p>
-                    <ul className="mt-4 flex flex-wrap gap-2">
+                    <ul className="mt-4 flex flex-wrap gap-1.5">
                       {item.includes.map((line) => (
                         <li
                           key={line}
-                          className="rounded-full bg-ink-50 px-3 py-1.5 text-[0.8125rem] font-medium text-ink-700 ring-1 ring-ink-200"
+                          className="rounded-[6px] border border-ink-950/10 bg-paper-alt px-2.5 py-1 text-[0.8125rem] font-medium text-ink-700"
                         >
                           {line}
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-auto pt-6">
-                      <p className="text-xs font-semibold tracking-wide text-ink-500 uppercase">{s.priceLabel}</p>
+                    <div className="mt-auto border-t border-ink-950/10 pt-5">
+                      <p className="text-[0.75rem] font-medium text-ink-500">{s.priceLabel}</p>
                       <p className="price-figure mt-1.5 text-ink-950">{price}</p>
                       <p className="mt-1 text-sm leading-relaxed text-ink-600">{s.support}</p>
                       <Button
@@ -193,16 +195,14 @@ export function SoftwarePage() {
           <h2 className="max-w-3xl title-section text-ink-950">
             {s.processTitle}
           </h2>
-          <ol className="mt-8 grid gap-x-5 gap-y-5 lg:grid-cols-5">
+          <ol className="mt-8 grid gap-x-6 gap-y-6 lg:grid-cols-5">
             {s.steps.map((step, i) => (
-              <li key={step.title} className="flex gap-4 lg:block">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-[0.8125rem] font-semibold text-white tabular-nums">
-                  {i + 1}
+              <li key={step.title} className="border-t border-ink-200 pt-5">
+                <span className="numeral text-sm font-semibold text-bamboo-700">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <div className="lg:mt-4">
-                  <h3 className="title-card text-ink-950">{step.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-600">{step.body}</p>
-                </div>
+                <h3 className="mt-2 title-card text-ink-950">{step.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-600">{step.body}</p>
               </li>
             ))}
           </ol>

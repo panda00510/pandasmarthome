@@ -119,8 +119,8 @@ export function Header() {
         dark
           ? 'border-paper/12 bg-ink-950/92 text-paper backdrop-blur-md'
           : scrolled || open
-            ? 'border-ink-950/14 bg-paper/94 text-ink-950 shadow-[0_8px_24px_-20px_rgb(20_34_28/0.25)] backdrop-blur-md'
-            : 'border-ink-950/12 bg-paper text-ink-950'
+            ? 'border-ink-950/12 bg-paper/95 text-ink-950 shadow-[0_6px_20px_-18px_rgb(16_21_18/0.25)] backdrop-blur-md'
+            : 'border-ink-950/10 bg-paper text-ink-950'
       }`}
     >
       <div className="shell flex h-16 items-center justify-between gap-3 min-[1280px]:h-[4.75rem]">
@@ -187,10 +187,10 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-[3px] border transition-colors min-[1280px]:hidden ${
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-[6px] border transition-colors min-[1280px]:hidden ${
               dark
                 ? 'border-paper/18 text-paper hover:bg-paper/10'
-                : 'border-ink-950/15 bg-surface text-ink-950 hover:border-ink-950/35'
+                : 'border-ink-950/14 bg-surface text-ink-950 hover:border-ink-950/30'
             }`}
           >
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
@@ -207,7 +207,7 @@ export function Header() {
         <nav aria-label={t.a11y.navMobile} className="shell flex flex-col py-4">
           {mobileGroups.map((group) => (
             <div key={group.id} className="mt-5 first:mt-0">
-              <p className="font-mono text-[0.6875rem] font-semibold tracking-[0.16em] text-ember-500 uppercase">
+              <p className="text-[0.75rem] font-semibold text-ink-500">
                 {group.label}
               </p>
               <div className="mt-2 divide-y divide-ink-950/10 border-y border-ink-950/10">
@@ -322,17 +322,17 @@ function NavMenu({
       <div
         id={id}
         hidden={!show}
-        className="absolute top-full left-1/2 mt-2 min-w-48 -translate-x-1/2 rounded-[4px] border border-ink-950/16 bg-surface p-1 text-ink-950 shadow-lift"
+        className="absolute top-full left-1/2 mt-2 min-w-52 -translate-x-1/2 rounded-[8px] border border-ink-950/12 bg-surface p-1.5 text-ink-950 shadow-lift"
       >
-        <ul className="divide-y divide-ink-950/[0.06]">
+        <ul className="space-y-0.5">
           {items.map((item) => (
             <li key={item.key}>
               <a
                 href={item.href}
                 aria-current={item.current ? 'page' : undefined}
                 onClick={() => setShow(false)}
-                className={`flex min-h-10 items-center justify-between gap-3 px-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-paper hover:text-brand ${
-                  item.current ? 'bg-paper text-brand' : 'text-ink-800'
+                className={`flex min-h-10 items-center justify-between gap-3 rounded-[5px] px-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-paper-alt hover:text-brand ${
+                  item.current ? 'bg-paper-alt text-brand' : 'text-ink-800'
                 }`}
               >
                 <span className="inline-flex items-center gap-2">
@@ -354,8 +354,8 @@ function LangToggle({ lang, path, label, dark }: { lang: Lang; path: string; lab
     <div
       role="group"
       aria-label={label}
-      className={`flex items-center overflow-hidden rounded-[3px] border ${
-        dark ? 'border-paper/20 bg-paper/[0.06]' : 'border-ink-950/18 bg-surface'
+      className={`flex items-center overflow-hidden rounded-[6px] border ${
+        dark ? 'border-paper/20 bg-paper/[0.06]' : 'border-ink-950/14 bg-surface'
       }`}
     >
       {LANGS.map((option, idx) => {

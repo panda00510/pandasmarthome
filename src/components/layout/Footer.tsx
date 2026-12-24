@@ -141,16 +141,13 @@ export function Footer() {
           </div>
 
           {/* Business and resource links */}
-          <nav aria-label={t.a11y.navFooter} className="grid grid-cols-2 gap-x-6 gap-y-10 xl:grid-cols-4">
-            {columns.map((column, i) => (
+          <nav aria-label={t.a11y.navFooter} className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+            {columns.map((column) => (
               <div
                 key={column.title}
-                className="border-t border-paper/14 pt-4"
+                className="border-t border-paper/12 pt-4"
               >
-                <span aria-hidden="true" className="numeral block text-[0.6875rem] text-ink-400">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h2 className={`${HEAD} mt-1`}>{column.title}</h2>
+                <h2 className="text-xs font-semibold tracking-[0.04em] text-paper">{column.title}</h2>
                 <ul className="mt-3">
                   {column.links.map((link) => (
                     <li key={link.href}>
