@@ -160,8 +160,10 @@
   .pl-try { display: none; }
   .pl-tag { font-size: 11px; top: 12px; max-width: calc(100% - 2 * var(--pl-edge)); }
   .pl-tb { grid-template-columns: 1fr; }
-  .pl-side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px; }
-  .pl-side button { flex: none; height: 36px; }
+  /* Four equal tabs that always fit the row, down to 320px. */
+  .pl-side { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px; }
+  .pl-side button { height: 38px; justify-content: center; gap: 5px; padding: 0 4px; min-width: 0; white-space: nowrap; }
+  .pl-side svg { width: 14px; height: 14px; }
   .pl-home { min-height: 250px; }
 }
 
@@ -299,6 +301,10 @@
   .pl-phone { height: 560px; max-width: 380px; width: 100%; margin: 0 auto; }
   /* Whole flat in view on a phone: below the header, above the enquiry bar. */
   .pl-frame { aspect-ratio: auto; height: min(calc(100svh - 4rem - 4.75rem - env(safe-area-inset-bottom, 0px) - 1rem), 700px); min-height: 480px; }
+}
+@media (max-width: 360px) {
+  .pl-side svg { display: none; }
+  .pl-th .ok { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pl-mq span, .pl-alert, .pl-lay, .pl-msg, .pl-bk.new { animation: none; }
