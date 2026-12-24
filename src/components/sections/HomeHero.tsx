@@ -1,5 +1,7 @@
 import { ArrowRight, Box, Check } from 'lucide-react'
-import { MeetingRoomArt } from '../graphics/MeetingRoomFigures'
+import meetingRoom480 from '../../assets/photos/hero-meeting-room-480.webp'
+import meetingRoom800 from '../../assets/photos/hero-meeting-room-800.webp'
+import meetingRoom1200 from '../../assets/photos/hero-meeting-room-1200.webp'
 import { Button } from '../ui'
 import { pageHref, useI18n } from '../../i18n/context'
 import { showroomHref } from '../../lib/showroom'
@@ -49,8 +51,22 @@ export function HomeHero() {
           </div>
 
           <figure className="overflow-hidden rounded-[8px] border border-ink-950/12 bg-paper-alt">
-            {/* A preview of a meeting room run by Panda Control: labelled as an illustration, not a client installation. */}
-            <MeetingRoomArt labels={h.heroArt} />
+            {/* Illustrative photo of a modern Singapore meeting room, not a client installation. */}
+            <img
+              src={meetingRoom800}
+              srcSet={`${meetingRoom480} 480w, ${meetingRoom800} 800w, ${meetingRoom1200} 1200w`}
+              sizes="(min-width: 1024px) 44vw, 100vw"
+              width={1200}
+              height={675}
+              fetchPriority="high"
+              decoding="async"
+              alt={
+                lang === 'zh'
+                  ? '示意图：自然光下的新加坡现代中小会议室，桌面配有中控平板，墙面配有显示屏幕与视频会议条'
+                  : 'Illustrative photo of a modern Singapore meeting room with a control tablet on the oak table, wall display and video camera bar'
+              }
+              className="aspect-[16/9] w-full object-cover"
+            />
             <figcaption className="border-t border-ink-950/10 bg-surface px-4 py-2 text-[0.75rem] font-medium text-ink-500">
               {t.products.illustration}
             </figcaption>

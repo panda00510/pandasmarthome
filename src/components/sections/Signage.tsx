@@ -21,7 +21,9 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { CardArt } from '../graphics/CardArt'
-import { SignageArt } from '../graphics/SignageFigures'
+import signage480 from '../../assets/photos/hero-signage-480.webp'
+import signage800 from '../../assets/photos/hero-signage-800.webp'
+import signage1200 from '../../assets/photos/hero-signage-1200.webp'
 import { FeatureCard } from '../FeatureCard'
 import { Button, SectionHeading } from '../ui'
 import { findGuide } from '../../content/guides'
@@ -132,10 +134,22 @@ export function SignagePage() {
                 </Button>
               </div>
             </div>
-            <figure aria-hidden="true" className="mx-auto w-full max-w-xl overflow-hidden rounded-card border border-ink-950/12 bg-paper-alt lg:max-w-none">
-              <div className="p-4 sm:p-5">
-                <SignageArt labels={s.art} />
-              </div>
+            <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-card border border-ink-950/12 bg-paper-alt lg:max-w-none">
+              <img
+                src={signage800}
+                srcSet={`${signage480} 480w, ${signage800} 800w, ${signage1200} 1152w`}
+                sizes="(min-width: 1024px) 44vw, 100vw"
+                width={1152}
+                height={864}
+                fetchPriority="high"
+                decoding="async"
+                alt={
+                  lang === 'zh'
+                    ? '示意图：现代新加坡办公大堂墙面商用信息屏与玻璃会议室门口的电子门牌'
+                    : 'Illustrative photo of a modern Singapore office lobby with a wall-mounted digital signage screen and a meeting room door panel beside the glass entrance'
+                }
+                className="aspect-[4/3] w-full object-cover"
+              />
               <figcaption className="border-t border-ink-950/10 bg-surface px-4 py-2 text-[0.75rem] font-medium text-ink-500">
                 {t.products.illustration}
               </figcaption>

@@ -1,8 +1,10 @@
 import { ArrowRight, CalendarClock, ChevronDown, LayoutDashboard, MessageCircle, ShoppingBag } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { ChatArt } from '../graphics/ChatArt'
+import aiBooking480 from '../../assets/photos/hero-ai-booking-480.webp'
+import aiBooking800 from '../../assets/photos/hero-ai-booking-800.webp'
+import aiBooking1200 from '../../assets/photos/hero-ai-booking-1200.webp'
 import { ProjectBrief } from '../ProjectBrief'
-import { Button, PhotoTag } from '../ui'
+import { Button } from '../ui'
 import { enquiryHref } from '../../lib/whatsapp'
 import { pageHref, useI18n } from '../../i18n/context'
 
@@ -55,11 +57,25 @@ export function SoftwarePage() {
                 </Button>
               </div>
             </div>
-            <figure className="plate-frame mx-auto w-full max-w-md lg:max-w-none">
-              <div className="art-stage relative grid w-full place-items-center overflow-hidden rounded-[6px] px-4 py-8 sm:py-10">
-                <ChatArt />
-                <PhotoTag className="top-3! bottom-auto! left-3! z-10">{t.products.illustration}</PhotoTag>
-              </div>
+            <figure className="mx-auto w-full max-w-sm overflow-hidden rounded-card border border-ink-950/12 bg-paper-alt lg:max-w-md">
+              <img
+                src={aiBooking800}
+                srcSet={`${aiBooking480} 480w, ${aiBooking800} 800w, ${aiBooking1200} 864w`}
+                sizes="(min-width: 1024px) 36vw, 90vw"
+                width={864}
+                height={1152}
+                fetchPriority="high"
+                decoding="async"
+                alt={
+                  lang === 'zh'
+                    ? '示意图：现代门店与诊所前台支架上的手机，显示简洁的绿色对话预约界面'
+                    : 'Illustrative photo of a smartphone on a brushed-aluminum stand at a modern Singapore shop or clinic counter showing a minimal green-and-white chat booking layout'
+                }
+                className="aspect-[3/4] w-full object-cover"
+              />
+              <figcaption className="border-t border-ink-950/10 bg-surface px-4 py-2 text-[0.75rem] font-medium text-ink-500">
+                {t.products.illustration}
+              </figcaption>
             </figure>
           </div>
 
