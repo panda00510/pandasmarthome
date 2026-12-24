@@ -1,29 +1,43 @@
-import type { ReactNode } from 'react'
-import { PhotoTag } from './ui'
+import type { LucideIcon } from 'lucide-react'
 
 /**
- * A large picture card on ink for the first capabilities on the custom
- * hardware and signage pages: a drawing on top, the text on the fade below,
- * the same frame as the homepage art cards. `tag` labels the drawing.
+ * Clean Engineering capability card for the first two highlights on
+ * /room-control/ and /signage/: light surface, crisp border, icon tile,
+ * and unified chips — matching the rest of the redesigned site without
+ * dark wireframe filler boxes.
  */
-export function FeatureCard({ art, tag, title, body, items }: { art: ReactNode; tag: string; title: string; body: string; items: string[] }) {
+export function FeatureCard({
+  icon: Icon,
+  title,
+  body,
+  items,
+}: {
+  icon?: LucideIcon
+  title: string
+  body: string
+  items: string[]
+}) {
   return (
     <li data-reveal className="flex">
-      <div className="media-card art-card w-full p-6 lg:p-8">
-        <PhotoTag className="top-3! bottom-auto! left-3!">{tag}</PhotoTag>
-        <div aria-hidden="true" className="flex min-h-48 flex-1 items-center justify-center pt-8 pb-6 sm:min-h-60">
-          {art}
-        </div>
-        <h3 className="text-xl font-semibold tracking-[-0.015em] text-paper lg:text-2xl">{title}</h3>
-        <p className="mt-2 max-w-lg text-[0.9375rem] leading-relaxed text-ink-200">{body}</p>
-        <ul className="mt-4 flex flex-wrap gap-2">
+      <article className="flex w-full flex-col rounded-card border border-ink-950/12 bg-surface p-6 sm:p-7">
+        {Icon ? (
+          <span className="icon-tile">
+            <Icon size={20} aria-hidden="true" />
+          </span>
+        ) : null}
+        <h3 className={`title-section text-ink-950 ${Icon ? 'mt-5' : ''}`}>{title}</h3>
+        <p className="mt-2.5 max-w-xl text-[0.95rem] leading-relaxed text-ink-600">{body}</p>
+        <ul className="mt-auto flex flex-wrap gap-1.5 pt-6">
           {items.map((item) => (
-            <li key={item} className="rounded-full bg-white/8 px-3 py-1.5 text-[0.8125rem] font-medium text-ink-100 ring-1 ring-white/12">
+            <li
+              key={item}
+              className="rounded-[6px] border border-ink-950/10 bg-paper-alt px-2.5 py-1 text-[0.8125rem] font-medium text-ink-700"
+            >
               {item}
             </li>
           ))}
         </ul>
-      </div>
+      </article>
     </li>
   )
 }

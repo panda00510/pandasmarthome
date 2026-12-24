@@ -11,7 +11,6 @@ import {
   Workflow,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { CardArt } from '../graphics/CardArt'
 import meetingRoom480 from '../../assets/photos/hero-meeting-room-480.webp'
 import meetingRoom800 from '../../assets/photos/hero-meeting-room-800.webp'
 import meetingRoom1200 from '../../assets/photos/hero-meeting-room-1200.webp'
@@ -36,8 +35,8 @@ const ICONS: Record<string, LucideIcon> = {
   local: Network,
 }
 
-/** The two capabilities shown as large picture cards (drawings in CardArt). */
-const FEATURED: Record<string, string> = { tablet: 'room-tablet', designer: 'designer' }
+/** The two capabilities shown as wider lead cards. */
+const FEATURED = new Set(['tablet', 'designer'])
 
 const PACKAGE_LINKS: Record<string, string> = { control: '', panels: 'signage/', signage: 'signage/' }
 
@@ -145,19 +144,18 @@ export function ControlPage() {
         <div className="shell">
           <SectionHeading eyebrow={c.sectionEyebrows.capabilities} title={c.groupsTitle} />
           <ul className="reveal-group mt-10 grid gap-4 lg:mt-14 lg:grid-cols-2">
-            {c.groups.filter((group) => group.id in FEATURED).map((group) => (
+            {c.groups.filter((group) => FEATURED.has(group.id)).map((group) => (
               <FeatureCard
                 key={group.id}
-                tag={t.products.illustration}
+                icon={ICONS[group.id] ?? Tablet}
                 title={group.title}
                 body={group.body}
                 items={group.items}
-                art={<CardArt id={FEATURED[group.id]} />}
               />
             ))}
           </ul>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {c.groups.filter((group) => !(group.id in FEATURED)).map((group) => {
+            {c.groups.filter((group) => !FEATURED.has(group.id)).map((group) => {
               const Icon = ICONS[group.id] ?? Tablet
               return (
                 <li key={group.id} className="card flex flex-col p-5 sm:p-6">

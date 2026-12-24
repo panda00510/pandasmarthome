@@ -20,7 +20,6 @@ import {
   WifiOff,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { CardArt } from '../graphics/CardArt'
 import signage480 from '../../assets/photos/hero-signage-480.webp'
 import signage800 from '../../assets/photos/hero-signage-800.webp'
 import signage1200 from '../../assets/photos/hero-signage-1200.webp'
@@ -63,7 +62,7 @@ const RELATED: Record<string, string> = {
   home: 'solutions/',
 }
 
-/** The two capabilities shown as large picture cards (drawings in CardArt). */
+/** The two capabilities shown as wider lead cards. */
 const FEATURED = ['sites', 'rooms']
 
 /** Player hardware, room control, LED video walls, plus the small-site signage guide. */
@@ -212,11 +211,10 @@ export function SignagePage() {
             {s.groups.filter((group) => FEATURED.includes(group.id)).map((group) => (
               <FeatureCard
                 key={group.id}
-                tag={t.products.illustration}
+                icon={ICONS[group.id] ?? Monitor}
                 title={group.title}
                 body={group.body}
                 items={group.items}
-                art={<CardArt id={group.id === 'sites' ? 'screens' : 'rooms'} />}
               />
             ))}
           </ul>
