@@ -55,7 +55,7 @@ Our indicative starting prices are S$800 for setup at one site (installed on you
 
 ## When a meeting room door panel is worth it
 
-A door panel shows whether a room is free and what is booked next. It earns its place when several rooms are shared, when people often walk to a room to find it taken, or when visitors need to find their way. For one meeting room that everyone can see into, a shared calendar is usually enough.
+A door panel shows whether a room is free and what is booked next. It earns its place when several rooms are shared, when people often walk to a room to find it taken, or when visitors need to find their way. For one meeting room that everyone can see into, a shared calendar is usually enough. If you have decided to buy, go through [what to check before buying a booking panel](/guides/meeting-room-booking-panels-what-to-check/).
 
 In Panda Signage, bookings are entered in the console and appear on the door panel and on room list screens. Bookings can span several days or rooms, private meetings are supported, a meeting can be shown up to four hours before it starts, and room lists can carry arrows that point people the right way. Connecting an existing booking system is assessed per project. A door panel does not switch the projector or the lights. That layer is [AV control for meeting rooms and hotels in Singapore](/guides/av-control-meeting-rooms-hotels-singapore/). A wall of LED cabinets is a different install again. Pixel pitch, mounting, power and the controller are in [LED video wall installation in Singapore](/guides/led-video-wall-installation-singapore/).
 

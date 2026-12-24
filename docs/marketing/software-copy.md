@@ -61,3 +61,15 @@ Still taking bookings by scrolling through WhatsApp? Two customers, one slot, on
 **EN** How ordering works in the WhatsApp service I set up for food shops: the customer picks items, picks a collection day, and gets an order number with your PayNow details. You see how many of each item to prepare for that day. You check the payment yourself; the system does not do it for you. From S$99 a month for one shop and one number, Meta's message fees separate: https://smartpanda.sg/ai-booking/
 
 **中文** 我给食品小店设置的 WhatsApp 下单是这样的：顾客选商品、选取货日，然后收到订单号和你的 PayNow 信息；你在后台看到当天每样要备多少。收款由你自己核对，系统不会代劳。一家店、一个号码，每月 S$99 起，Meta 消息费另计：https://smartpanda.sg/zh/ai-booking/
+
+## 11. 订了却没人用的会议室（2026-12-24，痛点；指南合并上线后才能发）
+
+**EN** The room is booked, the lights are off, and three people are holding their meeting in the pantry. A screen on the door shows the booking. It does not cancel it when nobody turns up. Before you buy door panels, ask who frees an empty room, and what the corridor gets to read. The full checklist: https://smartpanda.sg/guides/meeting-room-booking-panels-what-to-check/
+
+**中文** 会议室显示“已预订”，里面却没开灯，三个同事只好在茶水间开会。门口装块屏能显示预约，但没人来的时候，它不会自己取消。买门牌之前，先问清楚空着的会议室由谁释放，走廊上的人又能看到哪些内容。完整清单：https://smartpanda.sg/zh/guides/meeting-room-booking-panels-what-to-check/
+
+## 12. 门牌怎么做（2026-12-24，做法）
+
+**EN** How I set up meeting room door panels: bookings go into one browser console, then show on the door and on a room list screen in the lobby. Private meetings and bookings across several rooms are supported. From S$400 for the door panel setup; system setup for one site is from S$800, and screens are separate. Already booking everything in Outlook or Google Calendar? Tell me first, because connecting to it is assessed per project: https://smartpanda.sg/signage/
+
+**中文** 我做会议室门牌的方法：预约统一录进一个浏览器后台，门口的屏和大堂的会议列表屏就会显示出来，支持隐私会议和多房间预约。门牌配置 S$400 起，单个地点的系统部署 S$800 起，屏幕另计。如果你们已经在用 Outlook 或 Google 日历订房间，请先告诉我，对接要按项目评估：https://smartpanda.sg/zh/signage/

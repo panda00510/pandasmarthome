@@ -100,6 +100,7 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'small-business-custom-web-app-vs-mobile-app-vs-saas-singapore': 'business',
   'small-shop-inventory-roster-booking-system-scope-singapore': 'business',
   'whatsapp-orders-menu-screen-food-shop-singapore': 'business',
+  'meeting-room-booking-panels-what-to-check': 'business',
   'smart-home-with-pets': 'devices',
   'solar-ev-charger-energy-monitoring': 'devices',
 }

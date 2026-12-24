@@ -2,7 +2,7 @@
 
 > 正式域名：**https://smartpanda.sg/**（canonical）。`www.smartpanda.sg`、`pandasmarthome.xunleix8.workers.dev` 301 到它；GitHub Pages 副本的 canonical 也指向它。
 > GEO = 面向 ChatGPT / Perplexity / Google AI Overviews / Copilot 等生成式引擎的优化。
-> 本文最后更新：2026-12-23。
+> 本文最后更新：2026-12-24。
 > 站点定位（2026-12-12 起）：对外公司名 **Panda Smart（Panda 智能）**；四大业务线分为**安装线**（新加坡住宅智能家居安装 `/smart-home/`、Panda Signage 信息屏 `/signage/`）和**定制与软件线**（小生意软件定制 `/software/`、桌面 AI 设备与 ESP32 硬件定制 `/products/`、`/custom-hardware/`）。2026-12-21 起站长确认每周内容按 **50% / 50%** 双主线推进（见 §6 与 §7A）。
 
 > **2026-12-22 改版后更正**：商用在前、智能家居在后，现有业务和页面以 `AGENTS.md`「业务线」为准。`/software/` 已改为 `/ai-booking/`；`/products/`、`/custom-hardware/`、`/compare/` 和 8 篇 ESP32 指南已撤下并 301。下文提到这些页面的地方是当时的记录，不再作为选题或链接依据。
@@ -211,7 +211,7 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2026-11-13 | Custom ESP32 device or off-the-shelf gadget: how to decide（`custom-esp32-device-or-off-the-shelf`） | custom ESP32 device Singapore、ESP32 定制开发 新加坡 | 硬件定制 | — | **已发布** |
 | 2026-11-22（原计划 2026-11-27，提前） | Home Assistant touch panels: buy one or build an ESP32 panel?（`home-assistant-touch-panel-buy-or-build`） | Home Assistant touch panel、ESP32 touch panel Singapore、Home Assistant 触控面板 | 硬件定制 | 无（屏幕尺寸与方案沿用 /products/ 已写明的 4–7 寸 ESP32-S3 + ESPHome + LVGL）；可选：实物照片 | **已发布** |
 | 2026-12-11 | Smart locks on an HDB main door: what to check first | HDB digital lock、HDB main door smart lock、组屋 智能门锁 | 智能家居安装 | HDB / SCDF 关于主门（防火门）改动的现行规定原文链接——没有官方出处就不写 | 计划 |
-| 2026-12-25 | Meeting room booking panels: what to check before you buy | meeting room booking display Singapore、room booking panel、会议室门牌 | Panda Signage | 门牌真实截图（替换线稿）；能否对接 Google / Outlook 日历的确切答复（页面现写"按项目评估"） | 计划 |
+| 2026-12-24（原计划 2026-12-25） | Meeting room booking panels: what to check before you buy（`meeting-room-booking-panels-what-to-check`） | meeting room booking display Singapore、room booking panel、会议室门牌 | Panda Signage | 可选：门牌真实截图；能否对接 Google / Outlook 日历的确切答复（正文按页面现有口径写“按项目评估”） | **已写，PR 待合并** |
 | 2026-11-22（原计划 2027-01-08，提前） | Wi-Fi and network planning for a multi-storey landed home（`landed-home-network-multi-floor`） | landed house Wi-Fi Singapore、multi-storey home network、有地住宅 网络 | 智能家居安装 | 无（通用知识即可写）；可选：真实布线照片 | **已发布** |
 | 2026-11-22（计划外新增） | ESP32-S3 camera devices: what on-device vision can do（`esp32-camera-vision-what-it-can-do`） | ESP32 camera Singapore、ESP32-S3 vision、ESP32 摄像头 定制 | 硬件定制 | 无（配合 /custom-hardware/ 新增的视觉能力） | **已发布** |
 | 2026-11-22（计划外新增） | Presence sensors: mmWave radar or a motion sensor?（`presence-sensor-mmwave-radar-vs-motion`） | mmWave presence sensor、PIR vs radar、人体存在传感器 | 智能家居安装 | 无（通用知识；术语表“人体存在雷达”已链入） | **已发布** |
