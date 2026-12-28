@@ -125,7 +125,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 - 首页大图是会议室线稿（`MeetingRoomFigures.tsx`），以后有真实现场照片可以换。
 - `/projects/` 案例页：有真实试点项目和照片后再建。
 - 每日内容任务的提示词还写着旧的选题比例（含 AI 硬件 35%），由站长改成 `SEO_GEO_PLAN.md` §6 的现行比例。
-- 在 Mac 上跑 `npm run og`，补 `whatsapp-orders-menu-screen-food-shop-singapore` 、`meeting-room-booking-panels-what-to-check`、`write-faq-for-whatsapp-ai-bot-small-shop`、`website-small-system-maintenance-singapore` 、`replace-spreadsheet-with-small-system-singapore` 和 `combine-smart-home-apps-one-system-singapore` 的分享图。
+- 在 Mac 上跑 `npm run og`，补 `whatsapp-orders-menu-screen-food-shop-singapore` 、`meeting-room-booking-panels-what-to-check`、`write-faq-for-whatsapp-ai-bot-small-shop`、`website-small-system-maintenance-singapore` 、`replace-spreadsheet-with-small-system-singapore` 、`combine-smart-home-apps-one-system-singapore` 和 `take-over-website-system-previous-developer` 的分享图。
 
 站长说这些下次再做。开工前先问站长要处理哪几项，不要自己编内容去填。
 本仓库是公开的，这里只记可以公开的事项。

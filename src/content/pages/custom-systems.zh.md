@@ -31,7 +31,7 @@ related: website-small-system-maintenance-singapore, small-shop-inventory-roster
 - **故障维修。** 查清楚为什么不能用了，再修好。
 - **修改和新增。** 加功能、加页面，或改现有内容。
 
-如果是别人做的，我们先免费检查，再告诉你能不能接手。没有代码或账号的话，可能只能重做，我们会照实说。
+如果是别人做的，我们先免费检查，再告诉你能不能接手。没有代码或账号的话，可能只能重做，我们会照实说。要先收集什么，见[接手别人做的网站或系统](/zh/guides/take-over-website-system-previous-developer/)。
 
 ## 智能家居系统整合
 

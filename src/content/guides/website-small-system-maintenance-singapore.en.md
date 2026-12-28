@@ -20,7 +20,7 @@ Before anyone can fix a site, they need to get in. Write down where each of thes
 - **The source code and database,** if it was built for you.
 - **Outside services** it relies on, such as email sending, maps, payments or WhatsApp.
 
-The accounts should belong to the business, with your developer added as a user. If everything sits under a former staff member's or supplier's email address, sort that out first, while they still reply.
+The accounts should belong to the business, with your developer added as a user. If everything sits under a former staff member's or supplier's email address, sort that out first, while they still reply. The order to do it in is in [taking over a website or system](/guides/take-over-website-system-previous-developer/).
 
 Keep the passwords in a password manager, not in this list.
 
