@@ -69,6 +69,7 @@ export const homePage: Content['homePage'] = {
       package: 'Meeting room package (control + door panel + screens)',
       signage: 'Panda Signage displays',
       software: 'WhatsApp AI booking',
+      custom: 'Custom system or maintenance',
       home: 'Panda Smart Home installation',
       other: 'Not sure yet, advise me',
     },

@@ -35,6 +35,7 @@ export function Footer() {
         { href: `${page('room-control/')}#meeting-room`, label: t.control.packageTitle },
         { href: page('signage/'), label: t.signage.navLabel },
         { href: page('ai-booking/'), label: navLabel('software') },
+        { href: page('custom-systems/'), label: navLabel('custom') },
       ],
     },
     {

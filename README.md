@@ -368,6 +368,7 @@ Pages (each also under `/zh/`): `/`, `/solutions/…` (by device, plus three
 by situation: `away-from-home/`, `nights-and-sleep/`, `family-home/`, from
 `src/content/pages/scenario-*.md`), `/homes/…`,
 `/how-it-works/`, `/guides/…`, `/room-control/`, `/signage/`, `/ai-booking/`,
+`/custom-systems/` (custom small systems and maintenance, from `src/content/pages/custom-systems.*.md`; no prices yet),
 `/renovation-checklist/`, `/glossary/`, `/faq/`, `/contact/`, `/about/`, `/privacy/`. The residential overview is at `/smart-home/`. The 3D showroom is a separate build at `/showroom/`.
 
 Withdrawn on 2026-12-22 (the site now leads with meeting room control, signage and WhatsApp booking): `/products/` (desk devices), `/custom-hardware/`, `/compare/`, `/solutions/upcoming-products/` and eight ESP32 guides. `/software/` became `/ai-booking/`. `worker/index.js` (`MOVED`) sends each old address, and its `/zh/` copy, to the closest page with a 301. The smart home devices we supply moved from `/products/` to `/smart-home/`, keeping their anchor ids.

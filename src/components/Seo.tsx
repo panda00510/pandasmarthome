@@ -244,7 +244,7 @@ export function Seo() {
           author: authorId ? { '@id': authorId } : { '@type': 'Person', name: businessProfile.author.name },
           publisher: site.url ? { '@id': `${site.url}#business` } : undefined,
         },
-        guide.kind === 'page' && guide.path.startsWith('solutions/')
+        guide.kind === 'page' && (guide.path.startsWith('solutions/') || guide.path === 'custom-systems/')
           ? {
               '@type': 'Service',
               '@id': id('service'),

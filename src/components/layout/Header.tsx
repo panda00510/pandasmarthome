@@ -15,6 +15,7 @@ const LANGS: { code: Lang; label: string }[] = [
 const PAGE_ITEMS: Record<string, string> = {
   solutions: 'solutions/',
   software: 'ai-booking/',
+  custom: 'custom-systems/',
   homes: 'homes/',
   process: 'how-it-works/',
 }
@@ -84,8 +85,9 @@ export function Header() {
   const businessLinks: NavLink[] = [
     { key: 'control', label: t.control.navLabel, href: pageHref(lang, 'room-control/'), current: path === 'room-control/' },
     { key: 'signage', label: t.signage.navLabel, href: pageHref(lang, 'signage/'), current: path === 'signage/' },
+    byId('custom'),
   ]
-  const businessActive = path === 'room-control/' || path === 'signage/'
+  const businessActive = path === 'room-control/' || path === 'signage/' || path === 'custom-systems/'
   const aiBookingLink = byId('software')
 
   const guidesLink: NavLink = {

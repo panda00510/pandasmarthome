@@ -106,4 +106,4 @@ The same habits apply: backups, careful updates and a recovery plan. The details
 
 ## A simple way to start
 
-Fill in the list of accounts from the first section and mark every line you cannot answer. Those gaps are your first job. Then [tell us what you have](/contact/): the website address, what the system does and what worries you about it. Please do not send passwords. We will say whether it is something we can look after, and any scope and price will be in writing before work starts.
+Fill in the list of accounts from the first section and mark every line you cannot answer. Those gaps are your first job. Our [custom systems and maintenance](/custom-systems/) page shows what we can help with. When you are ready, [tell us what you have](/contact/): the website address, what the system does and what worries you about it. Please do not send passwords. We will say whether it is something we can look after, and any scope and price will be in writing before work starts.

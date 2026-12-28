@@ -69,6 +69,7 @@ export const homePage: Content['homePage'] = {
       package: '会议室方案（中控 + 门牌 + 信息屏）',
       signage: 'Panda Signage 信息屏',
       software: 'WhatsApp AI 客服',
+      custom: '小型系统定制或维护',
       home: 'Panda 智能家居方案',
       other: '还没想好，请给建议',
     },
