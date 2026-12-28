@@ -14,7 +14,7 @@ Panda Smart（Panda 智能）的双语静态营销站，线上 <https://smartpan
 - **Panda Control 会议室中控** —— `/room-control/`（站长自己的 av-control 系统；参考起价 2026-12-22 由站长要求定下：第一间 S$1,200、每多一间 S$800、会议室方案 S$1,500，平板和现场电脑另按成本报；页内 `#meeting-room` 是会议室方案：中控 + 门牌 + 信息屏）。可控设备清单只写有驱动的协议和产品系列，多数驱动按厂商公开协议编写，交付前现场逐台测试，页面上照实写。
 - **Panda Signage 信息屏与会议室门牌** —— `/signage/`
 - **WhatsApp AI 客服** —— `/ai-booking/`（原 `/software/`；站长的 wa-booking 系统；月费 S$99 起，Meta 消息费另计、由店家支付；是站长按同行约五折定的：2026-12-22 SleekFlow Pro 新加坡价 S$209/月按年付）。只按商家自己的常见问题回答，不是通用聊天机器人。
-- **小型系统定制与维护** —— `/custom-systems/`（2026-12-28 站长要求加；`src/content/pages/custom-systems.*.md`）。站长当天确认：起步价网站或内部工具 S$600、排班 S$1,000、预约 S$1,200、库存 S$1,800；新系统含 3 个月基础支持；接手别人的系统前检查不收费；交接默认包含源代码。维护的价格和故障处理时段还没定，不要写。
+- **小型系统定制与维护** —— `/custom-systems/`（2026-12-28 站长要求加；`src/content/pages/custom-systems.*.md`）。站长当天确认：起步价网站或内部工具 S$600、排班 S$1,000、预约 S$1,200、库存 S$1,800；新系统含 3 个月基础支持；接手别人的系统前检查不收费；交接默认包含源代码；拿不到源代码的旧系统不接小修补和主机管理，只谈重做。维护的价格和故障处理时段还没定，不要写。
 - **智能家居**：新加坡住宅（HDB / BTO / 公寓 / 有地）的设计与安装 —— `/smart-home/`（含随方案供货安装的设备，锚点沿用旧 `/products/`）、`/solutions/…`、`/homes/…`、`/how-it-works/`、`/guides/…`
 - 已撤下（2026-12-22）：桌面 AI 设备 `/products/`、硬件定制 `/custom-hardware/`、对比页 `/compare/`、`/solutions/upcoming-products/`、8 篇 ESP32 指南。旧地址由 `worker/index.js` 的 `MOVED` 301 到最接近的页面。雷达跌倒检测和 CCTV AI 两篇指南按站长要求保留，只留在指南列表里，不进导航。`content/en|zh/products.ts` 里桌面设备的文案暂时还在（`install` 部分仍在用），以后可以清理。
 - 另有 **3D 样板间** `/showroom/`（独立构建）；**关于我们** `/about/`、**隐私政策** `/privacy/`（`src/content/pages/` 下的 md）

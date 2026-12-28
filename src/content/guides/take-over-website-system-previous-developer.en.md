@@ -63,7 +63,7 @@ Start with what you can prove. Domain registrars and hosting companies deal with
 
 - **You have the domain, but nothing else.** A new site can go up at the same address. The old content may have to be copied from the live pages.
 - **You have hosting, but no admin login.** The login can often be reset from the hosting side by someone technical.
-- **You have the site, but no source code.** Some systems can still be maintained. Others can only be replaced.
+- **You have the site, but no source code.** Plan on rebuilding it. Save what you can see first: the pages, the pictures and any data you can export.
 - **You have nothing.** Look for invoices and renewal emails, because they show which companies to contact.
 
 Do not let anyone guess passwords or break in, even to your own system. It may sit on an account that belongs to somebody else.
@@ -91,10 +91,6 @@ It depends mostly on what is missing. When the accounts, code and data are all r
 ### Will my website go down during the change?
 
 It does not have to. The old copy can keep running while the new one is tested. The risk comes from cancelling something too early, which is why the old hosting goes last.
-
-### Can you take over a system without the source code?
-
-Sometimes, for small fixes and hosting. New features usually need the code. We would check first and tell you what is possible.
 
 ## A simple way to start
 
