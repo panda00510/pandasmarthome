@@ -3,7 +3,7 @@ title: Scoping a Singapore shop system: bookings, stock and rosters
 heading: Scoping a small shop system: bookings, inventory and staff rosters
 description: A one-page scope for a Singapore shop's booking, stock or roster system: what to write down, what to leave for later, and how to keep the quote from growing.
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-28
 points: Write down the one job that hurts most, who does it and how often, before asking for any quote | Bookings, stock and rosters are separate pieces; start with one and add the next when the first is in use | A change of scope should be quoted before it is built, so the price you agreed stays the price you pay
 ---
 Most small shop systems go over budget for the same reason: the first conversation is "we need a system for everything", and the scope is filled in during the build. A one-page scope, written before the quote, keeps the job small enough to finish and the price clear enough to agree.
@@ -75,4 +75,4 @@ Sometimes. If a subscription tool covers most of the job and your process is ord
 
 ## A simple way to start
 
-Write the one page for the job that hurts most: what it is, who does it, how often and what goes wrong. If the job is bookings or orders, [send it to us](/contact/) or fill in the brief on the [WhatsApp AI booking page](/ai-booking/). The scope and price are written down before anything starts.
+Write the one page for the job that hurts most: what it is, who does it, how often and what goes wrong. If the job is bookings or orders, [send it to us](/contact/) or fill in the brief on the [WhatsApp AI booking page](/ai-booking/). For stock, rosters or anything else, see [custom systems and maintenance](/custom-systems/). The scope and price are written down before anything starts.

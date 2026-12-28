@@ -3,7 +3,7 @@ title: 关于我们：会议室中控、信息屏与智能家居
 heading: 关于我们
 description: 我们是谁、怎么做事：为新加坡企业提供 Panda Control 会议室中控、Panda Signage 信息屏和 WhatsApp AI 客服预约，也做住宅智能家居安装。
 published: 2026-11-13
-updated: 2026-12-22
+updated: 2026-12-28
 path: about/
 ---
 Panda 智能（Panda Smart）为新加坡企业做会议室、信息屏和客户消息，也为组屋（BTO 与转售）、公寓和有地住宅设计和安装智能家居。我们的中控和信息屏，来自在新加坡办公室里实际做会议室和 AV 集成的经验。沟通可以用中文或英文，本站每一页也都有中英两个版本。
@@ -13,6 +13,7 @@ Panda 智能（Panda Smart）为新加坡企业做会议室、信息屏和客户
 - **Panda Control 会议室中控。** 面向中小会议室：一块面板控制显示、信号源、声音和灯光，在浏览器里配置，不用请编程师。[了解 Panda Control](/zh/room-control/)。
 - **Panda Signage 信息屏。** 自托管的数字信息屏和会议室预约门牌，适合办公室、学校、诊所和店铺。[了解 Panda Signage](/zh/signage/)。播放器应用怎样装在 RK3568 开发板或平板上、为什么通常不用刷机，写在 [Android 信息屏：RK3568 开发板和平板](/zh/guides/android-signage-rk3568-boards-tablets/)。
 - **WhatsApp AI 客服预约。** 按月付费的服务，适合店铺、美容美发和诊所：在 WhatsApp 上接预约、接订单，并按你自己的常见问题回答顾客。[了解 WhatsApp AI 客服](/zh/ai-booking/)。
+- **小型系统定制与维护。** 做预约、库存、排班这类小系统，也维护你已经在用的网站和系统。[了解定制与维护](/zh/custom-systems/)。
 - **智能家居。** 不同品牌的灯光、空调、窗帘、门锁和摄像头，接到同一套本地系统里协同工作。可以先看[我们安装什么](/zh/solutions/)和[项目怎么推进](/zh/how-it-works/)。
 
 ## 我们怎么做事

@@ -85,7 +85,7 @@ export type Content = {
       title: string
       lead: string
       projectTypeLabel: string
-      projectTypes: Record<'control' | 'package' | 'signage' | 'software' | 'home' | 'other', string>
+      projectTypes: Record<'control' | 'package' | 'signage' | 'software' | 'custom' | 'home' | 'other', string>
       messagePlaceholder: string
       mailSubject: string
     }

@@ -202,7 +202,7 @@ ${['/showroom/', '/showroom/zh/']
     site.url ? `Website: ${page('en')} (中文: ${page('zh')})` : '',
     '',
     '## About',
-    `- Who: ${brand.name} (${brand.nameZh}) sets up meeting room control (Panda Control), digital signage (Panda Signage) and WhatsApp AI booking for Singapore businesses, and designs and installs smart homes.`,
+    `- Who: ${brand.name} (${brand.nameZh}) sets up meeting room control (Panda Control), digital signage (Panda Signage) and WhatsApp AI booking for Singapore businesses, builds and maintains small custom systems and websites, and designs and installs smart homes.`,
     '- Core focus: meeting room AV control set up in a browser (Panda Control), self-hosted digital signage for shops, F&B, schools, clinics, lobbies and offices, plus meeting room panels (Panda Signage), WhatsApp booking and ordering for shops as a monthly service, and smart home installation for HDB, BTO, condo and landed homes (local control, open protocols).',
     '- Systems & products: Panda Control (meeting room control), Panda Signage (self-hosted digital signage and meeting room displays), WhatsApp AI booking (monthly), and Panda Smart Home (whole-home local automation, with an interactive 3D showroom).',
     '- Languages: English and Simplified Chinese; every page exists in both.',

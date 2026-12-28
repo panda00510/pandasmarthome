@@ -3,7 +3,7 @@ title: Web app, mobile app or SaaS for a Singapore small business
 heading: Web app, mobile app or ready-made software: how to choose
 description: For Singapore shops and one-person businesses: when a subscription tool is enough, when a small web app is worth building, and when a phone app is.
 published: 2026-12-14
-updated: 2026-12-22
+updated: 2026-12-28
 points: Try a ready-made tool first if your work looks like everyone else's in your trade | A web app opens from a link on any phone or computer with nothing to install | A native phone app is for when you need the phone itself, or customers use it often enough to keep it
 ---
 A small business usually asks for "an app" when the real problem is narrower: bookings live in chat, stock is counted by hand, or the same report is typed every Friday. There are three ways to fix it, and the cheapest one that does the job is the right one.
@@ -54,4 +54,4 @@ Start with the one job that hurts most and add to it. A small system with a clea
 
 ## A simple way to start
 
-Write one page: the job, who does it, how often and what goes wrong. [Send it to us](/#contact). The requirement review is free, and if a ready-made tool is the better answer we will say so.
+Write one page: the job, who does it, how often and what goes wrong. [Send it to us](/contact/), or read [what we build and maintain](/custom-systems/) first. The requirement review is free, and if a ready-made tool is the better answer we will say so.

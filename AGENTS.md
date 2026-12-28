@@ -14,6 +14,7 @@ Panda Smart（Panda 智能）的双语静态营销站，线上 <https://smartpan
 - **Panda Control 会议室中控** —— `/room-control/`（站长自己的 av-control 系统；参考起价 2026-12-22 由站长要求定下：第一间 S$1,200、每多一间 S$800、会议室方案 S$1,500，平板和现场电脑另按成本报；页内 `#meeting-room` 是会议室方案：中控 + 门牌 + 信息屏）。可控设备清单只写有驱动的协议和产品系列，多数驱动按厂商公开协议编写，交付前现场逐台测试，页面上照实写。
 - **Panda Signage 信息屏与会议室门牌** —— `/signage/`
 - **WhatsApp AI 客服** —— `/ai-booking/`（原 `/software/`；站长的 wa-booking 系统；月费 S$99 起，Meta 消息费另计、由店家支付；是站长按同行约五折定的：2026-12-22 SleekFlow Pro 新加坡价 S$209/月按年付）。只按商家自己的常见问题回答，不是通用聊天机器人。
+- **小型系统定制与维护** —— `/custom-systems/`（2026-12-28 站长要求加；`src/content/pages/custom-systems.*.md`）。页面不写价格、处理时段、免费支持期限和是否交源码：这几项等站长确认。12-22 撤下的旧定制页起步价不要直接搬回来。
 - **智能家居**：新加坡住宅（HDB / BTO / 公寓 / 有地）的设计与安装 —— `/smart-home/`（含随方案供货安装的设备，锚点沿用旧 `/products/`）、`/solutions/…`、`/homes/…`、`/how-it-works/`、`/guides/…`
 - 已撤下（2026-12-22）：桌面 AI 设备 `/products/`、硬件定制 `/custom-hardware/`、对比页 `/compare/`、`/solutions/upcoming-products/`、8 篇 ESP32 指南。旧地址由 `worker/index.js` 的 `MOVED` 301 到最接近的页面。雷达跌倒检测和 CCTV AI 两篇指南按站长要求保留，只留在指南列表里，不进导航。`content/en|zh/products.ts` 里桌面设备的文案暂时还在（`install` 部分仍在用），以后可以清理。
 - 另有 **3D 样板间** `/showroom/`（独立构建）；**关于我们** `/about/`、**隐私政策** `/privacy/`（`src/content/pages/` 下的 md）
@@ -90,7 +91,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 
 - 当前视觉方向是 **Tropical Monograph**（暖色石灰石纸面 `#f4efe6`、植物绿墨 `#14221c` / 品牌绿 `#18523c`、黄铜 `ember`）。衬线标题（`--font-display` / `--font-display-zh`）配 Inter 正文与等宽规格标注。`ember` 用于眉标、编号和结构强调，不只用于灯光场景；`ember-500` 是文字色，已调到 `#855720`，在 `paper` / `paper-alt` / `surface` 上都 ≥ 4.5:1，别再调浅。设计令牌全在 `src/index.css`。详见 `docs/reports/2026-11-22-gemini-tropical-monograph.md`。
 - 标题用这几档类：`.title-display`（页 / 区块标题）、`.title-article`（指南和主题页的 h1）、`.title-section`（页内小节）、`.title-group`（FAQ / 术语表等长列表的分组标题）、`.title-card`（卡片标题），标题下的导语用 `.text-lead`，内页顶部留白用 `.page-head`，别再写一次性的字号。卡片图标用 `.icon-tile`，“了解更多 →”用 `.link-more`。区块眉标写成 `<p className="eyebrow">`（自带短横线），卡片里的眉标用 `<span>`。
-- 导航按“商用优先”排（2026-12-22 起，与首页定位一致）：桌面页眉依次是会议室与办公 ▾（Panda Control、信息屏与会议室门牌）、WhatsApp AI 客服、智能家居 ▾（总览、功能与场景、3D 样板间）、指南。手机菜单和页脚分组同序：会议室与办公、智能家居、资料（`Footer.tsx` 的 `columns`）。面包屑用菜单里的名称：智能家居专题页是“首页 › 智能家居 › 按功能与场景 / 按住宅类型 › 页面”。冒烟测试会检查页眉前三项。
+- 导航按“商用优先”排（2026-12-22 起，与首页定位一致）：桌面页眉依次是会议室与办公 ▾（Panda Control、信息屏与会议室门牌、小型系统定制与维护）、WhatsApp AI 客服、智能家居 ▾（总览、功能与场景、3D 样板间）、指南。手机菜单和页脚分组同序：会议室与办公、智能家居、资料（`Footer.tsx` 的 `columns`）。面包屑用菜单里的名称：智能家居专题页是“首页 › 智能家居 › 按功能与场景 / 按住宅类型 › 页面”。冒烟测试会检查页眉前三项。
 - 熊猫标识几何**只在** `src/components/brand/pandaPath.ts`；favicon、og-image.svg、分享卡都由 `npm run og` 从它生成，别手抄 path、别手改 `public/favicon.svg`。熊猫只用于 logo / favicon / 分享卡。
 - 图库照片必须标明 illustrative（`PhotoTag` + alt 以 "Illustrative photo" 开头），不能冒充本公司案例。
 - 首页用的样板间截图（`showroom-*.webp`，`scripts/capture-showroom-stills.mjs` 生成）是渲染图，每处都要带 `footer.renderTag`（“3D 样板间渲染”）标签，alt 以 “3D render” / “3D … 渲染图”开头。没有渲染图可用的卡片用 `CardArt.tsx` 的线稿，线稿里不放读数和数字。
@@ -120,6 +121,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 ## 待站长处理（2026-11-13 记；办完一项删一项）
 
 **2026-12-22 改版后留下的**
+- `/custom-systems/`：站长确认起步价、支持期限、处理时段、接手别人系统前的检查是否收费、交接是否含源码，再补到页面。
 - 首页大图是会议室线稿（`MeetingRoomFigures.tsx`），以后有真实现场照片可以换。
 - `/projects/` 案例页：有真实试点项目和照片后再建。
 - 每日内容任务的提示词还写着旧的选题比例（含 AI 硬件 35%），由站长改成 `SEO_GEO_PLAN.md` §6 的现行比例。
