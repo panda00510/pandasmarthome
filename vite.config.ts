@@ -49,5 +49,35 @@ export default defineConfig({
     assetsInlineLimit: 2048,
     // scripts/prerender.mjs reads it to add per-page <link rel="modulepreload">, then deletes it.
     manifest: true,
+    rollupOptions: {
+      output: {
+        // Avoid splitting tiny icons and shared shell helpers into 150-byte
+        // micro-chunks that bloat <link rel="modulepreload"> on every page.
+        // Per-page views, language dictionaries, and article ?raw bodies stay
+        // in their own lazy chunks.
+        manualChunks(id) {
+          if (id.includes('node_modules/lucide-react/')) return 'icons'
+          if (
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-dom/') ||
+            id.includes('node_modules/scheduler/')
+          ) {
+            return 'vendor'
+          }
+          // Bundle tiny shared helpers/primitives into one cacheable chunk
+          // instead of 10 separate 100-700 byte modulepreload requests.
+          if (
+            id.includes('/src/config/') ||
+            id.includes('/src/lib/') ||
+            id.includes('/src/hooks/') ||
+            id.endsWith('/src/components/ui.tsx') ||
+            id.endsWith('/src/content/faqGroups.ts')
+          ) {
+            return 'shell'
+          }
+          return undefined
+        },
+      },
+    },
   },
 })

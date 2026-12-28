@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, Box, MessageCircle } from 'lucide-react'
 import { ContactDialog } from './components/ContactDialog'
+import { PandaSprite } from './components/brand/PandaMark'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { Seo } from './components/Seo'
@@ -47,6 +48,7 @@ export default function App() {
     <>
       {/* A 404 has no canonical or structured data; its head is set by the prerender. */}
       {notFound ? null : <Seo />}
+      <PandaSprite />
 
       <a
         href="#main"

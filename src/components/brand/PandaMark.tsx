@@ -7,6 +7,21 @@ type Props = {
 }
 
 /**
+ * Single shared SVG symbol definition, mounted once inside App so Header and
+ * Footer reference it via `<use>` instead of duplicating the ~5 KB path in
+ * every prerendered HTML file.
+ */
+export function PandaSprite() {
+  return (
+    <svg width="0" height="0" aria-hidden="true" focusable="false" className="hidden">
+      <symbol id="panda-mark" viewBox={PANDA_VIEWBOX}>
+        <path d={PANDA_PATH} fill="currentColor" fillRule="evenodd" />
+      </symbol>
+    </svg>
+  )
+}
+
+/**
  * Panda brand glyph, supplied by the site owner.
  *
  * The artwork is a single evenodd path, so the eye highlights and the hollow
@@ -26,7 +41,7 @@ export function PandaMark({ className, title }: Props) {
       focusable="false"
     >
       {title ? <title>{title}</title> : null}
-      <path d={PANDA_PATH} fill="currentColor" fillRule="evenodd" />
+      <use href="#panda-mark" />
     </svg>
   )
 }
