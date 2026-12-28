@@ -38,6 +38,18 @@
 
 **中文** 想把几个智能家居 App 合成一套？先别急着重置。先列清单：品牌、型号、用哪个 App、账号在谁名下。支持 Matter 的设备可以从原来的 App 共享出来，不用重置；较旧的 Apple HomeKit 设备只接受一个控制器，要先从 Apple 家庭 App 移除。然后先搬一个房间，不要全家一起动。完整顺序：https://smartpanda.sg/zh/guides/combine-smart-home-apps-one-system-singapore/
 
+## 21. 做网站的人不回信息了（2026-12-28，痛点；指南合并上线后才能发）
+
+**EN** The person who built your website has stopped replying. Before you hire someone new, find out what you still control: the domain, the hosting, the admin login, the code, the data. Old invoices and renewal emails show which companies to contact. What to collect, and what each gap means: https://smartpanda.sg/guides/take-over-website-system-previous-developer/
+
+**中文** 当初帮你做网站的人，不回信息了。找新人之前，先弄清自己手上还有什么：域名、主机、后台账号、代码、数据。旧收据和续费邮件能看出该联系哪些公司。要收集什么、缺了哪样怎么办：https://smartpanda.sg/zh/guides/take-over-website-system-previous-developer/
+
+## 22. 换开发人员的顺序（2026-12-28，做法；指南合并上线后才能发）
+
+**EN** Changing developers? The order matters. Copy everything. Get the domain and hosting into your company's name. Add the new person and have them put one small change live. Only then remove the old access, and cancel the old hosting last. I check a site or system for free before saying whether I can take it on: https://smartpanda.sg/guides/take-over-website-system-previous-developer/
+
+**中文** 想换开发人员，顺序很重要：先全部复制一份；把域名和主机转到公司名下；加入新的人，请对方把一个小修改放上线；然后才移除旧权限，旧主机最后退。我接手之前会先免费检查，再告诉你能不能接：https://smartpanda.sg/zh/guides/take-over-website-system-previous-developer/
+
 ## 1. WhatsApp 预约（痛点）
 
 **EN** (Facebook group / LinkedIn)

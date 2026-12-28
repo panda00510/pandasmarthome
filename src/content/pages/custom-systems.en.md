@@ -31,7 +31,7 @@ Maintenance starts with a list of what exists: the domain, the hosting, the logi
 - **Fixing faults.** Finding out why something stopped working, and repairing it.
 - **Changes.** New features, new pages and edits to what is there.
 
-If someone else built it, we look at it first, free of charge, and then tell you whether we can take it on. Without the code or the logins, rebuilding may be the only choice, and we will tell you if so.
+If someone else built it, we look at it first, free of charge, and then tell you whether we can take it on. Without the code or the logins, rebuilding may be the only choice, and we will tell you if so. What to collect first is in [taking over a website or system](/guides/take-over-website-system-previous-developer/).
 
 ## Connecting smart home systems
 
