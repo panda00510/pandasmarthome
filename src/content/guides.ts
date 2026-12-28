@@ -89,6 +89,7 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'smart-home-privacy-local-vs-cloud': 'platforms',
   'home-assistant-controller-backups-updates': 'platforms',
   'home-assistant-installation-singapore': 'platforms',
+  'combine-smart-home-apps-one-system-singapore': 'platforms',
   'digital-signage-small-office-shop-singapore': 'business',
   'android-signage-rk3568-boards-tablets': 'business',
   'av-control-meeting-rooms-hotels-singapore': 'business',

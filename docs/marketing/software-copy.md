@@ -26,6 +26,18 @@
 
 **中文** 要把表格搬进系统，先整理一份副本：同一位顾客只用一种写法；日期统一格式；电话和编号设成文本，因为 Excel 会去掉开头的 0；颜色改成正式的一栏；重复的先用眼睛核对再删。然后拿二三十行试一次。我做内部工具 S$600 起，含 3 个月基础支持。完整步骤：https://smartpanda.sg/zh/guides/replace-spreadsheet-with-small-system-singapore/
 
+## 19. 睡前要开几个 App？（智能家居）（2026-12-28，痛点；指南合并上线后才能发）
+
+**EN** How many apps do you open to say good night to your home? Lights in one, aircon in another, the door lock in a third. You can usually bring most of them into one system without buying new devices. Some only work through the maker's cloud, and a few will not join at all. How to tell which is which: https://smartpanda.sg/guides/combine-smart-home-apps-one-system-singapore/
+
+**中文** 睡前关好家里的设备，要开几个 App？灯一个，空调一个，门锁又一个。多数设备不用换，就能接进同一套系统；有些只能走厂商云端，也有少数接不进来。怎么分辨：https://smartpanda.sg/zh/guides/combine-smart-home-apps-one-system-singapore/
+
+## 20. 先别重置设备（智能家居）（2026-12-28，做法；指南合并上线后才能发）
+
+**EN** Combining smart home apps? Do not reset anything yet. First list every device: brand, model, which app, whose account. A Matter device can be shared from the app it is already in, with no reset. Older Apple HomeKit devices accept only one controller, so they have to leave Apple Home first. Then move one room, not the whole house. The full order: https://smartpanda.sg/guides/combine-smart-home-apps-one-system-singapore/
+
+**中文** 想把几个智能家居 App 合成一套？先别急着重置。先列清单：品牌、型号、用哪个 App、账号在谁名下。支持 Matter 的设备可以从原来的 App 共享出来，不用重置；较旧的 Apple HomeKit 设备只接受一个控制器，要先从 Apple 家庭 App 移除。然后先搬一个房间，不要全家一起动。完整顺序：https://smartpanda.sg/zh/guides/combine-smart-home-apps-one-system-singapore/
+
 ## 1. WhatsApp 预约（痛点）
 
 **EN** (Facebook group / LinkedIn)
