@@ -1,6 +1,11 @@
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { PlayHero } from '../home/PlayHero'
 import { PlaySignage } from '../home/PlaySignage'
 import { HomeFaqSection, SystemsSection } from './HomeSections'
+
+const SnowOverlay = lazy(() =>
+  import('../home/SnowOverlay').then((m) => ({ default: m.SnowOverlay })),
+)
 
 /**
  * Homepage (2026-12-24): the first screen is a 3D function hall with a
@@ -12,12 +17,29 @@ import { HomeFaqSection, SystemsSection } from './HomeSections'
  * (ContactDialog), and the footer lists the contact details.
  */
 export function HomePage() {
+  const [snowReady, setSnowReady] = useState(false)
+  useEffect(() => {
+    const idle = 'requestIdleCallback' in window
+    const handle = idle
+      ? window.requestIdleCallback(() => setSnowReady(true), { timeout: 1200 })
+      : window.setTimeout(() => setSnowReady(true), 300)
+    return () => {
+      if (idle) window.cancelIdleCallback(handle)
+      else clearTimeout(handle)
+    }
+  }, [])
+
   return (
     <>
       <PlayHero />
       <SystemsSection />
       <PlaySignage />
       <HomeFaqSection />
+      {snowReady ? (
+        <Suspense fallback={null}>
+          <SnowOverlay />
+        </Suspense>
+      ) : null}
     </>
   )
 }
