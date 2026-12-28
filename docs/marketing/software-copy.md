@@ -73,3 +73,15 @@ Still taking bookings by scrolling through WhatsApp? Two customers, one slot, on
 **EN** How I set up meeting room door panels: bookings go into one browser console, then show on the door and on a room list screen in the lobby. Private meetings and bookings across several rooms are supported. From S$400 for the door panel setup; system setup for one site is from S$800, and screens are separate. Already booking everything in Outlook or Google Calendar? Tell me first, because connecting to it is assessed per project: https://smartpanda.sg/signage/
 
 **中文** 我做会议室门牌的方法：预约统一录进一个浏览器后台，门口的屏和大堂的会议列表屏就会显示出来，支持隐私会议和多房间预约。门牌配置 S$400 起，单个地点的系统部署 S$800 起，屏幕另计。如果你们已经在用 Outlook 或 Google 日历订房间，请先告诉我，对接要按项目评估：https://smartpanda.sg/zh/signage/
+
+## 13. 同一个问题回十遍（2026-12-28，痛点；指南合并上线后才能发）
+
+**EN** "Where are you? Got parking? How much?" The same questions, all day, while your hands are busy with a customer. Before any bot can help, those answers have to be written down properly. How to write them, and what should still come to you: https://smartpanda.sg/guides/write-faq-for-whatsapp-ai-bot-small-shop/
+
+**中文**“你们在哪？可以停车吗？多少钱？”手上正忙着招呼客人，同样的问题一天回好几遍。机器人要帮得上忙，得先把这些答案好好写下来。怎么写、哪些还是该你亲自回：https://smartpanda.sg/zh/guides/write-faq-for-whatsapp-ai-bot-small-shop/
+
+## 14. 三步写好常见问题（2026-12-28，做法；指南合并上线后才能发）
+
+**EN** Three steps before you switch on auto replies: copy the questions from your last two weeks of chats, answer each with one plain fact, then decide which ones always go to a person, such as complaints and refunds. In my WhatsApp service the bot answers from that list and passes you what it cannot answer. From S$99 a month for one shop and one number, Meta's message fees separate: https://smartpanda.sg/ai-booking/
+
+**中文** 开自动回复之前做三步：把最近两周聊天里的问题抄下来，每个用一句实在的话回答，再定好哪些一定转给人，比如投诉和退款。我做的 WhatsApp 客服按这份清单回答，答不了的交给你。一家店、一个号码，每月 S$99 起，Meta 消息费另计：https://smartpanda.sg/zh/ai-booking/
