@@ -1,7 +1,7 @@
 ---
 title: Small Business Systems & Website Maintenance Singapore
 heading: Custom small systems and maintenance
-description: We build small systems for Singapore shops and offices, and look after websites and systems you already run. Scope and price in writing before work starts.
+description: We build small systems for Singapore shops and offices, and look after websites and systems you already run. New systems from S$600, with 3 months of basic support.
 published: 2026-12-28
 updated: 2026-12-28
 path: custom-systems/
@@ -13,11 +13,13 @@ Some jobs do not fit a ready-made app: the stock sheet only one person understan
 
 Each one is planned around how you work now, and starts with the job that causes the most trouble.
 
-- **Bookings and memberships.** A calendar for appointments, and a record of members and visits.
-- **Stock and simple ordering.** Stock counts, a simple way to take orders, and reports you can read. It is a small system for one shop, not a full retail suite.
-- **Rosters and attendance.** Shifts, attendance and the routine steps between them.
-- **Internal tools and dashboards.** One place for a job now spread over spreadsheets and chat messages.
-- **Small websites.** A few clear pages about what you do, with a way to contact you.
+- **Bookings and memberships.** A calendar for appointments, and a record of members and visits. From S$1,200.
+- **Stock and simple ordering.** Stock counts, a simple way to take orders, and reports you can read. It is a small system for one shop, not a full retail suite. From S$1,800.
+- **Rosters and attendance.** Shifts, attendance and the routine steps between them. From S$1,000.
+- **Internal tools and dashboards.** One place for a job now spread over spreadsheets and chat messages. From S$600.
+- **Small websites.** A few clear pages about what you do, with a way to contact you. From S$600.
+
+These are indicative starting prices in Singapore dollars. The final price depends on scope and is agreed in writing before work starts. Each new system includes 3 months of basic support.
 
 If you only need bookings or orders on WhatsApp, you probably do not need a custom build. Our [WhatsApp AI booking](/ai-booking/) is a monthly service that already does this.
 
@@ -29,7 +31,7 @@ Maintenance starts with a list of what exists: the domain, the hosting, the logi
 - **Fixing faults.** Finding out why something stopped working, and repairing it.
 - **Changes.** New features, new pages and edits to what is there.
 
-If someone else built it, we need to look at it before we can say whether we can take it on. Without the code or the logins, rebuilding may be the only choice, and we will tell you if so.
+If someone else built it, we look at it first, free of charge, and then tell you whether we can take it on. Without the code or the logins, rebuilding may be the only choice, and we will tell you if so.
 
 ## Connecting smart home systems
 
@@ -41,14 +43,14 @@ Several apps for one home is a different job with its own pages. We bring lighti
 2. **We go through what you need.** This review is free. If a ready-made tool suits you better, we will say so.
 3. **You get a written quote.** It says what is included and what is not.
 4. **We do the work.** If the scope changes, the extra is quoted before it is added.
-5. **We hand over.** You get your logins and a walkthrough, in English or Chinese.
+5. **We hand over.** You get your logins, the source code and a walkthrough, in English or Chinese.
 
 ## What the quote will say
 
-Prices depend on the scope, so this page does not list one. Before you agree to anything, the quote sets out:
+The prices above are where each kind of system starts. Maintenance is quoted once we have seen what you have. Before you agree to anything, the quote sets out:
 
 - what the system will do, and what it will not do;
-- what you receive at handover: the logins, a copy of the data, and whether the source code is included;
+- what you receive at handover: the logins, a copy of the data and, by default, the source code;
 - the running costs you pay to others, such as hosting, the domain and message fees;
 - what support covers, during which hours, and what counts as urgent.
 
@@ -56,7 +58,15 @@ Prices depend on the scope, so this page does not list one. Before you agree to 
 
 ### Can you maintain a website or system someone else built?
 
-Often, but we have to look at it first. It depends on whether the code, the database and the server login are available, and on how old the software is.
+Often, but we have to look at it first. That check is free. It depends on whether the code, the database and the server login are available, and on how old the software is.
+
+### Is the starting price what I will pay?
+
+Not always: it is a starting price. The final figure depends on what the system has to do, and it is agreed in writing before work starts. The 3 months of basic support are included; later changes are quoted separately.
+
+### Do I get the source code?
+
+Yes, handover includes the source code by default. If part of a job cannot be handed over, such as a paid third-party tool, the quote says so.
 
 ### Can I ask for maintenance without a new system?
 
