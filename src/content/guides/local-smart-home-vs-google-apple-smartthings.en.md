@@ -3,7 +3,7 @@ title: Google Home, Apple Home, SmartThings or local control?
 heading: How to choose a smart home platform
 description: A plain comparison of where each smart home platform runs, what still works without the internet, and who each one suits. How to choose for a Singapore home.
 published: 2026-11-06
-updated: 2026-11-29
+updated: 2026-12-28
 points: Platforms differ most in where the brain runs: in a vendor cloud or on a device in your home. | Cloud-first platforms are easier to start; local ones keep working when the internet or a subscription goes away. | You can mix them: keep the essentials local and add voice or a familiar app on top.
 ---
 Before you buy a single device, you choose a platform: the app and brain that ties everything together. Google Home, Apple Home, SmartThings and local open-source platforms all do the same basic job, but they differ in where they run, what they need from the internet and how much effort they ask of you. This guide compares them on the points that matter in a real home.
@@ -38,6 +38,8 @@ Features change often, so check each vendor's current documentation before you d
 - **Remote access takes a decision.** You can use the platform's own paid remote service or set up another secure method. Either way, plan for it at the start.
 
 ## Can you use more than one?
+
+If you already have devices in several apps, see [how to bring them into one system](/guides/combine-smart-home-apps-one-system-singapore/).
 
 Yes, and many homes do. A local controller can run the house while Apple Home, Google Home or Alexa add voice control or a familiar app for the household, where the devices support it. Our approach is to keep the essentials local and treat the others as extras. See [how we design controls for the whole household](/solutions/home-control/).
 

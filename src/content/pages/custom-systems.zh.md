@@ -35,7 +35,7 @@ related: website-small-system-maintenance-singapore, small-shop-inventory-roster
 
 ## 智能家居系统整合
 
-一个家要用好几个 App，是另一类工作，有专门的页面介绍。只要设备支持，我们可以把不同品牌的灯光、空调、窗帘、门锁和传感器接到同一套本地系统。请看[智能家居方案](/zh/solutions/)，或[已经入住的房子怎么升级](/zh/guides/upgrade-existing-home-smart/)。
+一个家要用好几个 App，是另一类工作，有专门的页面介绍。只要设备支持，我们可以把不同品牌的灯光、空调、窗帘、门锁和传感器接到同一套本地系统。请看[多个智能家居 App 怎么整合](/zh/guides/combine-smart-home-apps-one-system-singapore/)、[智能家居方案](/zh/solutions/)，或[已经入住的房子怎么升级](/zh/guides/upgrade-existing-home-smart/)。
 
 ## 一件工作怎么进行
 

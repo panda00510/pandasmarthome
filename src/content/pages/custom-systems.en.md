@@ -35,7 +35,7 @@ If someone else built it, we look at it first, free of charge, and then tell you
 
 ## Connecting smart home systems
 
-Several apps for one home is a different job with its own pages. We bring lighting, aircon, curtains, locks and sensors from different brands onto one local system where the devices allow it. See [smart home solutions](/solutions/), or [upgrading a home you already live in](/guides/upgrade-existing-home-smart/).
+Several apps for one home is a different job with its own pages. We bring lighting, aircon, curtains, locks and sensors from different brands onto one local system where the devices allow it. See [how to combine smart home apps](/guides/combine-smart-home-apps-one-system-singapore/), [smart home solutions](/solutions/), or [upgrading a home you already live in](/guides/upgrade-existing-home-smart/).
 
 ## How a job runs
 
