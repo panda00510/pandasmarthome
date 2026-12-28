@@ -2,6 +2,18 @@
 
 计划见 `SEO_GEO_PLAN.md` 的 7A 节。链接在对应指南合并上线后才能用。价格以 `/ai-booking/` 页（原 `/software/`）为准。标“已停用”的条目不要再发。不写未经确认的客户、数量或效果。
 
+## 15. 联系表单坏了没人知道（2026-12-28，痛点；指南合并上线后才能发）
+
+**EN** A broken contact form makes no noise. Enquiries just stop, and it looks like a quiet month. Send yourself a test message through your own website today, from your phone. If it does not arrive, start here: https://smartpanda.sg/guides/website-small-system-maintenance-singapore/
+
+**中文** 网站的联系表单坏了，不会有任何提示，只是不再有人来问，看上去就像生意淡了。今天就用手机打开自己的网站，给自己发一条试试。收不到的话，从这里看起：https://smartpanda.sg/zh/guides/website-small-system-maintenance-singapore/
+
+## 16. 维护前先列一张账号清单（2026-12-28，做法；指南合并上线后才能发）
+
+**EN** Before anyone can fix your website, they need to get in. Write down five things: where the domain is registered, who hosts the site, who has the admin login, where the code and database are, and which outside services it uses. Any line you cannot fill in is your first job. The full list and a monthly check you can do yourself: https://smartpanda.sg/guides/website-small-system-maintenance-singapore/
+
+**中文** 要修网站，先要进得去。写下五件事：域名在哪里注册、主机是哪家、后台账号在谁手上、代码和数据库放在哪里、用到哪些外部服务。哪一行填不出来，就先处理哪一行。完整清单和每月自查方法：https://smartpanda.sg/zh/guides/website-small-system-maintenance-singapore/
+
 ## 1. WhatsApp 预约（痛点）
 
 **EN** (Facebook group / LinkedIn)
