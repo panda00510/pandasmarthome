@@ -8,7 +8,7 @@ points: Write down the one job that hurts most, who does it and how often, befor
 ---
 Most small shop systems go over budget for the same reason: the first conversation is "we need a system for everything", and the scope is filled in during the build. A one-page scope, written before the quote, keeps the job small enough to finish and the price clear enough to agree.
 
-This guide covers the three pieces shops ask for most often together: bookings, stock and staff rosters. If you are still deciding between a ready-made tool, a web app and a phone app, read [web app, mobile app or ready-made software](/guides/small-business-custom-web-app-vs-mobile-app-vs-saas-singapore/) first.
+This guide covers the three pieces shops ask for most often together: bookings, stock and staff rosters. If you are still deciding between a ready-made tool, a web app and a phone app, read [web app, mobile app or ready-made software](/guides/small-business-custom-web-app-vs-mobile-app-vs-saas-singapore/) first. If the job lives in a spreadsheet today, see [moving it to a small system](/guides/replace-spreadsheet-with-small-system-singapore/).
 
 ## Start with one job, not three
 

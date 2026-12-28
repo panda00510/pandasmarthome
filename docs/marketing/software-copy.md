@@ -1,6 +1,6 @@
 # 软件定制站外文案（站长本人发布）
 
-计划见 `SEO_GEO_PLAN.md` 的 7A 节。链接在对应指南合并上线后才能用。价格以 `/ai-booking/` 页（原 `/software/`）为准。标“已停用”的条目不要再发。不写未经确认的客户、数量或效果。
+计划见 `SEO_GEO_PLAN.md` 的 7A 节。链接在对应指南合并上线后才能用。价格以 `/ai-booking/` 页和 `/custom-systems/` 页为准。标“已停用”的条目不要再发。不写未经确认的客户、数量或效果。
 
 ## 15. 联系表单坏了没人知道（2026-12-28，痛点；指南合并上线后才能发）
 
@@ -13,6 +13,18 @@
 **EN** Before anyone can fix your website, they need to get in. Write down five things: where the domain is registered, who hosts the site, who has the admin login, where the code and database are, and which outside services it uses. Any line you cannot fill in is your first job. The full list and a monthly check you can do yourself: https://smartpanda.sg/guides/website-small-system-maintenance-singapore/
 
 **中文** 要修网站，先要进得去。写下五件事：域名在哪里注册、主机是哪家、后台账号在谁手上、代码和数据库放在哪里、用到哪些外部服务。哪一行填不出来，就先处理哪一行。完整清单和每月自查方法：https://smartpanda.sg/zh/guides/website-small-system-maintenance-singapore/
+
+## 17. 哪一份才是最新的？（2026-12-28，痛点；指南合并上线后才能发）
+
+**EN** "Which one is the latest?" If your shop asks that about a spreadsheet every week, the sheet is not the only problem: you have several copies and no rule. Keep one file, use drop-down lists, protect the formulas. If the same mistakes still come back after a month, move one job out of it. How to tell, and how to switch without losing records: https://smartpanda.sg/guides/replace-spreadsheet-with-small-system-singapore/
+
+**中文** “哪一份才是最新的？”店里如果每星期都有人这样问，先别急着换系统：只留一份文件，固定选项用下拉菜单，公式保护起来。用了一个月，同样的错还是出现，再把其中一件事搬出来。怎么判断、怎么切换才不会丢记录：https://smartpanda.sg/zh/guides/replace-spreadsheet-with-small-system-singapore/
+
+## 18. 表格搬家前先整理五样（2026-12-28，做法；指南合并上线后才能发）
+
+**EN** Moving a spreadsheet into a system? Clean a copy first. One spelling per customer. One date format. Phone numbers and codes set to text, because Excel drops leading zeros. Colours turned into a real column. Duplicates checked by eye before you delete. Then test with 20 or 30 rows. I build internal tools from S$600, with 3 months of basic support. Full steps: https://smartpanda.sg/guides/replace-spreadsheet-with-small-system-singapore/
+
+**中文** 要把表格搬进系统，先整理一份副本：同一位顾客只用一种写法；日期统一格式；电话和编号设成文本，因为 Excel 会去掉开头的 0；颜色改成正式的一栏；重复的先用眼睛核对再删。然后拿二三十行试一次。我做内部工具 S$600 起，含 3 个月基础支持。完整步骤：https://smartpanda.sg/zh/guides/replace-spreadsheet-with-small-system-singapore/
 
 ## 1. WhatsApp 预约（痛点）
 

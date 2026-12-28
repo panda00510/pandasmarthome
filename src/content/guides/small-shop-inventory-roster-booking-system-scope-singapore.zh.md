@@ -8,7 +8,7 @@ points: 找人报价之前，先写下最头疼的那件事、谁在做、多久
 ---
 小店系统超预算，原因多半是同一个：第一次谈就说“什么都要管”，范围是边做边补出来的。报价之前先写一页需求，活就小到能做完，价格也清楚到能谈定。
 
-这篇讲小店最常一起提的三块：预约、库存和员工排班。如果你还在纠结现成工具、网页应用和手机 App，先看[网页应用、手机 App 还是现成软件](/zh/guides/small-business-custom-web-app-vs-mobile-app-vs-saas-singapore/)。
+这篇讲小店最常一起提的三块：预约、库存和员工排班。如果你还在纠结现成工具、网页应用和手机 App，先看[网页应用、手机 App 还是现成软件](/zh/guides/small-business-custom-web-app-vs-mobile-app-vs-saas-singapore/)。如果这件事现在是用表格做的，见[怎么搬进小型系统](/zh/guides/replace-spreadsheet-with-small-system-singapore/)。
 
 ## 先做一件事，不是三件
 
