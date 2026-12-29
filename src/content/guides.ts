@@ -105,6 +105,7 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'replace-spreadsheet-with-small-system-singapore': 'business',
   'whatsapp-orders-menu-screen-food-shop-singapore': 'business',
   'meeting-room-booking-panels-what-to-check': 'business',
+  'check-meeting-room-equipment-before-control-system': 'business',
   'write-faq-for-whatsapp-ai-bot-small-shop': 'business',
   // Topic page, not a guide: listed for its closing call to action.
   'custom-systems': 'business',

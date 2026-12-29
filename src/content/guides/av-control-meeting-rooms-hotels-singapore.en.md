@@ -3,7 +3,7 @@ title: AV control for meeting rooms and hotels, Singapore
 heading: AV control for meeting rooms and hotels, Singapore
 description: What AV central control does in a Singapore meeting room or hotel, how it differs from a door panel, and what to put in the scope first.
 published: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-29
 points: Control runs the display, sound and lights from a few labelled buttons; a door panel only shows whether the room is free | Keep the logic somewhere other than the one tablet in the room, so a missing tablet does not bring the remotes back | Write the rooms, the sources and the modes into the scope before anyone designs a panel
 ---
 AV central control lets a person run a meeting room or a hotel function room from a few labelled buttons: display on, the right source, a volume that will not howl, and lights that match. A door panel answers a different question, which is whether the room is free. Crestron, writing for IT teams, describes a control system as a network appliance that issues commands and reads status from other devices, so one press can turn a display on and set the lights. That description is the job. Which brand sits in the rack is a later line in the scope.
@@ -66,7 +66,7 @@ A small office that only needs notices and a door plate should start with [signa
 
 ### Do you replace the displays and microphones?
 
-Only when they are part of the written scope. Control sits on top of equipment the room already has, or equipment the project is buying.
+Only when they are part of the written scope. Control sits on top of equipment the room already has, or equipment the project is buying. To find out whether yours can be controlled, see [how to check your meeting room equipment](/guides/check-meeting-room-equipment-before-control-system/).
 
 ### Can the booking on the door start the room?
 
