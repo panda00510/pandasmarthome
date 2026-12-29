@@ -50,6 +50,18 @@
 
 **中文** 想换开发人员，顺序很重要：先全部复制一份；把域名和主机转到公司名下；加入新的人，请对方把一个小修改放上线；然后才移除旧权限，旧主机最后退。我接手之前会先免费检查，再告诉你能不能接：https://smartpanda.sg/zh/guides/take-over-website-system-previous-developer/
 
+## 23. 开个会要找三个遥控器（会议室中控）（2026-12-29，痛点；指南合并上线后才能发）
+
+**EN** Three remotes on the table, and the one you need has no battery. Before you pay for a new meeting room, check what you already have: many projectors have a network port that nobody ever plugged in. How to tell whether yours can be run from one tablet: https://smartpanda.sg/guides/check-meeting-room-equipment-before-control-system/
+
+**中文** 桌上三个遥控器，要用的那个偏偏没电。先别急着重做会议室，看看现有的设备：不少投影机背后有网口，只是从来没人接过线。怎么判断能不能用一块平板控制：https://smartpanda.sg/zh/guides/check-meeting-room-equipment-before-control-system/
+
+## 24. 关得掉，也要开得起来（会议室中控）（2026-12-29，做法；指南合并上线后才能发）
+
+**EN** Checking a meeting room before adding tablet control? Photograph every label and back panel. Search each manual for "PJLink" or "control". Then switch the display off over the network, wait a few hours, and switch it on again. Some displays drop off the network in standby until you change one setting. I set up room control from S$1,200 for the first room, tablet and small computer separate. Full checklist: https://smartpanda.sg/guides/check-meeting-room-equipment-before-control-system/
+
+**中文** 会议室想加平板控制，先做三步：每台设备拍下铭牌和背面接口；在说明书里搜“PJLink”或“控制”；用网络把显示设备关掉，过几个小时再开一次。有些设备待机时会断网，要改一个设置才开得起来。我做会议室中控，第一间 S$1,200 起，平板和小电脑另计。完整清单：https://smartpanda.sg/zh/guides/check-meeting-room-equipment-before-control-system/
+
 ## 1. WhatsApp 预约（痛点）
 
 **EN** (Facebook group / LinkedIn)

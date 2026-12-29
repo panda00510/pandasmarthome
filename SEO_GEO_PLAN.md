@@ -2,7 +2,7 @@
 
 > 正式域名：**https://smartpanda.sg/**（canonical）。`www.smartpanda.sg`、`pandasmarthome.xunleix8.workers.dev` 301 到它；GitHub Pages 副本的 canonical 也指向它。
 > GEO = 面向 ChatGPT / Perplexity / Google AI Overviews / Copilot 等生成式引擎的优化。
-> 本文最后更新：2026-12-24。
+> 本文最后更新：2026-12-29。
 > 站点定位（2026-12-12 起）：对外公司名 **Panda Smart（Panda 智能）**；四大业务线分为**安装线**（新加坡住宅智能家居安装 `/smart-home/`、Panda Signage 信息屏 `/signage/`）和**定制与软件线**（小生意软件定制 `/software/`、桌面 AI 设备与 ESP32 硬件定制 `/products/`、`/custom-hardware/`）。2026-12-21 起站长确认每周内容按 **50% / 50%** 双主线推进（见 §6 与 §7A）。
 
 > **2026-12-22 改版后更正**：商用在前、智能家居在后，现有业务和页面以 `AGENTS.md`「业务线」为准。`/software/` 已改为 `/ai-booking/`；`/products/`、`/custom-hardware/`、`/compare/` 和 8 篇 ESP32 指南已撤下并 301。下文提到这些页面的地方是当时的记录，不再作为选题或链接依据。
@@ -232,6 +232,8 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2026-12-29（本周重点 · 小型系统定制） | When a shared spreadsheet stops working: moving one job to a small system（`replace-spreadsheet-with-small-system-singapore`） | replace Excel with custom system Singapore、small business internal tool、小公司 Excel 换系统 | 小型系统定制 | 起步价；可否演示。与“网页应用还是 App”“小店系统范围”区分：只讲从表格搬过来的时机、数据清理和并行期 | **已发布（2026-12-28，PR #43）** |
 | 2026-12-30（本周重点 · 智能家居整合） | Too many smart home apps: bringing devices into one system（`combine-smart-home-apps-one-system-singapore`） | combine smart home apps Singapore、smart home integration Home Assistant、智能家居 系统整合 多个 App | 智能家居 | 无（与平台对比、Matter 两篇区分：讲已有多个品牌 App 时怎么盘点、哪些能并、哪些留在原 App） | **已发布（2026-12-28，PR #44）** |
 | 2026-12-31（本周重点 · 接手旧系统） | Taking over a website or system someone else built: what to collect first（`take-over-website-system-previous-developer`） | take over website from previous developer Singapore、接手 旧系统 网站 交接 | 网站 / 系统维护 | 已确认：先免费检查，再决定能不能接；默认交源代码 | **已发布（2026-12-28，PR #45）** |
+| 2026-12-29（会议室中控，按现行比例新增） | Can your meeting room equipment be controlled? How to check（`check-meeting-room-equipment-before-control-system`） | meeting room control system Singapore、PJLink projector control、会议室中控 现有设备 兼容 | Panda Control | 可选：驱动已在真机上测过的型号；串口和红外设备接不接。与 `av-control-meeting-rooms-hotels-singapore` 区分：那篇讲模式和范围，这篇讲现有设备怎么查 | **已写，PR 待合并** |
+| 2026-12-30（WhatsApp，按现行比例新增） | When the WhatsApp bot should hand over to a person（`whatsapp-bot-hand-over-to-person-small-shop`） | WhatsApp bot human handover Singapore、WhatsApp 机器人 转人工 | WhatsApp AI 客服 | 无（功能以 wa-booking 实际代码为准；与“怎么写常见问题”区分：只讲转人工的时机、谁来接、下班后怎么办） | 计划 |
 | 2027-01-25（每周轮换 · 智能家居，2026-12-13 新增） | Smart water heater control in Singapore: timers, safety and what not to automate（`smart-water-heater-control-singapore`） | smart water heater Singapore、storage heater timer HDB、热水器 定时 智能 新加坡 | 智能家居安装 | 无（通用知识；强电部分只写“由持牌电工做”，与已有安防装修问答口径一致，不写价格） | 计划 |
 | 2027-02-01（每周轮换 · 智能家居，2026-12-13 新增） | Zigbee, Wi-Fi or Thread: choosing smart devices for an HDB flat（`zigbee-wifi-thread-devices-hdb-flat`） | Zigbee vs Wi-Fi Singapore、Thread devices HDB、Zigbee 还是 Wi-Fi 智能设备 | 智能家居安装 | 无（与 `what-is-matter`、`wifi-for-smart-home` 区分：这篇讲按房型和设备数怎么选协议，不重写 Matter 原理和路由器选型） | 计划 |
 | 2026-12-23（原计划 2027-01-18，提前；按 2026-12-22 改版后的业务调整） | WhatsApp orders and a menu screen for a small food shop（`whatsapp-orders-menu-screen-food-shop-singapore`，取代原 `shop-display-screen-with-custom-small-system-singapore`） | WhatsApp ordering system bakery Singapore、menu screen food shop Singapore、新加坡 烘焙店 WhatsApp 下单、菜单屏 | WhatsApp AI 客服 / 信息屏 | 可选：下单流程和菜单屏的真实截图；按订单量估算的 Meta 消息费 | **已发布（PR #34）** |
