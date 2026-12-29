@@ -182,9 +182,48 @@
 
 /* ---------------- Signage ---------------- */
 .pl-sig-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-.pl-wall { position: relative; padding: 34px; border-radius: 10px; background: linear-gradient(180deg, #e7e3dc, #d9d3c9); box-shadow: inset 0 -60px 80px -60px rgba(0, 0, 0, 0.18); }
-.pl-tvbox { position: relative; border-radius: 8px; padding: 10px; background: #0b0c0e; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.55); }
+.pl-wall {
+  position: relative;
+  padding: 36px;
+  border-radius: 10px;
+  background:
+    radial-gradient(65% 42% at 32% 0%, rgba(255, 250, 238, 0.72), transparent 72%),
+    radial-gradient(60% 40% at 74% 0%, rgba(255, 250, 238, 0.56), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 38px, rgba(16, 21, 18, 0.018) 38px 39px),
+    linear-gradient(180deg, #ece8e0 0%, #dfd9ce 68%, #d2cbc0 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -70px 90px -55px rgba(24, 22, 18, 0.24),
+    0 1px 2px rgba(16, 21, 18, 0.06);
+}
+.pl-wall::before {
+  /* Subtle acoustic panel seam behind the commercial screen for real-wall depth */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 78%, rgba(40, 36, 30, 0.08) 78.4%, transparent 79.2%);
+}
+.pl-tvbox {
+  position: relative;
+  border-radius: 8px;
+  padding: 10px;
+  background: linear-gradient(160deg, #1b1d21 0%, #0b0c0e 55%, #070809 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 34px 56px -22px rgba(10, 12, 14, 0.62),
+    0 12px 24px -12px rgba(10, 12, 14, 0.35);
+}
 .pl-tv { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; background: #000; container-type: inline-size; }
+.pl-tv::after {
+  /* Very restrained anti-glare display reflection */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 26%, transparent 48%);
+}
 .pl-lay { position: absolute; inset: 0; animation: pl-fade 0.45s ease; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Noto Sans SC', sans-serif; }
 @keyframes pl-fade { from { opacity: 0; } to { opacity: 1; } }
 .pl-alert {
@@ -215,9 +254,15 @@
 .pl-food .it.out { color: #9a958c; text-decoration: line-through; }
 .pl-food .ft { position: absolute; left: 0; right: 0; bottom: 0; height: 9%; display: flex; align-items: center; justify-content: center; background: #efe7da; color: #6b6b60; font-size: 1.8cqw; }
 .pl-food .ph {
-  height: 12cqw; border-radius: 1cqw; margin-bottom: 1.4cqw;
-  background: radial-gradient(circle at 30% 40%, #f2c06b 0 18%, transparent 19%), radial-gradient(circle at 62% 55%, #e9e2cf 0 22%, transparent 23%),
-    radial-gradient(circle at 70% 35%, #7a4a2a 0 10%, transparent 11%), linear-gradient(135deg, #c47a3a, #8a4b22);
+  height: 12cqw;
+  border-radius: 1cqw;
+  margin-bottom: 1.4cqw;
+  border: 1px solid rgba(31, 93, 69, 0.14);
+  background:
+    radial-gradient(80% 110% at 18% 20%, rgba(255, 248, 232, 0.22), transparent 62%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 12px, transparent 12px 24px),
+    linear-gradient(135deg, #255f47 0%, #173d2e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 .pl-school { background: #0f2747; color: #fff; }
 .pl-school .hd { display: flex; justify-content: space-between; align-items: center; height: 15%; padding: 0 3.5cqw; background: #163a68; }
@@ -242,7 +287,15 @@
 .pl-clinic .q { display: flex; justify-content: space-between; font-size: 2.4cqw; line-height: 1.8; border-bottom: 1px solid #d9e4e4; }
 .pl-clinic .hrs { margin-top: 2cqw; font-size: 1.9cqw; line-height: 1.6; color: #446666; }
 .pl-lobby { background: #101114; color: #f5f0e6; display: grid; grid-template-columns: 1.25fr 1fr; }
-.pl-lobby .wel { display: flex; flex-direction: column; justify-content: center; padding: 0 4cqw; background: radial-gradient(70% 90% at 20% 30%, #2a2f3a, #101114); }
+.pl-lobby .wel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 4cqw;
+  background:
+    radial-gradient(65% 75% at 15% 22%, rgba(197, 172, 128, 0.18), transparent 65%),
+    radial-gradient(75% 95% at 25% 35%, #232a27, #101312 75%);
+}
 .pl-lobby .wel small { font-size: 2.1cqw; color: #c5ac80; letter-spacing: 0.12em; }
 .pl-lobby .wel b { font-family: Didot, 'Bodoni 72', Palatino, Georgia, serif; font-weight: 400; font-size: 6.4cqw; line-height: 1.1; margin-top: 1cqw; }
 .pl-lobby .wel span { margin-top: 2cqw; font-size: 2.4cqw; color: #9398a6; }
@@ -260,7 +313,21 @@
 .pl-ph-top .av { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #e9f3ee; color: #0f5c3e; font-weight: 800; }
 .pl-ph-top b { display: block; font-size: 15px; }
 .pl-ph-top small { font-size: 12px; opacity: 0.8; }
-.pl-ph-body { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; overscroll-behavior: contain; background: #efeae2; }
+.pl-ph-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overscroll-behavior: contain;
+  background-color: #ece6dd;
+  background-image:
+    radial-gradient(rgba(96, 86, 72, 0.085) 1px, transparent 1px),
+    radial-gradient(rgba(15, 92, 62, 0.045) 1px, transparent 1px);
+  background-size: 20px 20px, 28px 28px;
+  background-position: 0 0, 10px 14px;
+}
 .pl-msg { max-width: 82%; padding: 8px 11px 6px; border-radius: 12px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08); animation: pl-pop 0.25s ease; }
 .pl-msg.in { align-self: flex-start; background: #fff; border-top-left-radius: 4px; }
 .pl-msg.out { align-self: flex-end; background: #d9fdd3; border-top-right-radius: 4px; }

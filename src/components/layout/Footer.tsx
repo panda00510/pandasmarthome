@@ -14,9 +14,9 @@ const SOCIAL_LABELS: Record<string, string> = {
   xiaohongshu: '小红书',
 }
 
-const LINK = 'inline-flex min-h-11 items-center text-sm text-paper/78 transition-colors hover:text-ember-300 lg:min-h-9'
-const LINK_ICON = 'inline-flex min-h-11 items-center gap-2 transition-colors hover:text-ember-300 lg:min-h-9'
-const HEAD = 'font-mono text-[0.6875rem] font-semibold tracking-[0.16em] text-ember-300 uppercase'
+const LINK = 'inline-flex min-h-11 items-center text-sm text-paper/78 transition-colors hover:text-white lg:min-h-9'
+const LINK_ICON = 'inline-flex min-h-11 items-center gap-2 transition-colors hover:text-white lg:min-h-9'
+const HEAD = 'text-[0.8125rem] font-semibold text-paper'
 
 export function Footer() {
   const { t, lang, path } = useI18n()

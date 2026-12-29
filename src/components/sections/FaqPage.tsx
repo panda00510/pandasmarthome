@@ -30,7 +30,7 @@ export function FaqPage() {
             <li key={group.id}>
               <a
                 href={`#${group.id}`}
-                className="inline-flex min-h-11 items-center rounded-full border border-ink-300 px-4 text-sm font-medium text-ink-700 hover:border-ink-500 hover:bg-white"
+                className="inline-flex min-h-11 items-center rounded-[6px] border border-ink-950/14 px-4 text-sm font-medium text-ink-700 hover:border-ink-950/35 hover:bg-white"
               >
                 {group.title}
               </a>
@@ -43,7 +43,7 @@ export function FaqPage() {
         {/* Desktop sticky group sidebar */}
         <nav aria-label={p.jumpTo} className="hidden lg:block">
           <div className="sticky top-28">
-            <p className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-ember-500 uppercase">
+            <p className="text-[0.8125rem] font-semibold text-ink-600">
               {p.jumpTo}
             </p>
             <ul className="mt-3 space-y-1 border-l border-ink-950/14">

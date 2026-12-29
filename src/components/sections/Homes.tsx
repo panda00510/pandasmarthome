@@ -86,7 +86,7 @@ export function Homes() {
               </span>
               {t.homes.areas.title}
             </span>
-            <span className="grid size-8 shrink-0 place-items-center rounded-[2px] border border-ink-950/16 bg-paper text-ink-700 transition-colors group-open:border-ink-950 group-open:bg-ink-950 group-open:text-paper">
+            <span className="grid size-8 shrink-0 place-items-center rounded-[6px] border border-ink-950/14 bg-paper-alt text-ink-700 transition-colors group-open:border-ink-950 group-open:bg-ink-950 group-open:text-paper">
               <ChevronDown
                 size={15}
                 aria-hidden="true"
@@ -100,8 +100,8 @@ export function Homes() {
             </p>
             <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {t.homes.areas.regions.map((region) => (
-                <div key={region.name} className="rounded-[2px] border border-ink-950/12 bg-surface p-3.5">
-                  <dt className="font-mono text-[0.6875rem] font-semibold tracking-[0.12em] text-ember-500 uppercase">
+                <div key={region.name} className="rounded-[6px] border border-ink-950/12 bg-surface p-3.5">
+                  <dt className="text-[0.75rem] font-semibold text-brand">
                     {region.name}
                   </dt>
                   <dd className="mt-1.5 text-sm leading-relaxed text-ink-700">{region.towns}</dd>

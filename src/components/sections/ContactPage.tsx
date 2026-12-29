@@ -31,7 +31,7 @@ export function ContactPage() {
         <p className="mt-5 max-w-3xl text-sm leading-relaxed text-ink-600">{c.note}</p>
 
         <div className="mt-12 border-t border-ink-950/12 pt-8">
-          <h2 className="font-mono text-xs font-semibold tracking-[0.14em] text-ember-500 uppercase">{c.otherTitle}</h2>
+          <h2 className="text-[0.8125rem] font-semibold text-ink-600">{c.otherTitle}</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {c.other.map((item) => (
               <li key={item.path}>
@@ -47,7 +47,7 @@ export function ContactPage() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="grid size-8 shrink-0 place-items-center rounded-[2px] border border-ink-950/15 bg-paper text-ink-600 transition-colors group-hover:border-ink-950 group-hover:bg-ink-950 group-hover:text-paper"
+                    className="grid size-8 shrink-0 place-items-center rounded-[6px] border border-ink-950/12 bg-paper-alt text-ink-600 transition-colors group-hover:border-ink-950 group-hover:bg-ink-950 group-hover:text-paper"
                   >
                     <ArrowUpRight size={15} />
                   </span>
