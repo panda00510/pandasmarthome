@@ -11,13 +11,15 @@ export const brand = {
   name: 'Panda Smart',
   /** Chinese brand name. */
   nameZh: 'Panda 智能',
+  /** The site's own address, listed as an alternate name in the structured data. */
+  domain: 'smartpanda.sg',
   /** Short form for tight spaces (mobile nav, favicon alt text). */
   shortName: 'Panda',
   shortNameZh: 'Panda',
   /** Two-letter/word mark fallback if the SVG mark fails to render. */
   initials: 'P',
-  taglineEn: 'Meeting room control, digital signage and smart homes in Singapore',
-  taglineZh: '新加坡会议室中控、数字信息屏与智能家居',
+  taglineEn: 'Meeting room control, digital signage, WhatsApp AI booking and smart homes in Singapore',
+  taglineZh: '新加坡会议室中控、数字信息屏、WhatsApp AI 客服与智能家居',
 } as const
 
 /**

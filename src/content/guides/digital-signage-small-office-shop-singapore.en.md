@@ -1,9 +1,9 @@
 ---
-title: Digital signage for a small office or shop in Singapore
+title: Office and shop digital signage in Singapore: what you need
 heading: Digital signage for a small office or shop: what you need
 description: A screen, a player, content and someone to update it. How to choose each, what happens when the network drops, and self-hosted versus subscription.
 published: 2026-11-13
-updated: 2026-12-22
+updated: 2026-12-30
 points: A signage setup is a screen, a player, a way to manage content and a person who keeps it current | Ask what the screen shows when the network drops; cached content keeps playing, streamed content does not | Self-hosted keeps your content on your own server; a subscription moves the server and its upkeep to the vendor
 ---
 Digital signage sounds bigger than it is. For a small office, clinic or shop it usually means one to a handful of screens showing a menu, notices, a welcome message or the day's meetings. What you need is a screen, something to play the content, a way to change that content, and a person who will actually change it. The last part decides whether the screens stay useful.
@@ -14,6 +14,16 @@ Digital signage sounds bigger than it is. For a small office, clinic or shop it 
 - **The player.** A small device that plays the content on the screen. It can be a separate media player box plugged into the screen, or built into a commercial display.
 - **The management side.** Where you upload images and videos, arrange them, and decide which screen shows what and when.
 - **The content.** Menus, promotions, notices, schedules. Something has to be made, and someone has to make it. How a menu or price list is updated on Panda Signage is under [digital menu screens](/signage/#menus).
+
+## What do offices and shops put on their screens?
+
+- **Office lobby:** the day's meetings, a welcome line for visitors, and arrows to the right room.
+- **Meeting room door:** whether the room is free, and what is booked next.
+- **Pantry or corridor:** notices, birthdays, safety reminders and posters.
+- **Shop or food counter:** a menu, a price list, promotions and opening hours.
+- **Clinic waiting area:** service videos, opening hours and the time.
+
+Start with the one screen people already look at. What each part costs is in [how much digital signage costs in Singapore](/guides/digital-signage-cost-singapore/).
 
 ## Choosing the screen and the player
 

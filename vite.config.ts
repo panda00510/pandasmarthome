@@ -1,10 +1,12 @@
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 /**
- * `./guides/x.en.md?front` → the file's front matter plus `minutes:`, without
+ * `./guides/x.en.md?front` → the file's front matter plus `minutes:` and `card:`, without
  * the body, `points:` or `description:`. `?desc` → just the description. Lists, cards and the router need only this; the body is a
  * separate `?raw` chunk loaded on the article's own page (content/guides.ts).
  */
@@ -30,7 +32,11 @@ function guideFrontMatter(): Plugin {
       // `points:` is shown on the article only, so it stays with the body;
       // `description` is listed by two views only (`?desc`, content/guideDescriptions.ts).
       const front = parts[1].replace(/^(points|description):.*$/gm, '')
-      return `export default ${JSON.stringify(`---\n${front}\nminutes: ${Math.max(1, Math.round(units))}\n---\n`)}`
+      // Without its own share card (`npm run og`) a guide points at the Guides
+      // card, in the head and in the JSON-LD, never at a file that is not there.
+      const card = file.replace(/^.*\/guides\/([a-z0-9-]+)\.(en|zh)\.md$/, 'og/guides/$1-$2.jpg')
+      const hasCard = existsSync(fileURLToPath(new URL(`./public/${card}`, import.meta.url)))
+      return `export default ${JSON.stringify(`---\n${front}\nminutes: ${Math.max(1, Math.round(units))}\ncard: ${hasCard ? 'yes' : 'no'}\n---\n`)}`
     },
   }
 }

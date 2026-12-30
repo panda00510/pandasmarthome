@@ -10,6 +10,7 @@ import aiBookingZh1200 from '../../assets/photos/hero-ai-booking-zh-1200.webp'
 import { ProjectBrief } from '../ProjectBrief'
 import { Button } from '../ui'
 import { enquiryHref } from '../../lib/whatsapp'
+import { findGuide } from '../../content/guides'
 import { pageHref, useI18n } from '../../i18n/context'
 
 /**
@@ -25,6 +26,14 @@ const ICONS: Record<string, LucideIcon> = {
   orders: ShoppingBag,
 }
 
+/** What it costs, how it works, and the text the bot answers from. */
+const BOOKING_GUIDES = [
+  'whatsapp-booking-bot-cost-singapore',
+  'whatsapp-booking-system-small-shop-singapore',
+  'write-faq-for-whatsapp-ai-bot-small-shop',
+  'whatsapp-orders-menu-screen-food-shop-singapore',
+] as const
+
 function formatPrice(template: string, amount: number) {
   return template.replaceAll('{amount}', `S$${amount.toLocaleString('en-SG')}`)
 }
@@ -32,6 +41,9 @@ function formatPrice(template: string, amount: number) {
 export function SoftwarePage() {
   const { t, lang } = useI18n()
   const s = t.software
+  const guides = BOOKING_GUIDES.map((slug) => findGuide(lang, `guides/${slug}/`)).filter(
+    (guide): guide is NonNullable<typeof guide> => Boolean(guide),
+  )
 
   return (
     <>
@@ -246,6 +258,25 @@ export function SoftwarePage() {
           </ul>
         </div>
       </section>
+
+      <nav aria-label={t.guides.related} className="border-t border-ink-200/70">
+        <div className="shell py-12 lg:py-16">
+          <h2 className="title-group text-ink-950">{t.guides.related}</h2>
+          <ul className="mt-4 divide-y divide-ink-200 border-y border-ink-200">
+            {guides.map((guide) => (
+              <li key={guide.slug}>
+                <a
+                  href={pageHref(lang, guide.path)}
+                  className="group flex min-h-14 items-center justify-between gap-4 py-3 text-[1.02rem] font-medium text-ink-900 hover:text-bamboo-700"
+                >
+                  {guide.heading}
+                  <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-bamboo-700" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
 
       <section className="band border-t border-ink-200/70">
         <div className="shell grid gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">

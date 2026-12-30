@@ -1,9 +1,9 @@
 ---
-title: Smart door locks: types, backup plans, what to check
+title: How to choose a smart door lock: types, specs and backups
 heading: Smart door locks — types, backup plans and what to check before buying
-description: Retrofit or full replacement, fingerprint or PIN, and what happens when the battery dies. A practical guide to choosing a smart door lock for a Singapore home.
+description: Smart lock types, ways to unlock, and the specs to check: door thickness, lock body, battery backup, key override. For HDB, condo and rented homes in Singapore.
 published: 2026-10-28
-updated: 2026-11-13
+updated: 2026-12-30
 points: Retrofit locks fit over your existing lock and suit rentals; full replacements modify the door | Check what happens when the batteries run flat, and keep a mechanical key override | Anyone inside must always be able to open the door quickly without a code, key or phone
 ---
 A smart door lock is one of the first things many people want and one of the easiest to get wrong. The door is the one place where a failed gadget locks you out of your own home, so the choice deserves more care than a light bulb. This guide covers the main types, the backup questions to ask, and how a lock fits with the rest of a smart home.
@@ -24,6 +24,17 @@ Most locks combine several methods. Each has its own weak spot:
 3. **Card or tag:** handy for children and helpers. A lost card needs to be removable from the system.
 4. **Phone app or Bluetooth:** convenient, but it depends on your phone's battery and the app working.
 5. **Mechanical key:** the old-fashioned fallback. Check that the lock you choose still has one.
+
+## Which specs should you compare?
+
+| Spec | Why it matters | What to look for |
+|---|---|---|
+| Door thickness and lock body | A replacement lock only fits certain doors | Your door's measurements inside the maker's stated range |
+| Emergency power | You need a way in when the battery is flat | A contact point outside for a power bank |
+| Key override | The fallback if the electronics fail | A mechanical key, kept outside the home |
+| Exit from inside | The door is an escape route | Opens in one movement, with no code or phone |
+| Works offline | The door should not depend on Wi-Fi | PIN, fingerprint and key all work without internet |
+| Connection | It decides whether the lock can join scenes | Matter, Zigbee or a supported bridge |
 
 ## The backup questions
 

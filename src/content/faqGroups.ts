@@ -6,13 +6,15 @@ import type { Content } from './types'
  * for /faq/ alone: edit the copy on the page that owns it.
  */
 /**
- * The homepage FAQ: five smart home questions (by position in the `faq` block:
- * what Panda Smart does, areas, renovation rules, rewiring, how long) plus the
- * two site-wide ones in `homePage.faq`. Its FAQPage markup reads the same list.
+ * The homepage FAQ, business first like the page: the site-wide questions in
+ * `homePage.faq` (what we do, what it costs, …), with three smart home ones
+ * from the `faq` block (by position: areas, renovation rules, how long) after
+ * the first two. Its FAQPage markup reads the same list.
  */
 export const homeFaqItems = (t: Content) => [
-  ...[0, 1, 2, 5, 11].map((i) => t.faq.items[i]),
-  ...t.homePage.faq.items,
+  ...t.homePage.faq.items.slice(0, 2),
+  ...[1, 2, 11].map((i) => t.faq.items[i]),
+  ...t.homePage.faq.items.slice(2),
 ]
 
 export const faqGroups = (t: Content) => [

@@ -1,9 +1,9 @@
 // Sends every other hostname (the old workers.dev address, www) to the
-// canonical one with a 301, so search engines move to the new domain and
+// canonical one with a 301, and http:// to https://, so search engines move to the new domain and
 // duplicates never get indexed. Everything else is served from ./dist.
 
 // Pages whose address changed: old path -> new path (the /zh/ copy is derived).
-const MOVED = {
+export const MOVED = {
   '/guides/home-assistant-vs-google-apple-smartthings/':
     '/guides/local-smart-home-vs-google-apple-smartthings/',
   // 2026-12-22: the site now leads with meeting room control, signage and
@@ -15,14 +15,17 @@ const MOVED = {
   '/custom-hardware/': '/',
   '/compare/': '/',
   '/solutions/upcoming-products/': '/solutions/',
+  // The guides among them that Google still sends people to go to the nearest
+  // guide on the same subject (ESP32 panels, voice assistants, camera vision);
+  // a redirect to a general list tends to be treated as a missing page.
   '/guides/esp32-ai-companion-language-practice-device/': '/guides/',
-  '/guides/singapore-desk-display-nea-weather-lta-bus-esp32/': '/guides/',
+  '/guides/singapore-desk-display-nea-weather-lta-bus-esp32/': '/guides/home-assistant-touch-panel-buy-or-build/',
   '/guides/esp32-prototype-to-small-batch-hardware-handover/': '/guides/',
-  '/guides/esp32-s3-vs-esp32-p4-custom-hardware/': '/guides/',
-  '/guides/esp32-voice-local-wake-word-vs-cloud-llm/': '/guides/',
-  '/guides/esp32-camera-vision-what-it-can-do/': '/guides/',
-  '/guides/custom-esp32-device-or-off-the-shelf/': '/guides/',
-  '/guides/esp32-ai-voice-assistant-what-it-can-do/': '/guides/',
+  '/guides/esp32-s3-vs-esp32-p4-custom-hardware/': '/guides/home-assistant-touch-panel-buy-or-build/',
+  '/guides/esp32-voice-local-wake-word-vs-cloud-llm/': '/guides/home-assistant-mcp-ai-assistant/',
+  '/guides/esp32-camera-vision-what-it-can-do/': '/guides/ai-upgrade-existing-cctv/',
+  '/guides/custom-esp32-device-or-off-the-shelf/': '/guides/home-assistant-touch-panel-buy-or-build/',
+  '/guides/esp32-ai-voice-assistant-what-it-can-do/': '/guides/home-assistant-mcp-ai-assistant/',
 }
 
 // Security headers on every served file. Set here rather than in
@@ -91,7 +94,9 @@ const wantsPage = (request, url) =>
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
-    const wrongHost = env.CANONICAL_HOST && url.hostname !== env.CANONICAL_HOST
+    // Plain http:// is a second address for the same page, and Google had listed
+    // some of them (Search Console, December 2026), so it moves to https too.
+    const wrongHost = env.CANONICAL_HOST && (url.hostname !== env.CANONICAL_HOST || url.protocol === 'http:')
     const zh = url.pathname.startsWith('/zh/')
     const path = zh ? url.pathname.slice(3) : url.pathname
     const moved = MOVED[path.endsWith('/') ? path : `${path}/`]
@@ -114,6 +119,8 @@ export default {
     const res = new Response(asset.body, asset)
     for (const [name, value] of Object.entries(HEADERS)) res.headers.set(name, value)
     res.headers.set('Content-Security-Policy', cspFor(url.pathname))
+    // The image credits are for people who follow the footer link, not a search result.
+    if (url.pathname === '/asset-sources.txt') res.headers.set('X-Robots-Tag', 'noindex')
     if (res.ok && HASHED.test(url.pathname)) res.headers.set('Cache-Control', IMMUTABLE)
     return res
   },

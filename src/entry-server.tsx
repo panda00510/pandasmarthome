@@ -191,6 +191,8 @@ ${['/showroom/', '/showroom/zh/']
 `
     : null
 
+  const customSystems = findGuide('en', 'custom-systems/')
+
   // llms.txt — a plain-text brief for AI assistants (llmstxt.org).
   const llms = [
     `# ${en.meta.title}`,
@@ -207,6 +209,7 @@ ${['/showroom/', '/showroom/zh/']
     '- Systems & products: Panda Control (meeting room control), Panda Signage (self-hosted digital signage and meeting room displays), WhatsApp AI booking (monthly), and Panda Smart Home (whole-home local automation, with an interactive 3D showroom).',
     '- Languages: English and Simplified Chinese; every page exists in both.',
     '- Approach: systems that run on site, on open platforms (Home Assistant, Matter, Zigbee, Thread for homes; each maker’s published control protocol for AV), with no vendor lock-in.',
+    `- Starting prices (SGD, indicative): Panda Control from S$${en.control.prices[0].priceSgd} for the first room and S$${en.control.prices[1].priceSgd} for each additional room; Panda Signage from S$${en.signage.prices[0].priceSgd} for one site with up to 5 screens; WhatsApp AI booking from S$${en.software.packages[0].priceSgd} a month; custom small systems from S$600.`,
     '- Prices on this site are indicative starting prices in SGD, not checkout prices; the amount is agreed before anything is ordered.',
     site.email ? `- Email: ${site.email}` : '',
     site.url ? `- Contact form: ${page('en')}#contact` : '',
@@ -251,6 +254,16 @@ ${['/showroom/', '/showroom/zh/']
     ),
     ...en.software.finePrint.map((line) => `- ${line}`),
     '',
+    ...(customSystems
+      ? [
+          `## ${customSystems.heading} (indicative starting prices, agreed in writing before work starts)`,
+          customSystems.description,
+          // The "Label. text" bullets of the page's first section: what we build and from how much.
+          ...[...customSystems.body.matchAll(/^- \*\*(.+?)\*\* (.*From S\$.*)$/gm)].map(([, name, text]) => `- ${name} ${text}`),
+          `- Details: ${page('en', customSystems.path)}`,
+          '',
+        ]
+      : []),
     `### ${en.products.install.title} (smart home; no list prices; quoted as part of a plan)`,
     en.products.install.lead,
     ...en.products.install.groups.map((group) => `- ${group.title}: ${group.items.join('; ')}.`),

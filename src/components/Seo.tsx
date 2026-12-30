@@ -4,8 +4,19 @@ import { businessProfile } from '../config/business'
 import { ogImageFor } from '../config/ogImages'
 import { site, socialLinks } from '../config/site'
 import { faqGroups, homeFaqItems } from '../content/faqGroups'
-import { guidePath, guidesIn, hubOf, pageMeta, pagesIn } from '../content/guides'
+import { findGuide, guidePath, guidesIn, hubOf, pageMeta, pagesIn } from '../content/guides'
 import { langPath, useI18n } from '../i18n/context'
+
+/** An indicative "from S$X" price, as shown on the page; `monthly` for a subscription. */
+const fromPrice = (minPrice: number, monthly = false) => ({
+  priceCurrency: 'SGD',
+  priceSpecification: {
+    '@type': monthly ? 'UnitPriceSpecification' : 'PriceSpecification',
+    priceCurrency: 'SGD',
+    minPrice,
+    unitText: monthly ? 'month' : undefined,
+  },
+})
 
 /** Upsert a `<meta>` tag by its name/property attribute. */
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -46,7 +57,8 @@ export function Seo() {
   const { title, description, guide } = pageMeta(lang, path)
   const url = site.url ? site.url + langPath(lang, path) : undefined
   // Per-page share card; same lookup as the prerender (entry-server.tsx).
-  const card = ogImageFor(lang, path, guide?.kind === 'guide' ? guide.heading : undefined)
+  const card = ogImageFor(lang, path, guide?.kind === 'guide' && guide.card ? guide.heading : undefined)
+  const detailed = path === '' || path === 'about/'
   // Stable node ids so the graph's pieces reference each other.
   const id = (node: string) => (url ? `${url}#${node}` : undefined)
   const ref = (node: string) => (url ? { '@id': `${url}#${node}` } : undefined)
@@ -90,6 +102,9 @@ export function Seo() {
     })),
   ]
 
+  // Named in the business node's list of services.
+  const customSystems = findGuide(lang, 'custom-systems/')
+
   const authorId = site.url ? `${site.url}#author` : undefined
   const authorBio = lang === 'zh' ? businessProfile.author.bioZh : businessProfile.author.bioEn
   const authorNode: Record<string, unknown> = {
@@ -111,14 +126,14 @@ export function Seo() {
     '@type': ['HomeAndConstructionBusiness', 'ProfessionalService'],
     '@id': site.url ? `${site.url}#business` : undefined,
     name: lang === 'zh' ? site.companyNameZh : site.companyName,
-    alternateName: lang === 'zh' ? [brand.name, businessProfile.serviceName] : [brand.nameZh, businessProfile.serviceName],
+    alternateName: lang === 'zh' ? [brand.name, businessProfile.serviceName, brand.domain] : [brand.nameZh, businessProfile.serviceName, brand.domain],
     description: t.meta.description,
     url: site.url ?? undefined,
     logo: site.url ? { '@type': 'ImageObject', url: `${site.url}/icon-512.png`, width: 512, height: 512 } : undefined,
     image: site.url ? site.url + brandAssets.ogImage : undefined,
     areaServed,
     knowsLanguage: ['en', 'zh-Hans'],
-    knowsAbout: ['Meeting room control', 'AV control', 'Panda Control', 'Digital signage', 'Panda Signage', 'WhatsApp booking', 'LED video wall', 'Smart home installation', 'Home Assistant', 'Matter', 'Zigbee', 'Thread'],
+    knowsAbout: ['Meeting room control', 'AV control', 'Panda Control', 'Digital signage', 'Panda Signage', 'WhatsApp booking', 'WhatsApp AI customer service', 'Small business systems and website maintenance', 'LED video wall', 'Smart home installation', 'Home Assistant', 'Matter', 'Zigbee', 'Thread'],
     // Registered entity number (UEN), only when configured.
     identifier: site.registrationNumber
       ? { '@type': 'PropertyValue', propertyID: 'UEN', value: site.registrationNumber }
@@ -136,7 +151,9 @@ export function Seo() {
       addressCountry: site.address.country,
     },
     sameAs: socialLinks.length ? socialLinks.map(([, url]) => url) : undefined,
-    makesOffer: [
+    // The full service list goes with the home and about pages; every other
+    // page names the business by the same @id and describes its own service.
+    makesOffer: !detailed ? undefined : [
       ...t.solutions.items.map((item) => ({
         '@type': 'Offer',
         itemOffered: {
@@ -157,6 +174,7 @@ export function Seo() {
           url: site.url ? site.url + langPath(lang, 'room-control/') : undefined,
           areaServed,
         },
+        ...fromPrice(t.control.prices[0].priceSgd),
       },
       {
         '@type': 'Offer',
@@ -168,6 +186,7 @@ export function Seo() {
           url: site.url ? site.url + langPath(lang, 'signage/') : undefined,
           areaServed,
         },
+        ...fromPrice(t.signage.prices[0].priceSgd),
       },
       {
         '@type': 'Offer',
@@ -179,7 +198,22 @@ export function Seo() {
           url: site.url ? site.url + langPath(lang, 'ai-booking/') : undefined,
           areaServed,
         },
+        ...fromPrice(t.software.packages[0].priceSgd, true),
       },
+      ...(customSystems
+        ? [
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: customSystems.heading,
+                serviceType: customSystems.heading,
+                url: site.url ? site.url + langPath(lang, 'custom-systems/') : undefined,
+                areaServed,
+              },
+            },
+          ]
+        : []),
     ],
   }
 
@@ -244,7 +278,7 @@ export function Seo() {
           author: authorId ? { '@id': authorId } : { '@type': 'Person', name: businessProfile.author.name },
           publisher: site.url ? { '@id': `${site.url}#business` } : undefined,
         },
-        guide.kind === 'page' && (guide.path.startsWith('solutions/') || guide.path === 'custom-systems/')
+        guide.kind === 'page' && (topicHub || guide.path === 'custom-systems/')
           ? {
               '@type': 'Service',
               '@id': id('service'),
@@ -305,8 +339,7 @@ export function Seo() {
               areaServed: { '@type': 'Country', name: 'Singapore' },
               offers: {
                 '@type': 'Offer',
-                priceCurrency: 'SGD',
-                priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'SGD', minPrice: item.priceSgd },
+                ...fromPrice(item.priceSgd, true),
                 url: url ? `${url}#${item.id}` : undefined,
                 description: t.software.priceFrom.replaceAll('{amount}', `S$${item.priceSgd}`),
               },
@@ -350,8 +383,7 @@ export function Seo() {
             '@type': 'Offer',
             name: item.title,
             description: item.body,
-            priceCurrency: 'SGD',
-            priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'SGD', minPrice: item.priceSgd },
+            ...fromPrice(item.priceSgd),
           })),
         }
       : null
@@ -392,8 +424,7 @@ export function Seo() {
             '@type': 'Offer',
             name: item.title,
             description: item.body,
-            priceCurrency: 'SGD',
-            priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'SGD', minPrice: item.priceSgd },
+            ...fromPrice(item.priceSgd),
           })),
         }
       : null
@@ -407,6 +438,29 @@ export function Seo() {
             name: item.q,
             acceptedAnswer: { '@type': 'Answer', text: item.a },
           })),
+        }
+      : null
+
+  // Smart home installation: no list prices, so none in the markup either.
+  const smartHomeService =
+    path === 'smart-home/'
+      ? {
+          '@type': 'Service',
+          '@id': id('service'),
+          name: t.smartHomePage.navLabel,
+          serviceType: 'Smart home installation',
+          description,
+          provider: site.url ? { '@id': `${site.url}#business` } : undefined,
+          areaServed,
+          url: url ?? undefined,
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: t.hubs.solutions.title,
+            itemListElement: t.solutions.items.map((item) => ({
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: item.title, description: item.body },
+            })),
+          },
         }
       : null
 
@@ -472,7 +526,7 @@ export function Seo() {
       ...(path === ''
         ? [homeFaq]
         : path === 'smart-home/'
-          ? [faq]
+          ? [smartHomeService, faq]
           : path === 'room-control/'
           ? [controlService, controlFaq]
           : path === 'ai-booking/'
@@ -488,7 +542,8 @@ export function Seo() {
         '@id': site.url ? `${site.url}#website` : undefined,
         url: site.url ?? undefined,
         name: brand.name,
-        alternateName: brand.nameZh,
+        // People also search the domain itself ("smartpanda", "smart panda").
+        alternateName: [brand.nameZh, brand.domain],
         inLanguage: lang === 'zh' ? 'zh-Hans-SG' : 'en-SG',
         publisher: site.url ? { '@id': `${site.url}#business` } : undefined,
       },

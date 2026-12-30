@@ -1,7 +1,7 @@
 ---
 title: Website and small system maintenance: what a shop should cover
 heading: Website and small system maintenance: what needs looking after
-description: For Singapore small businesses: who holds the domain and logins, which updates and backups matter, what to check each month, and what a support quote should say.
+description: For Singapore small businesses: who holds the domain and logins, which backups matter, what to check each month, and what a support quote should say.
 published: 2026-12-28
 updated: 2026-12-28
 points: First find out who holds the domain, hosting and admin logins, because every repair starts there | Back up the files and the database, and test a restore before you need one | A support quote should separate routine upkeep, fixing faults and adding new features

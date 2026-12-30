@@ -52,6 +52,44 @@ test('every page in the sitemap answers 200', async ({ request }) => {
   expect(failed).toEqual([])
 })
 
+// What search engines and AI assistants read, on every page. The raw HTML is
+// checked, not the DOM: most of those crawlers do not run JavaScript.
+test('every page has a unique title, a short description, valid structured data and real images', async ({ request }) => {
+  test.setTimeout(120_000)
+  const xml = await (await request.get('/sitemap.xml')).text()
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((match) => match[1].replace(ORIGIN, ''))
+    .filter((path) => !path.startsWith('/showroom/'))
+  // CJK characters take two columns in a search result.
+  const width = (text: string) => [...text].reduce((n, ch) => n + (ch > '\u2e80' ? 2 : 1), 0)
+  const plain = (text = '') => text.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#x27;', "'")
+  const problems: string[] = []
+  const titles = new Map<string, string>()
+  const images = new Set<string>()
+  for (const path of paths) {
+    const html = await (await request.get(path)).text()
+    const title = plain(/<title>([^<]*)<\/title>/.exec(html)?.[1])
+    const description = plain(/<meta\s+name="description"\s+content="([^"]*)"/.exec(html)?.[1])
+    if (titles.has(title)) problems.push(`${path}: same title as ${titles.get(title)}`)
+    titles.set(title, path)
+    if (!description || width(description) > 160) problems.push(`${path}: description is ${width(description)} wide (max 160)`)
+    if (!html.includes(`<link rel="canonical" href="${ORIGIN}${path}"`)) problems.push(`${path}: canonical is not the page itself`)
+    const data = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)?.[1]
+    if (!data) {
+      problems.push(`${path}: no structured data`)
+      continue
+    }
+    const graph = JSON.parse(data)['@graph'] as { '@type': string | string[]; image?: string }[]
+    for (const node of graph) if (typeof node.image === 'string') images.add(node.image.replace(ORIGIN, ''))
+    images.add(plain(/<meta\s+property="og:image"\s+content="([^"]*)"/.exec(html)?.[1]).replace(ORIGIN, ''))
+  }
+  for (const image of images) {
+    const res = await request.get(image)
+    if (res.status() !== 200 || !(res.headers()['content-type'] ?? '').startsWith('image/')) problems.push(`missing image ${image}`)
+  }
+  expect(problems).toEqual([])
+})
+
 // One page of each kind, in both languages: it loads, has one h1 and throws nothing.
 const SAMPLES = [
   '/',

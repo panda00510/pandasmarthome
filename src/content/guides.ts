@@ -35,6 +35,8 @@ export type Guide = {
   file: string
   /** Reading time in minutes, counted at build time from the full text. */
   minutes: number
+  /** Whether public/og/guides/ has this guide's share card (checked at build time); without one the Guides card is used. */
+  card: boolean
   /** Empty until guideDescriptions.ts or the body is loaded (see fillDescriptions). */
   description: string
   /** Markdown body. Empty until loadGuideBody() (browser) or fillGuideBodies() (prerender). */
@@ -47,7 +49,7 @@ export type Guide = {
   faq: { q: string; a: string }[]
 }
 
-// Front matter only (plus `minutes`), via the guide-front-matter plugin in
+// Front matter only (plus `minutes` and `card`), via the guide-front-matter plugin in
 // vite.config.ts: every list needs it. Bodies are ~110 KB gzipped together,
 // so each loads as its own chunk, and only on its own page.
 const files = import.meta.glob<string>(['./guides/*.md', './pages/*.md'], {
@@ -107,6 +109,9 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'meeting-room-booking-panels-what-to-check': 'business',
   'check-meeting-room-equipment-before-control-system': 'business',
   'write-faq-for-whatsapp-ai-bot-small-shop': 'business',
+  'meeting-room-control-system-cost-singapore': 'business',
+  'digital-signage-cost-singapore': 'business',
+  'whatsapp-booking-bot-cost-singapore': 'business',
   // Topic page, not a guide: listed for its closing call to action.
   'custom-systems': 'business',
   'smart-home-with-pets': 'devices',
@@ -179,6 +184,7 @@ function parse(file: string, raw: string): Guide & { draft: boolean } {
     updated: meta.updated,
     file,
     minutes: Number(meta.minutes),
+    card: meta.card === 'yes',
     body: parts[2].trim(),
     points: (meta.points ?? '').split('|').map((point) => point.trim()).filter(Boolean),
     topic: TOPICS[name[1]] ?? 'devices',

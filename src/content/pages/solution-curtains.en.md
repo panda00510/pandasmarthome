@@ -1,12 +1,15 @@
 ---
-title: Motorised curtains and blinds for Singapore homes
-description: Morning light, afternoon heat and privacy handled without a remote. The motorised curtains and blinds we work with, and what to settle before you choose.
+title: Motorised Blinds and Curtains in Singapore
+heading: Motorised blinds and curtains for Singapore homes
+description: Automatic roller blinds, zip blinds and motorised curtain tracks for HDB, condo and landed homes in Singapore: types, power, noise and what drives the price.
 published: 2026-11-06
-updated: 2026-12-22
+updated: 2026-12-30
 path: solutions/motorised-curtains/
 related: motorised-curtains-guide, renovation-smart-home-prep, smart-home-for-renters
 ---
-In Singapore, curtains are as much about heat and glare as privacy. Motorised curtains and blinds open with the morning, close against the west sun and never need anyone to find a remote. The right choice depends on your windows, your power and how you want them to behave.
+We supply and install motorised blinds and curtains for HDB flats, condos and landed homes in Singapore: automatic roller and zip blinds, motorised curtain tracks, and clip-on motors for curtains you already have. They open with the morning and close against the west sun, and nobody has to find a remote. "Automatic", "electric" and "motorised" blinds are the same thing. "Smart" blinds also follow a schedule or a sensor.
+
+The right choice depends on your windows, your power and how you want them to behave.
 
 ## What we work with
 
@@ -15,6 +18,16 @@ In Singapore, curtains are as much about heat and glare as privacy. Motorised cu
 - **Clip-on curtain robots** that push an existing curtain along its rail, useful where you cannot change the track.
 - **Scheduling by sunrise, sunset and west sun,** so rooms are shaded before they overheat.
 - **Partial-open positions** for glare control without losing the view.
+
+## Which type suits which window?
+
+| Window | Usually suits | Check first |
+|---|---|---|
+| Living room, floor to ceiling | Motorised curtain track, one or two layers | Depth of the curtain box, weight of the fabric |
+| Bedroom | Blackout curtain on a quiet motor, or a blackout roller blind | Motor noise, light leaking at the sides |
+| Study or kitchen | Roller blind | Room for the roller and brackets above the window |
+| Balcony | Zip blind, held in side channels | Wind, and your HDB or condo rules on what can be seen from outside |
+| Rented home | Clip-on motor on the existing rail | The type of rail or rod, and the weight of the curtain |
 
 ## What to settle before you choose
 
@@ -34,11 +47,29 @@ Our [motorised curtains guide](/guides/motorised-curtains-guide/) goes through t
 
 For comparing curtain specs alongside lights, switches and wall panels before renovation, see [smart lights, switches and curtain motors — which specs actually matter](/guides/smart-lighting-switches-curtains-specs-singapore/).
 
+## What drives the price?
+
+We quote motorised blinds and curtains as part of a written plan, so there is no list price here. Five things decide it:
+
+- **How many windows, and how many layers.** Each layer has its own motor.
+- **Width, height and fabric weight.** Heavy or wide blinds need a stronger motor.
+- **Power.** Wired motors need a power point at each window, put in by a licensed electrical worker. Battery motors avoid that and need charging.
+- **Curved or L-shaped tracks,** which are made to measure.
+- **What they connect to.** Remote only, or schedules, sensors and scenes on a home controller.
+
 ## Common questions
 
-### Can I motorise the curtains I already have?
+### Are smart blinds different from motorised blinds?
 
-Often yes. Some products clip onto an existing rail or rod and push the curtain along. A track motor replaces the track, so it is a bigger job.
+A motorised blind moves when you press a remote or a button. A smart blind is a motorised blind that can also follow a schedule, a sensor or a scene, such as closing when the afternoon sun reaches the window.
+
+### Can I have motorised blinds in an HDB flat without hacking walls?
+
+Usually, yes. Battery motors and clip-on motors need no new wiring. Wired motors are easier to add during a renovation, when a power point can go in beside the window.
+
+### Can I motorise the curtains or blinds I already have?
+
+Often yes. Some products clip onto an existing rail or rod and push the curtain along. A track motor replaces the track, so it is a bigger job. For a roller blind, the motor goes inside the tube, so it depends on the size of the tube.
 
 ### Do curtains need power at the window?
 

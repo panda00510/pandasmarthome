@@ -1,12 +1,13 @@
 ---
-title: Energy monitoring and safety sensors for Singapore homes
+title: Energy monitoring system for Singapore homes
+heading: Energy monitoring and safety sensors for Singapore homes
 description: See where the electricity goes in an aircon-heavy home, and add leak, smoke and gas sensors that alert you. What we set up and what to know first.
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-30
 path: solutions/energy-monitoring/
 related: solar-ev-charger-energy-monitoring, reduce-aircon-electricity-smart-home, smart-home-without-internet
 ---
-Most of us only see one number at the end of the month. Monitoring shows where the electricity goes through the day, and for an aircon-heavy home that is where the answer usually is. The same system can also watch for a water leak, smoke or gas, and tell you before the problem grows.
+Most of us only see one number at the end of the month. A home energy monitoring system shows where the electricity goes through the day, and for an aircon-heavy home that is where the answer usually is. The same system can also watch for a water leak, smoke or gas, and tell you before the problem grows.
 
 ## What we set up
 

@@ -47,9 +47,17 @@ export const homePage: Content['homePage'] = {
   faq: {
     eyebrow: 'FAQ',
     title: 'Straight answers before you start',
-    lead: 'What we do, where we work, how long it takes, what the prices mean and what the pictures show.',
+    lead: 'What we do, what it costs, where we work, how long it takes and what the pictures show.',
     guidesTitle: 'Guides to read first',
     items: [
+      {
+        q: 'What does Panda Smart do?',
+        a: 'Panda Smart is based in Singapore and sets up four things: Panda Control, which runs a meeting room from one tablet; Panda Signage, which runs menu boards, notice screens and meeting room door panels; WhatsApp AI booking for shops, salons and clinics; and smart homes for HDB, BTO, condo and landed homes. We also build small custom systems and maintain existing websites.',
+      },
+      {
+        q: 'How much does it cost?',
+        a: 'Indicative starting prices in Singapore dollars: Panda Control from S$1,200 for the first room and S$800 for each additional room; Panda Signage from S$800 for one site with up to 5 screens; WhatsApp AI booking from S$99 a month; small custom systems from S$600. Smart homes are quoted as part of a written plan. Tablets, screens and player boxes are extra.',
+      },
       {
         q: 'Are the prices shown final checkout prices?',
         a: 'No. Every “from S$X” figure is an indicative starting price in Singapore dollars. Your actual quote depends on the rooms, screens, equipment and scope, and is confirmed in writing before work starts.',

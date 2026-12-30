@@ -68,10 +68,11 @@ const RELATED: Record<string, string> = {
 /** The two capabilities shown as wider lead cards. */
 const FEATURED = ['sites', 'rooms']
 
-/** Player hardware, room control, LED video walls, plus the small-site signage guide. */
+/** What it costs, player hardware, room control, LED video walls, plus the small-site signage guide. */
 const SIGNAGE_GUIDES = [
+  'digital-signage-cost-singapore',
   'android-signage-rk3568-boards-tablets',
-  'av-control-meeting-rooms-hotels-singapore',
+  'meeting-room-booking-panels-what-to-check',
   'led-video-wall-installation-singapore',
   'digital-signage-small-office-shop-singapore',
 ] as const

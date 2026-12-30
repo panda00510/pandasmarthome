@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
-import worker, { cspFor } from './index.js'
+import { existsSync, readFileSync } from 'node:fs'
+import worker, { cspFor, MOVED } from './index.js'
 import { toZh } from '../showroom/tools/zhPage.js'
 
 const env = { CANONICAL_HOST: 'smartpanda.sg', ASSETS: { fetch: () => new Response('asset') } }
@@ -12,6 +12,10 @@ assert.equal(moved.status, 301)
 assert.equal(moved.headers.get('location'), 'https://smartpanda.sg/zh/guides/x/?a=1')
 
 assert.equal((await get('https://www.smartpanda.sg/')).status, 301)
+const plain = await get('http://smartpanda.sg/signage/?a=1')
+assert.equal(plain.status, 301)
+assert.equal(plain.headers.get('location'), 'https://smartpanda.sg/signage/?a=1')
+assert.equal((await get('https://smartpanda.sg/asset-sources.txt')).headers.get('x-robots-tag'), 'noindex')
 const home = await get('https://smartpanda.sg/')
 assert.equal(await home.text(), 'asset')
 assert.equal(home.headers.get('x-content-type-options'), 'nosniff')
@@ -33,6 +37,12 @@ for (const [from, to] of [
   assert.equal(res.headers.get('location'), to, from)
 }
 assert.equal((await get(`https://smartpanda.sg${neu}`)).status, 200)
+// Every redirect ends on a page that exists, in one hop.
+for (const [from, to] of Object.entries(MOVED)) {
+  assert.ok(!(to in MOVED), `${from} -> ${to} -> …`)
+  const slug = /^\/guides\/([a-z0-9-]+)\/$/.exec(to)?.[1]
+  if (slug) assert.ok(existsSync(new URL(`../src/content/guides/${slug}.en.md`, import.meta.url)), `${from} -> ${to}: no such guide`)
+}
 console.log('moved pages ok')
 
 // Fingerprinted assets (site and showroom) are cached forever; everything else is not.

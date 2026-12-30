@@ -1,12 +1,13 @@
 ---
-title: 新加坡家庭的用电监测与安全传感器
+title: 新加坡家庭用电监测系统
+heading: 新加坡家庭的用电监测与安全传感器
 description: 看清电到底用在了哪里，对空调用得多的家庭尤其重要，再加上漏水、烟雾和燃气传感器，出问题时第一时间提醒你。我们做哪些设置，以及先要知道什么。
 published: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-30
 path: solutions/energy-monitoring/
 related: solar-ev-charger-energy-monitoring, reduce-aircon-electricity-smart-home, smart-home-without-internet
 ---
-多数人一个月只看到一个数字。用电监测能让你看到一天里电用在了哪里，对空调用得多的家庭来说，答案往往就在那里。同一套系统还能留意漏水、烟雾或燃气，在问题变大之前提醒你。
+多数人一个月只看到一个数字。家庭用电监测系统能让你看到一天里电用在了哪里，对空调用得多的家庭来说，答案往往就在那里。同一套系统还能留意漏水、烟雾或燃气，在问题变大之前提醒你。
 
 ## 我们做哪些设置
 

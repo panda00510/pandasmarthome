@@ -44,8 +44,10 @@ const FEATURED = new Set(['tablet', 'designer'])
 const PACKAGE_LINKS: Record<string, string> = { control: '', panels: 'signage/', signage: 'signage/' }
 
 const CONTROL_GUIDES = [
+  'meeting-room-control-system-cost-singapore',
+  'check-meeting-room-equipment-before-control-system',
   'av-control-meeting-rooms-hotels-singapore',
-  'digital-signage-small-office-shop-singapore',
+  'meeting-room-booking-panels-what-to-check',
   'led-video-wall-installation-singapore',
 ] as const
 

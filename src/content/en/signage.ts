@@ -6,9 +6,9 @@ export const signage: Content['signage'] = {
   eyebrow: 'Panda Signage',
   title: 'Digital signage for shops, schools, lobbies and meeting rooms, run from one place',
   lead: 'Panda Signage is our own digital signage system: menu boards, notice screens, lobby welcome screens and meeting room door panels. Manage every screen across your sites from one browser, keep content playing when the network drops, and run it on your own server.',
-  metaTitle: 'Digital Signage Singapore | Shops, Schools, Lobbies, Meeting Rooms',
+  metaTitle: 'Digital Signage Singapore | Menu Boards, Lobby & Room Screens',
   metaDescription:
-    'Digital signage for Singapore shops, F&B, schools, clinics, lobbies and offices, plus meeting room door panels. Self-hosted, plays offline, quoted in writing.',
+    'Digital signage for Singapore shops, F&B, schools, clinics, lobbies and offices, plus room door panels. Plays offline. From S$800 for up to 5 screens.',
   whoTitle: 'Who this is for',
   audiences: ['Retail and F&B', 'Schools and training centres', 'Clinics', 'Hotels and event venues', 'Offices and coworking', 'Multi-site chains'],
   useCasesTitle: 'One system, many kinds of place',

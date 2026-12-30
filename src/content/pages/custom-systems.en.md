@@ -1,7 +1,7 @@
 ---
 title: Small Business Systems & Website Maintenance Singapore
 heading: Custom small systems and maintenance
-description: We build small systems for Singapore shops and offices, and look after websites and systems you already run. New systems from S$600, with 3 months of basic support.
+description: Small custom systems for Singapore shops and offices from S$600, with 3 months of basic support. We also maintain websites and systems you already run.
 published: 2026-12-28
 updated: 2026-12-28
 path: custom-systems/

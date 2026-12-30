@@ -8,7 +8,7 @@ import { HOME_TYPE_PAGES } from '../../lib/homes'
 
 /** One guide per line of work: meeting room control, WhatsApp booking, smart home. */
 const HOME_GUIDE_SLUGS = [
-  'av-control-meeting-rooms-hotels-singapore',
+  'meeting-room-control-system-cost-singapore',
   'whatsapp-booking-system-small-shop-singapore',
   'renovation-smart-home-prep',
 ] as const

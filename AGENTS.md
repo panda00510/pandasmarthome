@@ -60,6 +60,10 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 
 - **加页面**：指南 / 专题页只需 md 文件（指南另在 `TOPICS` 登记）；其他页面在 `src/config/routes.ts` 加一行（路径、渲染它的 view、它显示的文案区块），预渲染、sitemap、日期、分包加载和语言切换都从这里读。view 写错类型检查报错，文案区块名写错构建失败。菜单（`Header.tsx` / `Footer.tsx`）和页面专属的结构化数据（`Seo.tsx`）仍要单独考虑。
 
+- **标题和描述有自动检查**（`tests/smoke.spec.ts`）：每页标题不重复，description 宽度不超过 160（中文算 2），canonical 指向自己，结构化数据能解析，分享图文件存在。不过就不发布。
+- **价格写在这些地方**，改价时一起改：各页 content 块的 `prices` / `packages`、`homePage.faq`、`meta.ts` 的首页描述、`signage` 的 metaDescription、`custom-systems.*.md`、三篇价格指南（`meeting-room-control-system-cost-singapore`、`digital-signage-cost-singapore`、`whatsapp-booking-bot-cost-singapore`）。llms.txt 和结构化数据自动读取。
+- **价格指南里的外部价格**都写了查询日期和来源链接，每季度重查一次；来源页没了就删掉那一行，不凭记忆改数字。
+- 指南正文支持 `| 表格 |`（第二行是 `|---|---|`），窄屏横滑；对比和价格用表格，AI 引擎更容易引用。
 - 用户可见文案在 `src/content/en/` 与 `src/content/zh/`，每个文案区块一个文件、以区块命名（如产品页是 `en/products.ts` 和 `zh/products.ts`），类型在 `types.ts`；`en.ts` / `zh.ts` 只负责组装。**两种语言同一批改**（类型检查会拦住只改一边）。下文说的“content 的 `xxx` 块”就是 `en/xxx.ts` 和 `zh/xxx.ts`。新增区块要同时加类型、两个文件和两个组装文件里的一行。
 - 指南 / 专题页是 `src/content/guides/`、`src/content/pages/` 下的 `<slug>.en.md` + `.zh.md`，两种语言都必须有。
 - 常见问题页 `/faq/` 自动汇总首页、Panda Control、信息屏、WhatsApp AI 客服各页的 FAQ（`src/content/faqGroups.ts`），不单独写问题；改问题去各页的 content 块。
@@ -96,7 +100,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 - 图库照片必须标明 illustrative（`PhotoTag` + alt 以 "Illustrative photo" 开头），不能冒充本公司案例。
 - 首页用的样板间截图（`showroom-*.webp`，`scripts/capture-showroom-stills.mjs` 生成）是渲染图，每处都要带 `footer.renderTag`（“3D 样板间渲染”）标签，alt 以 “3D render” / “3D … 渲染图”开头。没有渲染图可用的卡片用 `CardArt.tsx` 的线稿，线稿里不放读数和数字。
 - 全站一级页面（首页、产品、硬件定制、信息屏、软件定制、智能家居、指南、FAQ 等）统一使用浅色纸面首屏（`bg-paper`）配 `.title-display` 衬线大标题与浅色页眉，深色植物绿只作对比色带与页脚。大图卡用 `FeatureCard.tsx` / `media-card`。页眉当前页用品牌绿文字与下划线（下拉菜单内用绿字加浅底色）。
-- 首页以浅色纸面为主，深色植物绿只作对比色带，顺序（`Home.tsx`）：hero（纸面：标题 + 一张会议室线稿 + 四条要点）→ 系统（浅灰：Panda Control / 信息屏 / WhatsApp AI 客服三张卡，然后智能家居卡片，带四个住宅类型链接和五步服务流程的步骤名，步骤详情只在 `/how-it-works/`）→ 常见问题（浅）→ 页脚（深）；咨询表单是弹窗，不占首页版面。首页同一个说法只出现一次（住宅类型、本地运行、交付清单、信息屏部署方式）：首屏导语和四条要点、系统区块各讲各的，改其中一处先对照另一处，别又重复。首页常见问题按“安装优先”取题：智能家居 FAQ（content 的 `faq` 块）里的五条（Panda 智能做什么、地区、装修规定、布线、工期，按位置取，见 `faqGroups.ts` 的 `homeFaqItems`）加 `homePage.faq` 的两条全站问题（价格、图片），首页的 FAQPage 标记读同一份；下面的三篇指南智能家居、信息屏、AI 硬件各一篇。手机底栏是 WhatsApp + 咨询项目（智能家居各页换成 3D 样板间）。加区块时保持浅色节奏，不要再把首屏做成通屏深色 3D 舞台；首页要瘦：手机上设备卡两列，定制硬件只列三项，完整清单留给各自的页面。
+- 首页以浅色纸面为主，深色植物绿只作对比色带，顺序（`Home.tsx`）：hero（纸面：标题 + 一张会议室线稿 + 四条要点）→ 系统（浅灰：Panda Control / 信息屏 / WhatsApp AI 客服三张卡，然后智能家居卡片，带四个住宅类型链接和五步服务流程的步骤名，步骤详情只在 `/how-it-works/`）→ 常见问题（浅）→ 页脚（深）；咨询表单是弹窗，不占首页版面。首页同一个说法只出现一次（住宅类型、本地运行、交付清单、信息屏部署方式）：首屏导语和四条要点、系统区块各讲各的，改其中一处先对照另一处，别又重复。首页常见问题商用在前（2026-12-30 起）：先是 `homePage.faq` 的“做什么”“多少钱”，再取智能家居 FAQ（content 的 `faq` 块）的三条（地区、装修规定、工期，按位置取，见 `faqGroups.ts` 的 `homeFaqItems`），最后是 `homePage.faq` 的“是不是最终价”和“图片”。“多少钱”里写了各业务起步价，改价时一起改；首页的 FAQPage 标记读同一份。下面的三篇指南是中控价格、WhatsApp 预约、装修准备。手机底栏是 WhatsApp + 咨询项目（智能家居各页换成 3D 样板间）。加区块时保持浅色节奏，不要再把首屏做成通屏深色 3D 舞台；首页要瘦：手机上设备卡两列，定制硬件只列三项，完整清单留给各自的页面。
 - 联系方式（邮箱 / 电话 / WhatsApp / 地址 / 服务范围）只在页脚完整列出，`Contact` 表单和弹窗里都不再重复这份清单。
 - 分享卡（`public/og/*.png`）在 macOS 本机生成并**提交入库**，CI 不生成（Ubuntu 无苹方，中文会缺字）。改后逐张看图，每张 ≤ 60 KB。每篇指南另有一张 `public/og/guides/<slug>-<lang>.jpg`，由 `npm run og` 从 front matter 的标题生成；新增指南或改标题后要重跑并提交。2026-12-22 新增的 `room-control`、`ai-booking` 卡、新的中文首页卡和小店系统那篇指南的卡是在 Linux 上用 Noto Sans SC 生成的（脚本里中文字体在苹方之后回退到 Noto Sans SC）；下次在 Mac 上跑 `npm run og` 会统一换回苹方。
 
@@ -125,7 +129,7 @@ node scripts/check-form.mjs --dry                    # 每周表单自检的解�
 - 首页大图是会议室线稿（`MeetingRoomFigures.tsx`），以后有真实现场照片可以换。
 - `/projects/` 案例页：有真实试点项目和照片后再建。
 - 每日内容任务的提示词还写着旧的选题比例（含 AI 硬件 35%），由站长改成 `SEO_GEO_PLAN.md` §6 的现行比例。
-- 在 Mac 上跑 `npm run og`，补 `whatsapp-orders-menu-screen-food-shop-singapore` 、`meeting-room-booking-panels-what-to-check`、`write-faq-for-whatsapp-ai-bot-small-shop`、`website-small-system-maintenance-singapore` 、`replace-spreadsheet-with-small-system-singapore` 、`combine-smart-home-apps-one-system-singapore` 、`take-over-website-system-previous-developer` 和 `check-meeting-room-equipment-before-control-system` 的分享图。
+- 2026-12-30 之前缺的指南分享图已在 Linux 上用 Noto Sans SC 补齐；下次在 Mac 上跑 `npm run og` 会统一换回苹方。新指南没有自己的图时自动用 Guides 图（页头和结构化数据都是），不会指向不存在的文件。
 
 站长说这些下次再做。开工前先问站长要处理哪几项，不要自己编内容去填。
 本仓库是公开的，这里只记可以公开的事项。

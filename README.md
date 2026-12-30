@@ -568,15 +568,18 @@ the built site, including the two copy chunks, was byte-identical.
 * JSON-LD `@graph` with `HomeAndConstructionBusiness` and `ProfessionalService`
   (name from the brand or `VITE_COMPANY_NAME`, logo, `areaServed` = Singapore
   plus its five regions, and a `PostalAddress` of Singapore `330066` with no
-  street). Services are included as `makesOffer`. A `Person` author node
+  street). The full service list, with starting prices, is in `makesOffer` on
+  the home and about pages; other pages name the same `#business` node without
+  it and describe their own service. A `Person` author node
   (`name`: Panda) is in the same graph; photo, bio, `sameAs` and founder stay
   empty until filled in `src/config/business.ts`. UEN and telephone still come
   only from env vars. A `WebSite` node is on every page.
 * JSON-LD `BlogPosting` (with `datePublished` / `dateModified`) + `BreadcrumbList`
-  on every guide. Other inner pages get a `BreadcrumbList` too. `/products/`
-  marks the four desk devices as `Product` + `Offer` with the indicative SGD
-  price and `https://schema.org/PreOrder`. No review, rating, shipping or
-  returns markup.
+  on every guide. Other inner pages get a `BreadcrumbList` too. The
+  service pages (`/room-control/`, `/signage/`, `/ai-booking/`,
+  `/custom-systems/`, `/smart-home/`, `/solutions/…`, `/homes/…`) get a
+  `Service`, with the indicative SGD starting prices the page shows (monthly
+  ones say so). No review or rating markup.
 * `/faq/`: one `FAQPage` with every question from the home, products,
   software, custom hardware and signage FAQs (`src/content/faqGroups.ts`).
   It writes no questions of its own — edit them on the page that owns them.
@@ -604,6 +607,13 @@ the built site, including the two copy chunks, was byte-identical.
   after hydration.
   Guide lists use front matter only (`?front`, a small plugin in
   `vite.config.ts` that also counts reading time).
+* **One address per page.** The Worker sends every other hostname and plain
+  `http://` to `https://smartpanda.sg` with a 301. `asset-sources.txt` is
+  served with `X-Robots-Tag: noindex`.
+* **Checked before every release.** `tests/smoke.spec.ts` reads the raw HTML of
+  every page in the sitemap: unique title, description within 160 columns
+  (CJK counts double), canonical to itself, JSON-LD that parses, and share
+  images that exist.
 * **404.** Unknown addresses render the 404 view; the prerender writes it to
   `dist/404.html` and `dist/zh/404.html` with `noindex` and no canonical, and
   it is not in the sitemap or `llms.txt`.
@@ -809,7 +819,7 @@ Body in Markdown.
 * `draft: true` shows the article in `npm run dev` only. Delete the line to publish.
 * Bump `updated` on every real edit. It drives the sitemap `lastmod` and IndexNow.
 * Supported Markdown: `##` / `###` headings, `-` and `1.` lists, paragraphs,
-  `**bold**`, `[links](/zh/#contact)`. Root-relative links get the base path added.
+  `**bold**`, `| tables |` (second line `|---|---|`), `[links](/zh/#contact)`. Root-relative links get the base path added.
 * Publishing = commit and push. The deploy regenerates the sitemap and
   `llms.txt` and pings IndexNow.
 * Same rules as the rest of the site: no invented prices, statistics, customer

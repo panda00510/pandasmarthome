@@ -464,7 +464,7 @@ function CompanyDetails() {
 
 /**
  * Just enough Markdown for articles: ## / ### headings, paragraphs, - and 1.
- * lists, **bold** and [links](url). Rendered as React elements, so nothing in
+ * lists, | tables |, **bold** and [links](url). Rendered as React elements, so nothing in
  * a file can inject HTML. Root-relative links ("/#contact") get the base path.
  * An explanatory figure, when the article has one, follows its first section.
  */
@@ -523,6 +523,37 @@ function Markdown({ source, slug, lang }: { source: string; slug: string; lang: 
             )
           })}
         </dl>
+      )
+    }
+    // "| a | b |" lines with a "|---|" second line: a comparison table, scrolled sideways on a phone if it must
+    if (lines.length > 2 && lines.every((line) => /^\|.*\|$/.test(line)) && /^\|(?:\s*-+\s*\|)+$/.test(lines[1])) {
+      const cells = (line: string) => line.slice(1, -1).split('|').map((cell) => cell.trim())
+      const [head, , ...rows] = lines
+      return (
+        <div key={i} className="mt-5 overflow-x-auto rounded-card border border-ink-200" tabIndex={0} role="group" aria-label={cells(head).filter(Boolean).join(', ')}>
+          <table className="w-full border-collapse text-left text-sm leading-relaxed sm:text-[0.9375rem] text-ink-700">
+            <thead className="bg-bamboo-50 text-ink-950">
+              <tr>
+                {cells(head).map((cell, j) => (
+                  <th key={j} scope="col" className="px-3 py-2.5 align-bottom sm:px-4 sm:py-3 font-semibold">{inline(cell, lang)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, r) => (
+                <tr key={r} className="border-t border-ink-200 align-top">
+                  {cells(row).map((cell, j) =>
+                    j === 0 ? (
+                      <th key={j} scope="row" className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium text-ink-950">{inline(cell, lang)}</th>
+                    ) : (
+                      <td key={j} className="px-3 py-2.5 sm:px-4 sm:py-3">{inline(cell, lang)}</td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )
     }
     const list = lines.every((line) => /^- /.test(line)) ? 'ul' : lines.every((line) => /^\d+\. /.test(line)) ? 'ol' : null
