@@ -109,6 +109,7 @@ const TOPICS: Record<string, (typeof TOPIC_IDS)[number]> = {
   'meeting-room-booking-panels-what-to-check': 'business',
   'check-meeting-room-equipment-before-control-system': 'business',
   'write-faq-for-whatsapp-ai-bot-small-shop': 'business',
+  'whatsapp-bot-hand-over-to-person-small-shop': 'business',
   'meeting-room-control-system-cost-singapore': 'business',
   'digital-signage-cost-singapore': 'business',
   'whatsapp-booking-bot-cost-singapore': 'business',
