@@ -36,7 +36,7 @@
 - 首页、信息屏、小型系统定制、网站维护四处标题或描述过长或没写价格，已改。
 - 冒烟测试加一项：全站标题、描述、canonical、结构化数据和图片。
 
-### 00.2b 维护服务单独成页（2026-12-31，分支上，待站长同意）
+### 00.2b 维护服务单独成页（2026-12-31，已上线）
 
 - 原来维护写在 `/custom-systems/` 里，标题同时抢“定制系统”和“网站维护”两种搜索意图，也没有价格。现在分开：`/website-maintenance/` 负责 website maintenance Singapore、网站维护 新加坡 一类“找人做”的词；`/custom-systems/` 只讲定制；指南 `website-small-system-maintenance-singapore` 继续负责“怎么自己查”，`take-over-website-system-previous-developer` 负责“换人怎么交接”，两篇结尾都链到新页。
 - 价格、工时和处理时段按站长 2026-12-31 定的标准档写；页面写明两个有出处的日期（PHP 8.2 安全修补到 2026-12-31、Let's Encrypt 2027-02-10 起默认 64 天），过期后要改写。
