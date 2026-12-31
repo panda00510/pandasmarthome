@@ -62,6 +62,18 @@
 
 **中文** 会议室想加平板控制，先做三步：每台设备拍下铭牌和背面接口；在说明书里搜“PJLink”或“控制”；用网络把显示设备关掉，过几个小时再开一次。有些设备待机时会断网，要改一个设置才开得起来。我做会议室中控，第一间 S$1,200 起，平板和小电脑另计。完整清单：https://smartpanda.sg/zh/guides/check-meeting-room-equipment-before-control-system/
 
+## 25. 机器人一直答非所问（WhatsApp）（2026-12-31，痛点；指南合并上线后才能发）
+
+**EN** A customer is upset, types it out, and gets a menu back. Auto replies save time on "what time do you close?", not on complaints. Before you switch one on, decide what must reach a person and who picks it up: https://smartpanda.sg/guides/whatsapp-bot-hand-over-to-person-small-shop/
+
+**中文** 顾客正生气，打了一大段话，收到的却是一个菜单。自动回复能省下“几点关门”这类问题的时间，处理不了投诉。开启之前，先定好哪些事一定要到人手上、由谁来接：https://smartpanda.sg/zh/guides/whatsapp-bot-hand-over-to-person-small-shop/
+
+## 26. 上线前把转人工测一遍（WhatsApp）（2026-12-31，做法；指南合并上线后才能发）
+
+**EN** Test your WhatsApp auto replies with a friend: ask for staff, ask something not in your FAQ, send a photo, make a small complaint. See what they get and what reaches you. In my service you take over in the dashboard and hand the chat back when done. From S$99 a month for one shop and one number, Meta's message fees separate. How to set it up: https://smartpanda.sg/guides/whatsapp-bot-hand-over-to-person-small-shop/
+
+**中文** 请朋友帮你测一下 WhatsApp 自动回复：要求找店员、问一件常见问题里没写的事、发张照片、提个小投诉，看对方收到什么、你收到什么。我做的服务里，你在后台接管，处理完交还给机器人。一家店、一个号码，每月 S$99 起，Meta 消息费另计。怎么安排：https://smartpanda.sg/zh/guides/whatsapp-bot-hand-over-to-person-small-shop/
+
 ## 1. WhatsApp 预约（痛点）
 
 **EN** (Facebook group / LinkedIn)
