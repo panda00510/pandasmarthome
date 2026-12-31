@@ -103,6 +103,7 @@ const SAMPLES = [
   '/room-control/',
   '/signage/',
   '/ai-booking/',
+  '/website-maintenance/',
   '/faq/',
   '/glossary/',
   '/contact/',
@@ -230,6 +231,30 @@ test.describe('enquiry form on /contact/', () => {
       expect(posted[0]).not.toHaveProperty('startWith')
       // The form resets after a successful send.
       await expect(form.locator('[name=projectType]')).toHaveValue('')
+    })
+  }
+})
+
+test.describe('self-check on /website-maintenance/', () => {
+  for (const { prefix, t } of LANGS) {
+    test(`lists the gaps and puts only their names in the WhatsApp message (${prefix || '/en'})`, async ({ page }) => {
+      const c = t.maintenance.check
+      await page.goto(`${prefix}/website-maintenance/`)
+      const check = page.locator('#check')
+      await expect(check.locator('a')).toHaveCount(0)
+      for (const [i, item] of c.items.entries()) {
+        await check.getByRole('radiogroup', { name: item.q }).getByText(i < 2 ? c.no : c.yes, { exact: true }).click()
+      }
+      await expect(check.getByText(c.items[0].fix)).toBeVisible()
+      await expect(check.getByText(c.items[2].fix)).toHaveCount(0)
+      const href = decodeURIComponent((await check.getByRole('link', { name: c.send }).getAttribute('href'))!)
+      expect(href).toContain(c.message.replace('{gaps}', [c.shortNames.access, c.shortNames.form].join(c.join)))
+      // Everything covered: say so, with nothing to send.
+      for (const item of c.items.slice(0, 2)) {
+        await check.getByRole('radiogroup', { name: item.q }).getByText(c.yes, { exact: true }).click()
+      }
+      await expect(check.getByText(c.allGoodTitle)).toBeVisible()
+      await expect(check.locator('a')).toHaveCount(0)
     })
   }
 })

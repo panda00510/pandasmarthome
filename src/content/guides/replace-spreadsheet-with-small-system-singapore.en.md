@@ -71,7 +71,7 @@ On that date, make the old sheet read-only and put "Closed" and the date in its 
 
 ## What it costs
 
-On our [custom systems and maintenance](/custom-systems/) page, an internal tool starts from S$600, rosters and attendance from S$1,000, and stock with simple ordering from S$1,800. Each new system includes 3 months of basic support. These are starting prices; the final figure depends on scope and is agreed in writing first.
+On our [small custom systems](/custom-systems/) page, an internal tool starts from S$600, rosters and attendance from S$1,000, and stock with simple ordering from S$1,800. Each new system includes 3 months of basic support. These are starting prices; the final figure depends on scope and is agreed in writing first.
 
 The condition of the data affects the work, so show a sample before you ask for a quote. Remove customers' names and phone numbers from it.
 

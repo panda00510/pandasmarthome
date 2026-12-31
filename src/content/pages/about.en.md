@@ -3,7 +3,7 @@ title: About us: meeting room control, signage and smart homes
 heading: About us
 description: Who we are and how we work: Panda Control meeting room control, Panda Signage and WhatsApp AI booking for Singapore businesses, plus smart home installation.
 published: 2026-11-13
-updated: 2026-12-28
+updated: 2026-12-31
 path: about/
 ---
 Panda Smart (Panda 智能) sets up meeting rooms, screens and customer messaging for Singapore businesses, and designs and installs smart homes for HDB, BTO, condo and landed homes. Our room control and signage come out of hands-on meeting room and AV integration work in Singapore offices. We work in English and Chinese, and every page on this site exists in both.
@@ -13,7 +13,8 @@ Panda Smart (Panda 智能) sets up meeting rooms, screens and customer messaging
 - **Panda Control.** Meeting room control for small and mid-size rooms: one panel for the display, sources, sound and lights, set up in a browser rather than programmed. [About Panda Control](/room-control/).
 - **Panda Signage.** Self-hosted digital signage and meeting room booking panels for offices, schools, clinics and shops. [About Panda Signage](/signage/). How the player app runs on an RK3568 board or a tablet, without reflashing, is in [Android signage on RK3568 boards and tablets](/guides/android-signage-rk3568-boards-tablets/).
 - **WhatsApp AI booking.** A monthly service for shops, salons and clinics: bookings, orders and answers from your own FAQ on WhatsApp. [About WhatsApp AI booking](/ai-booking/).
-- **Custom systems and maintenance.** Small systems for bookings, stock and rosters, and upkeep for websites and systems you already run. [About custom systems and maintenance](/custom-systems/).
+- **Small custom systems.** Bookings, stock, rosters and internal tools for one shop or office. [About small custom systems](/custom-systems/).
+- **Website and system maintenance.** Monthly care for websites and systems you already run, including ones someone else built. [About maintenance](/website-maintenance/).
 - **Smart homes.** Lighting, aircon, curtains, locks and cameras from different brands, running together on one local system. See [what we install](/solutions/) and [how a project runs](/how-it-works/).
 
 ## How we work

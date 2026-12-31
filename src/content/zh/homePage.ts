@@ -43,6 +43,8 @@ export const homePage: Content['homePage'] = {
     controlBadge: '01 · 会议室中控',
     signageBadge: '02 · 数字信息屏',
     softwareBadge: '03 · WhatsApp AI 客服',
+    alsoLabel: '另外也做',
+    alsoCustom: '小型系统定制，S$600 起',
   },
   faq: {
     eyebrow: '常见问题',
@@ -56,7 +58,7 @@ export const homePage: Content['homePage'] = {
       },
       {
         q: '大概要多少钱？',
-        a: '以下是新币参考起步价：Panda Control 第一间会议室 S$1,200 起，每多一间 S$800 起；Panda Signage 单个地点（最多 5 块屏）S$800 起；WhatsApp AI 客服每月 S$99 起；小型系统定制 S$600 起。智能家居在书面方案里报价。平板、屏幕和播放盒另计。',
+        a: '以下是新币参考起步价：Panda Control 第一间会议室 S$1,200 起，每多一间 S$800 起；Panda Signage 单个地点（最多 5 块屏）S$800 起；WhatsApp AI 客服每月 S$99 起；小型系统定制 S$600 起；网站维护每月 S$80 起，小型系统维护每月 S$160 起。智能家居在书面方案里报价。平板、屏幕和播放盒另计。',
       },
       {
         q: '页面上的“S$XX 起”是最终成交价吗？',
@@ -77,7 +79,8 @@ export const homePage: Content['homePage'] = {
       package: '会议室方案（中控 + 门牌 + 信息屏）',
       signage: 'Panda Signage 信息屏',
       software: 'WhatsApp AI 客服',
-      custom: '小型系统定制或维护',
+      custom: '小型系统定制',
+      maintenance: '网站或系统维护',
       home: 'Panda 智能家居方案',
       other: '还没想好，请给建议',
     },

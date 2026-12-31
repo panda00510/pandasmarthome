@@ -3,7 +3,7 @@ title: Taking Over a Website or System From a Past Developer
 heading: Taking over a website or system someone else built
 description: Your developer has left, or you want to change. What to collect first, how to move the domain, code and accounts in Singapore, and what to do if nobody replies.
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-31
 points: Collect everything while the old developer still replies, and before you announce a change | Take a full copy of the files and the database before anyone edits or cancels anything | Add the new person, test that they can get in, and only then remove the old access
 ---
 Changing the person who looks after your website or system is ordinary. Developers change jobs, close their business or get busy. It goes badly when the old access is cut before the new person has what they need. The fix is to do things in the right order: collect, copy, hand over, test, and then close the old access.
@@ -76,7 +76,7 @@ A new developer will often prefer to rebuild, because their own code is easier f
 
 ## What we do first
 
-We look at the site or system before saying whether we can take it on, and that check is free. We need to know which items on the list above you have, but not the passwords at that stage. If we can help, you get a written quote. If rebuilding is the better choice, we will say so and explain why. When we build a new system, handover includes the source code by default. The details are on [custom systems and maintenance](/custom-systems/).
+We look at the site or system before saying whether we can take it on, and that check is free. We need to know which items on the list above you have, but not the passwords at that stage. If we can help, you get a written quote. If rebuilding is the better choice, we will say so and explain why. When we build a new system, handover includes the source code by default. Once we have taken it on, monthly care starts from S$80 for a website: see [website and system maintenance](/website-maintenance/).
 
 ## Common questions
 

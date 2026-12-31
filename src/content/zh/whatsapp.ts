@@ -23,7 +23,7 @@ export const whatsapp: Content['whatsapp'] = {
     'glossary/': '你好，我看了你们的术语表，想问：',
     'how-it-works/': '你好，我看了你们的合作流程，想开始沟通。我家的情况：',
     'renovation-checklist/': '你好，我在用你们的装修清单，想问：',
-    'custom-systems/': '你好，Panda 智能，我想咨询小型系统定制或维护。我的情况：',
+    'custom-systems/': '你好，Panda 智能，我想咨询小型系统定制。我的情况：',
     'about/': '你好，我看了「关于我们」，想了解：',
     'privacy/': '你好，我想咨询隐私政策相关的问题：',
   },

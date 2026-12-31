@@ -3,7 +3,7 @@ title: Website and small system maintenance: what a shop should cover
 heading: Website and small system maintenance: what needs looking after
 description: For Singapore small businesses: who holds the domain and logins, which backups matter, what to check each month, and what a support quote should say.
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-31
 points: First find out who holds the domain, hosting and admin logins, because every repair starts there | Back up the files and the database, and test a restore before you need one | A support quote should separate routine upkeep, fixing faults and adding new features
 ---
 A website or booking system can run untouched for a year and then fail in one morning: the domain lapses, the security certificate expires, or an old plugin stops working. Maintenance is the small, regular work that prevents this. For most small businesses it comes down to five things: ownership, renewals, updates, backups, and someone who notices when it breaks.
@@ -106,4 +106,4 @@ The same habits apply: backups, careful updates and a recovery plan. The details
 
 ## A simple way to start
 
-Fill in the list of accounts from the first section and mark every line you cannot answer. Those gaps are your first job. Our [custom systems and maintenance](/custom-systems/) page shows what we can help with. When you are ready, [tell us what you have](/contact/): the website address, what the system does and what worries you about it. Please do not send passwords. We will say whether it is something we can look after, and any scope and price will be in writing before work starts.
+Fill in the list of accounts from the first section and mark every line you cannot answer. Those gaps are your first job. If you would rather have someone do this every month, [our website and system maintenance](/website-maintenance/) starts from S$80 a month. When you are ready, [tell us what you have](/contact/): the website address, what the system does and what worries you about it. Please do not send passwords. We will say whether it is something we can look after, and any scope and price will be in writing before work starts.

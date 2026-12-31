@@ -127,6 +127,7 @@ and `lang`; nothing from the form and nothing about the visitor is ever sent.
 | `contact_form_submit` | the form was accepted by the endpoint, or handed to the mail app | `method`: `endpoint` / `mailto` |
 | `contact_form_error` | the endpoint rejected or failed | — |
 | `plan_starter_complete` | the homepage plan starter ("Show my starting list") | `home`: `hdb` / `condo` / `landed`; `rooms`: `1-2` / `3` / `4+`; `priorities`: comma-separated ids (`lighting`, `aircon`, `curtains`, `security`, `safety`, `care`, `voice`, `energy`) |
+| `maintenance_check_complete` | the five-question check on /website-maintenance/ | `gaps`: how many of the five were answered “no / not sure” |
 | `software_brief_complete` | the quick brief on /ai-booking/ | `need`, `business`, `today`, `timing`; option ids only, comma-separated where multi-select |
 
 The Worker sends a Content-Security-Policy (see "Deployment") that already
@@ -347,6 +348,7 @@ src/
       Showroom.tsx   /smart-home/ 3D showroom band: lazy looping clip + links to /showroom/, ?plan=
       Control.tsx    the /room-control/ page (Panda Control, with the meeting room package at #meeting-room)
       Software.tsx   the /ai-booking/ page (WhatsApp AI booking, monthly)
+      Maintenance.tsx the /website-maintenance/ page (monthly care, with a five-question self-check)
       SmartHomeDevices.tsx  the devices we supply and install, on /smart-home/ (ids kept from the old /products/ page)
       Signage.tsx    the /signage/ page (Panda Signage)
       Home.tsx       the homepage: HomeHero, then the HomeSections bands (systems, FAQ); the enquiry form is the dialog, not a band
@@ -368,7 +370,7 @@ Pages (each also under `/zh/`): `/`, `/solutions/…` (by device, plus three
 by situation: `away-from-home/`, `nights-and-sleep/`, `family-home/`, from
 `src/content/pages/scenario-*.md`), `/homes/…`,
 `/how-it-works/`, `/guides/…`, `/room-control/`, `/signage/`, `/ai-booking/`,
-`/custom-systems/` (custom small systems and maintenance, from `src/content/pages/custom-systems.*.md`; starting prices are in the text),
+`/custom-systems/` (small custom systems, from `src/content/pages/custom-systems.*.md`; starting prices are in the text), `/website-maintenance/` (monthly care for websites and small systems, `Maintenance.tsx`, copy in the `maintenance` block),
 `/renovation-checklist/`, `/glossary/`, `/faq/`, `/contact/`, `/about/`, `/privacy/`. The residential overview is at `/smart-home/`. The 3D showroom is a separate build at `/showroom/`.
 
 Withdrawn on 2026-12-22 (the site now leads with meeting room control, signage and WhatsApp booking): `/products/` (desk devices), `/custom-hardware/`, `/compare/`, `/solutions/upcoming-products/` and eight ESP32 guides. `/software/` became `/ai-booking/`. `worker/index.js` (`MOVED`) sends each old address, and its `/zh/` copy, to the closest page with a 301. The smart home devices we supply moved from `/products/` to `/smart-home/`, keeping their anchor ids.
@@ -577,7 +579,7 @@ the built site, including the two copy chunks, was byte-identical.
 * JSON-LD `BlogPosting` (with `datePublished` / `dateModified`) + `BreadcrumbList`
   on every guide. Other inner pages get a `BreadcrumbList` too. The
   service pages (`/room-control/`, `/signage/`, `/ai-booking/`,
-  `/custom-systems/`, `/smart-home/`, `/solutions/…`, `/homes/…`) get a
+  `/custom-systems/`, `/website-maintenance/`, `/smart-home/`, `/solutions/…`, `/homes/…`) get a
   `Service`, with the indicative SGD starting prices the page shows (monthly
   ones say so). No review or rating markup.
 * `/faq/`: one `FAQPage` with every question from the home, products,

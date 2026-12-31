@@ -38,6 +38,7 @@ export function pageWhatsappMessage(t: Content, lang: Lang, path: string): strin
     'room-control/': t.control.enquireAll,
     'ai-booking/': t.software.enquireAll,
     'signage/': t.signage.enquireAll,
+    'website-maintenance/': t.maintenance.enquireAll,
   }
   return w.pages[path] ?? enquiry[path] ?? w.general
 }

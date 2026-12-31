@@ -147,6 +147,10 @@ function Page({ path, guide }: { path: string; guide: Guide | undefined }) {
     const { SignagePage } = v.signage!
     return <SignagePage />
   }
+  if (view === 'maintenance') {
+    const { MaintenancePage } = v.maintenance!
+    return <MaintenancePage />
+  }
   if (view === 'checklist') {
     const { ChecklistPage } = v.checklist!
     return <ChecklistPage />

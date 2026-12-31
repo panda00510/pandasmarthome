@@ -14,7 +14,7 @@
  * in what order) and page-specific structured data in components/Seo.tsx.
  */
 export const STATIC_PAGES = [
-  { path: '', view: 'home', copy: ['homePage', 'homes', 'process', 'control', 'signage', 'software', 'faq'] },
+  { path: '', view: 'home', copy: ['homePage', 'homes', 'process', 'control', 'signage', 'software', 'maintenance', 'faq'] },
   {
     path: 'smart-home/',
     view: 'smartHome',
@@ -24,12 +24,14 @@ export const STATIC_PAGES = [
   // Panda Control: meeting room control, with the meeting room package (control + door panel + signage).
   { path: 'room-control/', view: 'control', copy: ['control'] },
   { path: 'signage/', view: 'signage', copy: ['signage'] },
+  // Monthly care for websites and small systems; building new ones is /custom-systems/ (content/pages).
+  { path: 'website-maintenance/', view: 'maintenance', copy: ['maintenance'] },
   // WhatsApp AI booking (monthly). Was /software/ (custom builds) until 2026-12-22; the Worker redirects it.
   { path: 'ai-booking/', view: 'software', copy: ['software'] },
   { path: 'renovation-checklist/', view: 'checklist', copy: ['checklist'] },
   { path: 'glossary/', view: 'glossary', copy: ['glossary'], files: ['src/content/glossary.en.ts', 'src/content/glossary.zh.ts'] },
   // /faq/ collects the questions of the pages named in content/faqGroups.ts.
-  { path: 'faq/', view: 'faq', copy: ['faq', 'control', 'software', 'signage'] },
+  { path: 'faq/', view: 'faq', copy: ['faq', 'control', 'software', 'signage', 'maintenance'] },
   { path: 'contact/', view: 'contact', copy: ['contactPage'] },
   // The two hubs list the topic pages beneath them (content/guides.ts HUBS).
   { path: 'solutions/', view: 'hub', copy: ['hubs'] },

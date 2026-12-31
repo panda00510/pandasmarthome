@@ -86,8 +86,9 @@ export function Header() {
     { key: 'control', label: t.control.navLabel, href: pageHref(lang, 'room-control/'), current: path === 'room-control/' },
     { key: 'signage', label: t.signage.navLabel, href: pageHref(lang, 'signage/'), current: path === 'signage/' },
     byId('custom'),
+    { key: 'maintenance', label: t.maintenance.navLabel, href: pageHref(lang, 'website-maintenance/'), current: path === 'website-maintenance/' },
   ]
-  const businessActive = path === 'room-control/' || path === 'signage/' || path === 'custom-systems/'
+  const businessActive = path === 'room-control/' || path === 'signage/' || path === 'custom-systems/' || path === 'website-maintenance/'
   const aiBookingLink = byId('software')
 
   const guidesLink: NavLink = {

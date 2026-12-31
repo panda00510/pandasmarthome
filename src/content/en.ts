@@ -14,6 +14,7 @@ import { software } from './en/software'
 import { showroom } from './en/showroom'
 import { control } from './en/control'
 import { signage } from './en/signage'
+import { maintenance } from './en/maintenance'
 import { deliver } from './en/deliver'
 import { platform } from './en/platform'
 import { homes } from './en/homes'
@@ -54,6 +55,7 @@ export const en: Content = {
   showroom,
   control,
   signage,
+  maintenance,
   deliver,
   platform,
   homes,

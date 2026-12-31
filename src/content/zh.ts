@@ -14,6 +14,7 @@ import { software } from './zh/software'
 import { showroom } from './zh/showroom'
 import { control } from './zh/control'
 import { signage } from './zh/signage'
+import { maintenance } from './zh/maintenance'
 import { deliver } from './zh/deliver'
 import { platform } from './zh/platform'
 import { homes } from './zh/homes'
@@ -54,6 +55,7 @@ export const zh: Content = {
   showroom,
   control,
   signage,
+  maintenance,
   deliver,
   platform,
   homes,

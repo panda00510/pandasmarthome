@@ -1,6 +1,30 @@
 # 软件定制站外文案（站长本人发布）
 
-计划见 `SEO_GEO_PLAN.md` 的 7A 节。链接在对应指南合并上线后才能用。价格以 `/ai-booking/` 页和 `/custom-systems/` 页为准。标“已停用”的条目不要再发。不写未经确认的客户、数量或效果。
+计划见 `SEO_GEO_PLAN.md` 的 7A 节。链接在对应指南合并上线后才能用。价格以 `/ai-booking/`、`/custom-systems/` 和 `/website-maintenance/` 页为准。标“已停用”的条目不要再发。不写未经确认的客户、数量或效果。
+
+## 27. 每月 S$80 买的是什么（维护）（2026-12-31，价格；维护页合并上线后才能发）
+
+**EN** What does S$80 a month buy for a small company website? One hour of work: updates, a backup, a test of the contact form, and a small fix or text change if you need one. If something urgent breaks, I start within 4 working hours, Monday to Friday, 10 to 6. If a job needs more than the hour, you get a price first. Someone else built your site? I check it for free before we talk about money: https://smartpanda.sg/website-maintenance/
+
+**中文** 小公司的网站，每月花 S$80 维护，买到的是什么？一小时工时：更新、备份、测一遍联系表单，再加一个小修补或改几个字。急事 4 个工作小时内开始处理，星期一到五，10 点到 6 点。一小时不够，先报价再做。网站是别人做的也没关系，先免费检查，再谈钱：https://smartpanda.sg/zh/website-maintenance/
+
+## 28. 问一句：我们用的是哪个版本的 PHP？（维护）（2026-12-31，时效：2027 年 1 月发；维护页合并上线后才能发）
+
+**EN** One question to ask whoever runs your website: "Which PHP version are we on?" PHP 8.2 stopped getting security fixes on 31 December 2026, and every WordPress site runs on PHP. An older version does not mean your site breaks tomorrow. It means new security holes will not be closed. If the answer is 8.2 or lower, plan the upgrade, and take a backup first. If nobody can answer, that is the bigger problem. I check for free: https://smartpanda.sg/website-maintenance/
+
+**中文** 问一问管你网站的人：“我们用的是哪个版本的 PHP？”PHP 8.2 的安全修补到 2026 年 12 月 31 日为止，而所有 WordPress 网站都跑在 PHP 上。版本旧，不代表明天就会坏，只是新发现的漏洞不再有人补。答案是 8.2 或更旧，就排个时间升级，先备份。如果没人答得出来，那才是更大的问题。我可以免费帮你查：https://smartpanda.sg/zh/website-maintenance/
+
+## 29. 过年放假前，先试一次自己的网站（维护）（2026-12-31，时效：2027 年 1 月 25 日至 2 月 5 日发；维护页合并上线后才能发）
+
+**EN** Closing for Chinese New Year? Before you go, do three things on your phone. Send yourself a message through your own contact form. Check that the holiday hours on the site are right. Ask who will pick up if the site will not open on Tuesday the 9th, when you are back. One more for February: from the 10th, new Let's Encrypt certificates last 64 days by default instead of 90, so a certificate somebody renews by hand will run out sooner. Five questions to see what nobody is looking after: https://smartpanda.sg/website-maintenance/#check
+
+**中文** 过年要休息几天？走之前拿手机做三件事：用自己的联系表单发一条消息；看看网站上的假期营业时间对不对；问清楚 9 日开工那天，网站万一打不开该找谁。2 月还有一件：10 日起，Let's Encrypt 新证书的默认有效期由 90 天改为 64 天，靠人手续期的会更快到期。五个问题，看看哪些事没人管：https://smartpanda.sg/zh/website-maintenance/#check
+
+## 30. 有些网站不用按月维护（维护）（2026-12-31，说明；维护页合并上线后才能发）
+
+**EN** Not every website needs a monthly plan. Five plain pages, no login, no bookings? Check it yourself once a month and keep the S$80. It is different when customers book, order or log in, or when the site runs on plugins that need updating. The checklist I would use, free to copy: https://smartpanda.sg/guides/website-small-system-maintenance-singapore/
+
+**中文** 不是每个网站都要按月维护。五个普通页面，不用登录，也不接预约？每个月自己查一次就好，S$80 省下来。如果顾客要在上面预约、下单、登录，或者网站装了要更新的插件，就不一样了。我自己会用的检查清单，直接拿去用：https://smartpanda.sg/zh/guides/website-small-system-maintenance-singapore/
 
 ## 15. 联系表单坏了没人知道（2026-12-28，痛点；指南合并上线后才能发）
 

@@ -1,13 +1,13 @@
 ---
-title: Small Business Systems & Website Maintenance Singapore
-heading: Custom small systems and maintenance
-description: Small custom systems for Singapore shops and offices from S$600, with 3 months of basic support. We also maintain websites and systems you already run.
+title: Custom Systems for Small Business Singapore, from S$600
+heading: Small custom systems for shops and offices
+description: Small custom systems for Singapore shops and offices: bookings, stock, rosters and internal tools. From S$600, with 3 months of basic support.
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-31
 path: custom-systems/
 related: website-small-system-maintenance-singapore, small-shop-inventory-roster-booking-system-scope-singapore, small-business-custom-web-app-vs-mobile-app-vs-saas-singapore
 ---
-Some jobs do not fit a ready-made app: the stock sheet only one person understands, the roster rebuilt every week, the website nobody can log in to any more. We build small systems for jobs like these, and we maintain websites and systems that are already running. You can ask for either one on its own.
+Some jobs do not fit a ready-made app: the stock sheet only one person understands, the roster rebuilt every week, the website nobody can log in to any more. We build small systems for jobs like these. If you already have a website or system and need someone to look after it, go to [website and system maintenance](/website-maintenance/).
 
 ## Systems we build
 
@@ -25,13 +25,7 @@ If you only need bookings or orders on WhatsApp, you probably do not need a cust
 
 ## Maintenance for what you already have
 
-Maintenance starts with a list of what exists: the domain, the hosting, the logins, the code and the database, and who holds each one. From there, the work falls into three parts, and the quote prices them separately.
-
-- **Routine upkeep.** Software updates, backups, and checks that the pages, forms and certificate still work.
-- **Fixing faults.** Finding out why something stopped working, and repairing it.
-- **Changes.** New features, new pages and edits to what is there.
-
-If someone else built it, we look at it first, free of charge, and then tell you whether we can take it on. Without the code or the logins, rebuilding may be the only choice, and we will tell you if so. What to collect first is in [taking over a website or system](/guides/take-over-website-system-previous-developer/).
+We look after websites and systems by the month, including ones someone else built. A website starts from S$80 a month with 1 hour of work included, and a small system from S$160 with 2 hours. The first check is free. What is covered, our working hours and how fast we start on a fault are on [website and system maintenance](/website-maintenance/).
 
 ## Connecting smart home systems
 
@@ -39,7 +33,7 @@ Several apps for one home is a different job with its own pages. We bring lighti
 
 ## How a job runs
 
-1. **Tell us the problem.** What the job is, who does it, how often, and what goes wrong. For maintenance, send the website address and what worries you about it.
+1. **Tell us the problem.** What the job is, who does it, how often, and what goes wrong.
 2. **We go through what you need.** This review is free. If a ready-made tool suits you better, we will say so.
 3. **You get a written quote.** It says what is included and what is not.
 4. **We do the work.** If the scope changes, the extra is quoted before it is added.
@@ -47,7 +41,7 @@ Several apps for one home is a different job with its own pages. We bring lighti
 
 ## What the quote will say
 
-The prices above are where each kind of system starts. Maintenance is quoted once we have seen what you have. Before you agree to anything, the quote sets out:
+The prices above are where each kind of system starts. Before you agree to anything, the quote sets out:
 
 - what the system will do, and what it will not do;
 - what you receive at handover: the logins, a copy of the data and, by default, the source code;
@@ -56,21 +50,13 @@ The prices above are where each kind of system starts. Maintenance is quoted onc
 
 ## Common questions
 
-### Can you maintain a website or system someone else built?
-
-Often, but we have to look at it first. That check is free. It depends on whether the code, the database and the server login are available, and on how old the software is.
-
 ### Is the starting price what I will pay?
 
-Not always: it is a starting price. The final figure depends on what the system has to do, and it is agreed in writing before work starts. The 3 months of basic support are included; later changes are quoted separately.
+Not always: it is a starting price. The final figure depends on what the system has to do, and it is agreed in writing before work starts. The 3 months of basic support are included; later changes are quoted separately, or you can move to [monthly maintenance](/website-maintenance/).
 
 ### Do I get the source code?
 
 Yes, handover includes the source code by default. If part of a job cannot be handed over, such as a paid third-party tool, the quote says so.
-
-### Can I ask for maintenance without a new system?
-
-Yes. Maintenance and new builds are quoted separately, and you can ask for either one.
 
 ### Can you move my spreadsheet into the system?
 
@@ -82,4 +68,4 @@ Most small shops do not. A system that opens in the browser works on a phone, a 
 
 ## Start with one page
 
-Write down one job that takes too long, or one website or system you are worried about, and [send it to us](/contact/). Please do not send passwords. We reply in English or Chinese.
+Write down one job that takes too long, and [send it to us](/contact/). Please do not send passwords. We reply in English or Chinese.

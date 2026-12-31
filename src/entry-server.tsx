@@ -19,6 +19,7 @@ import { glossary as glossaryZh } from './content/glossary.zh'
 import * as Guides from './components/sections/Guides'
 import * as Home from './components/sections/Home'
 import * as Hub from './components/sections/Hub'
+import * as Maintenance from './components/sections/Maintenance'
 import * as Signage from './components/sections/Signage'
 import * as SmartHomePage from './components/sections/SmartHomePage'
 import * as Software from './components/sections/Software'
@@ -27,7 +28,7 @@ import { viewFiles, viewOf, views } from './views'
 // The browser loads copy, page chunks and article bodies on demand (main.tsx);
 // the prerender has everything up front, so render() stays synchronous.
 Object.assign(dictionaries, { en, zh })
-Object.assign(views, { checklist: Checklist, contact: ContactPage, control: Control, faq: FaqPage, glossary: { ...Glossary, glossaries: { en: glossaryEn, zh: glossaryZh } }, guides: Guides, home: Home, hub: Hub, signage: Signage, smartHome: SmartHomePage, software: Software })
+Object.assign(views, { checklist: Checklist, contact: ContactPage, control: Control, faq: FaqPage, glossary: { ...Glossary, glossaries: { en: glossaryEn, zh: glossaryZh } }, guides: Guides, home: Home, hub: Hub, maintenance: Maintenance, signage: Signage, smartHome: SmartHomePage, software: Software })
 fillGuideBodies(
   Object.fromEntries(
     Object.entries(
@@ -209,7 +210,7 @@ ${['/showroom/', '/showroom/zh/']
     '- Systems & products: Panda Control (meeting room control), Panda Signage (self-hosted digital signage and meeting room displays), WhatsApp AI booking (monthly), and Panda Smart Home (whole-home local automation, with an interactive 3D showroom).',
     '- Languages: English and Simplified Chinese; every page exists in both.',
     '- Approach: systems that run on site, on open platforms (Home Assistant, Matter, Zigbee, Thread for homes; each maker’s published control protocol for AV), with no vendor lock-in.',
-    `- Starting prices (SGD, indicative): Panda Control from S$${en.control.prices[0].priceSgd} for the first room and S$${en.control.prices[1].priceSgd} for each additional room; Panda Signage from S$${en.signage.prices[0].priceSgd} for one site with up to 5 screens; WhatsApp AI booking from S$${en.software.packages[0].priceSgd} a month; custom small systems from S$600.`,
+    `- Starting prices (SGD, indicative): Panda Control from S$${en.control.prices[0].priceSgd} for the first room and S$${en.control.prices[1].priceSgd} for each additional room; Panda Signage from S$${en.signage.prices[0].priceSgd} for one site with up to 5 screens; WhatsApp AI booking from S$${en.software.packages[0].priceSgd} a month; custom small systems from S$600; website maintenance from S$${en.maintenance.prices[0].priceSgd} a month and small system maintenance from S$${en.maintenance.prices[1].priceSgd} a month.`,
     '- Prices on this site are indicative starting prices in SGD, not checkout prices; the amount is agreed before anything is ordered.',
     site.email ? `- Email: ${site.email}` : '',
     site.url ? `- Contact form: ${page('en')}#contact` : '',
@@ -253,6 +254,12 @@ ${['/showroom/', '/showroom/zh/']
       (item) => `- ${item.title}: ${item.body} Indicative price from S$${item.priceSgd} a month. ${en.software.support}`,
     ),
     ...en.software.finePrint.map((line) => `- ${line}`),
+    '',
+    `## ${en.maintenance.eyebrow}: ${en.maintenance.title} (monthly; indicative starting prices, agreed in writing after a free check)`,
+    en.maintenance.lead,
+    ...en.maintenance.prices.map((item) => `- ${item.title}: ${item.body} ${item.hours}. Indicative price from S$${item.priceSgd} a month.`),
+    ...en.maintenance.hours.map((item) => `- ${item.term}: ${item.body}`),
+    `- ${en.maintenance.outTitle}: ${en.maintenance.outItems.join('; ')}.`,
     '',
     ...(customSystems
       ? [

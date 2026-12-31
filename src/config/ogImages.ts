@@ -38,6 +38,7 @@ type Key =
   | 'signage'
   | 'room-control'
   | 'ai-booking'
+  | 'website-maintenance'
   | 'showroom'
   | 'guides'
   | 'how-it-works'
@@ -134,6 +135,20 @@ export const OG_CARDS: Record<Key, { en?: OgCard; zh?: OgCard }> = {
       lines: ['在 WhatsApp 上', '接预约、回顾客'],
       sub: ['只按你自己的常见问题回答，还会发提醒。', '我们帮你设置好，每月 S$99 起。'],
       alt: 'Panda 智能 — 新加坡店铺的 WhatsApp AI 客服与预约',
+    },
+  },
+  'website-maintenance': {
+    en: {
+      eyebrow: 'WEBSITE AND SYSTEM MAINTENANCE',
+      lines: ['Someone to look after', 'your website'],
+      sub: ['Updates, backups, checks and repairs.', 'From S$80 a month. The first check is free.'],
+      alt: 'Panda Smart — website and small system maintenance in Singapore',
+    },
+    zh: {
+      eyebrow: '网站与系统维护',
+      lines: ['你的网站，', '有人帮你看着'],
+      sub: ['更新、备份、检查和维修，别人做的也能接。', '每月 S$80 起，首次检查免费。'],
+      alt: 'Panda 智能 — 新加坡网站与小型系统维护',
     },
   },
   showroom: {

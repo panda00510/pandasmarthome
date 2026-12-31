@@ -43,6 +43,8 @@ export const homePage: Content['homePage'] = {
     controlBadge: '01 · Meeting room control',
     signageBadge: '02 · Digital signage',
     softwareBadge: '03 · WhatsApp AI booking',
+    alsoLabel: 'Also',
+    alsoCustom: 'Small custom systems from S$600',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -56,7 +58,7 @@ export const homePage: Content['homePage'] = {
       },
       {
         q: 'How much does it cost?',
-        a: 'Indicative starting prices in Singapore dollars: Panda Control from S$1,200 for the first room and S$800 for each additional room; Panda Signage from S$800 for one site with up to 5 screens; WhatsApp AI booking from S$99 a month; small custom systems from S$600. Smart homes are quoted as part of a written plan. Tablets, screens and player boxes are extra.',
+        a: 'Indicative starting prices in Singapore dollars: Panda Control from S$1,200 for the first room and S$800 for each additional room; Panda Signage from S$800 for one site with up to 5 screens; WhatsApp AI booking from S$99 a month; small custom systems from S$600; website maintenance from S$80 a month and small system maintenance from S$160. Smart homes are quoted as part of a written plan. Tablets, screens and player boxes are extra.',
       },
       {
         q: 'Are the prices shown final checkout prices?',
@@ -77,7 +79,8 @@ export const homePage: Content['homePage'] = {
       package: 'Meeting room package (control + door panel + screens)',
       signage: 'Panda Signage displays',
       software: 'WhatsApp AI booking',
-      custom: 'Custom system or maintenance',
+      custom: 'Small custom system',
+      maintenance: 'Website or system maintenance',
       home: 'Panda Smart Home installation',
       other: 'Not sure yet, advise me',
     },

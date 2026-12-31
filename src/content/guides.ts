@@ -308,6 +308,9 @@ export function pageMeta(lang: Lang, path: string) {
   if (path === 'signage/') {
     return { title: t.signage.metaTitle, description: t.signage.metaDescription, guide: null }
   }
+  if (path === 'website-maintenance/') {
+    return { title: t.maintenance.metaTitle, description: t.maintenance.metaDescription, guide: null }
+  }
   if (path === 'renovation-checklist/') {
     return { title: t.checklist.metaTitle, description: t.checklist.metaDescription, guide: null }
   }

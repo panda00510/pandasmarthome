@@ -73,6 +73,9 @@ export type Content = {
       controlBadge: string
       signageBadge: string
       softwareBadge: string
+      /** Slim row under the ledger linking the two smaller services. */
+      alsoLabel: string
+      alsoCustom: string
     }
     faq: {
       eyebrow: string
@@ -85,7 +88,7 @@ export type Content = {
       title: string
       lead: string
       projectTypeLabel: string
-      projectTypes: Record<'control' | 'package' | 'signage' | 'software' | 'custom' | 'home' | 'other', string>
+      projectTypes: Record<'control' | 'package' | 'signage' | 'software' | 'custom' | 'maintenance' | 'home' | 'other', string>
       messagePlaceholder: string
       mailSubject: string
     }
@@ -369,6 +372,67 @@ export type Content = {
       guides: { label: string; path: string }[]
       items: { q: string; a: string }[]
     }
+  }
+  /**
+   * /website-maintenance/: monthly care for websites and small systems. Prices,
+   * included hours, working hours and the 4-hour start were set by the site
+   * owner on 2026-12-31. No response promise, report or service beyond these.
+   */
+  maintenance: {
+    navLabel: string
+    eyebrow: string
+    title: string
+    lead: string
+    metaTitle: string
+    metaDescription: string
+    enquire: string
+    /** Page-level WhatsApp message. Complete. */
+    enquireAll: string
+    priceCta: string
+    facts: { value: string; label: string }[]
+    /** Five-question self-check in the hero. Runs in the browser; only gap names go into the WhatsApp message. */
+    check: {
+      title: string
+      lead: string
+      yes: string
+      no: string
+      items: { id: string; q: string; fix: string }[]
+      /** "{done}" and "{total}" are counts. */
+      progress: string
+      allGoodTitle: string
+      allGoodBody: string
+      /** "{n}" is the number of gaps. */
+      gapsTitle: string
+      gapsNote: string
+      send: string
+      /** "{gaps}" is the short names of the gaps, joined by `join`. */
+      message: string
+      join: string
+      shortNames: Record<string, string>
+      privacy: string
+    }
+    casesTitle: string
+    cases: { id: string; title: string; body: string; link?: { label: string; path: string } }[]
+    priceTitle: string
+    priceLabel: string
+    priceFrom: string
+    prices: { id: string; title: string; body: string; hours: string; priceSgd: number }[]
+    inTitle: string
+    inItems: string[]
+    extraTitle: string
+    extraItems: string[]
+    outTitle: string
+    outItems: string[]
+    priceBody: string
+    hoursTitle: string
+    hours: { term: string; body: string }[]
+    processTitle: string
+    steps: { title: string; body: string }[]
+    datesTitle: string
+    datesLead: string
+    dates: { date: string; title: string; body: string; source: { label: string; href: string } }[]
+    faqTitle: string
+    faq: { q: string; a: string }[]
   }
   /**
    * /room-control/: Panda Control, meeting room control (the site owner's

@@ -134,6 +134,9 @@ if (process.platform !== 'darwin') {
       ${[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => `<rect x="${56 + c * 40}" y="${132 + r * 44}" width="28" height="30" rx="4" ${r === 1 && c === 2 ? G : L}/>`).join('')).join('')}
       <path d="M232 140 H306 a10 10 0 0 1 10 10 V196 a10 10 0 0 1 -10 10 H262 L244 224 V206 H232 a10 10 0 0 1 -10 -10 V150 a10 10 0 0 1 10 -10 Z" ${G}/>
       <path d="M240 162 H298 M240 182 H282" ${L}/>`,
+    'website-maintenance': `<rect x="20" y="60" width="320" height="230" rx="14" ${P}/><path d="M20 100 H340" ${L}/>
+      <circle cx="46" cy="80" r="6" fill="#c9ced4"/><circle cx="68" cy="80" r="6" fill="#c9ced4"/><circle cx="90" cy="80" r="6" fill="#c9ced4"/>
+      ${[0, 1, 2, 3].map((r) => `<rect x="48" y="${124 + r * 40}" width="24" height="24" rx="6" ${r === 3 ? L : G}/>${r === 3 ? '' : `<path d="M54 ${136 + r * 40} L59 ${141 + r * 40} L67 ${131 + r * 40}" ${G}/>`}<path d="M92 ${136 + r * 40} H${[270, 230, 290, 210][r]}" ${L}/>`).join('')}`,
     'custom-hardware': `<rect x="50" y="70" width="260" height="220" rx="14" ${P}/>
       <rect x="130" y="130" width="100" height="100" rx="8" ${G}/><path d="M154 156 H206 V204 H154 Z" ${L}/>
       ${[0, 1, 2, 3, 4].map((i) => `<path d="M${146 + i * 17} 130 V112 M${146 + i * 17} 230 V248 M130 ${146 + i * 17} H112 M230 ${146 + i * 17} H248" ${L}/>`).join('')}

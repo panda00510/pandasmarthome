@@ -200,6 +200,18 @@ export function Seo() {
         },
         ...fromPrice(t.software.packages[0].priceSgd, true),
       },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: t.maintenance.navLabel,
+          description: t.maintenance.lead,
+          serviceType: t.maintenance.eyebrow,
+          url: site.url ? site.url + langPath(lang, 'website-maintenance/') : undefined,
+          areaServed,
+        },
+        ...fromPrice(t.maintenance.prices[0].priceSgd, true),
+      },
       ...(customSystems
         ? [
             {
@@ -441,6 +453,39 @@ export function Seo() {
         }
       : null
 
+  // Monthly maintenance: one Service with its two indicative monthly prices.
+  const maintenanceService =
+    path === 'website-maintenance/'
+      ? {
+          '@type': 'Service',
+          '@id': id('service'),
+          name: t.maintenance.eyebrow,
+          serviceType: t.maintenance.eyebrow,
+          description: `${t.maintenance.lead} ${t.maintenance.priceBody}`,
+          provider: site.url ? { '@id': `${site.url}#business` } : undefined,
+          areaServed: { '@type': 'Country', name: 'Singapore' },
+          url: url ?? undefined,
+          offers: t.maintenance.prices.map((item) => ({
+            '@type': 'Offer',
+            name: item.title,
+            description: `${item.body} ${item.hours}`,
+            ...fromPrice(item.priceSgd, true),
+          })),
+        }
+      : null
+
+  const maintenanceFaq =
+    path === 'website-maintenance/'
+      ? {
+          '@type': 'FAQPage',
+          mainEntity: t.maintenance.faq.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        }
+      : null
+
   // Smart home installation: no list prices, so none in the markup either.
   const smartHomeService =
     path === 'smart-home/'
@@ -533,6 +578,8 @@ export function Seo() {
             ? [softwareList, softwareFaq]
               : path === 'signage/'
                 ? [signageService, signageFaq]
+                : path === 'website-maintenance/'
+                ? [maintenanceService, maintenanceFaq]
                 : path === 'faq/'
                   ? [allFaq]
                   : article),

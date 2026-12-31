@@ -75,4 +75,4 @@ Sometimes. If a subscription tool covers most of the job and your process is ord
 
 ## A simple way to start
 
-Write the one page for the job that hurts most: what it is, who does it, how often and what goes wrong. If the job is bookings or orders, [send it to us](/contact/) or fill in the brief on the [WhatsApp AI booking page](/ai-booking/). For stock, rosters or anything else, see [custom systems and maintenance](/custom-systems/). The scope and price are written down before anything starts.
+Write the one page for the job that hurts most: what it is, who does it, how often and what goes wrong. If the job is bookings or orders, [send it to us](/contact/) or fill in the brief on the [WhatsApp AI booking page](/ai-booking/). For stock, rosters or anything else, see [small custom systems](/custom-systems/). The scope and price are written down before anything starts.

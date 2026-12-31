@@ -36,6 +36,12 @@
 - 首页、信息屏、小型系统定制、网站维护四处标题或描述过长或没写价格，已改。
 - 冒烟测试加一项：全站标题、描述、canonical、结构化数据和图片。
 
+### 00.2b 维护服务单独成页（2026-12-31，分支上，待站长同意）
+
+- 原来维护写在 `/custom-systems/` 里，标题同时抢“定制系统”和“网站维护”两种搜索意图，也没有价格。现在分开：`/website-maintenance/` 负责 website maintenance Singapore、网站维护 新加坡 一类“找人做”的词；`/custom-systems/` 只讲定制；指南 `website-small-system-maintenance-singapore` 继续负责“怎么自己查”，`take-over-website-system-previous-developer` 负责“换人怎么交接”，两篇结尾都链到新页。
+- 价格、工时和处理时段按站长 2026-12-31 定的标准档写；页面写明两个有出处的日期（PHP 8.2 安全修补到 2026-12-31、Let's Encrypt 2027-02-10 起默认 64 天），过期后要改写。
+- 站外文案见 `docs/marketing/software-copy.md` 第 27 至 30 条。
+
 ### 00.3 接下来（需要站长）
 
 | 优先级 | 事项 | 为什么 |
@@ -284,7 +290,7 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 | 2026-12-28（每周轮换 · AI 硬件） | ESP32-S3 AI companion and language-practice desk devices（`esp32-ai-companion-language-practice-device`） | AI companion device ESP32、ESP32 language practice gadget Singapore、AI 陪伴 桌面机器人 定制 | 硬件定制 | 无（紧扣 `/custom-hardware/` 既有的 AI 陪伴桌面机器人与中英翻译/口语练习能力） | **已发布（PR #32）** |
 | 2027-01-04（每周轮换 · 小型系统/App） | Scoping a small shop system: bookings, inventory, and staff rosters（`small-shop-inventory-roster-booking-system-scope-singapore`） | small shop booking inventory system Singapore、staff roster app SME Singapore、新加坡 小店 预约 库存 排班 系统 | 软件定制 | 无（复述 `/software/` 既有五大模块与起步价，讲清小店如何写清一页需求范围避免超支） | **已发布（PR #33）** |
 | 2027-01-11（每周轮换 · AI 硬件） | Battery-powered and wearable ESP32 AI devices: power and sleep trade-offs（`battery-wearable-esp32-ai-device-power-design`） | battery ESP32 AI device、wearable ESP32 deep sleep Singapore、电池 便携 ESP32 AI 硬件 | 硬件定制 | 无（紧扣 `/custom-hardware/` 既有的电池供电与可穿戴/工牌设备能力） | **搁置**：硬件定制业务 2026-12-22 已从网站撤下，没有落地页可链 |
-| 2026-12-28（本周重点 · 维护） | Website and small system maintenance: what a shop should cover（`website-small-system-maintenance-singapore`） | website maintenance Singapore small business、system maintenance SME、新加坡 网站维护 小公司 系统维护 | 网站 / 系统维护 | 维护服务的范围、起步价、处理时段 | **已发布（PR #40）** |
+| 2026-12-28（本周重点 · 维护） | Website and small system maintenance: what a shop should cover（`website-small-system-maintenance-singapore`） | website maintenance Singapore small business、system maintenance SME、新加坡 网站维护 小公司 系统维护 | 网站 / 系统维护 | （维护价格 2026-12-31 已定，见 §00.2b） | **已发布（PR #40）** |
 | 2026-12-29（本周重点 · 小型系统定制） | When a shared spreadsheet stops working: moving one job to a small system（`replace-spreadsheet-with-small-system-singapore`） | replace Excel with custom system Singapore、small business internal tool、小公司 Excel 换系统 | 小型系统定制 | 起步价；可否演示。与“网页应用还是 App”“小店系统范围”区分：只讲从表格搬过来的时机、数据清理和并行期 | **已发布（2026-12-28，PR #43）** |
 | 2026-12-30（本周重点 · 智能家居整合） | Too many smart home apps: bringing devices into one system（`combine-smart-home-apps-one-system-singapore`） | combine smart home apps Singapore、smart home integration Home Assistant、智能家居 系统整合 多个 App | 智能家居 | 无（与平台对比、Matter 两篇区分：讲已有多个品牌 App 时怎么盘点、哪些能并、哪些留在原 App） | **已发布（2026-12-28，PR #44）** |
 | 2026-12-31（本周重点 · 接手旧系统） | Taking over a website or system someone else built: what to collect first（`take-over-website-system-previous-developer`） | take over website from previous developer Singapore、接手 旧系统 网站 交接 | 网站 / 系统维护 | 已确认：先免费检查，再决定能不能接；默认交源代码 | **已发布（2026-12-28，PR #45）** |
@@ -297,7 +303,7 @@ Matter 选题已有 `what-is-matter`，没有重复写。
 
 > **现行选题比例（2026-12-23 起，站长授权 Claude 决定）**：**会议室中控 + 信息屏 40%（`/room-control/`、`/signage/`）／WhatsApp AI 客服 40%（`/ai-booking/`）／智能家居 20%（`/smart-home/`）**。约每 5 篇：2 篇会议室或信息屏、2 篇 WhatsApp、1 篇智能家居。不写已撤下的硬件定制和通用软件定制。下面一段的 50% / 50% 已作废，只留作记录。
 
-> **2026-12-28 当周例外（站长当天指定）**：本周侧重小型系统定制、网站 / 系统维护、智能家居系统整合，按上表标“本周重点”的行依次写，优先于上面的比例，也不受“不写通用软件定制”限制。定制与维护的服务页是 `/custom-systems/`，正文只引用该页写明的起步价、3 个月基础支持、免费检查和默认交源代码；维护价格和处理时限还没定，不写；文末链到该页和 `/contact/`。
+> **2026-12-28 当周例外（站长当天指定）**：本周侧重小型系统定制、网站 / 系统维护、智能家居系统整合，按上表标“本周重点”的行依次写，优先于上面的比例，也不受“不写通用软件定制”限制。定制与维护的服务页是 `/custom-systems/`，正文只引用该页写明的起步价、3 个月基础支持、免费检查和默认交源代码；维护价格和处理时段已于 2026-12-31 由站长定下，以 `/website-maintenance/` 页为准；文末链到该页和 `/contact/`。
 
 > **每周定时选题轮换比例（`SmartPanda Weekly Content Update` 自动执行依据；2026-12-21 站长确认 50% / 50% 双主线）**：按 **安装线 50%（Panda 智能家居安装 + Panda Signage 信息屏）** 与 **定制与软件线 50%（小生意软件 / 轻量 Web App 与内部工具 + 桌面 AI 设备与 ESP32 硬件定制）** 交替排期；每篇紧扣站内对应落地页（`/smart-home/`、`/signage/`、`/software/`、`/products/`、`/custom-hardware/`）自然导流，只引用站内已写明的能力与参考起步价，绝不编造案例或未确认的交付周期。
 

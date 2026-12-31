@@ -23,7 +23,7 @@ export const whatsapp: Content['whatsapp'] = {
     'glossary/': 'Hi Panda Smart, I was reading your glossary and have a question: ',
     'how-it-works/': "Hi Panda Smart, I read how you work and I'd like to start. My home: ",
     'renovation-checklist/': "Hi Panda Smart, I'm using your renovation checklist and have a question: ",
-    'custom-systems/': "Hi Panda Smart, I'd like to ask about a custom system or maintenance. My situation: ",
+    'custom-systems/': "Hi Panda Smart, I'd like to ask about a small custom system. My situation: ",
     'about/': "Hi Panda Smart, I read your About page and I'd like to know: ",
     'privacy/': 'Hi Panda Smart, I have a question about your privacy policy: ',
   },

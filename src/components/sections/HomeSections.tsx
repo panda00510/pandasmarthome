@@ -150,6 +150,18 @@ export function SystemsSection() {
               )
             })}
           </ul>
+          {/* The two smaller services, one line: building a small system, and looking after what exists. */}
+          <div className="flex flex-col gap-x-6 border-t border-ink-950/10 bg-paper-alt/60 px-5 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:px-6 lg:px-7">
+            <p className="hidden text-[0.8125rem] font-medium text-ink-500 sm:block">{s.alsoLabel}</p>
+            <a href={pageHref(lang, 'website-maintenance/')} className="link-more min-h-11 text-[0.875rem]">
+              {`${t.maintenance.navLabel}${lang === 'zh' ? '，' : ', '}${formatFromPrice(t.maintenance.priceFrom, t.maintenance.prices[0].priceSgd).replace(/^From/, 'from')}`}
+              <ArrowRight size={14} aria-hidden="true" />
+            </a>
+            <a href={pageHref(lang, 'custom-systems/')} className="link-more min-h-11 text-[0.875rem]">
+              {s.alsoCustom}
+              <ArrowRight size={14} aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         {/* Panda Smart Home */}

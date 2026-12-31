@@ -36,6 +36,7 @@ export function Footer() {
         { href: page('signage/'), label: t.signage.navLabel },
         { href: page('ai-booking/'), label: navLabel('software') },
         { href: page('custom-systems/'), label: navLabel('custom') },
+        { href: page('website-maintenance/'), label: t.maintenance.navLabel },
       ],
     },
     {

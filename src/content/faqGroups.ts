@@ -22,4 +22,5 @@ export const faqGroups = (t: Content) => [
   { id: 'room-control', path: 'room-control/', title: t.control.navLabel, items: t.control.faq },
   { id: 'signage', path: 'signage/', title: t.signage.navLabel, items: [...t.signage.faq, ...t.signage.menus.items] },
   { id: 'ai-booking', path: 'ai-booking/', title: t.software.eyebrow, items: [...t.software.faq, ...t.software.requests.items] },
+  { id: 'website-maintenance', path: 'website-maintenance/', title: t.maintenance.navLabel, items: t.maintenance.faq },
 ]
